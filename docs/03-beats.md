@@ -78,6 +78,8 @@ Base: Storyboard v3 de Edición. Cambios de v3 → v4:
 
 Sin cambios respecto a v3. Tipografía cinética pura, cero UI de producto.
 
+**Copy APROBADO el 13 de agosto de 2026.** No modificar sin volver a consultar: cambiar una frase cambia el largo de las líneas, los saltos en vertical y el timing del beat.
+
 | Tiempo | Escena | Texto |
 |---|---|---|
 | 0:00 – 0:03 | Dolor 1 · fondo claro | "Sistemas sueltos." |
