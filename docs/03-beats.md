@@ -88,7 +88,7 @@ Sin cambios respecto a v3. Tipografía cinética pura, cero UI de producto.
 | 0:09 – 0:12 | Dolor 4 · negro, seco | "Contexto perdido." |
 | 0:12 – 0:16 | Pivot | "Es hora de terminar con el caos." |
 | 0:16 – 0:19 | Puente | "Conocé" |
-| 0:19 – 0:24 | Reveal de marca | Logo PXSOL + "Tu hotel, un solo sistema" |
+| 0:19 – 0:24 | Reveal de marca | Logo PXSOL + "Software Hotelero all-in-one" |
 
 **Nota:** el fondo del frame 0:00 tiene que ser el mismo que el del frame final (1:43) para que el loop no tenga costura.
 
@@ -121,7 +121,23 @@ Motivo: a 1:43, cualquiera que pase ve 5 u 8 segundos de 103. Puede caer en el m
 
 #### Alerta de color
 
-**Motor de Reservas es `#F64545` y la marca es `#c41414`.** Los dos leen "rojo". En el mosaico, Motor va a parecer "el del color de la marca" y le va a robar jerarquía al resto. Revisar cuando estén las 10 tarjetas juntas.
+**Motor de Reservas es `#F64545` y la marca es `#D20A11`.** Los dos leen "rojo". En el mosaico, Motor va a parecer "el del color de la marca" y le va a robar jerarquía al resto. Revisar cuando estén las 10 tarjetas juntas.
+
+#### Animación de los beats de producto
+
+**Pendiente de implementar** — queda definido acá antes de animar, no se toca código todavía.
+
+Lo que hace que una pantalla se vea *usándose* en vez de ser una captura estática con un efecto de cámara encima:
+
+- **Cursor** que aparece, se mueve hasta un elemento de la UI y hace clic
+- **El elemento reacciona al clic** — no es decoración, es la prueba de que el clic hizo algo: una fila que se expande, un toggle que cambia de estado, un panel que se abre
+- **Campos de búsqueda** que se tipean carácter por carácter (mismo recurso que el typewriter de la intro — `Typewriter.tsx` — pero ahora aplicado a un input real de la UI) y despliegan resultados a medida que se escribe
+- **Contadores de métricas** subiendo de 0 al valor final (ocupación, tarifa, ingresos — lo que muestre el widget de cada producto)
+- **Gráficos dibujándose** — mismo principio que el trazo a mano de la intro (`stroke-dasharray`), aplicado a curvas y barras reales de la UI en vez de un garabato
+
+Cada producto usa 2 o 3 de estos según lo que su widget realmente haga (docs/05-productos.md) — no los cinco en cada beat. El criterio es el mismo que ya rige la intro (CLAUDE.md, regla dura #6): la animación demuestra el producto, no decora encima de él.
+
+Los `data-anim` de cada pantalla (`docs/08-ganchos.md`) son el punto de enganche: cada gancho que llega de Claude Design debería mapear a una de estas técnicas.
 
 ### 3 · Convergencia + cierre (1:29 – 1:43 · 14 s)
 
@@ -134,7 +150,7 @@ Tal como estaba, el video decía "tenemos diez productos". Con esta secuencia di
 | 1:29 – 1:33 | **Mosaico** | Las 10 tarjetas aparecen juntas en grilla suelta, cada una rotada 2-4°, con deriva lenta. Se ven los 10 colores | — |
 | 1:33 – 1:36 | **Colapso en mazo** | El mosaico se apila en un mazo 3D. Los cantos de las tarjetas dejan ver los 10 colores | — |
 | 1:36 – 1:40 | **Vórtice radial** | El mazo se abre en círculo, tarjetas apuntando hacia afuera a 36°, girando lento | **"Software hotelero all in one"** |
-| 1:40 – 1:43 | **Cierre** | El vórtice colapsa de nuevo en mazo y el mazo se convierte en el logo PXSOL. Los 10 colores quedan como cantos | Logo + "Tu hotel, un solo sistema" + HOTELGA 2026 |
+| 1:40 – 1:43 | **Cierre** | El vórtice colapsa de nuevo en mazo y el mazo se convierte en el logo PXSOL. Los 10 colores quedan como cantos | Logo + "Software Hotelero all-in-one" + HOTELGA 2026 |
 
 **El cierre de v3 no es una placa aparte: es el frame final de esta animación.** Los "10 colores de producto" que pedía el guion son literalmente los cantos de las tarjetas apiladas.
 
@@ -146,7 +162,11 @@ Esa frase se reubicó en el **beat 10**, donde el widget es la conversación del
 
 #### La tagline vuelve
 
-"Tu hotel, un solo sistema" aparece dos veces: en el reveal de marca (0:19) y en el cierre (1:40). Al principio es una promesa; al final, con las 10 tarjetas girando detrás, es una demostración. Cierra el círculo.
+**"Software Hotelero all-in-one" es la tagline oficial de Pxsol** (manual de marca 2026 — tarjetas personales, tote bag, tazas, lanyard). Reemplaza a "Tu hotel, un solo sistema", que no figura en el manual y se elimina del proyecto.
+
+Aparece en el reveal de marca (0:19) y en el cierre (1:40): al principio es una promesa; al final, con las 10 tarjetas girando detrás, es una demostración. Cierra el círculo.
+
+⚠️ **A confirmar:** con este cambio, la frase también queda en el vórtice radial (1:36–1:40, fila de arriba) — es decir, se lee dos veces seguidas en 7 segundos (vórtice → cierre). Puede leerse como refuerzo (la promesa se repite hasta que se convierte en el logo) o como redundante. Si se quiere evitar la repetición inmediata, la opción más simple es sacar el texto del vórtice y dejar la tagline únicamente en el cierre, donde tiene más peso (logo + tarjetas convergiendo).
 
 ### Margen
 

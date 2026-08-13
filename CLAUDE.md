@@ -19,13 +19,58 @@ Las pantallas de producto son transcripciones de capturas reales de Pxsol, recre
 
 Si una pantalla necesita un cambio de diseño, se cambia en Claude Design y se vuelve a traer. Este repo no es la fuente de verdad del diseño.
 
-### 2 · La paleta es de Pxsol, no de ClickUp
+### 2 · La paleta es de Pxsol, y está normada por el Manual de Marca 2026
 
-- Marca: **#c41414** (rojo)
-- Capa secundaria azul / violeta para todo lo de IA
-- **Nunca** los gradientes magenta / violeta / naranja de la referencia
+**Los valores completos están en `docs/02-tokens.md`. Leelo antes de tocar un color.**
 
-El design system es `DS Shadcn v1 - Pxsol`, con escala base zinc. Es sobrio y neutro. Las tarjetas de vidrio esmerilado semitransparente son lo que une la UI gris con el fondo con gradiente.
+| | HEX | Rol |
+|---|---|---|
+| Blanco | `#F9F9F9` | **Pilar.** Fondo y estructura |
+| Negro Grafito | `#1A1A1A` | **Pilar.** Texto y contraste |
+| Rojo | `#D20A11` | **Acento únicamente** |
+| Celeste claro | `#E7F1FA` | Auxiliar: fondos, divisores |
+
+**Reglas textuales del manual, no negociables:**
+
+- **"No usar el rojo como color de fondo o dominante en piezas completas."** El rojo va en detalles: un trazo, un subrayado, una viñeta, un botón, una palabra
+- **"No utilizar el celeste para títulos, textos, botones o íconos funcionales."** Solo fondos y divisores
+- Blanco y negro **dominan** las composiciones. Son los pilares
+- El espacio en blanco es **un recurso gráfico esencial**, no espacio sobrante
+
+**No existen en la paleta de Pxsol:** violeta, magenta, naranja. Ni siquiera como gradiente.
+
+**Los cuatro conceptos de marca** (pág. 18 del manual) son el norte cuando haya duda:
+**Calidad · Elegancia · Aspiracional · Minimalista.**
+"Minimalista" es incompatible con gradientes saturados a pantalla completa.
+
+### 2b · Tipografía: Work Sans
+
+Única familia. Se carga con `@remotion/google-fonts/WorkSans`.
+
+| Peso | Uso |
+|---|---|
+| Light | Texto base · **Títulos +100pt** |
+| Regular | Botones |
+| Medium | Resaltar partes del texto |
+| SemiBold | Títulos |
+
+Los titulares de la intro superan los 100pt en 1080×1920 → **van en Light**, no en un peso pesado.
+
+### 2c · El logo no se improvisa
+
+El logotipo es `PXSOL` en Negro Grafito con **la X como trazo angular rojo**. No es una tipografía con una letra de color: la X es una forma gráfica propia. Nunca tipear "PXSOL" como texto.
+
+Usos prohibidos por el manual: cambio de tono, colores invertidos, fondos no contrastantes, cambios de posición, deformaciones, **exceso de efectos**, cambios de colores.
+
+Se puede animar la **entrada** (escala, opacidad, el trazo de la X dibujándose). No se rota, no se deforma, no se le agrega glow.
+
+### 2d · Elementos de marca disponibles
+
+Usar estos antes que inventar formas nuevas:
+
+- **Viñeta `<`** — flecha angular roja, reemplaza al punto en listas
+- **Píldora de título** — contorno redondeado rojo con texto rojo
+- **X gigante de fondo** — el isotipo ampliado en gris muy claro, como marca de agua. Excelente activo de transición y 100% de marca
 
 ### 3 · Nada de datos reales
 
@@ -39,6 +84,18 @@ El último frame empalma con el primero. Sin placa final que corte el ciclo.
 
 Se asume televisor muteado. Cada escena funciona como cartel autónomo, legible a 3-4 metros. Nada depende de locución.
 
+### 6 · Sin decoración inventada
+
+**Prohibido todo elemento decorativo que no esté en el manual de marca.** En concreto: nada de líneas divisorias horizontales debajo del texto, nada de subrayados decorativos, nada de barras, nada de puntos ornamentales. Es el gesto más delator de diseño generado por IA, y no existe en el sistema visual de Pxsol.
+
+Si un beat necesita un elemento gráfico de apoyo, **solo se usan los tres que define el manual:**
+
+- Viñeta `<` — flecha angular roja
+- Píldora de título — contorno redondeado rojo, texto rojo adentro
+- X gigante del isotipo, en gris muy claro, como marca de agua de fondo
+
+Si un plano se siente vacío, la solución es **tipografía más grande o mejor movimiento — nunca agregar decoración.** El manual define el espacio en blanco como "un recurso gráfico esencial", no como espacio a rellenar.
+
 ## Convenciones de código
 
 - Animar con `useCurrentFrame()` + `interpolate()`
@@ -51,8 +108,11 @@ Se asume televisor muteado. Cada escena funciona como cartel autónomo, legible 
 
 ## Zona segura
 
-- Overscan de TV: nada crítico en los últimos 40-50 px del borde
-- Tipografía grande: se mira caminando, de reojo, a varios metros
+El manual define zona segura para vertical: el contenido ocupa ~80% del ancho.
+
+- **Margen horizontal mínimo: 120px** (no 50px, como se indicó en versiones previas de este archivo)
+- Margen vertical: ≥100px por overscan del televisor
+- Tipografía grande: se mira caminando, de reojo, a 3-4 metros
 
 ## Las cuatro técnicas firma a replicar
 
