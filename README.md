@@ -61,16 +61,17 @@ Estos cuatro archivos son el **contrato entre las tres herramientas**. Claude De
 - [x] Análisis de la referencia (ClickUp 4.0) — ver `docs/03-beats.md`
 - [x] Catálogo de productos relevado (pxsol.com)
 - [x] Fuente de capturas resuelta (ayuda.pxsol.com, ~400 páginas públicas)
-- [x] Color de marca identificado (#c41414)
-- [ ] Tokens completos → salen del output de Claude Design (tiene el DS cargado)
+- [x] Manual de Marca 2026 recibido y cargado — color de marca real `#D20A11` (no `#c41414`, que era del `theme-color` del sitio), Work Sans, tokens completos en `docs/02-tokens.md`
+- [x] Guion oficial: Storyboard v4 (ver `docs/03-beats.md`)
+- [x] Copy de intro **aprobado** (13 ago 2026) — tagline oficial "Software Hotelero all-in-one"
+- [x] **Intro animada completa, 0:00–0:24** (7 beats, 3 tipos de corte) — **con 4 bugs abiertos, ver `docs/09-bugs.md` antes de seguir animando beats 2, 3 o 4**
+- [x] Primitivas reutilizables para los beats de producto (Fase A: Cursor, CountUp, gráficos animados) — sin cablear todavía, esperan pantallas reales
+- [x] Repo creado y compartido con Edición — ver `docs/10-onboarding-edicion.md`
 - [ ] Confirmar versión de UI a mostrar por producto (conviven v8 y v10) → **pendiente**
 - [ ] Confirmar si RMS tiene pantalla propia → **pendiente**
-- [ ] Manual de marca de Pxsol (el brandbook de Figma es de RoomFares) → **pendiente**
 - [ ] Descargar capturas del centro de ayuda
-- [x] Guion oficial: Storyboard v4 (ver docs/03-beats.md)
-- [x] Copy de intro **aprobado** (13 ago 2026)
-- [ ] Piloto: 1 producto completo (pantalla → animado → renderizado)
-- [ ] Producción del resto de las escenas
+- [ ] Piloto: 1 producto completo (pantalla → animado → renderizado) → **bloqueado, esperando la primera pantalla de Claude Design**
+- [ ] Producción del resto de las escenas (10 beats de producto + convergencia)
 - [ ] Armado en CapCut
 
 ## Nota sobre el orden de trabajo
@@ -78,3 +79,13 @@ Estos cuatro archivos son el **contrato entre las tres herramientas**. Claude De
 La idea original era recrear las 8 pantallas y recién después animar. **Propongo un cambio:** hacer primero **un solo producto de punta a punta** — captura, recreación, animación en Remotion, render. Toma un día y valida que las pantallas estén construidas de una forma que sirva para animar.
 
 Si recreamos las ocho primero y en la novena hora descubrimos que hacen falta separadas en capas de otra manera, o que en vertical no entra el sidebar completo, hay que rehacer las ocho.
+
+## Última sesión
+
+**13 de agosto de 2026.**
+
+Próximos 3 pasos:
+
+1. Arreglar los 4 bugs abiertos de la intro (`docs/09-bugs.md`) antes de seguir sumando escenas.
+2. Conseguir de Claude Design la primera pantalla real (PMS) para destrabar el piloto y el cableado de las primitivas de producto.
+3. Resolver el conflicto entre `docs/03-beats.md` (10 productos) y `docs/05-productos.md` (8 productos) antes de animar los beats de producto.
