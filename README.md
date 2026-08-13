@@ -1,54 +1,70 @@
-# Remotion video
+# VIDEO TELEVISOR TV HOTELGA — Pxsol IA
 
-<p align="center">
-  <a href="https://github.com/remotion-dev/logo">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://github.com/remotion-dev/logo/raw/main/animated-logo-banner-dark.apng">
-      <img alt="Animated Remotion Logo" src="https://github.com/remotion-dev/logo/raw/main/animated-logo-banner-light.gif">
-    </picture>
-  </a>
-</p>
+Video vertical en loop para el televisor del lado derecho del stand de Pxsol en Hotelga.
 
-Welcome to your Remotion project!
+## Especificaciones
 
-## Commands
+| | |
+|---|---|
+| Formato | 1080 × 1920 (9:16 vertical) |
+| Frame rate | 30 fps |
+| Duración objetivo | **1:43** en loop continuo |
+| Audio | a definir (el stand probablemente esté sin sonido) |
+| Referencia | ClickUp 4.0 — 59,4 s, 1920×1080, 28 cortes |
 
-**Install Dependencies**
+## Pipeline
 
-```console
-npm i
+```
+Figma (tokens + assets)  ─┐
+                          ├─► Claude Design ─► componentes React ─► Remotion ─► clips MP4 ─► CapCut ─► master
+Capturas reales del PMS ──┘   (recreación)      (a este repo)      (animación)              (armado)
 ```
 
-**Start Preview**
+**Regla de oro:** las capturas reales son la única fuente de verdad. Claude Design *transcribe*, no imagina. Ninguna pantalla se diseña sin una captura al lado.
 
-```console
-npm run dev
-```
+## Reparto
 
-**Render video**
+| Quién | Qué |
+|---|---|
+| Diseño | Aprobación de guion y copy, revisión de marca |
+| Edición | Capturas del PMS, revisión visual en Claude Design, armado final en CapCut |
+| Claude | Tokens desde Figma, recreación de pantallas, animación en Remotion |
 
-```console
-npx remotion render
-```
+## Documentos
 
-**Upgrade Remotion**
+| Archivo | Rol |
+|---|---|
+| `docs/02-tokens.md` | Hex, tipografías, radios, sombras. **Fuente: Figma.** Lo llena Claude. |
+| `docs/03-beats.md` | Mapa de beats plano por plano. **El documento central.** Lo aprueba Diseño. |
+| `docs/04-capturas.md` | Inventario de capturas: qué falta, qué está listo. Lo llena Edición. |
+| `docs/05-productos.md` | Lista cerrada de productos y color asignado a cada uno. |
+| `docs/06-fuentes.md` | De dónde sale el material de producto. Incluye el mapa del centro de ayuda y los riesgos detectados. |
+| `docs/07-prompt-claude-design.md` | Brief + prompt listo para pegar en Claude Design. **Este es el que se comparte con Edición.** |
+| `docs/08-remotion-setup.md` | Setup de Claude Code + Remotion: comandos, skills oficiales, convenciones. |
+| `docs/08-ganchos.md` | Listado de `data-anim` por pantalla. El contrato Claude Design → Remotion. |
+| `CLAUDE.md` | Instrucciones para Claude Code en el repo de Remotion. |
 
-```console
-npx remotion upgrade
-```
+Estos cuatro archivos son el **contrato entre las tres herramientas**. Claude Design, Remotion y CapCut leen los mismos números. Si un hex vive en dos lados, en algún momento van a diferir y se va a ver en el video.
 
-## Docs
+## Estado
 
-Get started with Remotion by reading the [fundamentals page](https://www.remotion.dev/docs/the-fundamentals).
+- [x] Análisis de la referencia (ClickUp 4.0) — ver `docs/03-beats.md`
+- [x] Catálogo de productos relevado (pxsol.com)
+- [x] Fuente de capturas resuelta (ayuda.pxsol.com, ~400 páginas públicas)
+- [x] Color de marca identificado (#c41414)
+- [ ] Tokens completos → salen del output de Claude Design (tiene el DS cargado)
+- [ ] Confirmar versión de UI a mostrar por producto (conviven v8 y v10) → **pendiente**
+- [ ] Confirmar si RMS tiene pantalla propia → **pendiente**
+- [ ] Manual de marca de Pxsol (el brandbook de Figma es de RoomFares) → **pendiente**
+- [ ] Descargar capturas del centro de ayuda
+- [x] Guion oficial: Storyboard v4 (ver docs/03-beats.md)
+- [ ] Copy de intro aprobado
+- [ ] Piloto: 1 producto completo (pantalla → animado → renderizado)
+- [ ] Producción del resto de las escenas
+- [ ] Armado en CapCut
 
-## Help
+## Nota sobre el orden de trabajo
 
-We provide help on our [Discord server](https://discord.gg/6VzzNDwUwV).
+La idea original era recrear las 8 pantallas y recién después animar. **Propongo un cambio:** hacer primero **un solo producto de punta a punta** — captura, recreación, animación en Remotion, render. Toma un día y valida que las pantallas estén construidas de una forma que sirva para animar.
 
-## Issues
-
-Found an issue with Remotion? [File an issue here](https://github.com/remotion-dev/remotion/issues/new).
-
-## License
-
-Note that for some entities a company license is needed. [Read the terms here](https://github.com/remotion-dev/remotion/blob/main/LICENSE.md).
+Si recreamos las ocho primero y en la novena hora descubrimos que hacen falta separadas en capas de otra manera, o que en vertical no entra el sidebar completo, hay que rehacer las ocho.
