@@ -22,6 +22,16 @@ Capturas reales del PMS ──┘   (recreación)      (a este repo)      (anima
 
 **Regla de oro:** las capturas reales son la única fuente de verdad. Claude Design *transcribe*, no imagina. Ninguna pantalla se diseña sin una captura al lado.
 
+## Setup al clonar
+
+Después de clonar, correr:
+
+```bash
+npx skills add remotion-dev/skills
+```
+
+**Las skills de Remotion no vienen en el repo** (`.agents/skills/` y `.claude/skills/` están en `.gitignore` — ver `docs/08-remotion-setup.md`). Si no se corre este comando, Claude Code no tiene cargadas las convenciones del framework (`interpolate()` sobre `spring()`, `data-anim`, zona segura, etc.) y va a animar a ciegas.
+
 ## Reparto
 
 | Quién | Qué |
@@ -58,7 +68,7 @@ Estos cuatro archivos son el **contrato entre las tres herramientas**. Claude De
 - [ ] Manual de marca de Pxsol (el brandbook de Figma es de RoomFares) → **pendiente**
 - [ ] Descargar capturas del centro de ayuda
 - [x] Guion oficial: Storyboard v4 (ver docs/03-beats.md)
-- [ ] Copy de intro aprobado
+- [x] Copy de intro **aprobado** (13 ago 2026)
 - [ ] Piloto: 1 producto completo (pantalla → animado → renderizado)
 - [ ] Producción del resto de las escenas
 - [ ] Armado en CapCut

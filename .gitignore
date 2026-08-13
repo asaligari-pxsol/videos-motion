@@ -1,7 +1,16 @@
 node_modules
-dist
+dist/
 .DS_Store
 .env
+.vscode/
 
 # Ignore the output video from Git but not videos you import into src/.
 out
+
+# Cache de Remotion Studio
+.remotion/
+
+# Skills de agentes (Claude Code / Codex / Cursor): se instalan localmente
+# con `npx skills add remotion-dev/skills`, no van versionadas.
+.agents/skills/
+.claude/skills/
