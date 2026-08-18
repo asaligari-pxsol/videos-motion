@@ -3,6 +3,8 @@ import { PmsModuleCard } from "../../screens/pms";
 import { ChannelBulkSync, ChannelModuleCard } from "../../screens/channel";
 import { RANGE_MONTHS } from "../../screens/channel/ChannelBulkSync";
 import { syncLog } from "../../screens/channel/data";
+import { MotorAgentChat, MotorModuleCard, MotorScenarios } from "../../screens/motor";
+import { cardDays, cardRates, chat } from "../../screens/motor/data";
 import { cardChannels } from "../../screens/channel/data";
 import { interpolate, useCurrentFrame } from "remotion";
 import { EASE_PXS } from "../../tokens";
@@ -134,6 +136,39 @@ const ProductScene: React.FC<{
     return <ChannelBulkSync monthsPainted={months} logRows={rows} applied={applied} />;
   }
 
+  // ── Motor de Reservas · escenarios y el agente cotizando ────────────
+  //
+  // Los escenarios van primero a propósito: cuando el agente cotiza, ya se
+  // vio de dónde sale el número. La regla del intervalo se aplica sola.
+  if (id === "p2-motor") {
+    const chatStart = 46;
+    if (t < chatStart) {
+      const rows = Math.round(
+        interpolate(t, [8, 8 + 4 * 8], [0, 4], {
+          easing: EASE_PXS,
+          extrapolateLeft: "clamp",
+          extrapolateRight: "clamp",
+        }),
+      );
+      return <MotorScenarios rowsIn={rows} />;
+    }
+    const ct = t - chatStart;
+    const bubbles = Math.round(
+      interpolate(ct, [0, chat.length * 14], [0, chat.length], {
+        easing: EASE_PXS,
+        extrapolateLeft: "clamp",
+        extrapolateRight: "clamp",
+      }),
+    );
+    return (
+      <MotorAgentChat
+        bubblesIn={bubbles}
+        typing={bubbles > 0 && bubbles < chat.length}
+        showOutcome={bubbles >= chat.length}
+      />
+    );
+  }
+
   return null;
 };
 
@@ -180,6 +215,38 @@ const ProductCard: React.FC<{
       }),
     );
     return <ChannelModuleCard syncedRows={synced} count={count} chips={p.chips} />;
+  }
+
+  // ── Motor de Reservas ────────────────────────────────────────────────
+  //
+  // La nota del `.dc`: "Entra el header, después la tira de fechas de
+  // izquierda a derecha, y las tarifas caen escalonadas. El '+20 %' es lo
+  // último que aparece: es el dato que justifica el producto."
+  if (id === "p2-motor") {
+    const t = frame - startFrame;
+    const days = Math.round(
+      interpolate(t, [10, 10 + cardDays.length * 5], [0, cardDays.length], {
+        easing: EASE_PXS,
+        extrapolateLeft: "clamp",
+        extrapolateRight: "clamp",
+      }),
+    );
+    const ratesStart = 10 + cardDays.length * 5 + 6;
+    const rates = Math.round(
+      interpolate(t, [ratesStart, ratesStart + cardRates.length * 7], [0, cardRates.length], {
+        easing: EASE_PXS,
+        extrapolateLeft: "clamp",
+        extrapolateRight: "clamp",
+      }),
+    );
+    return (
+      <MotorModuleCard
+        daysIn={days}
+        ratesIn={rates}
+        showDelta={t > ratesStart + cardRates.length * 7 + 10}
+        chips={p.chips}
+      />
+    );
   }
 
   // ── Puente: los productos que todavía no tienen su tarjeta propia ────

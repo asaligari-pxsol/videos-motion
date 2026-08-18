@@ -67,3 +67,17 @@ export const dcChipStyle = (ramp: ProductRamp) =>
  * producto, así que no son interfaz inventada en el sentido de la regla dura
  * #1. El material de los 11 `.dc` es la fuente y alcanza.
  */
+
+/**
+ * **Ancho común de las escenas de producto.**
+ *
+ * Las regiones intermedias de los `.dc` —calendarios, chats, grillas, flujos—
+ * se miran todas con la misma parada de cámara (`Z_SCENE` en `cameraPath.ts`).
+ * Si cada una tuviera su propio ancho, una entraría bien y la siguiente saldría
+ * diminuta o cortada: pasó con el chat del Motor, que a 760 px se veía la mitad
+ * de grande que el selector de Channel.
+ *
+ * A `Z_SCENE` = 0,66 esto da ~779 px en pantalla, dentro de los 840 de zona
+ * segura.
+ */
+export const SCENE_WIDTH = 1180;

@@ -1,7 +1,7 @@
 import { Icon } from "../pms/icons";
 import { uiFontFamily } from "../fonts";
 import { OK, WAIT, syncActions, syncLog, syncYears } from "./data";
-import { dcCardSurface } from "../shared/dcSurface";
+import { SCENE_WIDTH, dcCardSurface } from "../shared/dcSurface";
 
 /**
  * **03.C · `ChannelBulkSync`** — "Sincronizar masivamente".
@@ -101,7 +101,7 @@ export const ChannelBulkSync: React.FC<{
       {/* ── El selector de rango ───────────────────────────────────────── */}
       <div
         data-anim="sync-popover"
-        style={{ ...dcCardSurface, width: 720, padding: 26, display: "flex", flexDirection: "column", gap: 20 }}
+        style={{ ...dcCardSurface, width: SCENE_WIDTH * 0.6, padding: 26, display: "flex", flexDirection: "column", gap: 20 }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
           {syncActions.map((a, i) => (
@@ -195,7 +195,7 @@ export const ChannelBulkSync: React.FC<{
       {/* ── Propagación en curso ───────────────────────────────────────── */}
       <div
         data-anim="sync-log"
-        style={{ ...dcCardSurface, width: 460, padding: 26, display: "flex", flexDirection: "column", gap: 16 }}
+        style={{ ...dcCardSurface, width: SCENE_WIDTH * 0.375, padding: 26, display: "flex", flexDirection: "column", gap: 16 }}
       >
         <span
           style={{

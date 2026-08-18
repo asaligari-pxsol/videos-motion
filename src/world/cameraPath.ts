@@ -317,7 +317,8 @@ export const CAMERA_PATH: readonly CameraStop[] = [
   { at: { node: "p1-pms", dy: PRODUCT_LAYOUT.detailDy }, zoom: Z_DETAIL, travelFrames: 14, holdFrames: 110, note: "PMS — detalle · ÉNFASIS (abre)" },
 
   { at: { node: "p2-motor", dy: PRODUCT_LAYOUT.nameDy }, zoom: Z_NAME, travelFrames: 20, holdFrames: 35, note: "Motor de Reservas — nombre" },
-  { at: { node: "p2-motor", dy: PRODUCT_LAYOUT.cardDy }, zoom: Z_CARD, travelFrames: 12, holdFrames: 105, note: "Motor de Reservas — tarjeta" },
+  { at: { node: "p2-motor", dy: PRODUCT_LAYOUT.cardDy }, zoom: Z_CARD, travelFrames: 12, holdFrames: 82, note: "Motor de Reservas — tarjeta" },
+  { at: { node: "p2-motor", dy: PRODUCT_LAYOUT.sceneDy }, zoom: Z_SCENE, travelFrames: 14, holdFrames: 140, note: "Motor — escenarios y el agente cotizando · ÉNFASIS" },
 
   { at: { node: "p3-web", dy: PRODUCT_LAYOUT.nameDy }, zoom: Z_NAME, travelFrames: 22, holdFrames: 30, note: "Página Web — nombre" },
   { at: { node: "p3-web", dy: PRODUCT_LAYOUT.cardDy }, zoom: Z_CARD, travelFrames: 12, holdFrames: 95, note: "Página Web — tarjeta" },
@@ -347,7 +348,7 @@ export const CAMERA_PATH: readonly CameraStop[] = [
   {
     at: WORLD_CENTER,
     zoom: WIDE_SHOT_ZOOM,
-    travelFrames: 1047,
+    travelFrames: 916,
     holdFrames: 0,
     note: "Convergencia → plano general · cierra el loop",
   },
