@@ -1,4 +1,11 @@
-import { AbsoluteFill, Interactive, useCurrentFrame, useVideoConfig } from "remotion";
+import {
+  AbsoluteFill,
+  Interactive,
+  interpolate,
+  useCurrentFrame,
+  useVideoConfig,
+} from "remotion";
+import { EASE_PXS, meshDrift } from "../tokens";
 
 // Fondo de marca — Manual de Marca 2026, Pxsol (docs/02-tokens.md,
 // CLAUDE.md regla dura #2). El manual prohíbe el rojo como fondo o color
@@ -11,8 +18,15 @@ import { AbsoluteFill, Interactive, useCurrentFrame, useVideoConfig } from "remo
 const BASE_BLACK = "#1A1A1A"; // Negro Grafito, pilar
 const AUXILIARY_LIGHT_BLUE = "#E7F1FA"; // auxiliar — nunca protagonista
 
-// Ciclo de desplazamiento lento — docs/02-tokens.md pide ~20 s.
-const CYCLE_SECONDS = 20;
+// NOTA: el fondo del video es de **superficie de marca** (CLAUDE.md §2a), así
+// que acá solo entran blanco, negro y rojo — más el celeste auxiliar. Ningún
+// acento de producto pinta este componente, ni siquiera durante un beat de
+// producto.
+
+// Ciclo de desplazamiento — el `meshDrift` del design system
+// (docs/02-tokens.md, sección Motion). Reemplaza al ciclo de 20 s que estaba
+// inventado en este proyecto: la duración y el recorrido ahora salen del DS.
+const CYCLE_SECONDS = meshDrift.cycleSeconds;
 
 /**
  * Fondo de marca: casi negro (Negro Grafito, uno de los dos pilares del
@@ -55,6 +69,21 @@ export const MeshGradient: React.FC<{ readonly frame?: number }> = ({
   const glowX = 55 + 20 * Math.sin(angle);
   const glowY = 45 + 18 * Math.cos(angle * 0.8);
 
+  // `meshDrift` del DS: el keyframe va 0% → 50% → 100%, o sea ida y vuelta
+  // dentro del mismo ciclo. `triangle` sube de 0 a 1 y baja de vuelta a 0,
+  // que es exactamente eso — y además garantiza que el último frame del loop
+  // empalme con el primero (CLAUDE.md, regla dura #4).
+  const triangle = 1 - Math.abs(progress * 2 - 1);
+  const eased = EASE_PXS(triangle);
+  const driftScale = interpolate(
+    eased,
+    [0, 1],
+    [meshDrift.scaleFrom, meshDrift.scaleTo],
+    { output: "perceptual-scale" },
+  );
+  const driftX = eased * meshDrift.translateXPercent;
+  const driftY = eased * meshDrift.translateYPercent;
+
   return (
     <AbsoluteFill style={{ backgroundColor: BASE_BLACK, overflow: "hidden" }}>
       <div
@@ -64,7 +93,10 @@ export const MeshGradient: React.FC<{ readonly frame?: number }> = ({
           backgroundImage: `radial-gradient(circle at ${glowX}% ${glowY}%, ${AUXILIARY_LIGHT_BLUE} 0%, transparent 62%)`,
           filter: "blur(140px)",
           opacity: 0.08,
+          // El gancho `mesh-bg` de docs/08-ganchos.md.
+          transform: `translate3d(${driftX}%, ${driftY}%, 0) scale(${driftScale})`,
         }}
+        data-anim="mesh-bg"
       />
       <Interactive.Div
         name="Mesh gradient — intensidad"

@@ -5,7 +5,7 @@ import { Composition } from "remotion";
  * Hotelga (CLAUDE.md): 1080×1920, 30 fps, ~55 s en loop.
  *
  * Todavía no tiene escenas (beats) ni pantallas importadas — eso viene
- * después. Mientras tanto, la capa base (Grain, MeshGradient, GlassCard,
+ * después. Mientras tanto, la capa base (Grain, MeshGradient, SolidCard,
  * helpers 3D) se prueba en las composiciones de la carpeta "Base" del
  * Studio, ver src/previews/.
  */

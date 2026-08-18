@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="design_doc_mode" content="canvas">
+<link rel="stylesheet" href="_ds/desing-system-pxsol-hoteles-web-97380cb3-9893-4f19-9f1c-4af222e7609b/colors_and_type.css">
+<link rel="stylesheet" href="_ds/desing-system-pxsol-hoteles-web-97380cb3-9893-4f19-9f1c-4af222e7609b/ui_kits/pms-app/pms.css">
+<link rel="stylesheet" href="_ds/desing-system-pxsol-hoteles-web-97380cb3-9893-4f19-9f1c-4af222e7609b/styles.css">
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<script src="_ds/desing-system-pxsol-hoteles-web-97380cb3-9893-4f19-9f1c-4af222e7609b/_ds_bundle.js"></script>
+<style>
+  body { margin: 0; background: #EDEDF0; }
+  a { color: var(--pxs-red); text-decoration: none; }
+  a:hover { color: var(--pxs-red-600); }
+  @keyframes meshDrift { 0% { transform: translate3d(0,0,0) scale(1.1); } 50% { transform: translate3d(-4%,3%,0) scale(1.25); } 100% { transform: translate3d(0,0,0) scale(1.1); } }
+</style>
+</helmet>
+
+<div style="font-family: var(--font-body); color: var(--fg-1); padding: 56px 64px 120px; display: flex; flex-direction: column; gap: 72px; max-width: 1560px; margin: 0 auto;">
+
+  <header style="display: flex; flex-direction: column; gap: 18px; border-bottom: 1px solid var(--pxs-stroke); padding-bottom: 32px;">
+    <div style="display: flex; align-items: center; gap: 14px;">
+      <span style="width: 12px; height: 12px; border-radius: 50%; background: var(--prod-web);"></span>
+      <span style="width: 12px; height: 12px; border-radius: 50%; background: var(--prod-ads);"></span>
+      <span style="font-size: 12px; font-weight: 600; letter-spacing: .13em; text-transform: uppercase; color: var(--prod-web-dark);">Video televisor TV Hotelga · acentos --prod-web #95C160 + --prod-ads #3CAEE7</span>
+    </div>
+    <h1 style="font-family: var(--font-display); font-size: 60px; font-weight: 500; letter-spacing: -0.03em; line-height: 1.02; margin: 0;">08 · Página Web y Publicidad</h1>
+    <p style="max-width: 840px; font-size: 16px; line-height: 1.6; color: var(--fg-2); margin: 0;">Dos productos que solo tienen sentido juntos: el sitio del hotel con el motor adentro, y las campañas que le traen tráfico. La medición cierra el círculo — se ve cuánto tráfico entró, de qué canal, y cuántos terminaron reservando.</p>
+    <p style="max-width: 840px; font-size: 14px; line-height: 1.6; color: var(--fg-3); margin: 0;">Transcrito de cinco capturas: el gestor de sitios, el editor de blogs, y las tres vistas del panel de Analytics. Como son dos productos, la página usa los dos acentos: verde para el sitio, celeste para publicidad.</p>
+  </header>
+
+  <section data-component="WebSitesManager" data-screen-label="08.A" style="display: flex; flex-direction: column; gap: 20px;">
+    <div style="display: flex; align-items: baseline; gap: 14px;">
+      <h2 style="font-family: var(--font-display); font-size: 34px; font-weight: 500; letter-spacing: -0.02em; margin: 0;">08.A · Pantalla completa — Gestor de sitios</h2>
+      <span style="font-family: var(--font-mono); font-size: 12.5px; color: var(--fg-4);">1920 × 1000 · al 80 %</span>
+    </div>
+    <div style="width: 1536px; height: 800px;">
+      <div style="width: 1920px; height: 1000px; transform: scale(.8); transform-origin: top left; background: #FFFFFF; border-radius: 20px; overflow: hidden; display: grid; grid-template-columns: 300px 300px 1fr;">
+
+        <nav data-anim="web-sidebar" style="background: #0A0A0A; padding: 22px 20px; display: flex; flex-direction: column; gap: 24px;">
+          <button data-anim="new-site" style="font-family: var(--font-body); display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 17px; font-weight: 600; color: #fff; background: var(--pxs-red); border: none; border-radius: 10px; padding: 15px 20px; cursor: pointer;"><i data-lucide="plus" style="width:19px;height:19px;"></i>Crear Nuevo Sitio</button>
+          <div style="display: flex; flex-direction: column; gap: 4px;">
+            <sc-for list="{{ webNav }}" as="n" hint-placeholder-count="4">
+              <div data-anim="web-nav-item" style="display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: 10px; background: {{ n.bg }};">
+                <i data-lucide="{{ n.icon }}" style="width:20px;height:20px;color:#fff;flex:none;"></i>
+                <span style="font-size: 17px; font-weight: {{ n.weight }}; color: #fff;">{{ n.label }}</span>
+                <sc-if value="{{ n.count }}" hint-placeholder-val="{{ true }}">
+                  <span style="margin-left: auto; font-size: 14px; color: #fff;">{{ n.count }}</span>
+                </sc-if>
+              </div>
+            </sc-for>
+          </div>
+        </nav>
+
+        <div style="background: #F6F7FB; border-right: 1px solid #ECECF1; padding: 22px 18px; display: flex; flex-direction: column; gap: 22px;">
+          <div style="display: flex; flex-direction: column; gap: 10px;">
+            <span style="font-size: 13px; font-weight: 600; letter-spacing: .08em; color: #777;">SITIO ACTIVO</span>
+            <span style="display: flex; align-items: center; gap: 10px; font-size: 16px; color: #0A0A0A; background: #fff; border: 1px solid #E4E4E7; border-radius: 8px; padding: 13px 15px;">
+              <span style="width: 8px; height: 8px; border-radius: 50%; background: var(--pxs-success); flex: none;"></span>
+              <span style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">Hotel Demo Nu…</span>
+              <i data-lucide="chevron-down" style="width:16px;height:16px;color:#555;margin-left:auto;flex:none;"></i>
+            </span>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 2px;">
+            <sc-for list="{{ siteTabs }}" as="t" hint-placeholder-count="3">
+              <span style="font-size: 17px; font-weight: {{ t.weight }}; color: #0A0A0A; background: {{ t.bg }}; border-radius: 8px; padding: 13px 16px;">{{ t.label }}</span>
+            </sc-for>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 2px; border-top: 1px solid #E4E4E7; padding-top: 20px;">
+            <span style="font-size: 13px; font-weight: 600; letter-spacing: .08em; color: #777; padding: 0 16px 10px;">CONFIGURACIÓN</span>
+            <sc-for list="{{ siteConfig }}" as="c" hint-placeholder-count="8">
+              <span style="font-size: 17px; color: #2B2B33; padding: 12px 16px;">{{ c.label }}</span>
+            </sc-for>
+          </div>
+        </div>
+
+        <div style="padding: 26px 30px; display: flex; flex-direction: column; gap: 22px; overflow: hidden;">
+          <div style="display: flex; align-items: flex-start; gap: 20px;">
+            <span style="width: 42px; height: 42px; border-radius: 9px; border: 1px solid #E4E4E7; display: flex; align-items: center; justify-content: center; flex: none;"><i data-lucide="arrow-left" style="width:20px;height:20px;color:#555;"></i></span>
+            <div style="display: flex; flex-direction: column; gap: 2px;">
+              <span style="font-size: 16px; color: #777;">Hotel Demo Internacional Nuevo</span>
+              <span style="font-size: 32px; font-weight: 600; color: #0A0A0A; letter-spacing: -0.01em;">Páginas</span>
+            </div>
+            <button data-anim="new-page" style="font-family: var(--font-body); margin-left: auto; flex: none; display: flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 500; color: #fff; background: var(--pxs-red); border: none; border-radius: 10px; padding: 14px 22px; cursor: pointer;"><i data-lucide="plus" style="width:18px;height:18px;"></i>Nueva página</button>
+          </div>
+
+          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px; background: #F6F7FB; border-radius: 10px; padding: 16px 20px;">
+            <span style="display: flex; align-items: center; gap: 10px; font-size: 16px; color: #2B2B33;">Idioma: <span style="font-weight: 600; color: #113D83; background: #E8F2FF; border-radius: 6px; padding: 4px 12px;">ES</span></span>
+            <span style="margin-left: auto; display: flex; align-items: center; gap: 12px; flex: none;">
+              <sc-for list="{{ pageActions }}" as="a" hint-placeholder-count="4">
+                <span style="display: flex; align-items: center; gap: 9px; font-size: 15.5px; color: #2B2B33; background: #fff; border: 1px solid #E4E4E7; border-radius: 8px; padding: 11px 16px;"><i data-lucide="{{ a.icon }}" style="width:17px;height:17px;"></i>{{ a.label }}</span>
+              </sc-for>
+            </span>
+          </div>
+
+          <span style="display: flex; align-items: center; gap: 14px; font-size: 16.5px; color: #2B2B33;">
+            <strong style="color: #0A0A0A;">8</strong> páginas en total <span style="color: #C4C4CC;">|</span> <strong style="color: #0A0A0A;">8</strong> publicadas <span style="color: #C4C4CC;">|</span> <strong style="color: #0A0A0A;">0</strong> borradores
+          </span>
+
+          <div data-anim="pages-table" style="border: 1px solid #ECECF1; border-radius: 12px; overflow: hidden;">
+            <div style="display: grid; grid-template-columns: 62px 1fr 150px 190px; gap: 14px; padding: 14px 20px; background: #F6F7FB;">
+              <span></span>
+              <sc-for list="{{ pageCols }}" as="c" hint-placeholder-count="3">
+                <span style="font-size: 14px; font-weight: 600; letter-spacing: .04em; color: #777;">{{ c.label }}</span>
+              </sc-for>
+            </div>
+            <sc-for list="{{ pages }}" as="p" hint-placeholder-count="8">
+              <div data-anim="page-row" style="display: grid; grid-template-columns: 62px 1fr 150px 190px; gap: 14px; align-items: center; padding: 13px 20px; border-top: 1px solid #F2F2F5;">
+                <span style="width: 42px; height: 42px; border-radius: 9px; background: #F6F7FB; display: flex; align-items: center; justify-content: center;"><i data-lucide="{{ p.icon }}" style="width:19px;height:19px;color:#555;"></i></span>
+                <div style="display: flex; flex-direction: column; gap: 2px;">
+                  <span style="display: flex; align-items: center; gap: 10px;">
+                    <span style="font-size: 19px; font-weight: 500; color: #0A0A0A;">{{ p.title }}</span>
+                    <sc-if value="{{ p.main }}" hint-placeholder-val="{{ true }}">
+                      <span style="font-size: 13px; font-weight: 500; color: #113D83; background: #E8F2FF; border-radius: 6px; padding: 3px 10px;">Principal</span>
+                    </sc-if>
+                  </span>
+                  <span style="display: flex; align-items: center; gap: 7px; font-size: 14.5px; color: #777;"><i data-lucide="globe" style="width:14px;height:14px;"></i>{{ p.slug }}</span>
+                </div>
+                <span data-anim="page-status" style="justify-self: start; font-size: 14.5px; font-weight: 500; color: #176A46; background: #E4F4EC; border-radius: 6px; padding: 6px 14px;">Publicada</span>
+                <span style="display: flex; align-items: center; gap: 12px; justify-self: end;">
+                  <span style="display: flex; align-items: center; gap: 8px; font-size: 15px; color: #fff; background: var(--pxs-red); border-radius: 8px; padding: 10px 18px;"><i data-lucide="pencil" style="width:16px;height:16px;"></i>Editar</span>
+                  <span style="width: 38px; height: 38px; border-radius: 8px; border: 1px solid #E4E4E7; display: flex; align-items: center; justify-content: center;"><i data-lucide="globe" style="width:17px;height:17px;color:#555;"></i></span>
+                  <i data-lucide="more-horizontal" style="width:19px;height:19px;color:#555;"></i>
+                </span>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section data-component="WebBlogEditor" data-screen-label="08.B" style="display: flex; flex-direction: column; gap: 20px;">
+    <div style="display: flex; flex-direction: column; gap: 6px;">
+      <h2 style="font-family: var(--font-display); font-size: 34px; font-weight: 500; letter-spacing: -0.02em; margin: 0;">08.B · Editor de blogs</h2>
+      <p style="max-width: 900px; font-size: 14px; color: var(--fg-3); margin: 0;">El contenido que le da tráfico orgánico al sitio: notas de experiencias de la zona. Es el modal que se abre sobre el gestor, con su propio botón de publicar.</p>
+    </div>
+    <div style="position: relative; border-radius: 18px; overflow: hidden; background: #2A2A2E; padding: 34px 40px 40px;">
+      <div data-anim="modal-scrim" style="position: absolute; inset: 0; background: rgba(10,10,12,.55);"></div>
+      <div style="position: relative; display: flex; flex-direction: column; gap: 18px;">
+        <div style="display: flex; align-items: center; gap: 14px;">
+          <span style="width: 46px; height: 46px; border-radius: 50%; background: #0A0A0A; color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1;">
+            <i data-lucide="x" style="width:17px;height:17px;"></i>
+            <span style="font-size: 8.5px; font-weight: 700;">ESC</span>
+          </span>
+          <span style="width: 42px; height: 42px; border-radius: 50%; background: var(--pxs-red); display: flex; align-items: center; justify-content: center;"><i data-lucide="refresh-ccw" style="width:19px;height:19px;color:#fff;"></i></span>
+          <span style="font-size: 28px; font-weight: 500; color: #fff;">Blogs</span>
+          <span style="margin-left: auto; display: flex; align-items: center; gap: 14px;">
+            <span style="width: 46px; height: 46px; border-radius: 50%; background: var(--pxs-red); display: flex; align-items: center; justify-content: center;"><i data-lucide="tag" style="width:19px;height:19px;color:#fff;"></i></span>
+            <span style="width: 46px; height: 46px; border-radius: 50%; background: var(--pxs-red); display: flex; align-items: center; justify-content: center;"><i data-lucide="plus" style="width:20px;height:20px;color:#fff;"></i></span>
+            <button data-anim="publish" style="font-family: var(--font-body); font-size: 16px; font-weight: 600; letter-spacing: .03em; color: #fff; background: var(--pxs-red); border: none; border-radius: 8px; padding: 14px 26px; cursor: pointer;">PUBLICAR CAMBIOS</button>
+          </span>
+        </div>
+        <div data-anim="blog-modal" style="background: #fff; border-radius: 6px; padding: 0; overflow: hidden;">
+          <div style="display: grid; grid-template-columns: 190px 1fr 150px 120px 140px; gap: 18px; padding: 20px 26px; border-bottom: 1px solid #ECECF1;">
+            <sc-for list="{{ blogCols }}" as="c" hint-placeholder-count="5">
+              <span style="font-size: 17px; font-weight: 500; color: #0A0A0A; text-align: {{ c.align }};">{{ c.label }}</span>
+            </sc-for>
+          </div>
+          <sc-for list="{{ blogs }}" as="b" hint-placeholder-count="6">
+            <div data-anim="blog-row" style="display: grid; grid-template-columns: 190px 1fr 150px 120px 140px; gap: 18px; align-items: center; padding: 18px 26px; border-bottom: 1px solid #F2F2F5;">
+              <span style="font-size: 17px; color: var(--prod-web-dark); font-weight: 500;">{{ b.title }}</span>
+              <span style="font-size: 16.5px; line-height: 1.45; color: #2B2B33;">{{ b.excerpt }}</span>
+              <span style="font-size: 16.5px; color: #2B2B33;">Experiencias</span>
+              <span data-anim="blog-status" style="font-size: 16.5px; color: #2B2B33;">Activo</span>
+              <span style="display: flex; align-items: center; gap: 7px; justify-self: end; font-size: 15.5px; font-weight: 600; color: var(--pxs-red);">ACCIONES <i data-lucide="chevron-down" style="width:15px;height:15px;"></i></span>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section data-component="AdsAnalytics" data-screen-label="08.C" style="display: flex; flex-direction: column; gap: 20px;">
+    <div style="display: flex; flex-direction: column; gap: 6px;">
+      <h2 style="font-family: var(--font-display); font-size: 34px; font-weight: 500; letter-spacing: -0.02em; margin: 0;">08.C · Panel de Analytics — Hotel Ads</h2>
+      <p style="max-width: 900px; font-size: 14px; color: var(--fg-3); margin: 0;">Acá el acento pasa a celeste: es el producto de publicidad. Los cuatro KPI, la curva de tráfico y las métricas del motor. El área bajo la curva se dibuja de izquierda a derecha y las cifras cuentan.</p>
+    </div>
+    <div style="background: #F2F2F4; border-radius: 16px; padding: 28px 30px 32px; display: flex; flex-direction: column; gap: 24px;">
+      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 20px;">
+        <span style="width: 52px; height: 52px; border-radius: 12px; background: #10233F; display: flex; align-items: center; justify-content: center; flex: none;"><i data-lucide="x" style="width:24px;height:24px;color:#fff;"></i></span>
+        <div style="display: flex; flex-direction: column; gap: 2px;">
+          <span style="font-size: 30px; font-weight: 600; color: #0A0A0A; letter-spacing: -0.01em;">Hotel Demo Internacional</span>
+          <span style="font-size: 16px; color: #777;">Panel de Analytics · Hotel Ads · ARS</span>
+        </div>
+        <span style="margin-left: auto; display: flex; align-items: center; gap: 14px; flex: none;">
+          <span style="display: flex; align-items: center; gap: 9px; font-size: 15.5px; font-weight: 500; color: #fff; background: #0A0A0A; border-radius: 100px; padding: 13px 22px;"><i data-lucide="download" style="width:17px;height:17px;"></i>Descargar PDF</span>
+        </span>
+      </div>
+
+      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 26px; border-bottom: 1px solid #E4E4E7; padding-bottom: 2px;">
+        <sc-for list="{{ adsTabs }}" as="t" hint-placeholder-count="3">
+          <span style="display: flex; align-items: center; gap: 9px; font-size: 17px; font-weight: {{ t.weight }}; color: {{ t.fg }}; border-bottom: 2px solid {{ t.rule }}; padding-bottom: 14px;"><i data-lucide="{{ t.icon }}" style="width:18px;height:18px;"></i>{{ t.label }}</span>
+        </sc-for>
+        <span style="margin-left: auto; display: flex; align-items: center; gap: 9px; font-size: 15.5px; color: #fff; background: var(--pxs-red); border-radius: 100px; padding: 11px 20px; margin-bottom: 12px; flex: none;"><i data-lucide="message-circle" style="width:17px;height:17px;"></i>Hablar con un asesor</span>
+      </div>
+
+      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px;">
+        <sc-for list="{{ ranges }}" as="r" hint-placeholder-count="4">
+          <span style="font-size: 15.5px; font-weight: 500; color: {{ r.fg }}; background: {{ r.bg }}; border-radius: 10px; padding: 11px 20px;">{{ r.label }}</span>
+        </sc-for>
+        <span style="margin-left: auto; display: flex; align-items: center; gap: 12px; flex: none;">
+          <span style="display: flex; align-items: center; gap: 10px; font-size: 15.5px; color: #2B2B33; background: #fff; border: 1px solid #E4E4E7; border-radius: 8px; padding: 11px 16px;">13/07/2026 <i data-lucide="calendar" style="width:16px;height:16px;color:#555;"></i></span>
+          <span style="color: #999;">—</span>
+          <span style="display: flex; align-items: center; gap: 10px; font-size: 15.5px; color: #2B2B33; background: #fff; border: 1px solid #E4E4E7; border-radius: 8px; padding: 11px 16px;">11/08/2026 <i data-lucide="calendar" style="width:16px;height:16px;color:#555;"></i></span>
+        </span>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px;">
+        <sc-for list="{{ adsKpis }}" as="k" hint-placeholder-count="4">
+          <div data-anim="kpi-card" style="background: #fff; border-radius: 14px; box-shadow: var(--shadow-card); padding: 24px 26px; display: flex; flex-direction: column; gap: 10px;">
+            <span style="font-size: 13.5px; font-weight: 500; letter-spacing: .04em; color: #777;">{{ k.label }}</span>
+            <span data-anim="counter" style="font-size: 38px; font-weight: 600; color: #0A0A0A; letter-spacing: -0.01em;">{{ k.value }}</span>
+            <span style="align-self: flex-start; display: flex; align-items: center; gap: 6px; font-size: 13.5px; font-weight: 500; color: {{ k.fg }}; background: {{ k.bg }}; border-radius: 100px; padding: 4px 12px;"><i data-lucide="arrow-up" style="width:13px;height:13px;"></i>{{ k.delta }}</span>
+          </div>
+        </sc-for>
+      </div>
+
+      <div data-anim="traffic-card" style="background: #fff; border-radius: 14px; box-shadow: var(--shadow-card); padding: 26px 28px 28px; display: flex; flex-direction: column; gap: 22px;">
+        <div style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: 20px;">
+          <div style="display: flex; flex-direction: column; gap: 3px;">
+            <span style="font-size: 21px; font-weight: 600; color: #0A0A0A;">Evolución del tráfico</span>
+            <span style="font-size: 15.5px; color: #777;">Sesiones diarias del período</span>
+          </div>
+          <span style="margin-left: auto; display: flex; align-items: center; gap: 20px; flex: none;">
+            <span style="display: flex; align-items: center; gap: 8px; font-size: 14.5px; color: #2B2B33;"><span style="width: 10px; height: 10px; border-radius: 3px; background: #2A6FDB;"></span>Período actual</span>
+            <span style="display: flex; align-items: center; gap: 8px; font-size: 14.5px; color: #2B2B33;"><span style="width: 10px; height: 10px; border-radius: 3px; background: #C4C4CC;"></span>Período anterior (promedio)</span>
+          </span>
+        </div>
+        <div style="display: grid; grid-template-columns: 62px 1fr; gap: 12px;">
+          <div style="display: flex; flex-direction: column; justify-content: space-between; align-items: flex-end; padding-bottom: 24px;">
+            <span style="font-size: 13.5px; color: #777;">232</span>
+            <span style="font-size: 13.5px; color: #777;">116</span>
+            <span style="font-size: 13.5px; color: #777;">0</span>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 8px;">
+            <svg viewBox="0 0 1200 280" preserveAspectRatio="none" style="width: 100%; height: 280px; display: block;">
+              <line x1="0" y1="8" x2="1200" y2="8" stroke="#ECECF1" stroke-width="1"></line>
+              <line x1="0" y1="140" x2="1200" y2="140" stroke="#ECECF1" stroke-width="1"></line>
+              <line x1="0" y1="272" x2="1200" y2="272" stroke="#C4C4CC" stroke-width="1" stroke-dasharray="4 5"></line>
+              <polygon data-anim="traffic-area" points="{{ trafficArea }}" fill="#DCE8FA"></polygon>
+              <polyline data-anim="traffic-line" points="{{ trafficLine }}" fill="none" stroke="#2A6FDB" stroke-width="3" stroke-linejoin="round"></polyline>
+            </svg>
+            <div style="display: flex; justify-content: space-between;">
+              <sc-for list="{{ trafficAxis }}" as="x" hint-placeholder-count="6">
+                <span style="font-size: 13.5px; color: #777;">{{ x.label }}</span>
+              </sc-for>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: stretch;">
+        <div style="flex: 1; min-width: 620px; background: #fff; border-radius: 14px; box-shadow: var(--shadow-card); padding: 26px 28px 28px; display: flex; flex-direction: column; gap: 20px;">
+          <div style="display: flex; flex-direction: column; gap: 3px;">
+            <span style="font-size: 21px; font-weight: 600; color: #0A0A0A;">Motor de reservas Pxsol</span>
+            <span style="font-size: 15.5px; color: #777;">Métricas del booking engine en el período seleccionado.</span>
+          </div>
+          <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;">
+            <sc-for list="{{ engineKpis }}" as="e" hint-placeholder-count="4">
+              <div style="background: #F2F2F4; border-radius: 10px; padding: 20px 18px; display: flex; flex-direction: column; gap: 8px;">
+                <span style="font-size: 13px; font-weight: 500; letter-spacing: .03em; color: #777;">{{ e.label }}</span>
+                <span data-anim="counter" style="font-size: 30px; font-weight: 600; color: #0A0A0A;">{{ e.value }}</span>
+                <sc-if value="{{ e.delta }}" hint-placeholder-val="{{ true }}">
+                  <span style="align-self: flex-start; display: flex; align-items: center; gap: 5px; font-size: 13px; color: #176A46; background: #E4F4EC; border-radius: 100px; padding: 3px 10px;"><i data-lucide="arrow-up" style="width:12px;height:12px;"></i>{{ e.delta }}</span>
+                </sc-if>
+              </div>
+            </sc-for>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 4px; border-top: 1px solid #ECECF1; padding-top: 20px;">
+            <span style="font-size: 21px; font-weight: 600; color: #0A0A0A;">Embudo de conversión · Motor de reservas</span>
+            <span style="font-size: 15.5px; color: #777; padding-bottom: 10px;">Cada paso del recorrido medido con eventos GA4.</span>
+            <sc-for list="{{ funnel }}" as="f" hint-placeholder-count="4">
+              <div data-anim="funnel-step" style="display: flex; flex-direction: column; gap: 8px; padding: 10px 0;">
+                <div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 12px;">
+                  <span style="font-size: 16.5px; font-weight: 600; color: #0A0A0A;">{{ f.label }}</span>
+                  <span style="font-family: var(--font-mono); font-size: 13.5px; color: #999;">{{ f.event }}</span>
+                  <span style="margin-left: auto; display: flex; align-items: baseline; gap: 12px; flex: none;">
+                    <span data-anim="counter" style="font-size: 20px; font-weight: 700; color: #0A0A0A;">{{ f.value }}</span>
+                    <sc-if value="{{ f.rate }}" hint-placeholder-val="{{ true }}">
+                      <span style="font-size: 13.5px; color: #555; background: #F2F2F4; border-radius: 100px; padding: 4px 12px; white-space: nowrap;">{{ f.rate }}</span>
+                    </sc-if>
+                  </span>
+                </div>
+                <span style="height: 10px; background: #F2F2F4; border-radius: 100px; overflow: hidden; display: block;">
+                  <span data-anim="bar" style="display: block; height: 100%; border-radius: 100px; width: {{ f.width }}; background: {{ f.color }};"></span>
+                </span>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+
+        <div style="width: 480px; flex: none; background: #fff; border-radius: 14px; box-shadow: var(--shadow-card); padding: 26px 28px 28px; display: flex; flex-direction: column; gap: 18px;">
+          <div style="display: flex; flex-direction: column; gap: 3px;">
+            <span style="font-size: 21px; font-weight: 600; color: #0A0A0A;">Sesiones por canal</span>
+            <span style="font-size: 15.5px; color: #777;">De dónde llega tu tráfico</span>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 14px;">
+            <sc-for list="{{ channels }}" as="c" hint-placeholder-count="7">
+              <div style="display: flex; flex-direction: column; gap: 7px;">
+                <div style="display: flex; align-items: baseline; gap: 12px;">
+                  <span style="font-size: 16px; font-weight: 500; color: #0A0A0A;">{{ c.label }}</span>
+                  <span style="margin-left: auto; display: flex; align-items: baseline; gap: 10px; flex: none;">
+                    <span data-anim="counter" style="font-size: 16.5px; font-weight: 700; color: #0A0A0A;">{{ c.value }}</span>
+                    <span style="font-size: 14px; color: #999;">{{ c.pct }}</span>
+                  </span>
+                </div>
+                <span style="height: 8px; background: #F2F2F4; border-radius: 100px; overflow: hidden; display: block;">
+                  <span data-anim="bar" style="display: block; height: 100%; border-radius: 100px; width: {{ c.width }}; background: {{ c.color }};"></span>
+                </span>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </div>
+
+      <div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: stretch;">
+        <div style="flex: 1; min-width: 560px; background: #fff; border-radius: 14px; box-shadow: var(--shadow-card); padding: 26px 28px 28px; display: flex; flex-direction: column; gap: 18px;">
+          <div style="display: flex; flex-direction: column; gap: 3px;">
+            <span style="font-size: 21px; font-weight: 600; color: #0A0A0A;">Visitas por país</span>
+            <span style="font-size: 15.5px; color: #777;">Top mercados de origen</span>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 14px;">
+            <sc-for list="{{ countries }}" as="c" hint-placeholder-count="8">
+              <div style="display: flex; flex-direction: column; gap: 7px;">
+                <div style="display: flex; align-items: baseline; gap: 12px;">
+                  <span style="font-family: var(--font-mono); font-size: 12px; color: #999; width: 24px;">{{ c.code }}</span>
+                  <span style="font-size: 16px; font-weight: 500; color: #0A0A0A;">{{ c.label }}</span>
+                  <span style="margin-left: auto; display: flex; align-items: baseline; gap: 10px; flex: none;">
+                    <span data-anim="counter" style="font-size: 16.5px; font-weight: 700; color: #0A0A0A;">{{ c.value }}</span>
+                    <span style="font-size: 14px; color: #999;">{{ c.pct }}</span>
+                  </span>
+                </div>
+                <span style="height: 8px; background: #F2F2F4; border-radius: 100px; overflow: hidden; display: block;">
+                  <span data-anim="bar" style="display: block; height: 100%; border-radius: 100px; width: {{ c.width }}; background: #2A6FDB;"></span>
+                </span>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+
+        <div style="width: 480px; flex: none; background: #fff; border-radius: 14px; box-shadow: var(--shadow-card); padding: 26px 28px 28px; display: flex; flex-direction: column; gap: 20px;">
+          <div style="display: flex; flex-direction: column; gap: 3px;">
+            <span style="font-size: 21px; font-weight: 600; color: #0A0A0A;">Sesiones por dispositivo</span>
+            <span style="font-size: 15.5px; color: #777;">Cómo navegan tus visitantes</span>
+          </div>
+          <div style="display: flex; align-items: center; gap: 30px;">
+            <svg viewBox="0 0 200 200" style="width: 168px; height: 168px; flex: none; transform: rotate(-90deg);">
+              <sc-for list="{{ devices }}" as="d" hint-placeholder-count="3">
+                <circle data-anim="donut-arc" cx="100" cy="100" r="72" fill="none" stroke="{{ d.color }}" stroke-width="44" stroke-dasharray="{{ d.dash }}" stroke-dashoffset="{{ d.offset }}"></circle>
+              </sc-for>
+            </svg>
+            <div style="display: flex; flex-direction: column; gap: 14px; flex: 1;">
+              <sc-for list="{{ devices }}" as="d" hint-placeholder-count="3">
+                <span style="display: flex; align-items: center; gap: 12px; font-size: 17px; color: #2B2B33;">
+                  <span style="width: 13px; height: 13px; border-radius: 50%; background: {{ d.color }};"></span>{{ d.label }}
+                  <span data-anim="counter" style="margin-left: auto; font-weight: 700; color: #0A0A0A;">{{ d.pct }}</span>
+                </span>
+              </sc-for>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section data-component="WebAdsModuleCards" data-screen-label="08.D" style="display: flex; flex-direction: column; gap: 20px;">
+    <div style="display: flex; align-items: baseline; gap: 14px;">
+      <h2 style="font-family: var(--font-display); font-size: 34px; font-weight: 500; letter-spacing: -0.02em; margin: 0;">08.D · Tarjetas módulo</h2>
+      <span style="font-family: var(--font-mono); font-size: 12.5px; color: var(--fg-4);">Dos tarjetas · una por producto</span>
+    </div>
+    <div style="position: relative; border-radius: 26px; overflow: hidden; padding: 56px 60px; background: #0B0B18; display: flex; flex-wrap: wrap; gap: 40px; align-items: center; justify-content: center;">
+      <div data-anim="mesh-bg" style="position: absolute; inset: -20%; background: radial-gradient(38% 40% at 22% 26%, rgba(210,10,17,.85) 0%, rgba(210,10,17,0) 68%), radial-gradient(40% 42% at 78% 22%, rgba(124,19,205,.75) 0%, rgba(124,19,205,0) 70%), radial-gradient(46% 46% at 62% 84%, rgba(42,111,219,.8) 0%, rgba(42,111,219,0) 70%), #14001C; animation: meshDrift 20s ease-in-out infinite;"></div>
+
+      <div data-anim="module-card" style="position: relative; width: 640px; flex: none; background: rgba(255,255,255,0.72); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); border-radius: 28px; border: 1px solid rgba(255,255,255,0.6); box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 8px 24px rgba(0,0,0,.08), 0 32px 64px rgba(0,0,0,.10); padding: 34px 36px 36px; display: flex; flex-direction: column; gap: 24px;">
+        <div data-anim="module-header" style="display: flex; align-items: center; gap: 16px;">
+          <span style="width: 54px; height: 54px; border-radius: 16px; background: var(--prod-web); display: flex; align-items: center; justify-content: center; color: #33471A;"><span style="width:27px;height:27px;background:currentColor;-webkit-mask:url(assets/iconos/web.svg) center/contain no-repeat;mask:url(assets/iconos/web.svg) center/contain no-repeat;"></span></span>
+          <div style="display: flex; flex-direction: column; gap: 2px;">
+            <span style="font-family: var(--font-display); font-size: 25px; font-weight: 500; letter-spacing: -0.02em; color: #0A0A0A;">Página Web</span>
+            <span style="font-size: 15.5px; color: #555555;">Editor modular · 8 páginas</span>
+          </div>
+          <span style="margin-left: auto; font-size: 13px; font-weight: 600; color: #176A46; background: #E4F4EC; border-radius: 100px; padding: 6px 14px;">Publicado</span>
+        </div>
+        <div style="display: flex; flex-direction: column;">
+          <sc-for list="{{ cardPages }}" as="c" hint-placeholder-count="5">
+            <div data-anim="module-row" style="display: flex; align-items: center; gap: 14px; padding: 13px 2px; border-top: 1px solid rgba(0,0,23,.09);">
+              <span style="width: 38px; height: 38px; border-radius: 11px; background: var(--prod-web-light); color: var(--prod-web-dark); display: flex; align-items: center; justify-content: center; flex: none;"><i data-lucide="{{ c.icon }}" style="width:18px;height:18px;"></i></span>
+              <span style="font-size: 17.5px; font-weight: 600; color: #0A0A0A;">{{ c.label }}</span>
+              <span style="margin-left: auto; font-family: var(--font-mono); font-size: 14px; color: #777;">{{ c.slug }}</span>
+            </div>
+          </sc-for>
+        </div>
+        <div style="display: flex; align-items: center; gap: 16px; padding-top: 4px; border-top: 1px solid rgba(0,0,23,.09);">
+          <span style="font-size: 15px; color: #555;">Motor embebido</span>
+          <span style="margin-left: auto; font-size: 15px; font-weight: 600; color: var(--prod-web-dark);">Sí, en todas</span>
+        </div>
+      </div>
+
+      <div data-anim="module-card" style="position: relative; width: 640px; flex: none; background: rgba(255,255,255,0.72); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); border-radius: 28px; border: 1px solid rgba(255,255,255,0.6); box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 8px 24px rgba(0,0,0,.08), 0 32px 64px rgba(0,0,0,.10); padding: 34px 36px 36px; display: flex; flex-direction: column; gap: 24px;">
+        <div data-anim="module-header" style="display: flex; align-items: center; gap: 16px;">
+          <span style="width: 54px; height: 54px; border-radius: 16px; background: var(--prod-ads); display: flex; align-items: center; justify-content: center; color: #fff;"><span style="width:27px;height:27px;background:currentColor;-webkit-mask:url(assets/iconos/ads.svg) center/contain no-repeat;mask:url(assets/iconos/ads.svg) center/contain no-repeat;"></span></span>
+          <div style="display: flex; flex-direction: column; gap: 2px;">
+            <span style="font-family: var(--font-display); font-size: 25px; font-weight: 500; letter-spacing: -0.02em; color: #0A0A0A;">Hotel Ads</span>
+            <span style="font-size: 15.5px; color: #555555;">Últimos 30 días</span>
+          </div>
+          <span style="margin-left: auto; display: flex; align-items: baseline; gap: 4px;">
+            <span data-anim="counter" style="font-family: var(--font-display); font-size: 34px; font-weight: 500; color: var(--prod-ads-dark);">2.614</span>
+          </span>
+        </div>
+        <div style="display: flex; flex-direction: column;">
+          <sc-for list="{{ cardChannels }}" as="c" hint-placeholder-count="5">
+            <div data-anim="module-row" style="display: flex; flex-direction: column; gap: 7px; padding: 12px 2px; border-top: 1px solid rgba(0,0,23,.09);">
+              <div style="display: flex; align-items: baseline; gap: 12px;">
+                <span style="font-size: 17px; font-weight: 600; color: #0A0A0A;">{{ c.label }}</span>
+                <span style="margin-left: auto; display: flex; align-items: baseline; gap: 10px;">
+                  <span data-anim="counter" style="font-size: 17px; font-weight: 700; color: #0A0A0A;">{{ c.value }}</span>
+                  <span style="font-size: 14px; color: #777;">{{ c.pct }}</span>
+                </span>
+              </div>
+              <span style="height: 8px; border-radius: 100px; background: rgba(0,0,23,.08); overflow: hidden; display: block;">
+                <span data-anim="bar" style="display: block; height: 100%; border-radius: 100px; width: {{ c.width }}; background: {{ c.color }};"></span>
+              </span>
+            </div>
+          </sc-for>
+        </div>
+        <div style="display: flex; align-items: center; gap: 16px; padding-top: 4px; border-top: 1px solid rgba(0,0,23,.09);">
+          <span style="font-size: 15px; color: #555;">Conversión del motor</span>
+          <span style="margin-left: auto; display: flex; align-items: baseline; gap: 6px;">
+            <span data-anim="counter" style="font-family: var(--font-display); font-size: 26px; font-weight: 500; color: var(--prod-ads-dark);">0,7 %</span>
+          </span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section data-component="WebAdsFlow" data-screen-label="08.E" style="display: flex; flex-direction: column; gap: 20px;">
+    <div style="display: flex; flex-direction: column; gap: 6px;">
+      <h2 style="font-family: var(--font-display); font-size: 34px; font-weight: 500; letter-spacing: -0.02em; margin: 0;">08.E · Flujo de tareas</h2>
+      <p style="max-width: 900px; font-size: 14px; color: var(--fg-3); margin: 0;">El círculo completo de los dos productos: se publica el sitio, la campaña trae tráfico, el motor convierte y la medición dice de dónde vino cada reserva. Los pasos cambian de acento verde a celeste según el producto que actúa.</p>
+    </div>
+    <div data-anim="flow" style="background: #fff; border: 1px solid var(--pxs-stroke); border-radius: 18px; padding: 40px 38px;">
+      <div style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px;">
+        <sc-for list="{{ flow }}" as="f" hint-placeholder-count="5">
+          <div data-anim="flow-step" style="display: flex; flex-direction: column; gap: 12px;">
+            <span style="display: flex; align-items: center; gap: 10px;">
+              <span style="width: 40px; height: 40px; border-radius: 12px; display: flex; align-items: center; justify-content: center; background: {{ f.chipBg }}; color: {{ f.chipFg }};"><i data-lucide="{{ f.icon }}" style="width:20px;height:20px;"></i></span>
+              <span style="font-family: var(--font-mono); font-size: 12px; color: var(--fg-4);">{{ f.step }}</span>
+            </span>
+            <span style="font-size: 17px; font-weight: 600; color: #0A0A0A; line-height: 1.3;">{{ f.title }}</span>
+            <span style="font-size: 14px; line-height: 1.55; color: var(--fg-2);">{{ f.body }}</span>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <section data-component="WebAdsAnimHooks" style="display: flex; flex-direction: column; gap: 20px;">
+    <h2 style="font-family: var(--font-display); font-size: 26px; font-weight: 500; letter-spacing: -0.02em; margin: 0;">Ganchos <code style="font-family: var(--font-mono); font-size: 22px;">data-anim</code> de la página 08</h2>
+    <div style="background: #fff; border: 1px solid var(--pxs-stroke); border-radius: 16px; overflow: hidden;">
+      <sc-for list="{{ hooks }}" as="h" hint-placeholder-count="18">
+        <div style="display: grid; grid-template-columns: 220px 230px 1fr; gap: 20px; padding: 12px 20px; border-bottom: 1px solid var(--pxs-stroke-3); align-items: center;">
+          <span style="font-family: var(--font-mono); font-size: 12.5px; color: {{ h.color }};">{{ h.hook }}</span>
+          <span style="font-family: var(--font-mono); font-size: 12px; color: var(--fg-3);">{{ h.owner }}</span>
+          <span style="font-size: 13px; color: var(--fg-2);">{{ h.note }}</span>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <section style="display: flex; flex-direction: column; gap: 16px; border-top: 1px solid var(--pxs-stroke); padding-top: 32px;">
+    <h2 style="font-family: var(--font-display); font-size: 26px; font-weight: 500; letter-spacing: -0.02em; margin: 0;">Lo que necesito para cerrar esta página</h2>
+    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;">
+      <sc-for list="{{ pending }}" as="p" hint-placeholder-count="3">
+        <div style="background: #fff; border: 1px solid var(--pxs-stroke); border-radius: 14px; padding: 18px 20px; display: flex; flex-direction: column; gap: 6px;">
+          <span style="font-size: 13.5px; font-weight: 600; color: var(--fg-1);">{{ p.title }}</span>
+          <span style="font-size: 13px; line-height: 1.55; color: var(--fg-2);">{{ p.body }}</span>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1680,&quot;height&quot;:1100}}">
+class Component extends DCLogic {
+  componentDidMount() { this.paintIcons(); }
+  componentDidUpdate() { this.paintIcons(); }
+  paintIcons() {
+    const go = () => { if (window.lucide) window.lucide.createIcons(); };
+    go(); setTimeout(go, 300); setTimeout(go, 1200);
+  }
+  donut(segs) {
+    const C = 2 * Math.PI * 72;
+    const total = segs.reduce((s, x) => s + x.raw, 0);
+    let acc = 0;
+    return segs.map(s => {
+      const len = (s.raw / total) * C;
+      const out = { ...s, dash: `${len.toFixed(1)} ${(C - len).toFixed(1)}`, offset: (-acc).toFixed(1) };
+      acc += len;
+      return out;
+    });
+  }
+  renderVals() {
+    const traffic = [108,62,38,86,64,54,36,104,96,84,110,88,112,74,96,88,120,112,164,214,68,86,74,88,104,72,66,60,58,98];
+    const n = traffic.length;
+    const pts = traffic.map((v, i) => {
+      const x = (i / (n - 1)) * 1200;
+      const y = 272 - (v / 232) * 264;
+      return `${x.toFixed(0)},${y.toFixed(1)}`;
+    });
+
+    return {
+      webNav: [
+        { label: 'Dashboard', icon: 'layout-dashboard', count: '',  active: false },
+        { label: 'Mis Sitios', icon: 'globe',           count: '1', active: true },
+        { label: 'Plantillas', icon: 'file-text',       count: '',  active: false },
+        { label: 'Interno',    icon: 'shield-check',    count: '',  active: false }
+      ].map(n2 => ({ ...n2, bg: n2.active ? 'var(--pxs-red)' : 'transparent', weight: n2.active ? 600 : 400 })),
+      siteTabs: [
+        { label: 'Páginas', active: true },
+        { label: 'Blog',    active: false },
+        { label: 'Pop-ups', active: false }
+      ].map(t => ({ ...t, bg: t.active ? '#fff' : 'transparent', weight: t.active ? 600 : 400 })),
+      siteConfig: ['SEO','Información del sitio','AI','GEO','Datos básicos','Multilenguaje','Propiedades','Integraciones'].map(label => ({ label })),
+      pageActions: [
+        { label: 'Crear variante de idioma', icon: 'languages' },
+        { label: 'Propiedades',              icon: 'settings' },
+        { label: 'Blog',                     icon: 'book-open' },
+        { label: 'Integraciones',            icon: 'plug' }
+      ],
+      pageCols: ['PÁGINA', 'ESTADO', 'MODIFICADA'].map(label => ({ label })),
+      pages: [
+        { title: 'Bienvenido a Template Astra', slug: '/',                icon: 'home',        main: true },
+        { title: 'Habitaciones',                slug: '/habitaciones',    icon: 'bed-double',  main: false },
+        { title: 'Servicios',                   slug: '/servicios',       icon: 'star',        main: false },
+        { title: 'Promociones',                 slug: '/promociones',     icon: 'file-text',   main: false },
+        { title: 'Galería',                     slug: '/galeria',         icon: 'image',       main: false },
+        { title: 'Ubicación y Contacto',        slug: '/contacto',        icon: 'phone',       main: false },
+        { title: 'Promos',                      slug: '/promos',          icon: 'file-text',   main: false },
+        { title: 'Detalles Promos',             slug: '/promos/detalle',  icon: 'file-text',   main: false }
+      ],
+      blogCols: [
+        { label: 'Titulo',    align: 'left' },
+        { label: 'Contenido', align: 'left' },
+        { label: 'Etiquetas', align: 'left' },
+        { label: 'Estado',    align: 'left' },
+        { label: 'Acciones',  align: 'right' }
+      ],
+      blogs: [
+        { title: 'Valle de Uco',      excerpt: 'El Valle de Uco es una de las regiones …' },
+        { title: 'Ciudad de Mendoza', excerpt: 'Un oasis urbano famoso por sus arboledas interminables, sus plazas históricas y la vibrante vida nocturna de la …' },
+        { title: 'Alta Montaña',      excerpt: 'Un viaje entre picos nevados, lagunas cristalinas y la historia viva del Puente del Inca que los dejará sin …' },
+        { title: 'Alta Gastronomia',  excerpt: 'Chefs de renombre fusionan productos regionales con vinos de clase mundial para crear banquetes inolvidables frente a los viñ…' },
+        { title: 'Dique Potrerillos', excerpt: 'Un espejo de agua turquesa abrazado por montañas que ofrece el marco ideal para un atardecer mágico …' },
+        { title: 'Chacras de Coria',  excerpt: 'Un pintoresco rincón de callecitas arboladas y espíritu bohemio donde las casonas antiguas albergan las mejores bodegas …' }
+      ],
+      adsTabs: [
+        { label: 'Tráfico',          icon: 'activity',    active: true },
+        { label: 'Ads',              icon: 'send',        active: false },
+        { label: 'Ventas y Mercado', icon: 'trending-up', active: false }
+      ].map(t => ({ ...t,
+        weight: t.active ? 600 : 400,
+        fg: t.active ? 'var(--pxs-red)' : '#2B2B33',
+        rule: t.active ? 'var(--pxs-red)' : 'transparent' })),
+      ranges: [
+        { label: '7D',           active: false },
+        { label: '30D',          active: true },
+        { label: 'Este mes',     active: false },
+        { label: 'Mes anterior', active: false }
+      ].map(r => ({ ...r, fg: r.active ? '#fff' : '#2B2B33', bg: r.active ? '#0A0A0A' : '#fff' })),
+      adsKpis: [
+        { label: 'SESIONES',          value: '2.614',  delta: '2904.6%', fg: '#176A46', bg: '#E4F4EC' },
+        { label: 'USUARIOS',          value: '2.333',  delta: '2891.0%', fg: '#176A46', bg: '#E4F4EC' },
+        { label: 'TASA DE REBOTE',    value: '10.8%',  delta: '34.5%',   fg: '#B3090F', bg: '#FCE2E3' },
+        { label: 'DURACIÓN PROMEDIO', value: '1m 58s', delta: '3.9%',    fg: '#176A46', bg: '#E4F4EC' }
+      ],
+      trafficLine: pts.join(' '),
+      trafficArea: `0,272 ${pts.join(' ')} 1200,272`,
+      trafficAxis: ['13 jul','18 jul','23 jul','28 jul','02 ago','07 ago'].map(label => ({ label })),
+      engineKpis: [
+        { label: 'BÚSQUEDAS EN EL MOTOR', value: '137',   delta: '0.0%' },
+        { label: 'RESERVAS CONFIRMADAS',  value: '1',     delta: '0.0%' },
+        { label: 'CONVERSIÓN MOTOR',      value: '0.7%',  delta: '' },
+        { label: 'INVENTARIO DISPONIBLE', value: '61.9%', delta: '' }
+      ],
+      funnel: [
+        { label: 'Buscaron habitaciones',      event: 'search_open',   value: '3.105', rate: '',                                  width: '100%',  color: '#2A6FDB' },
+        { label: 'Encontraron disponibilidad', event: 'has_inventory', value: '260',   rate: '8.4% vs buscaron habitaciones',      width: '8.4%',  color: '#5B4BDB' },
+        { label: 'Agregaron al carrito',       event: 'add_to_cart',   value: '51',    rate: '19.6% vs encontraron disponibilidad',width: '1.7%',  color: '#F1C200' },
+        { label: 'Completaron reserva',        event: 'purchase',      value: '13',    rate: '25.5% vs agregaron al carrito',      width: '0.5%',  color: '#1F8A5B' }
+      ],
+      channels: [
+        { label: 'Direct',         value: '1.203', pct: '46%', color: '#0A0A17' },
+        { label: 'Organic Search', value: '651',   pct: '25%', color: '#2A6FDB' },
+        { label: 'PX Ads',         value: '415',   pct: '16%', color: '#F1C200' },
+        { label: 'Referral',       value: '153',   pct: '6%',  color: '#1F8A5B' },
+        { label: 'Unassigned',     value: '137',   pct: '5%',  color: '#999999' },
+        { label: 'AI Assistant',   value: '35',    pct: '1%',  color: '#8519D9' },
+        { label: 'Organic Social', value: '23',    pct: '1%',  color: '#C03676' }
+      ].map(c => ({ ...c, width: `${Math.max(2, Math.round((parseFloat(c.value.replace('.', '')) / 1203) * 100))}%` })),
+      countries: [
+        { code: 'AR', label: 'Argentina',     value: '1.505', pct: '68%', width: '100%' },
+        { code: 'US', label: 'United States', value: '216',   pct: '10%', width: '15%' },
+        { code: '—',  label: 'Singapore',     value: '178',   pct: '8%',  width: '12%' },
+        { code: 'BR', label: 'Brazil',        value: '120',   pct: '5%',  width: '8%' },
+        { code: 'UY', label: 'Uruguay',       value: '102',   pct: '5%',  width: '7%' },
+        { code: '—',  label: 'China',         value: '46',    pct: '2%',  width: '4%' },
+        { code: 'CL', label: 'Chile',         value: '41',    pct: '2%',  width: '3%' },
+        { code: '—',  label: 'India',         value: '11',    pct: '0%',  width: '1%' }
+      ],
+      devices: this.donut([
+        { label: 'mobile',  pct: '58%', raw: 58, color: '#0A0A17' },
+        { label: 'desktop', pct: '42%', raw: 42, color: '#2A6FDB' },
+        { label: 'tablet',  pct: '0%',  raw: 0.4, color: '#F1C200' }
+      ]),
+      cardPages: [
+        { label: 'Inicio',              slug: '/',             icon: 'home' },
+        { label: 'Habitaciones',        slug: '/habitaciones', icon: 'bed-double' },
+        { label: 'Servicios',           slug: '/servicios',    icon: 'star' },
+        { label: 'Promociones',         slug: '/promociones',  icon: 'gift' },
+        { label: 'Ubicación y Contacto',slug: '/contacto',     icon: 'phone' }
+      ],
+      cardChannels: [
+        { label: 'Direct',         value: '1.203', pct: '46%', width: '100%', color: '#0A0A17' },
+        { label: 'Organic Search', value: '651',   pct: '25%', width: '54%',  color: '#2A6FDB' },
+        { label: 'PX Ads',         value: '415',   pct: '16%', width: '35%',  color: '#3CAEE7' },
+        { label: 'Referral',       value: '153',   pct: '6%',  width: '13%',  color: '#1F8A5B' },
+        { label: 'AI Assistant',   value: '35',    pct: '1%',  width: '4%',   color: '#8519D9' }
+      ],
+      flow: [
+        { step: '01', icon: 'layout-grid',    title: 'Armás el sitio por módulos', body: 'Ocho páginas publicadas desde el editor, sin tocar código.', web: true },
+        { step: '02', icon: 'book-open',      title: 'Cargás contenido',           body: 'Notas de experiencias de la zona: es el tráfico orgánico, el 25 % de las sesiones.', web: true },
+        { step: '03', icon: 'megaphone',      title: 'Lanzás la campaña',          body: 'PX Ads trae 415 sesiones, el 16 % del total del período.', web: false },
+        { step: '04', icon: 'shopping-cart',  title: 'El motor convierte',         body: 'Del buscador al pago: cada paso medido con eventos GA4.', web: false },
+        { step: '05', icon: 'bar-chart-3',    title: 'Sabés de dónde vino',        body: 'Canal, país y dispositivo de cada reserva. La campaña se ajusta con eso.', web: false }
+      ].map(f => ({ ...f,
+        chipBg: f.web ? 'var(--prod-web-light)' : 'var(--prod-ads-light)',
+        chipFg: f.web ? 'var(--prod-web-dark)'  : 'var(--prod-ads-dark)' })),
+      hooks: [
+        { hook: 'web-sidebar',    owner: 'WebSitesManager', note: 'Sidebar oscuro del gestor', web: true },
+        { hook: 'web-nav-item',   owner: 'WebSitesManager', note: 'Ítems; Mis Sitios en bloque rojo', web: true },
+        { hook: 'new-site',       owner: 'WebSitesManager', note: 'Crear Nuevo Sitio — CTA rojo', web: true },
+        { hook: 'pages-table',    owner: 'WebSitesManager', note: 'Tabla de páginas: entrada y escala', web: true },
+        { hook: 'page-row',       owner: 'WebSitesManager', note: 'Filas escalonadas', web: true },
+        { hook: 'page-status',    owner: 'WebSitesManager', note: 'Borrador → Publicada', web: true },
+        { hook: 'modal-scrim',    owner: 'WebBlogEditor',   note: 'Oscurecido del fondo', web: true },
+        { hook: 'blog-modal',     owner: 'WebBlogEditor',   note: 'Panel que entra con escala + fade', web: true },
+        { hook: 'blog-row',       owner: 'WebBlogEditor',   note: 'Notas del blog, una por una', web: true },
+        { hook: 'publish',        owner: 'WebBlogEditor',   note: 'PUBLICAR CAMBIOS — remate del beat', web: true },
+        { hook: 'kpi-card',       owner: 'AdsAnalytics',    note: 'Los cuatro KPI de tráfico', web: false },
+        { hook: 'traffic-area',   owner: 'AdsAnalytics',    note: 'Área bajo la curva, se revela de izquierda a derecha', web: false },
+        { hook: 'traffic-line',   owner: 'AdsAnalytics',    note: 'Polilínea azul, dasharray', web: false },
+        { hook: 'funnel-step',    owner: 'AdsAnalytics',    note: 'Embudo: los cuatro pasos en cascada', web: false },
+        { hook: 'bar',            owner: 'AdsAnalytics',    note: 'Barras de canal, país y embudo', web: false },
+        { hook: 'donut-arc',      owner: 'AdsAnalytics',    note: 'Anillo de dispositivo, se dibuja', web: false },
+        { hook: 'module-card',    owner: 'WebAdsModuleCards', note: 'Dos tarjetas: entran una tras otra', web: false },
+        { hook: 'flow-step',      owner: 'WebAdsFlow',      note: 'Pasos que se encienden por turno', web: false },
+        { hook: 'counter',        owner: 'varios',          note: 'Toda cifra animable de 0 al valor final', web: false }
+      ].map(h => ({ ...h, color: h.web ? 'var(--prod-web-dark)' : 'var(--prod-ads-dark)' })),
+      pending: [
+        { title: 'El editor de páginas por dentro', body: 'Tengo el gestor y la lista de páginas, pero no el editor modular abierto — que es el argumento del producto ("armás el sitio arrastrando bloques"). Pedime una captura de Editar en una página.' },
+        { title: 'La pestaña Ads', body: 'El panel tiene tres pestañas y solo capturé Tráfico. Para mostrar publicidad como producto necesito Ads (campañas, inversión, ROAS) y Ventas y Mercado.' },
+        { title: 'El sitio publicado', body: 'El frame más vendedor sería el sitio del hotel ya online en un mockup de dispositivo. El banco tiene macbook-air y iphone-15-pro: decime si lo armo así o esperamos una captura del sitio real.' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,473 @@
+/* ─────────────────────────────────────────────────────────────────
+   Pxsol Design System — Colors & Type Foundations
+   Hotel-management SaaS · es-AR · Marketing + Product
+   ───────────────────────────────────────────────────────────────── */
+
+/* Webfonts — Work Sans (display + marketing) self-hosted from uploaded
+   variable fonts; Inter (product UI) from Google Fonts CDN. */
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap');
+@font-face {
+  font-family: "Work Sans";
+  src: url("fonts/WorkSans-VariableFont_wght.ttf") format("truetype-variations");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Work Sans";
+  src: url("fonts/WorkSans-Italic-VariableFont_wght.ttf") format("truetype-variations");
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+}
+
+:root {
+  /* ─── BRAND ───────────────────────────────────────────────────── */
+  --pxs-red:           #D20A11;        /* primary brand red, the X + CTA */
+  --pxs-red-600:       #B3090F;        /* red hover (web canonical) */
+  --pxs-red-100:       #FCE2E3;        /* subtle red surfaces */
+  --pxs-red-50:        #FFF5F5;
+
+  --pxs-paper-2:       #F9F9F9;        /* off-white surface (brand neutral) */
+  --pxs-paper-3:       #F6F7FB;        /* cool alt band (web) */
+  --pxs-sky:           #E8F2FF;        /* soft brand blue */
+  --pxs-sky-200:       #CFE2FF;        /* sky tag on dark / rail accent (web) */
+  --pxs-mist:          #F4F9FF;        /* faintest brand blue */
+
+  /* Yellow is NOT a brand color. It is (a) the CRM product color, (b) the semantic
+     warning hue, (c) a minor decorative accent on dark backgrounds. Never use it as
+     a global brand accent or a default page decoration. See PRODUCT COLORS below. */
+  --pxs-yellow:        #F1C200;
+  --pxs-yellow-400:    #F9D13B;
+  --pxs-yellow-100:    rgba(241,194,0,.10);
+  --pxs-yellow-200:    rgba(241,194,0,.20);
+
+  /* ─── NEUTRALS ────────────────────────────────────────────────── */
+  --pxs-ink:           #000017;        /* primary text + dark button bg */
+  --pxs-ink-900:       #1A1A1A;        /* alt heading on light bg */
+  --pxs-ink-700:       #333333;
+  --pxs-ink-500:       #666666;
+  --pxs-ink-body:      #2B2B33;        /* long-form body copy (web canonical) */
+  --pxs-ink-400:       #999999;        /* muted: dates, hairline labels */
+  --pxs-ink-350:       #555555;        /* secondary text (web) */
+  --pxs-ink-300:       #D2D2D2;        /* legacy secondary stroke */
+  --pxs-ink-200:       #DEDEDE;        /* subtle dividers */
+  --pxs-ink-100:       #F9F9F9;        /* page background tone */
+  --pxs-paper:         #FFFFFF;
+
+  /* Web strokes — lighter hairlines for borders, dividers, inputs (canonical) */
+  --pxs-stroke:        #E4E4E7;        /* default border */
+  --pxs-stroke-2:      #E2E2E8;        /* divider */
+  --pxs-stroke-3:      #ECECF1;        /* table / faint rule */
+
+  --pxs-glass-strong:  rgba(255,255,255,.80);
+  --pxs-glass-soft:    rgba(255,255,255,.30);
+  --pxs-glass-fade:    rgba(255,255,255,.05);
+
+  /* ─── SEMANTIC ────────────────────────────────────────────────── */
+  --pxs-success:       #1F8A5B;        /* success / ok messages (web canonical) */
+  --pxs-success-bg:    #E4F4EC;
+  --pxs-success-700:   #176A46;        /* deeper success */
+  --pxs-danger:        var(--pxs-red);
+  --pxs-danger-bg:     #FCE2E3;        /* "Cancelada" pill */
+  --pxs-warning:       var(--pxs-yellow);
+  --pxs-warning-bg:    rgba(241,194,0,.15);
+  --pxs-info:          #2A6FDB;        /* bullets, avatars, accent icons */
+  --pxs-info-bg:       #D6EFFF;        /* circle bg in covers */
+  --pxs-violet:        #7C13CD;        /* DECORATIVE GLOW ONLY — never text/fill */
+
+  /* ─── PRODUCT COLORS ──────────────────────────────────────────────
+     Each Pxsol module owns its own color, defined as a THREE-STOP RAMP
+     muestreado de las gráficas oficiales (tablero "Productos" del .fig).
+     Nunca inventes un color — usá la rampa del producto:
+        --prod-<x>-dark   (Oscuro)  sombra profunda: texto sobre tints claros,
+                                    hover del CTA, ancla del degradado, ícono sobre claro
+        --prod-<x>        (Base)    EL color del producto: half-disc del hero, eyebrow,
+                                    chip de ícono, relleno del CTA focal
+        --prod-<x>-light  (Claro)   tinte pálido: superficies de chip/wash, banda suave
+        --prod-<x>-grad   degradado 135° Oscuro→Base (half-disc del hero, chips, glows)
+     Se usan SOLO en la página de ese producto. Las superficies de marca
+     (blog, nav global, footer, páginas genéricas) NO los usan — quedan en
+     ink / rojo / sky. Una página de producto setea --prod-accent
+     (+ los hooks -dark / -light / -soft / -contrast / -grad) a su propia
+     rampa; los componentes leen esos.
+     ⚠ b2b, gro y plataforma todavía no tienen rampa oficial (solo base). */
+
+  /* Motor de Reservas — calendario + lupa */
+  --prod-motor-dark:   #CB0101;   --prod-motor:     #F64545;   --prod-motor-light:   #F9DCDC;
+  --prod-motor-grad:   linear-gradient(135deg, #CB0101 0%, #F64545 100%); /* @kind color */
+
+  /* Channel Manager — rombos */
+  --prod-channel-dark: #A34100;   --prod-channel:   #FF7316;   --prod-channel-light: #F7D0B6;
+  --prod-channel-grad: linear-gradient(135deg, #A34100 0%, #FF7316 100%); /* @kind color */
+
+  /* PMS — edificio */
+  --prod-pms-dark:     #327664;   --prod-pms:       #67B09D;   --prod-pms-light:     #D3DEDB;
+  --prod-pms-grad:     linear-gradient(135deg, #327664 0%, #67B09D 100%); /* @kind color */
+
+  /* CRM & Email Marketing — tarjeta + persona (el "amarillo") */
+  --prod-crm-dark:     #7A6600;   --prod-crm:       #EAC300;   --prod-crm-light:     #F3E291;
+  --prod-crm-grad:     linear-gradient(135deg, #7A6600 0%, #EAC300 100%); /* @kind color */
+
+  /* Publicidad en Google / Pxsol Ads — megáfono */
+  --prod-ads-dark:     #0C73A6;   --prod-ads:       #3CAEE7;   --prod-ads-light:     #CBE4F1;
+  --prod-ads-grad:     linear-gradient(135deg, #0C73A6 0%, #3CAEE7 100%); /* @kind color */
+
+  /* Asistente Virtual IA 24/7 — globo de chat */
+  --prod-ia-dark:      #08201A;   --prod-ia:        #236C5A;   --prod-ia-light:      #73B5A5;
+  --prod-ia-grad:      linear-gradient(135deg, #08201A 0%, #236C5A 100%); /* @kind color */
+
+  /* Página Web — monitor + flecha */
+  --prod-web-dark:     #5E882B;   --prod-web:       #95C160;   --prod-web-light:     #DFE6D6;
+  --prod-web-grad:     linear-gradient(135deg, #5E882B 0%, #95C160 100%); /* @kind color */
+
+  /* Huésped — app del huésped / WhatsApp concierge */
+  --prod-huesped-dark: #113D83;   --prod-huesped:   #2C6ED8;   --prod-huesped-light: #B7C9E6;
+  --prod-huesped-grad: linear-gradient(135deg, #113D83 0%, #2C6ED8 100%); /* @kind color */
+
+  /* GDS — Sistema de Distribución Global (cadena) */
+  --prod-gds-dark:     #1D0C41;   --prod-gds:       #492598;   --prod-gds-light:     #9E88CD;
+  --prod-gds-grad:     linear-gradient(135deg, #1D0C41 0%, #492598 100%); /* @kind color */
+
+  /* POS Punto de Venta — copa */
+  --prod-pos-dark:     #6D183F;   --prod-pos:       #C03676;   --prod-pos-light:     #DBB3C6;
+  --prod-pos-grad:     linear-gradient(135deg, #6D183F 0%, #C03676 100%); /* @kind color */
+
+  /* ERP Control de Costos — barras */
+  --prod-erp-dark:     #2D1A1A;   --prod-erp:       #6D4B4B;   --prod-erp-light:     #B59B9B;
+  --prod-erp-grad:     linear-gradient(135deg, #2D1A1A 0%, #6D4B4B 100%); /* @kind color */
+
+  /* ChatBot Hotelero / Widget web — robot */
+  --prod-chatbot-dark: #622BA1;   --prod-chatbot:   #9A6DCE;   --prod-chatbot-light: #EAE4F1;
+  --prod-chatbot-grad: linear-gradient(135deg, #622BA1 0%, #9A6DCE 100%); /* @kind color */
+
+  /* Agentes IA — sparkles */
+  --prod-agentes-dark: #5A6100;   --prod-agentes:   #C3D100;   --prod-agentes-light: #E8F07A;
+  --prod-agentes-grad: linear-gradient(135deg, #5A6100 0%, #C3D100 100%); /* @kind color */
+
+  /* RMS — Revenue Management System */
+  --prod-rms-dark:     #470877;   --prod-rms:       #8519D9;   --prod-rms-light:     #C9A2E7;
+  --prod-rms-grad:     linear-gradient(135deg, #470877 0%, #8519D9 100%); /* @kind color */
+
+  /* Legacy / sin rampa oficial todavía (solo base — NO inventes oscuro/claro) */
+  --prod-gro:       #2C6ED8;   /* GRO · reputación (estrella) — comparte el azul con Huésped; sin rampa confirmada */
+  --prod-b2b:       #827F7F;   /* Pxsol B2B (valija) */
+  --prod-plataforma:#1F315F;   /* Plataforma / suite (cubos) — (confirmar nombre) */
+
+  /* Generic product-accent hooks — a product page overrides these to its ramp.
+     Default = CRM (the marketing demo is the CRM page). */
+  --prod-accent:          var(--prod-crm);          /* @kind color */
+  --prod-accent-dark:     var(--prod-crm-dark);     /* Oscuro del producto activo */
+  --prod-accent-light:    var(--prod-crm-light);    /* Claro del producto activo */
+  --prod-accent-grad:     var(--prod-crm-grad);     /* @kind color */
+  --prod-accent-contrast: #000017;                  /* text color that sits on --prod-accent */
+  --prod-accent-soft:     rgba(241,194,0,.14);       /* tint translúcido para chips / wash (matches CRM) */
+
+  /* Foreground roles */
+  --fg-1:              var(--pxs-ink);       /* highest contrast text */
+  --fg-2:              var(--pxs-ink-body);  /* long-form body (#2B2B33) */
+  --fg-3:              var(--pxs-ink-350);   /* secondary / meta (#555) */
+  --fg-4:              var(--pxs-ink-400);   /* muted / dates / disabled (#999) */
+  --fg-onDark:         var(--pxs-paper);
+
+  --bg-1:              var(--pxs-paper);     /* primary surface */
+  --bg-2:              var(--pxs-ink-100);   /* alt surface */
+  --bg-3:              var(--pxs-paper-3);   /* cool tertiary band */
+  --bg-dark:           var(--pxs-ink);       /* navy/ink hero sections */
+
+  /* Navy hero gradient + depth glows (web high-impact sections) */
+  --grad-navy:   radial-gradient(120% 130% at 80% -10%, #1C1F54 0%, #07091F 48%, #000017 100%); /* @kind color */
+  --glow-blue:   rgba(42,111,219,.45);   /* blob, blur 60–70px */
+  --glow-violet: rgba(124,19,205,.32);   /* blob, blur 60–70px */
+
+  /* ─── DEGRADADOS SUAVES (gráficas / piezas sociales) ──────────────
+     Los DOS únicos colores del wash de gráficas. Van SIEMPRE sobre
+     paper, muy difusos, desde las esquinas — nunca como fondo pleno,
+     nunca combinados con un círculo/luna rojo (ver GRAFICAS.md). */
+  --wash-rosa:      #FFAEAE;   /* "rojo" suave del degradé */
+  --wash-celeste:   #CCE7FF;   /* celeste del degradé */
+
+  --grad-wash-rosa:    radial-gradient(90% 78% at 0% 0%, rgba(255,174,174,.60) 0%, rgba(255,174,174,0) 62%); /* @kind color */
+  --grad-wash-celeste: radial-gradient(88% 76% at 100% 100%, rgba(204,231,255,.70) 0%, rgba(204,231,255,0) 60%); /* @kind color */
+  /* Wash canónico de gráfica: rosa arriba-izquierda + celeste abajo-derecha sobre paper */
+  --grad-wash-graficas: radial-gradient(90% 78% at 0% 0%, rgba(255,174,174,.60) 0%, rgba(255,174,174,0) 62%), radial-gradient(88% 76% at 100% 100%, rgba(204,231,255,.70) 0%, rgba(204,231,255,0) 60%), var(--pxs-paper-2); /* @kind color */
+  /* Barra / relleno suave rosa→celeste (chips, bordes, divisores de gráfica) */
+  --grad-wash-duo:     linear-gradient(135deg, #FFAEAE 0%, #CCE7FF 100%); /* @kind color */
+
+  /* ─── SHADOWS ─────────────────────────────────────────────────── */
+  --shadow-xs:         0 0 1.5px 0 rgba(34,34,34,0.05);
+  --shadow-sm:         0 0 10px 0 rgba(72,72,72,0.10);
+  --shadow-md:         0 0 11px 0 rgba(34,34,34,0.15);
+  --shadow-lg:         2px 2px 11px 0 rgba(0,0,0,0.10);
+  --shadow-xl:         0 3px 23px 0 rgba(34,34,34,0.15);
+  --shadow-screenshot: 0 3.2px 6.5px 0 rgba(0,0,0,0.20);
+
+  /* Ink-tinted shadows (web canonical — tinted with ink #000017, never black) */
+  --shadow-card:       0 1px 2px rgba(0,0,23,.05), 0 10px 30px rgba(0,0,23,.07);
+  --shadow-elevated:   0 22px 50px rgba(0,0,23,.18);
+  --shadow-hero:       0 30px 70px rgba(0,0,23,.50);
+
+  /* ─── RADII ───────────────────────────────────────────────────── */
+  --radius-xs:    4px;
+  --radius-sm:    8px;
+  --radius-card:  14px;       /* web card / input */
+  --radius-md:    16px;       /* default card / screenshot */
+  --radius-lg:    20px;       /* product cards / newsletter band */
+  --radius-hero:  26px;       /* web hero outer / bento */
+  --radius-article: 24px;     /* article hero photo */
+  --radius-impact: 32px;      /* high-impact section */
+  --radius-xl:    40px;       /* photo cards */
+  --radius-pill:  100px;      /* buttons & tag pills */
+  --radius-full:  9999px;
+
+  /* ─── SPACING (rem-based, 4px grid) ───────────────────────────── */
+  --space-1:  4px;
+  --space-2:  8px;
+  --space-3:  12px;
+  --space-4:  16px;
+  --space-5:  24px;
+  --space-6:  32px;
+  --space-7:  48px;
+  --space-8:  64px;
+  --space-9:  96px;
+  --space-10: 140px;          /* hero top-padding */
+
+  /* ─── TYPE FAMILIES ───────────────────────────────────────────── */
+  --font-display: "Work Sans", "Helvetica Neue", Arial, sans-serif;
+  --font-body:    "Inter", "Work Sans", system-ui, sans-serif;
+  --font-mono:    ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; /* system mono — Pxsol has no brand mono font */
+
+  /* ─── SEMANTIC TYPE ───────────────────────────────────────────────
+     Display headings use Work Sans Medium with tight tracking.
+     Body copy uses Work Sans Regular in marketing, Inter in product UI. */
+
+  --t-display-size:   119px; /* @kind font */  --t-display-weight: 600; /* @kind font */ --t-display-line: 1.0;  /* @kind font */ --t-display-track: -0.04em; /* @kind font */
+  --t-h1-size:         60px; /* @kind font */  --t-h1-weight:      500; /* @kind font */ --t-h1-line:      1.05; /* @kind font */ --t-h1-track:      -0.02em; /* @kind font */
+  --t-h2-size:         52px; /* @kind font */  --t-h2-weight:      500; /* @kind font */ --t-h2-line:      1.15; /* @kind font */ --t-h2-track:      -0.02em; /* @kind font */
+  --t-h3-size:         40px; /* @kind font */  --t-h3-weight:      300; /* @kind font */ --t-h3-line:      1.15; /* @kind font */ --t-h3-track:      -0.01em; /* @kind font */
+  --t-h4-size:         30px; /* @kind font */  --t-h4-weight:      300; /* @kind font */ --t-h4-line:      1.25; /* @kind font */ --t-h4-track:      -0.01em; /* @kind font */
+  --t-h5-size:         24px; /* @kind font */  --t-h5-weight:      500; /* @kind font */ --t-h5-line:      1.30; /* @kind font */ --t-h5-track:      -0.005em; /* @kind font */
+  --t-h6-size:         20px; /* @kind font */  --t-h6-weight:      500; /* @kind font */ --t-h6-line:      1.30; /* @kind font */ --t-h6-track:      0; /* @kind font */
+  --t-lead-size:       18px; /* @kind font */  --t-lead-weight:    400; /* @kind font */ --t-lead-line:    1.55; /* @kind font */ --t-lead-track:    0; /* @kind font */
+  --t-body-size:       16px; /* @kind font */  --t-body-weight:    400; /* @kind font */ --t-body-line:    1.50; /* @kind font */ --t-body-track:    0; /* @kind font */
+  --t-small-size:      14px; /* @kind font */  --t-small-weight:   400; /* @kind font */ --t-small-line:   1.45; /* @kind font */ --t-small-track:   0; /* @kind font */
+  --t-caption-size:    12px; /* @kind font */  --t-caption-weight: 500; /* @kind font */ --t-caption-line: 1.40; /* @kind font */ --t-caption-track: 0.01em; /* @kind font */
+  --t-overline-size:   11px; /* @kind font */  --t-overline-weight:600; /* @kind font */ --t-overline-line:1.40; /* @kind font */ --t-overline-track:0.10em; /* @kind font */
+
+  /* ─── WEB / BLOG TYPE SCALE (2026) ────────────────────────────────
+     Smaller, editorial scale for landings, blog & article pages.
+     Display/titles = Work Sans (300/400/500/600), tracking −0.02→−0.03em.
+     Body/UI = Inter (400/500/600). Sizes in px. */
+  --tw-h1-size:        48px; /* @kind font */   --tw-h1-line:     1.04; /* @kind font */  --tw-h1-track:    -0.03em; /* @kind font */
+  --tw-article-size:   44px; /* @kind font */   --tw-article-line:1.07; /* @kind font */  --tw-article-track:-0.03em; /* @kind font */
+  --tw-section-size:   34px; /* @kind font */   --tw-section-line:1.05; /* @kind font */  --tw-section-track:-0.02em; /* @kind font */
+  --tw-h2-size:        29px; /* @kind font */   --tw-h2-line:     1.16; /* @kind font */  --tw-h2-track:    -0.02em; /* @kind font */
+  --tw-h3-size:        22px; /* @kind font */   --tw-h3-line:     1.25; /* @kind font */  --tw-h3-track:    -0.01em; /* @kind font */
+  --tw-h4-size:        18px; /* @kind font */   --tw-h4-line:     1.30; /* @kind font */  --tw-h4-track:    -0.005em; /* @kind font */
+  --tw-body-size:      18px; /* @kind font */   --tw-body-line:   1.78; /* @kind font */  --tw-body-track:  0; /* @kind font */
+  --tw-ui-size:        16px; /* @kind font */   --tw-ui-line:     1.55; /* @kind font */  --tw-ui-track:    0; /* @kind font */
+  --tw-ui-sm-size:     14.5px; /* @kind font */ --tw-ui-sm-line:  1.55; /* @kind font */  --tw-ui-sm-track: 0; /* @kind font */
+  --tw-meta-size:      13px; /* @kind font */   --tw-meta-line:   1.40; /* @kind font */  --tw-meta-track:  0; /* @kind font */
+  --tw-label-size:     12px; /* @kind font */   --tw-label-line:  1.40; /* @kind font */  --tw-label-track: 0; /* @kind font */
+  --tw-kicker-size:    12px; /* @kind font */   --tw-kicker-line: 1.40; /* @kind font */  --tw-kicker-track:0.13em; /* @kind font */
+
+  /* ─── MOTION ──────────────────────────────────────────────────── */
+  --ease-pxs:    cubic-bezier(.22,.61,.36,1); /* @kind other */
+  --dur-ui:      200ms;        /* @kind other */
+  --dur-reveal:  500ms;        /* @kind other */
+  --dur-hover:   140ms;        /* @kind other */
+}
+
+/* ────────────────────────────────────────────────────────────────
+   SEMANTIC ELEMENT STYLES
+   Use these on raw tags to inherit the system.
+   ──────────────────────────────────────────────────────────────── */
+
+body, .pxs-body {
+  font-family: var(--font-body);
+  font-size:   var(--t-body-size);
+  line-height: var(--t-body-line);
+  color:       var(--fg-1);
+  background:  var(--bg-1);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1, .pxs-h1 {
+  font-family: var(--font-display);
+  font-size:   var(--t-h1-size);
+  font-weight: var(--t-h1-weight);
+  line-height: var(--t-h1-line);
+  letter-spacing: var(--t-h1-track);
+  color: var(--fg-1);
+  margin: 0;
+}
+h2, .pxs-h2 {
+  font-family: var(--font-display);
+  font-size:   var(--t-h2-size);
+  font-weight: var(--t-h2-weight);
+  line-height: var(--t-h2-line);
+  letter-spacing: var(--t-h2-track);
+  color: var(--fg-1);
+  margin: 0;
+}
+h3, .pxs-h3 {
+  font-family: var(--font-display);
+  font-size:   var(--t-h3-size);
+  font-weight: var(--t-h3-weight);
+  line-height: var(--t-h3-line);
+  letter-spacing: var(--t-h3-track);
+  color: var(--fg-1);
+  margin: 0;
+}
+h4, .pxs-h4 {
+  font-family: var(--font-display);
+  font-size:   var(--t-h4-size);
+  font-weight: var(--t-h4-weight);
+  line-height: var(--t-h4-line);
+  letter-spacing: var(--t-h4-track);
+  color: var(--fg-1);
+  margin: 0;
+}
+h5, .pxs-h5 {
+  font-family: var(--font-display);
+  font-size:   var(--t-h5-size);
+  font-weight: var(--t-h5-weight);
+  line-height: var(--t-h5-line);
+  color: var(--fg-1);
+  margin: 0;
+}
+h6, .pxs-h6 {
+  font-family: var(--font-display);
+  font-size:   var(--t-h6-size);
+  font-weight: var(--t-h6-weight);
+  line-height: var(--t-h6-line);
+  color: var(--fg-1);
+  margin: 0;
+}
+
+.pxs-display {
+  font-family: var(--font-display);
+  font-size:   var(--t-display-size);
+  font-weight: var(--t-display-weight);
+  line-height: var(--t-display-line);
+  letter-spacing: var(--t-display-track);
+  color: var(--fg-1);
+}
+
+.pxs-lead {
+  font-family: var(--font-display);
+  font-size:   var(--t-lead-size);
+  font-weight: var(--t-lead-weight);
+  line-height: var(--t-lead-line);
+  color: var(--fg-2);
+}
+
+p, .pxs-p {
+  font-family: var(--font-body);
+  font-size:   var(--t-body-size);
+  font-weight: var(--t-body-weight);
+  line-height: var(--t-body-line);
+  color: var(--fg-2);
+  text-wrap: pretty;
+  margin: 0;
+}
+
+small, .pxs-small {
+  font-family: var(--font-body);
+  font-size:   var(--t-small-size);
+  font-weight: var(--t-small-weight);
+  line-height: var(--t-small-line);
+  color: var(--fg-3);
+}
+
+.pxs-caption {
+  font-family: var(--font-body);
+  font-size:   var(--t-caption-size);
+  font-weight: var(--t-caption-weight);
+  line-height: var(--t-caption-line);
+  letter-spacing: var(--t-caption-track);
+  color: var(--fg-3);
+}
+
+.pxs-overline {
+  font-family: var(--font-body);
+  font-size:   var(--t-overline-size);
+  font-weight: var(--t-overline-weight);
+  line-height: var(--t-overline-line);
+  letter-spacing: var(--t-overline-track);
+  text-transform: uppercase;
+  color: var(--fg-3);
+}
+
+code, kbd, samp, pre, .pxs-mono {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--fg-1);
+}
+
+/* Section that sits on dark navy background — invert defaults. */
+.on-dark { color: var(--fg-onDark); }
+.on-dark p, .on-dark .pxs-p { color: rgba(255,255,255,0.78); }
+.on-dark .pxs-caption       { color: rgba(255,255,255,0.60); }
+
+/* ────────────────────────────────────────────────────────────────
+   WEB / BLOG TYPE HELPERS (2026)
+   Editorial scale for landings + blog. Pair with --tw-* tokens.
+   ──────────────────────────────────────────────────────────────── */
+.tw-h1 {
+  font-family: var(--font-display); font-weight: 500;
+  font-size: var(--tw-h1-size); line-height: var(--tw-h1-line);
+  letter-spacing: var(--tw-h1-track); color: var(--fg-1);
+  text-wrap: balance; margin: 0;
+}
+.tw-article-title {
+  font-family: var(--font-display); font-weight: 500;
+  font-size: var(--tw-article-size); line-height: var(--tw-article-line);
+  letter-spacing: var(--tw-article-track); color: var(--fg-1);
+  text-wrap: balance; margin: 0;
+}
+.tw-section {
+  font-family: var(--font-display); font-weight: 500;
+  font-size: var(--tw-section-size); line-height: var(--tw-section-line);
+  letter-spacing: var(--tw-section-track); color: var(--fg-1);
+  text-wrap: balance; margin: 0;
+}
+.tw-h2 {
+  font-family: var(--font-display); font-weight: 500;
+  font-size: var(--tw-h2-size); line-height: var(--tw-h2-line);
+  letter-spacing: var(--tw-h2-track); color: var(--fg-1); margin: 0;
+}
+.tw-h3 {
+  font-family: var(--font-display); font-weight: 500;
+  font-size: var(--tw-h3-size); line-height: var(--tw-h3-line);
+  letter-spacing: var(--tw-h3-track); color: var(--fg-1); margin: 0;
+}
+.tw-body {
+  font-family: var(--font-body); font-weight: 400;
+  font-size: var(--tw-body-size); line-height: var(--tw-body-line);
+  color: var(--fg-2); text-wrap: pretty; margin: 0;
+}
+.tw-meta {
+  font-family: var(--font-body); font-weight: 500;
+  font-size: var(--tw-meta-size); line-height: var(--tw-meta-line);
+  color: var(--fg-4);
+}
+/* Kicker / overline — Inter, uppercase, brand red or muted */
+.tw-kicker {
+  font-family: var(--font-body); font-weight: 600;
+  font-size: var(--tw-kicker-size); line-height: var(--tw-kicker-line);
+  letter-spacing: var(--tw-kicker-track); text-transform: uppercase;
+  color: var(--pxs-red);
+}
+.tw-kicker--muted { color: var(--fg-4); }
+
+/* Decorative depth glow — blur a positioned blob behind high-impact content.
+   Apply to an absolutely-positioned element; size it, then add this class. */
+.pxs-glow { filter: blur(65px); border-radius: 50%; pointer-events: none; }
+.pxs-glow--blue   { background: var(--glow-blue); }
+.pxs-glow--violet { background: var(--glow-violet); }
+
+@media (prefers-reduced-motion: reduce) {
+  .pxs-reveal { animation: none !important; transition: none !important; }
+}

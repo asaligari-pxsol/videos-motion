@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="design_doc_mode" content="canvas">
+<link rel="stylesheet" href="_ds/desing-system-pxsol-hoteles-web-97380cb3-9893-4f19-9f1c-4af222e7609b/colors_and_type.css">
+<link rel="stylesheet" href="_ds/desing-system-pxsol-hoteles-web-97380cb3-9893-4f19-9f1c-4af222e7609b/ui_kits/pms-app/pms.css">
+<link rel="stylesheet" href="_ds/desing-system-pxsol-hoteles-web-97380cb3-9893-4f19-9f1c-4af222e7609b/styles.css">
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<script src="_ds/desing-system-pxsol-hoteles-web-97380cb3-9893-4f19-9f1c-4af222e7609b/_ds_bundle.js"></script>
+<style>
+  body { margin: 0; background: #EDEDF0; }
+  a { color: var(--pxs-red); text-decoration: none; }
+  a:hover { color: var(--pxs-red-600); }
+  @keyframes meshDrift { 0% { transform: translate3d(0,0,0) scale(1.1); } 50% { transform: translate3d(-4%,3%,0) scale(1.25); } 100% { transform: translate3d(0,0,0) scale(1.1); } }
+</style>
+</helmet>
+
+<div style="font-family: var(--font-body); color: var(--fg-1); padding: 56px 64px 120px; display: flex; flex-direction: column; gap: 72px; max-width: 1560px; margin: 0 auto;">
+
+  <header style="display: flex; flex-direction: column; gap: 18px; border-bottom: 1px solid var(--pxs-stroke); padding-bottom: 32px;">
+    <div style="display: flex; align-items: center; gap: 14px;">
+      <span style="width: 12px; height: 12px; border-radius: 50%; background: var(--prod-channel);"></span>
+      <span style="font-size: 12px; font-weight: 600; letter-spacing: .13em; text-transform: uppercase; color: var(--prod-channel-dark);">Video televisor TV Hotelga · acento --prod-channel #FF7316</span>
+    </div>
+    <h1 style="font-family: var(--font-display); font-size: 60px; font-weight: 500; letter-spacing: -0.03em; line-height: 1.02; margin: 0;">03 · Channel Manager</h1>
+    <p style="max-width: 840px; font-size: 16px; line-height: 1.6; color: var(--fg-2); margin: 0;">Un solo inventario, todos los canales. La tarifa se carga una vez en el PMS y se empuja a Booking, Expedia, Google, TripAdvisor y el resto de las conexiones. Es el paso 05 del flujo del Motor: donde la reserva directa baja el cupo y el cambio se propaga.</p>
+    <p style="max-width: 840px; font-size: 14px; line-height: 1.6; color: var(--fg-3); margin: 0;">Transcrito de cinco capturas. Los logos de las OTA salen del banco de imágenes del design system; cinco canales todavía no tienen archivo ahí y quedan con marca de letra.</p>
+  </header>
+
+  <section data-component="ChannelListScreen" data-screen-label="03.A" style="display: flex; flex-direction: column; gap: 20px;">
+    <div style="display: flex; align-items: baseline; gap: 14px;">
+      <h2 style="font-family: var(--font-display); font-size: 34px; font-weight: 500; letter-spacing: -0.02em; margin: 0;">03.A · Pantalla completa — Canales de venta</h2>
+      <span style="font-family: var(--font-mono); font-size: 12.5px; color: var(--fg-4);">1920 × 1000 · al 80 %</span>
+    </div>
+    <div style="width: 1536px; height: 800px;">
+      <div style="width: 1920px; height: 1000px; transform: scale(.8); transform-origin: top left; background: #0A0A0A; border-radius: 20px; overflow: hidden; display: grid; grid-template-columns: 108px 1fr; grid-template-rows: 88px 1fr;">
+
+        <div style="grid-column: 1; grid-row: 1; display: flex; align-items: center; justify-content: center;">
+          <img src="_ds/desing-system-pxsol-hoteles-web-97380cb3-9893-4f19-9f1c-4af222e7609b/assets/pxsol-isotipo-white.svg" alt="Pxsol" style="height: 40px; width: auto;">
+        </div>
+
+        <div data-anim="pms-topbar" style="grid-column: 2; grid-row: 1; display: flex; align-items: center; gap: 28px; padding: 0 28px 0 8px;">
+          <div data-anim="omnibox" style="width: 500px; height: 46px; border-radius: 100px; background: #232323; display: flex; align-items: center; gap: 14px; padding: 0 20px;">
+            <i data-lucide="search" style="width:20px;height:20px;color:#fff;"></i>
+            <span style="font-size: 16px; color: #E8E8E8;">Buscar</span>
+            <i data-lucide="chevron-down" style="width:20px;height:20px;color:#fff;margin-left:auto;"></i>
+          </div>
+          <div style="margin-left: auto; display: flex; align-items: center; gap: 34px;">
+            <sc-for list="{{ scope }}" as="s" hint-placeholder-count="3">
+              <div style="display: flex; flex-direction: column; gap: 3px;">
+                <span style="display: flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 500; letter-spacing: .06em; color: #B8B8B8;"><i data-lucide="{{ s.icon }}" style="width:13px;height:13px;"></i>{{ s.label }}</span>
+                <span style="font-size: 16px; font-weight: 600; color: #fff;">{{ s.value }}</span>
+              </div>
+            </sc-for>
+            <div style="display: flex; align-items: center; gap: 16px;">
+              <span style="position: relative; width: 44px; height: 44px; border-radius: 50%; background: #fff; display: flex; align-items: center; justify-content: center;">
+                <i data-lucide="bell" style="width:22px;height:22px;color:#0A0A0A;"></i>
+                <span data-anim="nav-badge" style="position: absolute; top: -6px; right: -8px; background: var(--pxs-red); color: #fff; font-size: 12px; font-weight: 700; border-radius: 100px; padding: 2px 7px; border: 2px solid #0A0A0A;">423</span>
+              </span>
+              <span style="width: 44px; height: 44px; border-radius: 50%; background: linear-gradient(160deg,#5E5E68,#2B2B33); border: 2px solid #3A3A3A;"></span>
+            </div>
+          </div>
+        </div>
+
+        <nav data-anim="pms-sidebar" style="grid-column: 1; grid-row: 2; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 8px 0;">
+          <sc-for list="{{ nav }}" as="n" hint-placeholder-count="10">
+            <div data-anim="nav-item" style="position: relative; width: 92px; padding: 9px 0 8px; border-radius: 12px; display: flex; flex-direction: column; align-items: center; gap: 5px; background: {{ n.bgDark }};">
+              <i data-lucide="{{ n.icon }}" style="width:22px;height:22px;color:#fff;"></i>
+              <span style="font-size: 12.5px; font-weight: 500; color: #fff; white-space: nowrap;">{{ n.label }}</span>
+              <sc-if value="{{ n.badge }}" hint-placeholder-val="{{ true }}">
+                <span data-anim="nav-badge" style="position: absolute; top: -2px; right: 6px; background: var(--pxs-red); color: #fff; font-size: 11px; font-weight: 700; border-radius: 100px; padding: 1px 6px;">{{ n.badge }}</span>
+              </sc-if>
+            </div>
+          </sc-for>
+        </nav>
+
+        <main style="grid-column: 2; grid-row: 2; background: #FFFFFF; border-top-left-radius: 22px; padding: 26px 32px; display: flex; flex-direction: column; gap: 22px; overflow: hidden;">
+          <div style="display: flex; align-items: center; gap: 16px;">
+            <i data-lucide="refresh-ccw" style="width:22px;height:22px;color:#555;"></i>
+            <span style="position: relative; display: flex; align-items: center;">
+              <span style="position: absolute; top: -16px; left: -4px; font-size: 10.5px; font-weight: 700; color: #fff; background: var(--pxs-red); border-radius: 5px; padding: 1px 6px;">INT</span>
+              <h3 style="font-family: var(--font-body); font-size: 30px; font-weight: 700; color: #0A0A0A; margin: 0;">Canales de venta</h3>
+            </span>
+            <button data-anim="new-connection" style="font-family: var(--font-body); margin-left: auto; display: flex; align-items: center; gap: 9px; font-size: 17px; font-weight: 600; color: #fff; background: var(--pxs-red); border: none; border-radius: 10px; padding: 13px 24px; cursor: pointer;"><i data-lucide="plus" style="width:18px;height:18px;"></i>Nueva Conexión</button>
+          </div>
+
+          <div style="display: flex; align-items: center; gap: 22px;">
+            <span style="display: flex; align-items: center; gap: 10px; width: 300px; font-size: 15.5px; color: #999; border: 1px solid #D2D2D2; border-radius: 8px; padding: 12px 16px;"><i data-lucide="search" style="width:17px;height:17px;"></i>Buscar canal de venta…</span>
+            <div style="display: flex; gap: 4px; background: #F6F7FB; border-radius: 10px; padding: 4px;">
+              <sc-for list="{{ channelTabs }}" as="t" hint-placeholder-count="3">
+                <span style="font-size: 15.5px; border-radius: 8px; padding: 9px 18px; font-weight: {{ t.weight }}; color: {{ t.fg }}; background: {{ t.bg }};">{{ t.label }}</span>
+              </sc-for>
+            </div>
+          </div>
+
+          <div data-anim="channel-table" style="display: flex; flex-direction: column;">
+            <div style="display: grid; grid-template-columns: 1.9fr .7fr .7fr .6fr 60px; gap: 16px; padding: 0 8px 12px; border-bottom: 1px solid #ECECF1;">
+              <sc-for list="{{ channelCols }}" as="c" hint-placeholder-count="5">
+                <span style="font-size: 13px; font-weight: 600; letter-spacing: .05em; color: #999999;">{{ c.label }}</span>
+              </sc-for>
+            </div>
+            <sc-for list="{{ channels }}" as="ch" hint-placeholder-count="8">
+              <div data-anim="channel-row" style="display: grid; grid-template-columns: 1.9fr .7fr .7fr .6fr 60px; gap: 16px; align-items: center; padding: 13px 8px; border-bottom: 1px solid #F2F2F5;">
+                <div style="display: flex; align-items: center; gap: 16px;">
+                  <span data-anim="channel-logo" style="width: 46px; height: 46px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 700; flex: none; background-repeat: no-repeat; background-position: center; background-size: 30px 30px; background-color: {{ ch.logoBg }}; color: {{ ch.logoFg }}; background-image: url({{ ch.img }});">{{ ch.mark }}</span>
+                  <div style="display: flex; flex-direction: column; gap: 1px;">
+                    <span style="font-size: 20px; font-weight: 500; color: #0A0A0A;">{{ ch.name }}</span>
+                    <span style="font-size: 14px; color: #999999;">{{ ch.slug }}</span>
+                  </div>
+                </div>
+                <span style="font-size: 16px; color: #2B2B33;">{{ ch.propertyId }}</span>
+                <span style="justify-self: start; font-size: 14.5px; color: #2B2B33; background: #F1F1F4; border-radius: 8px; padding: 7px 14px;">{{ ch.connection }}</span>
+                <span data-anim="channel-status" style="justify-self: start; font-size: 14.5px; color: {{ ch.statusFg }}; background: {{ ch.statusBg }}; border-radius: 8px; padding: 7px 14px;">{{ ch.status }}</span>
+                <i data-lucide="more-vertical" style="width:20px;height:20px;color:#555;justify-self:end;"></i>
+              </div>
+            </sc-for>
+          </div>
+        </main>
+      </div>
+    </div>
+  </section>
+
+  <section data-component="ChannelConnectionModal" data-screen-label="03.B" style="display: flex; flex-direction: column; gap: 20px;">
+    <div style="display: flex; flex-direction: column; gap: 6px;">
+      <h2 style="font-family: var(--font-display); font-size: 34px; font-weight: 500; letter-spacing: -0.02em; margin: 0;">03.B · Modal de conexión</h2>
+      <p style="max-width: 900px; font-size: 14px; color: var(--fg-3); margin: 0;">El panel que se abre sobre la lista. El fondo se oscurece y la lista sigue viva detrás: en el video eso se anima como una capa, no como un corte.</p>
+    </div>
+    <div style="position: relative; border-radius: 18px; overflow: hidden; background: #2A2A2E; padding: 46px 54px;">
+      <div data-anim="modal-scrim" style="position: absolute; inset: 0; background: rgba(10,10,12,.55);"></div>
+      <div style="position: relative; display: flex; flex-direction: column; gap: 16px;">
+        <div style="display: flex; align-items: center; gap: 14px;">
+          <span data-anim="modal-guide" style="display: flex; align-items: center; gap: 10px; font-size: 16px; color: #0A0A0A; background: #fff; border-radius: 10px; padding: 12px 20px;"><i data-lucide="book-open" style="width:19px;height:19px;"></i>Ver Guía</span>
+          <span style="margin-left: auto; display: flex; gap: 10px;">
+            <span style="width: 44px; height: 44px; border-radius: 8px; background: #fff; display: flex; align-items: center; justify-content: center;"><i data-lucide="maximize-2" style="width:19px;height:19px;color:#0A0A0A;"></i></span>
+            <span style="width: 44px; height: 44px; border-radius: 8px; background: #fff; display: flex; align-items: center; justify-content: center;"><i data-lucide="x" style="width:19px;height:19px;color:#0A0A0A;"></i></span>
+          </span>
+        </div>
+        <div data-anim="connection-modal" style="background: #fff; border-radius: 10px; padding: 20px 22px 26px; display: flex; flex-direction: column; gap: 20px; min-height: 420px;">
+          <div style="display: flex; align-items: center; gap: 12px;">
+            <span style="flex: 1; display: flex; align-items: center; gap: 10px; font-size: 15.5px; color: #999; border: 1px solid #E4E4E7; border-radius: 8px; padding: 11px 16px;"><i data-lucide="search" style="width:17px;height:17px;"></i>Buscar</span>
+            <span style="display: flex; align-items: center; gap: 9px; font-size: 15px; color: #2B2B33; padding: 11px 16px;"><i data-lucide="filter" style="width:17px;height:17px;"></i>Búsqueda Avanzada<span style="width: 7px; height: 7px; border-radius: 50%; background: var(--pxs-red);"></span></span>
+            <span style="display: flex; align-items: center; gap: 9px; font-size: 15px; color: #2B2B33; padding: 11px 16px;"><i data-lucide="refresh-ccw" style="width:17px;height:17px;"></i>Actualizar</span>
+            <button data-anim="modal-create" style="font-family: var(--font-body); display: flex; align-items: center; gap: 9px; font-size: 15px; font-weight: 500; color: #fff; background: var(--pxs-info); border: none; border-radius: 8px; padding: 11px 20px; cursor: pointer;"><i data-lucide="plus-circle" style="width:17px;height:17px;"></i>Crear</button>
+          </div>
+          <div style="display: grid; grid-template-columns: 1fr 1.4fr 1fr 140px; gap: 16px; padding: 0 6px 14px; border-bottom: 1px solid #ECECF1;">
+            <sc-for list="{{ modalCols }}" as="c" hint-placeholder-count="4">
+              <span style="display: flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 500; color: #0A0A0A;">{{ c.label }}</span>
+            </sc-for>
+          </div>
+          <sc-for list="{{ modalRows }}" as="r" hint-placeholder-count="1">
+            <div data-anim="modal-row" style="display: grid; grid-template-columns: 1fr 1.4fr 1fr 140px; gap: 16px; align-items: center; padding: 12px 6px; border-bottom: 1px solid #F2F2F5;">
+              <span style="font-size: 16px; color: #2B2B33;">{{ r.title }}</span>
+              <span style="font-size: 16px; color: #2B2B33;">{{ r.channel }}</span>
+              <span style="font-size: 16px; color: #2B2B33;">{{ r.status }}</span>
+              <span style="justify-self: end; display: flex; align-items: center; gap: 7px; font-size: 16px; color: var(--pxs-info);">Acciones <i data-lucide="chevron-down" style="width:16px;height:16px;"></i></span>
+            </div>
+          </sc-for>
+          <span style="margin-top: auto; align-self: flex-end; display: flex; align-items: center; gap: 12px; font-size: 15px; color: #555;">
+            <i data-lucide="chevron-left" style="width:17px;height:17px;"></i>
+            <span style="color: var(--pxs-info); border: 1px solid var(--pxs-info); border-radius: 6px; padding: 3px 10px;">1</span>
+            <i data-lucide="chevron-right" style="width:17px;height:17px;"></i>
+          </span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section data-component="ChannelBulkSync" data-screen-label="03.C" style="display: flex; flex-direction: column; gap: 20px;">
+    <div style="display: flex; flex-direction: column; gap: 6px;">
+      <h2 style="font-family: var(--font-display); font-size: 34px; font-weight: 500; letter-spacing: -0.02em; margin: 0;">03.C · Sincronizar masivamente</h2>
+      <p style="max-width: 900px; font-size: 14px; color: var(--fg-3); margin: 0;">El momento del producto: se elige un rango de siete meses y se empuja todo a los canales conectados. Los meses se pintan en secuencia y el contador de meses cuenta hacia arriba.</p>
+    </div>
+    <div style="display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start;">
+      <div data-anim="sync-popover" style="width: 760px; flex: none; background: #fff; border: 1px solid var(--pxs-stroke); border-radius: 12px; box-shadow: var(--shadow-elevated); overflow: hidden;">
+        <div style="display: flex; align-items: center; gap: 26px; padding: 16px 22px; border-bottom: 1px solid var(--pxs-stroke-3);">
+          <sc-for list="{{ syncActions }}" as="a" hint-placeholder-count="4">
+            <span style="display: flex; align-items: center; gap: 8px; font-size: 14.5px; color: #0A0A0A;"><i data-lucide="{{ a.icon }}" style="width:16px;height:16px;"></i>{{ a.label }}</span>
+          </sc-for>
+          <button style="font-family: var(--font-body); margin-left: auto; display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; letter-spacing: .04em; color: #fff; background: var(--pxs-red); border: none; border-radius: 100px; padding: 10px 20px; cursor: pointer;"><i data-lucide="pencil" style="width:15px;height:15px;"></i>EDITAR</button>
+        </div>
+        <div style="padding: 26px; display: grid; grid-template-columns: 1fr 1fr; gap: 34px;">
+          <sc-for list="{{ syncYears }}" as="y" hint-placeholder-count="2">
+            <div style="display: flex; flex-direction: column; gap: 16px;">
+              <div style="display: flex; align-items: center; justify-content: space-between;">
+                <i data-lucide="chevron-left" style="width:20px;height:20px;color:#0A0A0A;"></i>
+                <span style="font-size: 21px; font-weight: 500; color: #0A0A0A;">{{ y.year }}</span>
+                <i data-lucide="chevron-right" style="width:20px;height:20px;color:#0A0A0A;"></i>
+              </div>
+              <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 0;">
+                <sc-for list="{{ y.months }}" as="m" hint-placeholder-count="12">
+                  <span data-anim="sync-month" style="display: flex; align-items: center; justify-content: center; height: 60px; background: {{ m.bg }}; border-radius: {{ m.radius }};">
+                    <span style="width: 56px; height: 56px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 500; letter-spacing: .02em; color: {{ m.fg }}; background: {{ m.dotBg }};">{{ m.label }}</span>
+                  </span>
+                </sc-for>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+        <div style="display: flex; align-items: center; gap: 12px; padding: 16px 26px; background: var(--pxs-mist); border-top: 1px solid var(--pxs-stroke-3);">
+          <i data-lucide="info" style="width:18px;height:18px;color:var(--pxs-info);"></i>
+          <span style="font-size: 15.5px; color: var(--pxs-info);">Esta acción empujará los datos existentes hacia los canales de venta conectados.</span>
+        </div>
+        <div style="display: flex; align-items: center; gap: 14px; padding: 18px 26px;">
+          <i data-lucide="calendar" style="width:19px;height:19px;color:#0A0A0A;"></i>
+          <span data-anim="counter" style="font-size: 16px; font-weight: 600; color: #0A0A0A;">7 meses</span>
+          <span style="font-size: 16px; color: #2B2B33;">08/2026 → 02/2027</span>
+          <span style="margin-left: auto; display: flex; align-items: center; gap: 22px;">
+            <span style="font-size: 15.5px; color: var(--pxs-red);">Borrar</span>
+            <button data-anim="sync-apply" style="font-family: var(--font-body); font-size: 15px; font-weight: 600; letter-spacing: .04em; color: #fff; background: var(--pxs-red); border: none; border-radius: 100px; padding: 12px 30px; cursor: pointer;">APLICAR</button>
+          </span>
+        </div>
+      </div>
+
+      <div data-anim="sync-log" style="flex: 1; min-width: 340px; background: #fff; border: 1px solid var(--pxs-stroke); border-radius: 16px; padding: 24px 26px; display: flex; flex-direction: column; gap: 16px;">
+        <span style="display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 600; color: #0A0A0A;"><i data-lucide="refresh-ccw" style="width:19px;height:19px;color:var(--prod-channel);"></i>Propagación en curso</span>
+        <div style="display: flex; flex-direction: column;">
+          <sc-for list="{{ syncLog }}" as="l" hint-placeholder-count="6">
+            <div data-anim="sync-log-row" style="display: flex; align-items: center; gap: 14px; padding: 12px 0; border-top: 1px solid var(--pxs-stroke-3);">
+              <span style="width: 34px; height: 34px; border-radius: 9px; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700; flex: none; background-repeat: no-repeat; background-position: center; background-size: 22px 22px; background-color: {{ l.logoBg }}; color: {{ l.logoFg }}; background-image: url({{ l.img }});">{{ l.mark }}</span>
+              <span style="font-size: 15px; color: #0A0A0A;">{{ l.name }}</span>
+              <span style="margin-left: auto; display: flex; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 500; color: {{ l.fg }};"><i data-lucide="{{ l.icon }}" style="width:15px;height:15px;"></i>{{ l.state }}</span>
+            </div>
+          </sc-for>
+        </div>
+        <p style="font-size: 13px; line-height: 1.55; color: var(--fg-3); margin: 0;">Esta lista no sale de una captura: es el equivalente al chat en los otros productos, el hilo que se anima paso a paso. Si existe un log real de sincronización, mandame la captura y la reemplazo.</p>
+      </div>
+    </div>
+  </section>
+
+  <section data-component="ChannelModuleCard" data-screen-label="03.D" style="display: flex; flex-direction: column; gap: 20px;">
+    <div style="display: flex; align-items: baseline; gap: 14px;">
+      <h2 style="font-family: var(--font-display); font-size: 34px; font-weight: 500; letter-spacing: -0.02em; margin: 0;">03.D · Tarjeta módulo</h2>
+      <span style="font-family: var(--font-mono); font-size: 12.5px; color: var(--fg-4);">Retrato 720 · grilla de canales sincronizados</span>
+    </div>
+    <div style="position: relative; border-radius: 26px; overflow: hidden; padding: 56px 64px; background: #0B0B18; display: flex; flex-wrap: wrap; gap: 56px; align-items: center;">
+      <div data-anim="mesh-bg" style="position: absolute; inset: -20%; background: radial-gradient(38% 40% at 22% 26%, rgba(210,10,17,.85) 0%, rgba(210,10,17,0) 68%), radial-gradient(40% 42% at 78% 22%, rgba(124,19,205,.75) 0%, rgba(124,19,205,0) 70%), radial-gradient(46% 46% at 62% 84%, rgba(42,111,219,.8) 0%, rgba(42,111,219,0) 70%), #14001C; animation: meshDrift 20s ease-in-out infinite;"></div>
+
+      <div data-anim="module-card" style="position: relative; width: 720px; flex: none; background: rgba(255,255,255,0.72); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); border-radius: 28px; border: 1px solid rgba(255,255,255,0.6); box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 8px 24px rgba(0,0,0,.08), 0 32px 64px rgba(0,0,0,.10); padding: 36px 38px 38px; display: flex; flex-direction: column; gap: 26px;">
+        <div data-anim="module-header" style="display: flex; align-items: center; gap: 16px;">
+          <span style="width: 56px; height: 56px; border-radius: 16px; background: var(--prod-channel); display: flex; align-items: center; justify-content: center; color: #fff;"><span style="width:28px;height:28px;background:currentColor;-webkit-mask:url(assets/iconos/channel-manager.svg) center/contain no-repeat;mask:url(assets/iconos/channel-manager.svg) center/contain no-repeat;"></span></span>
+          <div style="display: flex; flex-direction: column; gap: 2px;">
+            <span style="font-family: var(--font-display); font-size: 26px; font-weight: 500; letter-spacing: -0.02em; color: #0A0A0A;">Channel Manager</span>
+            <span style="font-size: 16px; color: #555555;">Inventario sincronizado</span>
+          </div>
+          <span style="margin-left: auto; display: flex; align-items: baseline; gap: 4px;">
+            <span data-anim="counter" style="font-family: var(--font-display); font-size: 40px; font-weight: 500; color: var(--prod-channel-dark);">18</span>
+            <span style="font-size: 15px; color: #555;">canales</span>
+          </span>
+        </div>
+
+        <div style="display: flex; flex-direction: column;">
+          <sc-for list="{{ cardChannels }}" as="c" hint-placeholder-count="6">
+            <div data-anim="module-row" style="display: flex; align-items: center; gap: 16px; padding: 16px 2px; border-top: 1px solid rgba(0,0,23,.09);">
+              <span style="width: 40px; height: 40px; border-radius: 11px; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 700; flex: none; background-repeat: no-repeat; background-position: center; background-size: 26px 26px; background-color: {{ c.logoBg }}; color: {{ c.logoFg }}; background-image: url({{ c.img }});">{{ c.mark }}</span>
+              <div style="display: flex; flex-direction: column; gap: 1px;">
+                <span style="font-size: 19px; font-weight: 600; color: #0A0A0A; white-space: nowrap;">{{ c.name }}</span>
+                <span style="font-size: 14px; color: #555555;">{{ c.detail }}</span>
+              </div>
+              <span data-anim="channel-status" style="margin-left: auto; display: flex; align-items: center; gap: 8px; font-size: 14.5px; font-weight: 500; color: {{ c.fg }}; background: {{ c.bg }}; border-radius: 100px; padding: 7px 15px; white-space: nowrap;"><i data-lucide="{{ c.icon }}" style="width:16px;height:16px;"></i>{{ c.state }}</span>
+            </div>
+          </sc-for>
+        </div>
+
+        <div style="display: flex; align-items: center; gap: 16px; padding-top: 4px; border-top: 1px solid rgba(0,0,23,.09);">
+          <span style="font-size: 15.5px; color: #555;">Última sincronización</span>
+          <span style="margin-left: auto; font-size: 15.5px; font-weight: 600; color: #0A0A0A;">hace 40 segundos</span>
+        </div>
+      </div>
+
+      <div style="position: relative; flex: 1; min-width: 280px; display: flex; flex-direction: column; gap: 14px;">
+        <span style="font-size: 12px; font-weight: 600; letter-spacing: .13em; text-transform: uppercase; color: rgba(255,255,255,.66);">En el video</span>
+        <p style="font-size: 15px; line-height: 1.7; color: rgba(255,255,255,.82); margin: 0;">Las filas entran ya en estado "Sincronizando" y pasan a "Sincronizado" una tras otra, de arriba hacia abajo. El contador de canales corre en paralelo. Es el plano que sigue al beat del Motor.</p>
+      </div>
+    </div>
+  </section>
+
+  <section data-component="ChannelSidebarStates" data-screen-label="03.E" style="display: flex; flex-direction: column; gap: 20px;">
+    <div style="display: flex; flex-direction: column; gap: 6px;">
+      <h2 style="font-family: var(--font-display); font-size: 34px; font-weight: 500; letter-spacing: -0.02em; margin: 0;">03.E · Sidebar — Canales de venta activo</h2>
+      <p style="max-width: 900px; font-size: 14px; color: var(--fg-3); margin: 0;">Mismo componente que en la 02, con otro ítem seleccionado. En el video el submenú ya está abierto y el resaltado salta de Motor de reservas a Canales de venta: eso solo es un cambio de prop.</p>
+    </div>
+    <div style="display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start;">
+      <div data-anim="pms-sidebar" style="width: 108px; flex: none; background: #0A0A0A; border-radius: 16px; padding: 14px 0; display: flex; flex-direction: column; align-items: center; gap: 3px;">
+        <sc-for list="{{ nav }}" as="n" hint-placeholder-count="10">
+          <div data-anim="nav-item" style="position: relative; width: 92px; padding: 9px 0 8px; border-radius: 12px; display: flex; flex-direction: column; align-items: center; gap: 5px; background: {{ n.bgDark }};">
+            <i data-lucide="{{ n.icon }}" style="width:22px;height:22px;color:#fff;"></i>
+            <span style="font-size: 12.5px; font-weight: 500; color: #fff; white-space: nowrap;">{{ n.label }}</span>
+            <sc-if value="{{ n.badge }}" hint-placeholder-val="{{ true }}">
+              <span data-anim="nav-badge" style="position: absolute; top: -2px; right: 6px; background: var(--pxs-red); color: #fff; font-size: 11px; font-weight: 700; border-radius: 100px; padding: 1px 6px;">{{ n.badge }}</span>
+            </sc-if>
+          </div>
+        </sc-for>
+      </div>
+
+      <div data-anim="submenu-panel" style="width: 340px; flex: none; background: #141414; border-radius: 16px; padding: 22px 22px 26px; display: flex; flex-direction: column; gap: 18px;">
+        <div style="display: flex; align-items: center; justify-content: space-between;">
+          <span style="font-size: 22px; font-weight: 600; color: #fff;">Reservas</span>
+          <i data-lucide="chevron-left" style="width:20px;height:20px;color:#fff;"></i>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 2px;">
+          <sc-for list="{{ submenu }}" as="s" hint-placeholder-count="10">
+            <div data-anim="submenu-item" style="display: flex; align-items: center; gap: 14px; padding: 12px 14px; border-radius: 10px; background: {{ s.bg }};">
+              <i data-lucide="{{ s.icon }}" style="width:19px;height:19px;color:#fff;flex:none;"></i>
+              <span style="font-size: 15.5px; font-weight: {{ s.weight }}; color: #fff; white-space: nowrap;">{{ s.label }}</span>
+              <sc-if value="{{ s.badge }}" hint-placeholder-val="{{ true }}">
+                <span style="margin-left: auto; background: var(--pxs-red); color: #fff; font-size: 11.5px; font-weight: 700; border-radius: 100px; padding: 2px 8px;">{{ s.badge }}</span>
+              </sc-if>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+
+      <div style="flex: 1; min-width: 300px; display: flex; flex-direction: column; gap: 18px; padding-top: 4px;">
+        <div data-anim="nav-tooltip" style="max-width: 430px; background: #232323; color: #fff; border-radius: 12px; padding: 16px 20px; font-size: 15.5px; line-height: 1.45;">Aplicaciones y herramientas para gestionar las reservas de tu hotel.</div>
+        <pre style="font-family: var(--font-mono); font-size: 12.5px; line-height: 1.8; color: var(--fg-2); background: #fff; border: 1px solid var(--pxs-stroke); border-radius: 14px; padding: 18px 20px; margin: 0;">&lt;PmsSidebar
+  collapsed={false}
+  submenuOpen="reservas"
+  active="canales-de-venta" /&gt;</pre>
+      </div>
+    </div>
+  </section>
+
+  <section data-component="ChannelMixChart" data-screen-label="03.F" style="display: flex; flex-direction: column; gap: 20px;">
+    <div style="display: flex; flex-direction: column; gap: 6px;">
+      <h2 style="font-family: var(--font-display); font-size: 34px; font-weight: 500; letter-spacing: -0.02em; margin: 0;">03.F · Gráfico animable — mix por canal</h2>
+      <p style="max-width: 900px; font-size: 14px; color: var(--fg-3); margin: 0;">Barras en SVG, no imagen. Las barras crecen desde cero y cada cifra cuenta. Los valores son los del Panel de Reservas de la captura del Motor.</p>
+    </div>
+    <div style="background: #fff; border: 1px solid var(--pxs-stroke); border-radius: 16px; padding: 30px 34px 34px; display: flex; flex-direction: column; gap: 24px;">
+      <div style="display: flex; align-items: baseline; gap: 14px;">
+        <span style="font-size: 21px; font-weight: 500; color: #0A0A0A;">Reservas por canal · últimos 30 días</span>
+        <span style="margin-left: auto; font-size: 14px; color: var(--fg-4);">12 jul 2026 – 10 ago 2026</span>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 14px;">
+        <sc-for list="{{ mix }}" as="m" hint-placeholder-count="6">
+          <div style="display: grid; grid-template-columns: 150px 1fr 70px; gap: 18px; align-items: center;">
+            <span style="font-size: 15px; color: #2B2B33;">{{ m.name }}</span>
+            <span style="height: 26px; background: #F2F2F5; border-radius: 100px; overflow: hidden; display: block;">
+              <span data-anim="bar" style="display: block; height: 100%; width: {{ m.width }}; background: {{ m.color }}; border-radius: 100px;"></span>
+            </span>
+            <span data-anim="counter" style="justify-self: end; font-family: var(--font-display); font-size: 20px; font-weight: 500; color: #0A0A0A;">{{ m.value }}</span>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <section data-component="ChannelFlow" data-screen-label="03.G" style="display: flex; flex-direction: column; gap: 20px;">
+    <div style="display: flex; flex-direction: column; gap: 6px;">
+      <h2 style="font-family: var(--font-display); font-size: 34px; font-weight: 500; letter-spacing: -0.02em; margin: 0;">03.G · Flujo de tareas</h2>
+      <p style="max-width: 900px; font-size: 14px; color: var(--fg-3); margin: 0;">De un cambio de tarifa a todos los canales. Arranca donde termina el flujo del Motor, así las dos páginas se pueden encadenar en un solo plano largo.</p>
+    </div>
+    <div data-anim="flow" style="background: #fff; border: 1px solid var(--pxs-stroke); border-radius: 18px; padding: 40px 38px;">
+      <div style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px;">
+        <sc-for list="{{ flow }}" as="f" hint-placeholder-count="5">
+          <div data-anim="flow-step" style="display: flex; flex-direction: column; gap: 12px;">
+            <span style="display: flex; align-items: center; gap: 10px;">
+              <span style="width: 40px; height: 40px; border-radius: 12px; background: {{ f.chipBg }}; color: {{ f.chipFg }}; display: flex; align-items: center; justify-content: center;"><i data-lucide="{{ f.icon }}" style="width:20px;height:20px;"></i></span>
+              <span style="font-family: var(--font-mono); font-size: 12px; color: var(--fg-4);">{{ f.step }}</span>
+            </span>
+            <span style="font-size: 17px; font-weight: 600; color: #0A0A0A; line-height: 1.3;">{{ f.title }}</span>
+            <span style="font-size: 14px; line-height: 1.55; color: var(--fg-2);">{{ f.body }}</span>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <section data-component="ChannelAnimHooks" style="display: flex; flex-direction: column; gap: 20px;">
+    <h2 style="font-family: var(--font-display); font-size: 26px; font-weight: 500; letter-spacing: -0.02em; margin: 0;">Ganchos <code style="font-family: var(--font-mono); font-size: 22px;">data-anim</code> de la página 03</h2>
+    <div style="background: #fff; border: 1px solid var(--pxs-stroke); border-radius: 16px; overflow: hidden;">
+      <sc-for list="{{ hooks }}" as="h" hint-placeholder-count="18">
+        <div style="display: grid; grid-template-columns: 220px 230px 1fr; gap: 20px; padding: 12px 20px; border-bottom: 1px solid var(--pxs-stroke-3); align-items: center;">
+          <span style="font-family: var(--font-mono); font-size: 12.5px; color: var(--prod-channel-dark);">{{ h.hook }}</span>
+          <span style="font-family: var(--font-mono); font-size: 12px; color: var(--fg-3);">{{ h.owner }}</span>
+          <span style="font-size: 13px; color: var(--fg-2);">{{ h.note }}</span>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <section style="display: flex; flex-direction: column; gap: 16px; border-top: 1px solid var(--pxs-stroke); padding-top: 32px;">
+    <h2 style="font-family: var(--font-display); font-size: 26px; font-weight: 500; letter-spacing: -0.02em; margin: 0;">Lo que necesito para cerrar esta página</h2>
+    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;">
+      <sc-for list="{{ pending }}" as="p" hint-placeholder-count="3">
+        <div style="background: #fff; border: 1px solid var(--pxs-stroke); border-radius: 14px; padding: 18px 20px; display: flex; flex-direction: column; gap: 6px;">
+          <span style="font-size: 13.5px; font-weight: 600; color: var(--fg-1);">{{ p.title }}</span>
+          <span style="font-size: 13px; line-height: 1.55; color: var(--fg-2);">{{ p.body }}</span>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1680,&quot;height&quot;:1100}}">
+class Component extends DCLogic {
+  componentDidMount() { this.paintIcons(); }
+  componentDidUpdate() { this.paintIcons(); }
+  paintIcons() {
+    const go = () => { if (window.lucide) window.lucide.createIcons(); };
+    go(); setTimeout(go, 300); setTimeout(go, 1200);
+  }
+  renderVals() {
+    const ok   = { fg: '#176A46', bg: '#E4F4EC' };
+    const wait = { fg: '#A34100', bg: '#F7D0B6' };
+
+    // Logos oficiales del banco de imágenes del design system (assets/banco/channel-manager).
+    // Los que no tienen archivo quedan con marca de letra, declarado en la tabla de pendientes.
+    const logo = f => ({ img: `assets/otas/${f}.png`, mark: '', logoBg: '#fff', logoFg: '#0A0A0A' });
+    const letter = (mark, logoBg, logoFg) => ({ img: '', mark, logoBg, logoFg });
+    const brands = {
+      trip:   letter('T',  '#E4F4EC', '#1F8A5B'),
+      google: letter('G',  '#E8F2FF', '#2A6FDB'),
+      rooms:  logo('roomfares'),
+      mendo:  letter('M',  '#F7D0B6', '#A34100'),
+      mercad: letter('MH', '#FFF7D6', '#7A6600'),
+      hyper:  letter('HG', '#E4F4EC', '#176A46'),
+      book:   logo('booking'),
+      exp:    logo('expedia'),
+      desp:   logo('despegar'),
+      air:    logo('airbnb')
+    };
+
+    const months = ['ENE','FEB','MAR','ABR','MAY','JUN','JUL','AGO','SEPT','OCT','NOV','DIC'];
+    const mkYear = (year, sel, start, end) => ({
+      year,
+      months: months.map((label, i) => {
+        const inRange = sel.includes(i);
+        const isEdge = i === start || i === end;
+        const first = inRange && (i === sel[0] || i % 3 === 0);
+        const last  = inRange && (i === sel[sel.length - 1] || i % 3 === 2);
+        return {
+          label,
+          fg: isEdge ? '#fff' : (inRange ? '#0A0A0A' : '#999999'),
+          dotBg: isEdge ? 'var(--pxs-red)' : 'transparent',
+          bg: inRange ? '#FBD9DB' : 'transparent',
+          radius: inRange ? `${first ? '8px' : '0'} ${last ? '8px' : '0'} ${last ? '8px' : '0'} ${first ? '8px' : '0'}` : '0'
+        };
+      })
+    });
+
+    return {
+      scope: [
+        { icon: 'building-2', label: 'EMPRESA',         value: 'Grupo Demo' },
+        { icon: 'hotel',      label: 'ESTABLECIMIENTO', value: 'Hotel Demo Pxsol' },
+        { icon: 'store',      label: 'PUNTO DE VENTA',  value: 'Hotel Demo Centro' }
+      ],
+      nav: [
+        { label: 'CRM',         icon: 'message-square',  badge: '17', locked: false, active: false },
+        { label: 'Reservas',    icon: 'calendar-days',   badge: '8',  locked: false, active: true },
+        { label: 'Operaciones', icon: 'cloud',           badge: '',   locked: false, active: false },
+        { label: 'Marketing',   icon: 'megaphone',       badge: '',   locked: false, active: false },
+        { label: 'Administra…', icon: 'landmark',        badge: '',   locked: false, active: false },
+        { label: 'Servicios',   icon: 'martini',         badge: '',   locked: false, active: false },
+        { label: 'RMS',         icon: 'activity',        badge: '',   locked: false, active: false },
+        { label: 'Huesped+',    icon: 'user-round-plus', badge: '',   locked: false, active: false },
+        { label: 'Pxsol IA',    icon: 'sparkles',        badge: '',   locked: false, active: false },
+        { label: 'Hotel Ads',   icon: 'bar-chart-3',     badge: '',   locked: false, active: false }
+      ].map(n => ({ ...n, bgDark: n.active ? 'rgba(255,255,255,.12)' : 'transparent' })),
+      submenu: [
+        { label: 'Cargar Reserva',           icon: 'home',           badge: '',  active: false },
+        { label: 'Presupuestar',             icon: 'calculator',     badge: '',  active: false },
+        { label: 'Todas las Reservas',       icon: 'calendar-range', badge: '8', active: false },
+        { label: 'Tarifas y Disponibilidad', icon: 'calendar',       badge: '',  active: false },
+        { label: 'Escenarios',               icon: 'dollar-sign',    badge: '',  active: false },
+        { label: 'Plano de Ocupación',       icon: 'calendar-days',  badge: '',  active: false },
+        { label: 'Promociones y Vouchers',   icon: 'gift',           badge: '',  active: false },
+        { label: 'Motor de reservas',        icon: 'cloud',          badge: '',  active: false },
+        { label: 'Canales de venta',         icon: 'plane',          badge: '',  active: true },
+        { label: 'Acuerdos de Venta',        icon: 'layout-grid',    badge: '',  active: false }
+      ].map(s => ({ ...s, bg: s.active ? 'rgba(255,255,255,.14)' : 'transparent', weight: s.active ? 600 : 400 })),
+      channelTabs: [
+        { label: 'Todos', active: true },
+        { label: 'Activos', active: false },
+        { label: 'Atención requerida', active: false }
+      ].map(t => ({ ...t, weight: t.active ? 600 : 400, fg: t.active ? '#0A0A0A' : '#555555', bg: t.active ? '#fff' : 'transparent' })),
+      channelCols: ['OTA', 'PROPERTY ID', 'CONEXIÓN', 'ESTADO', 'ACCIONES'].map(label => ({ label })),
+      channels: [
+        { name: 'TripAdvisor',  slug: 'TripAdvisor', propertyId: '—',       connection: 'Automatico', status: 'Activo', ...brands.trip },
+        { name: 'Google',       slug: 'Google',      propertyId: '—',       connection: 'Automatico', status: 'Activo', ...brands.google },
+        { name: 'ROOMFARES',    slug: 'ROOMFARES',   propertyId: '—',       connection: 'Automatico', status: 'Activo', ...brands.rooms },
+        { name: 'Mendo B2B',    slug: 'MendoB2B',    propertyId: '—',       connection: 'Automatico', status: 'Activo', ...brands.mendo },
+        { name: 'MercadHotel',  slug: 'MercadHotel', propertyId: '—',       connection: 'Automatico', status: 'Activo', ...brands.mercad },
+        { name: 'Hyperguest',   slug: 'Hyperguest',  propertyId: '99933',   connection: 'Channex',    status: 'Activo', ...brands.hyper },
+        { name: 'Booking.com',  slug: 'Booking',     propertyId: '292671',  connection: 'Channex',    status: 'Activo', ...brands.book },
+        { name: 'Expedia.com',  slug: 'Expedia',     propertyId: '1231725', connection: 'Channex',    status: 'Activo', ...brands.exp }
+      ].map(c => ({ ...c, statusFg: ok.fg, statusBg: ok.bg })),
+      modalCols: ['Título', 'Canal', 'Estatus', 'Acciones'].map(label => ({ label })),
+      modalRows: [{ title: 'Booking', channel: 'Booking.com', status: 'Active' }],
+      syncActions: [
+        { label: 'Actualizar',                icon: 'refresh-ccw' },
+        { label: 'Actualizar disponibilidad', icon: 'calendar-x' },
+        { label: 'Sincronizar masivamente',   icon: 'calendar-sync' },
+        { label: 'Mas acciones',              icon: 'chevron-down' }
+      ],
+      syncYears: [ mkYear('2026', [7,8,9,10,11], 7, -1), mkYear('2027', [0,1], -1, 1) ],
+      syncLog: [
+        { name: 'Booking.com', state: 'Sincronizado',  icon: 'check-circle-2', ...ok,   ...brands.book },
+        { name: 'Expedia.com', state: 'Sincronizado',  icon: 'check-circle-2', ...ok,   ...brands.exp },
+        { name: 'Airbnb',      state: 'Sincronizado',  icon: 'check-circle-2', ...ok,   ...brands.air },
+        { name: 'Despegar',    state: 'Sincronizando', icon: 'refresh-ccw',    ...wait, ...brands.desp },
+        { name: 'Google',      state: 'En cola',       icon: 'clock',          ...wait, ...brands.google },
+        { name: 'TripAdvisor', state: 'En cola',       icon: 'clock',          ...wait, ...brands.trip }
+      ],
+      cardChannels: [
+        { name: 'Booking.com', detail: 'Property 292671',  state: 'Sincronizado',  icon: 'check-circle-2', ...ok,   ...brands.book },
+        { name: 'Expedia.com', detail: 'Property 1231725', state: 'Sincronizado',  icon: 'check-circle-2', ...ok,   ...brands.exp },
+        { name: 'Airbnb',      detail: 'Conexión directa', state: 'Sincronizado',  icon: 'check-circle-2', ...ok,   ...brands.air },
+        { name: 'Despegar',    detail: 'Channex',          state: 'Sincronizando', icon: 'refresh-ccw',    ...wait, ...brands.desp },
+        { name: 'Google',      detail: 'Automático',       state: 'Sincronizado',  icon: 'check-circle-2', ...ok,   ...brands.google },
+        { name: 'TripAdvisor', detail: 'Automático',       state: 'Sincronizado',  icon: 'check-circle-2', ...ok,   ...brands.trip }
+      ],
+      mix: [
+        { name: 'Booking.com',   value: 353, color: '#A34100' },
+        { name: 'Expedia.com',   value: 158, color: '#C4590F' },
+        { name: 'Keytel',        value: 148, color: '#E2691A' },
+        { name: 'Despegar',      value: 79,  color: '#FF7316' },
+        { name: 'Motor directo', value: 59,  color: '#F64545' },
+        { name: 'DTS',           value: 25,  color: '#F7A96E' }
+      ].map(m => ({ ...m, width: `${Math.round((m.value / 353) * 100)}%` })),
+      flow: [
+        { step: '01', icon: 'pencil',           title: 'Cambiás una tarifa',       body: 'Una sola carga en Tarifas y Disponibilidad, en el PMS.' },
+        { step: '02', icon: 'calendar-range',   title: 'Elegís el rango',          body: 'Sincronizar masivamente: siete meses de una, 08/2026 a 02/2027.' },
+        { step: '03', icon: 'upload',           title: 'Se empuja a los canales',  body: 'La acción manda los datos existentes a todas las conexiones activas.' },
+        { step: '04', icon: 'check-circle-2',   title: 'Cada canal confirma',      body: 'Booking, Expedia, Google y el resto pasan a Sincronizado.' },
+        { step: '05', icon: 'shield-check',     title: 'Sin overbooking',          body: 'El cupo es uno solo. No hay dos canales vendiendo la misma habitación.' }
+      ].map((f, i) => ({ ...f,
+        chipBg: i === 0 ? 'var(--prod-motor-light)' : 'var(--prod-channel-light)',
+        chipFg: i === 0 ? 'var(--prod-motor-dark)'  : 'var(--prod-channel-dark)' })),
+      hooks: [
+        { hook: 'pms-sidebar',     owner: 'ChannelSidebar',      note: 'Rail oscuro, activo en Reservas' },
+        { hook: 'submenu-panel',   owner: 'ChannelSidebar',      note: 'Submenú abierto con Canales de venta seleccionado' },
+        { hook: 'submenu-item',    owner: 'ChannelSidebar',      note: 'El resaltado salta de Motor a Canales' },
+        { hook: 'nav-tooltip',     owner: 'ChannelSidebar',      note: 'Tooltip del módulo' },
+        { hook: 'omnibox',         owner: 'ChannelTopbar',       note: 'Buscador del sistema' },
+        { hook: 'channel-table',   owner: 'ChannelListScreen',   note: 'Tabla completa: entrada y escala' },
+        { hook: 'channel-row',     owner: 'ChannelListScreen',   note: 'Filas escalonadas, 2–3 frames de offset' },
+        { hook: 'channel-logo',    owner: 'ChannelListScreen',   note: 'Logo oficial de la OTA, del banco del design system' },
+        { hook: 'channel-status',  owner: 'ChannelListScreen',   note: 'Pill de estado, cambia de color en vivo' },
+        { hook: 'new-connection',  owner: 'ChannelListScreen',   note: 'CTA rojo que abre el modal' },
+        { hook: 'modal-scrim',     owner: 'ChannelConnectionModal', note: 'Oscurecido del fondo' },
+        { hook: 'connection-modal',owner: 'ChannelConnectionModal', note: 'Panel que entra con escala + fade' },
+        { hook: 'modal-row',       owner: 'ChannelConnectionModal', note: 'Fila de la conexión' },
+        { hook: 'sync-popover',    owner: 'ChannelBulkSync',     note: 'Popover del selector de meses' },
+        { hook: 'sync-month',      owner: 'ChannelBulkSync',     note: 'Meses que se pintan en secuencia' },
+        { hook: 'sync-apply',      owner: 'ChannelBulkSync',     note: 'APLICAR — dispara la propagación' },
+        { hook: 'sync-log-row',    owner: 'ChannelBulkSync',     note: 'Canales que pasan a Sincronizado uno por uno' },
+        { hook: 'module-card',     owner: 'ChannelModuleCard',   note: 'Frame B: deriva y rotación 3D' },
+        { hook: 'module-row',      owner: 'ChannelModuleCard',   note: 'Filas de canal de la tarjeta' },
+        { hook: 'bar',             owner: 'ChannelMixChart',     note: 'Barras que crecen desde cero' },
+        { hook: 'flow-step',       owner: 'ChannelFlow',         note: 'Pasos que se encienden por turno' },
+        { hook: 'counter',         owner: 'varios',              note: 'Toda cifra animable de 0 al valor final' }
+      ],
+      pending: [
+        { title: 'Faltan cinco logos', body: 'Booking, Expedia, Airbnb, Despegar y ROOMFARES salen del banco de imágenes del design system. TripAdvisor, Google, Mendo B2B, MercadHotel y Hyperguest no están en el banco y quedan como marca de letra: si los tenés, los cambio.' },
+        { title: 'Mapeo de habitaciones', body: 'La captura del modal muestra la lista de conexiones, no el mapeo de habitaciones y tarifarios contra el canal. Si ese detalle existe como pantalla, es un mejor frame B que la grilla de estados.' },
+        { title: 'Log de sincronización', body: 'La lista de propagación de la 03.C la armé yo. Si el PMS tiene un historial real de sincronizaciones, mandame la captura y la reemplazo.' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -48,16 +48,22 @@ Documentada al detalle. Es la pantalla ideal para el piloto porque tiene varios 
 
 ## Riesgos detectados
 
-### 1. Conviven interfaces viejas y nuevas — riesgo alto
+### 1. Conviven interfaces viejas y nuevas — ✅ RESUELTO (18 ago 2026)
 
-La documentación muestra versiones en paralelo:
+> **Decisión: siempre la interfaz NUEVA, en todos los productos.** Deja de ser un riesgo abierto y pasa a ser una regla. Ante cualquier duda de versión, se captura la nueva.
+>
+> **Motor de Reservas → v10.**
 
-- **Motor de Reservas v8 y v10.** Existe una guía llamada "¿Cómo activar la nueva interfaz del motor de reservas?", o sea que v10 es opt-in y muchos clientes siguen en v8
-- **Tarifas y Disponibilidad v8**
-- **Reservas "V1"** en varias guías del PMS
-- Varios paneles marcados como "Nuevo" (Panel de Bienvenida, Panel de Canales de Venta, Informes con IA, Plano de Mesa)
+La documentación mostraba versiones en paralelo:
 
-**Si capturamos la versión vieja, el video sale desactualizado el día uno.** Hay que confirmar producto por producto qué versión mostrar. Por defecto: siempre la nueva.
+- **Motor de Reservas v8 y v10.** v10 es opt-in ("¿Cómo activar la nueva interfaz del motor de reservas?"), así que muchos clientes siguen en v8 → **el video muestra v10**
+- **Tarifas y Disponibilidad v8** → si existe una versión nueva, esa
+- **Reservas "V1"** en varias guías del PMS → ídem
+- Varios paneles marcados como "Nuevo" (Panel de Bienvenida, Panel de Canales de Venta, Informes con IA, Plano de Mesa) → esos ya son la nueva
+
+**Consecuencia pendiente:** la región `02.C MotorPublicEngine` del export de Claude Design **no declara qué versión transcribió**. Su nota dice textual: *"La captura del sitio muestra la interfaz pública actual. Falta definir si el video muestra v8 o v10."*
+
+Como v10 es **opt-in**, "la interfaz pública actual" de un sitio cualquiera es casi con seguridad **v8**. O sea que la 02.C hay que darla por sospechosa y **volver a capturarla de un motor con v10 activada** antes de animar el beat del Motor. Anotado en `docs/04-capturas.md`, "Lo que falta pedir".
 
 ### 2. RMS puede no tener pantalla propia
 

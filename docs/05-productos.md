@@ -55,3 +55,40 @@ La web lista ~30 features de IA con iconos ya hechos (azul y violeta): Tarifas S
 Partners con logo público: Booking.com, Expedia, Airbnb, Despegar, Google, Tripadvisor, WhatsApp, Facebook Messenger. +195 integraciones.
 
 **Esto resuelve la duda del beat 2:** los logos de OTAs ya se usan públicamente en la home de Pxsol, así que están validados como assets de marketing. No hace falta consulta legal aparte.
+
+---
+
+# Decisión final: 8 paraguas + chips (18 ago 2026)
+
+**Nada del catálogo se elimina.** Los productos que no tienen beat propio entran como **chips** dentro de la tarjeta del producto paraguas que los contiene.
+
+Esto resuelve la tensión de fondo del documento — 17 productos no entran en el video, pero recortar a 8 dejaba afuera cosas que se venden — sin tener que elegir.
+
+## Los 8 paraguas y sus chips
+
+Orden narrativo de Edición (`docs/03-beats.md` §2), **intacto**: sacando GDS (#5) y Huésped+ (#8) de la lista de 10, porque pasan a ser chips, quedan exactamente estos ocho en el mismo orden.
+
+| # | Paraguas | Chips | Acento |
+|---|---|---|---|
+| 1 | **PMS** | — | `--prod-pms` |
+| 2 | **Motor de Reservas** | — | `--prod-motor` |
+| 3 | **Página Web** | Publicidad/ADS · Marketing | `--prod-web` |
+| 4 | **Channel Manager** | GDS · B2B | `--prod-channel` |
+| 5 | **RMS** | — | `--prod-rms` |
+| 6 | **CRM Hotelero** | Huésped+ | `--prod-crm` |
+| 7 | **ERP** | POS · Costos · Facturador | `--prod-erp` |
+| 8 | **Agentes de IA** | Asistente 24/7 · Chatbot | `--prod-agentes` |
+
+## Regla de color de los chips
+
+**Los chips van en el acento del paraguas, sin color propio.** Un chip de GDS dentro de Channel Manager se pinta con la rampa de Channel, no con el violeta de GDS.
+
+Motivo: si cada chip trae su color, la tarjeta pasa de tener un acento a tener cuatro, y se rompe la regla de superficie de `CLAUDE.md` §2a — el acento de producto es **uno** por beat. Además el chip es un sub-producto: visualmente tiene que leerse como parte del paraguas, no como un competidor.
+
+Implementación: `ProductBeat` recibe un array `chips: string[]` y los pinta con `ramp.light` de fondo y `ramp.dark` de texto.
+
+## Qué gana el video con esto
+
+- **No se cae nada** del catálogo que el equipo comercial vende
+- Los tres productos que `docs/03-beats.md` marcaba con ⚠️ (GDS `#3D6FD9`, Huésped+ `#E0498F`, ERP/POS `#4C7EA6`) por no tener color oficial de marca **dejan de necesitarlo**: dos son chips y heredan el acento del paraguas
+- La tarjeta muestra que un producto de Pxsol contiene varios — que es el argumento "all-in-one" a escala de tarjeta, no solo a escala de mapa

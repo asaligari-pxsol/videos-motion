@@ -1,5 +1,6 @@
-import { Easing, interpolate } from "remotion";
+import { interpolate } from "remotion";
 import { z } from "zod";
+import { EASE_PXS } from "../tokens";
 
 /**
  * Gráficos dibujándose — técnica 5 de "Animación de los beats de
@@ -40,7 +41,7 @@ export const chartSeriesProgress = (
 ): number => {
   const seriesStart = startFrame + seriesIndex * config.staggerFramesBetweenSeries;
   return interpolate(frame, [seriesStart, seriesStart + config.durationFrames], [0, 1], {
-    easing: Easing.bezier(0.3, 0, 0.2, 1),
+    easing: EASE_PXS,
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });

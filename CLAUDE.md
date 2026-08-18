@@ -19,6 +19,8 @@ Las pantallas de producto son transcripciones de capturas reales de Pxsol, recre
 
 Si una pantalla necesita un cambio de diseño, se cambia en Claude Design y se vuelve a traer. Este repo no es la fuente de verdad del diseño.
 
+**Qué cuenta como "inventar" (precisado el 18 ago 2026):** inventar es que *este repo* se saque una pantalla de la manga. Las regiones de los `.dc` — todas, incluidas las que el export anota como no salidas de una captura — las diseñó Diseño desde la estructura real del producto. **Son fuente válida y se animan.**
+
 ### 2 · La paleta es de Pxsol, y está normada por el Manual de Marca 2026
 
 **Los valores completos están en `docs/02-tokens.md`. Leelo antes de tocar un color.**
@@ -37,28 +39,58 @@ Si una pantalla necesita un cambio de diseño, se cambia en Claude Design y se v
 - Blanco y negro **dominan** las composiciones. Son los pilares
 - El espacio en blanco es **un recurso gráfico esencial**, no espacio sobrante
 
-**No existen en la paleta de Pxsol:** violeta, magenta, naranja. Ni siquiera como gradiente.
-
 **Los cuatro conceptos de marca** (pág. 18 del manual) son el norte cuando haya duda:
 **Calidad · Elegancia · Aspiracional · Minimalista.**
 "Minimalista" es incompatible con gradientes saturados a pantalla completa.
 
-### 2b · Tipografía: Work Sans
+### 2a · Colores de producto — permitidos, con la regla del design system
 
-Única familia. Se carga con `@remotion/google-fonts/WorkSans`.
+> **Decisión (18 ago 2026).** Corrige la regla anterior de este archivo, que decía *"No existen en la paleta de Pxsol: violeta, magenta, naranja. Ni siquiera como gradiente."* **Esa redacción estaba mal.** Apuntaba a los **fondos saturados a pantalla completa**, no a los acentos de producto. Los colores de producto salen del `.fig` oficial (tablero "Productos") y **son válidos**.
+
+La regla real es de **superficie**, y la toma prestada del design system (`assets/claude-design/_ds/`, `README.md` → *"Product colors … used only on its own marketing page. The blog, global nav, footer and generic pages stay ink / red / sky"*):
+
+| Superficie | Qué colores puede usar |
+|---|---|
+| **De MARCA** — intro (beats 1-7), transiciones, fondo de convergencia, cierre | **Solo** blanco `#F9F9F9` · negro `#1A1A1A` · rojo `#D20A11`. Nada más |
+| **De PRODUCTO** — dentro del beat de ese producto | Blanco/negro/rojo **+ el acento de ese producto**, y solo en: chip, header de tarjeta, ícono |
+
+Lo que **sigue prohibido**, y es lo que la regla vieja quería decir:
+
+- Fondos saturados a pantalla completa, de cualquier color
+- Gradientes de pantalla completa (el rojo→violeta del beat 7 sigue muerto)
+- Un acento de producto apareciendo en un beat que no es el suyo, o en una superficie de marca
+- Amarillo como acento de marca. El DS es textual: *"Yellow `#F1C200` is NOT a brand color"* — es el color del CRM y el color semántico de warning, nada más
+
+Las 14 rampas (Oscuro / Base / Claro / gradiente) están en `docs/02-tokens.md` y en `src/tokens.ts` como `productRamps`.
+
+### 2b · Tipografía: Work Sans para titulares, Inter para UI
+
+**Dos familias, con roles separados** (decisión, 18 ago 2026 — antes decía "familia única"):
+
+| Familia | Dónde | Cómo se carga |
+|---|---|---|
+| **Work Sans** | Titulares, texto de marca, todo lo que es del video | `@remotion/google-fonts/WorkSans` |
+| **Inter** | UI *dentro* de las pantallas de producto (`src/screens/`) — filas de tabla, labels, headers | `@remotion/google-fonts/Inter` |
+| Geist Mono | Solo si aparece en una pantalla del DS | self-hosted desde `_ds/fonts/` |
+
+**Los titulares van en SemiBold 600, no en Light 300.**
+
+> Corrección (18 ago 2026). El Light salía de *deducir* el mapeo ambiguo del manual (4 pesos, 5 usos). El design system lo **especifica con número**: `--t-display-size: 119px` con `--t-display-weight: 600`, y el README lo confirma (*"SemiBold 600 for the biggest hero numerals"*). Una deducción pierde contra una especificación. Además el video se mira a 3-4 metros, y Light pierde trazo a esa distancia.
 
 | Peso | Uso |
 |---|---|
-| Light | Texto base · **Títulos +100pt** |
-| Regular | Botones |
-| Medium | Resaltar partes del texto |
-| SemiBold | Títulos |
+| Light (300) | Subtítulos. **Nunca** un titular |
+| Regular (400) | Cuerpo de texto, botones |
+| Medium (500) | H1–H2 del DS, resaltar partes del texto |
+| **SemiBold (600)** | **Titulares de la intro (+100pt) y todo display** |
 
-Los titulares de la intro superan los 100pt en 1080×1920 → **van en Light**, no en un peso pesado.
+Tracking: `-0.04em` en display, `-0.02em` en H1/H2.
 
 ### 2c · El logo no se improvisa
 
 El logotipo es `PXSOL` en Negro Grafito con **la X como trazo angular rojo**. No es una tipografía con una letra de color: la X es una forma gráfica propia. Nunca tipear "PXSOL" como texto.
+
+**Usá el vector oficial**, que ya está en el repo: `assets/claude-design/_ds/assets/pxsol-logo.svg` (fondo claro) · `pxsol-logo-white.svg` (fondo oscuro) · `pxsol-isotipo{,-white}.svg`. El README del DS: *"Never recreate the logo by hand (typeface + a drawn X) — it is wrong every time."*
 
 Usos prohibidos por el manual: cambio de tono, colores invertidos, fondos no contrastantes, cambios de posición, deformaciones, **exceso de efectos**, cambios de colores.
 
@@ -100,7 +132,7 @@ Si un plano se siente vacío, la solución es **tipografía más grande o mejor 
 
 - Animar con `useCurrentFrame()` + `interpolate()`
 - Preferir `interpolate()` antes que `spring()`, salvo física explícita
-- `Easing.bezier()` para timing custom
+- **El easing es `Easing.bezier(0.22, 0.61, 0.36, 1)`** en todo el video (§8). Importalo de `src/tokens.ts` como `EASE_PXS`, no lo retipees
 - Una composición por beat, renderizadas como clips separados
 - Las pantallas se importan de `src/screens/`, no se editan
 - Los ganchos de animación son los atributos `data-anim` definidos en Claude Design. Listado en `docs/08-ganchos.md`
@@ -118,30 +150,113 @@ El manual define zona segura para vertical: el contenido ocupa ~80% del ancho.
 
 Del análisis de la referencia (detalle completo en `docs/03-beats.md`):
 
-1. **Tarjeta de vidrio esmerilado** — blanco semitransparente con blur, bisel claro, radio ~28px, sombra en capas
-2. **Código de color por producto** — un acento por producto, consistente en todo el video
+1. **Tarjeta sólida con sombra en capas** — ~~vidrio esmerilado~~. Ver §7
+2. **Código de color por producto** — un acento por producto, consistente en todo el video. Sujeto a la regla de superficie de §2a
 3. **Mosaico → colapso en mazo → logo** — la metáfora de convergencia. `perspective` + `rotate3d`
 4. **Vórtice radial** — tarjetas en círculo apuntando hacia afuera, girando hasta quedar de canto
 
 Más dos detalles que hacen la mitad de la sensación premium:
 
 - **Grano de película** sobre todo el video (~4-6%, overlay). Evita el banding
-- **Gradiente mesh animado** de fondo, ciclo lento de ~20 s
+- **Gradiente mesh animado** de fondo — el `meshDrift` del DS, ver §8
+
+### 7 · Glassmorphism: PROHIBIDO
+
+> **Decisión (18 ago 2026).** El vidrio esmerilado venía de la referencia de ClickUp, no de Pxsol. El README del design system es textual: *"Pxsol intentionally avoids tech-bro gradients, **glassmorphism panels**, and cool blue/violet palettes."* Se saca.
+
+Las tarjetas del video son **sólidas**:
+
+| | Valor | Token del DS |
+|---|---|---|
+| Superficie | sólida — `#FFFFFF` o `#F9F9F9`, sin alpha | `--pxs-paper` / `--bg-2` |
+| Radio | **26px** | `--radius-hero` |
+| Sombra | en capas, **tintada con ink `#000017`** — nunca negro puro | `--shadow-card` / `--shadow-elevated` / `--shadow-hero` |
+| Borde | hairline `#E4E4E7`, **o** sombra. Nunca los dos | `--pxs-stroke` |
+
+`backdrop-filter` se permite en **un solo lugar**: el marco alrededor de una captura de pantalla (`blur(10px)`, es el patrón del DS para el frame de screenshots). **Nunca en un panel de UI**, nunca en una tarjeta de contenido, nunca en un fondo.
+
+### 8 · Motion — el easing es uno solo
+
+Del design system (`_ds/colors_and_type.css`, sección MOTION). **Es el easing de todo el video**, no una opción entre varias:
+
+```ts
+Easing.bezier(0.22, 0.61, 0.36, 1)   // --ease-pxs, out-quart suave
+```
+
+| Token | Valor | Frames @30fps | Uso |
+|---|---|---|---|
+| `--dur-hover` | 140ms | ~4 | Micro-respuesta |
+| `--dur-ui` | 200ms | **6** | Transición de UI: un chip, un badge, un contador |
+| `--dur-reveal` | 500ms | **15** | Entrada de un elemento: tarjeta, título, widget |
+
+Reveals: fade + `translateY(8px → 0)`. Nada de parallax grande.
+
+El **fondo animado** usa el `meshDrift` del design system, no el ciclo de 20 s que estaba inventado acá:
+
+```css
+@keyframes meshDrift {
+  0%   { transform: translate3d(0,0,0)     scale(1.10); }
+  50%  { transform: translate3d(-4%,3%,0)  scale(1.25); }
+  100% { transform: translate3d(0,0,0)     scale(1.10); }
+}
+```
+
+### 8b · Transpilar un `.dc`: el camino obligatorio
+
+Los 11 exports de Claude Design traen **los mismos tres problemas de paleta**,
+siempre en el mismo lugar: la tarjeta módulo. Verificado con grep sobre los 11.
+
+**No se corrigen a mano.** Se usa `src/screens/shared/dcSurface.ts`:
+
+| En el `.dc` | Qué se hace |
+|---|---|
+| `backdrop-filter: blur(24px)` + radio 28 + sombras en negro puro | `dcCardSurface` — sólida, radio 26, sombras tintadas con ink (§7) |
+| `mesh-bg`: rojo al 85 % + violeta al 75 % + azul al 80 % sobre `#14001C` | **No se transpila.** El fondo lo pinta `MeshGradient` (§2) |
+| Chips de sub-producto con color propio | `dcChipStyle(ramp)` — acento del paraguas (§2a) |
+
+Corregirlo a mano una vez por producto es exactamente lo que se olvida al
+sexto. Si aparece un cuarto problema, se agrega al helper, no a la pantalla.
+
+**Además, siempre:**
+
+- **`AppShell` compartido**, nunca el sidebar de la captura. El rail es el mismo
+  en los ocho productos; cuando estaba duplicado dentro del PMS tenía a Pxsol IA
+  con candado y nadie lo veía desde los otros
+- **Todos los datos por `src/screens/shared/demo.ts`.** Si cada pantalla escribe
+  su propio "Hotel Demo", al décimo se le escapa uno real
+- **Conservar los `data-anim`** y anotarlos en `docs/08-ganchos.md`
+- **Se usan TODAS las regiones de cada `.dc`, y todas se animan.** Incluidas las
+  que el export marca como "no sale de una captura": Diseño las diseñó a partir
+  de la estructura real del producto, así que **no son interfaz inventada** en el
+  sentido que prohíbe la regla dura #1 (decisión del 18 ago 2026). El material
+  de los 11 `.dc` es la fuente y alcanza — no se pide nada más
+
+### 9 · Íconos: `lucide-react`, no el CDN
+
+El export de Claude Design carga lucide desde `unpkg.com/lucide@latest`. **No sirve para render offline** y `@latest` no es reproducible. En el repo se usa el paquete `lucide-react`, con versión fija. 24×24, stroke 1.5, line-style.
 
 ## Estructura
 
 ```
 src/
-  screens/       ← pantallas traídas de Claude Design. NO EDITAR
-  scenes/        ← una por beat
-  components/    ← GlassCard, Grain, MeshGradient, helpers 3D
-  tokens.ts      ← del DS Shadcn v1 - Pxsol
+  screens/
+    pms/         ← el PMS transpilado del .dc. NO EDITAR a mano
+  scenes/
+    intro/       ← los 7 beats
+    products/    ← ProductBeat + los datos de los 10 productos
+  components/    ← SolidCard, Grain, MeshGradient, helpers 3D
+  tokens.ts      ← paleta de marca + rampas de producto + motion
 docs/            ← ver README.md para el índice
 assets/
+  claude-design/ ← el export. Fuente de verdad del diseño, NO EDITAR
+    *.dc.html    ← las 11 páginas (fuente, con templating x-dc)
+    _ds/         ← design system: tokens, fuentes, logo oficial en SVG
+    assets/      ← íconos de producto, logos de OTAs, agentes
   capturas/      ← PNG de referencia (ayuda.pxsol.com)
   marca/         ← logo, iconos
-  figma/         ← exports SVG del arcade
 ```
+
+**`assets/claude-design/` es de solo lectura.** Si una pantalla necesita cambiar, se cambia en Claude Design y se vuelve a exportar (regla dura #1). `Standalone/` no se copia al repo: son las mismas 11 páginas empaquetadas, 30 MB de contenido derivado.
 
 ## Documentación del proyecto
 

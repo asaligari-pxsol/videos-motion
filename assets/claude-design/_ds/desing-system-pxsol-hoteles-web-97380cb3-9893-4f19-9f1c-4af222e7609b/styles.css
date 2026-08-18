@@ -1,0 +1,15 @@
+/* ─────────────────────────────────────────────────────────────────
+   Pxsol Design System — single entry point
+   Consumers can link just this file to get the full system:
+   foundations (tokens, type) + both web surfaces + the product app.
+   ───────────────────────────────────────────────────────────────── */
+
+@import url('./colors_and_type.css');
+@import url('./ui_kits/figma-kit/fig-tokens.css');
+@import url('./ui_kits/figma-kit/fig-assets.css');
+@import url('./ui_kits/marketing-site/marketing.css');
+@import url('./ui_kits/blog/blog.css');
+@import url('./ui_kits/pms-app/pms.css');
+
+/* Geist Mono — referenciada por --font-family-heading del kit Figma (fig-tokens.css). OFL, self-hosted. */
+@font-face { font-family: 'Geist Mono'; src: url('./fonts/GeistMonoVariable.woff2') format('woff2-variations'); font-weight: 100 900; font-style: normal; font-display: swap; }

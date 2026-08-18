@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="design_doc_mode" content="canvas">
+<link rel="stylesheet" href="_ds/desing-system-pxsol-hoteles-web-97380cb3-9893-4f19-9f1c-4af222e7609b/colors_and_type.css">
+<link rel="stylesheet" href="_ds/desing-system-pxsol-hoteles-web-97380cb3-9893-4f19-9f1c-4af222e7609b/ui_kits/pms-app/pms.css">
+<link rel="stylesheet" href="_ds/desing-system-pxsol-hoteles-web-97380cb3-9893-4f19-9f1c-4af222e7609b/styles.css">
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<script src="_ds/desing-system-pxsol-hoteles-web-97380cb3-9893-4f19-9f1c-4af222e7609b/_ds_bundle.js"></script>
+<style>
+  body { margin: 0; background: #EDEDF0; }
+  a { color: var(--pxs-red); text-decoration: none; }
+  a:hover { color: var(--pxs-red-600); }
+  @keyframes meshDrift { 0% { transform: translate3d(0,0,0) scale(1.1); } 50% { transform: translate3d(-4%,3%,0) scale(1.25); } 100% { transform: translate3d(0,0,0) scale(1.1); } }
+</style>
+</helmet>
+
+<div style="font-family: var(--font-body); color: var(--fg-1); padding: 56px 64px 120px; display: flex; flex-direction: column; gap: 72px; max-width: 1560px; margin: 0 auto;">
+
+  <header style="display: flex; flex-direction: column; gap: 18px; border-bottom: 1px solid var(--pxs-stroke); padding-bottom: 32px;">
+    <div style="display: flex; align-items: baseline; gap: 16px;">
+      <span style="font-family: var(--font-body); font-size: 12px; font-weight: 600; letter-spacing: .13em; text-transform: uppercase; color: var(--pxs-red);">Video televisor TV Hotelga · Pxsol IA</span>
+      <span style="font-size: 12px; color: var(--fg-4);">1080 × 1920 · 30 fps · ~55 s en loop</span>
+    </div>
+    <h1 style="font-family: var(--font-display); font-size: 60px; font-weight: 500; letter-spacing: -0.03em; line-height: 1.02; margin: 0;">00 · Sistema</h1>
+    <p style="max-width: 760px; font-size: 16px; line-height: 1.6; color: var(--fg-2); margin: 0;">Base de componentes y tokens para todas las páginas de producto. Nada de las páginas 01–08 se construye con variantes sueltas: todo sale de acá. Fuente de tokens: design system <strong>Pxsol Hoteles Web</strong> cargado en el proyecto.</p>
+  </header>
+
+  <section data-component="TokensColor" style="display: flex; flex-direction: column; gap: 24px;">
+    <div style="display: flex; flex-direction: column; gap: 6px;">
+      <h2 style="font-family: var(--font-display); font-size: 34px; font-weight: 500; letter-spacing: -0.02em; margin: 0;">Tokens · Color</h2>
+      <p style="font-size: 14px; color: var(--fg-3); margin: 0;">Volcado directo de <code style="font-family: var(--font-mono); font-size: 12.5px;">colors_and_type.css</code>. No se inventan valores.</p>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px;">
+      <sc-for list="{{ baseColors }}" as="c" hint-placeholder-count="12">
+        <div style="display: flex; flex-direction: column; gap: 8px;">
+          <div style="height: 76px; border-radius: 14px; border: 1px solid rgba(0,0,23,.08); background: {{ c.hex }};"></div>
+          <div style="display: flex; flex-direction: column; gap: 1px;">
+            <span style="font-size: 13px; font-weight: 500;">{{ c.name }}</span>
+            <span style="font-family: var(--font-mono); font-size: 11.5px; color: var(--fg-4);">{{ c.hex }}</span>
+            <span style="font-size: 11.5px; color: var(--fg-4);">{{ c.use }}</span>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <section data-component="TokensProductAccents" style="display: flex; flex-direction: column; gap: 24px;">
+    <div style="display: flex; flex-direction: column; gap: 6px;">
+      <h2 style="font-family: var(--font-display); font-size: 34px; font-weight: 500; letter-spacing: -0.02em; margin: 0;">Acento por producto</h2>
+      <p style="font-size: 14px; color: var(--fg-3); margin: 0;">Los 8 productos del video, en el orden narrativo de <code style="font-family: var(--font-mono); font-size: 12.5px;">03-beats.md</code>. Cada rampa es Oscuro · Base · Claro del design system. El <strong>Base</strong> es el acento del header de la tarjeta módulo y se repite igual en todo el video.</p>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px;">
+      <sc-for list="{{ products }}" as="p" hint-placeholder-count="8">
+        <div style="background: #fff; border-radius: 16px; box-shadow: var(--shadow-card); overflow: hidden;">
+          <div style="height: 84px; background: {{ p.grad }}; display: flex; align-items: flex-end; padding: 14px 16px; gap: 10px;">
+            <span style="width: 34px; height: 34px; border-radius: 50%; background: rgba(255,255,255,.9); display: flex; align-items: center; justify-content: center; color: {{ p.dark }};"><i data-lucide="{{ p.icon }}" style="width:18px;height:18px;"></i></span>
+            <span style="font-family: var(--font-display); font-size: 17px; font-weight: 500; color: #fff; letter-spacing: -0.01em;">{{ p.name }}</span>
+          </div>
+          <div style="display: flex;">
+            <div style="flex: 1; height: 30px; background: {{ p.dark }};"></div>
+            <div style="flex: 1; height: 30px; background: {{ p.base }};"></div>
+            <div style="flex: 1; height: 30px; background: {{ p.light }};"></div>
+          </div>
+          <div style="padding: 12px 16px 16px; display: flex; flex-direction: column; gap: 4px;">
+            <span style="font-family: var(--font-mono); font-size: 12px; color: var(--fg-2);">{{ p.token }}</span>
+            <span style="font-family: var(--font-mono); font-size: 11.5px; color: var(--fg-4);">{{ p.base }}</span>
+            <span style="font-size: 12px; color: var(--fg-3); margin-top: 4px;">{{ p.widget }}</span>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <section data-component="TokensType" style="display: flex; flex-direction: column; gap: 24px;">
+    <div style="display: flex; flex-direction: column; gap: 6px;">
+      <h2 style="font-family: var(--font-display); font-size: 34px; font-weight: 500; letter-spacing: -0.02em; margin: 0;">Tokens · Tipografía</h2>
+      <p style="font-size: 14px; color: var(--fg-3); margin: 0;">Work Sans para titulares del video. Inter para todo lo que sea interfaz recreada. Los tamaños de titular están calculados para leerse a 3–4 metros en el canvas de 1080 × 1920.</p>
+    </div>
+    <div style="background: #fff; border-radius: 16px; box-shadow: var(--shadow-card); padding: 8px 0;">
+      <sc-for list="{{ typeScale }}" as="t" hint-placeholder-count="6">
+        <div style="display: grid; grid-template-columns: 190px 1fr 210px; gap: 24px; align-items: baseline; padding: 20px 28px; border-bottom: 1px solid var(--pxs-stroke-3);">
+          <div style="display: flex; flex-direction: column; gap: 2px;">
+            <span style="font-family: var(--font-mono); font-size: 12.5px; color: var(--fg-1);">{{ t.token }}</span>
+            <span style="font-size: 11.5px; color: var(--fg-4);">{{ t.use }}</span>
+          </div>
+          <div style="font-family: {{ t.family }}; font-size: {{ t.px }}; font-weight: {{ t.weight }}; letter-spacing: {{ t.track }}; line-height: 1.1; color: var(--fg-1); overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">{{ t.sample }}</div>
+          <span style="font-family: var(--font-mono); font-size: 11.5px; color: var(--fg-4); text-align: right;">{{ t.spec }}</span>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <section data-component="TokensRadiiShadows" style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px;">
+    <div style="display: flex; flex-direction: column; gap: 20px;">
+      <h2 style="font-family: var(--font-display); font-size: 34px; font-weight: 500; letter-spacing: -0.02em; margin: 0;">Radios</h2>
+      <div style="display: flex; gap: 16px; flex-wrap: wrap;">
+        <sc-for list="{{ radii }}" as="r" hint-placeholder-count="5">
+          <div style="display: flex; flex-direction: column; gap: 8px; align-items: center;">
+            <div style="width: 92px; height: 72px; background: #fff; border: 1px solid var(--pxs-stroke); border-radius: {{ r.value }};"></div>
+            <span style="font-family: var(--font-mono); font-size: 11.5px; color: var(--fg-3);">{{ r.label }}</span>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 20px;">
+      <h2 style="font-family: var(--font-display); font-size: 34px; font-weight: 500; letter-spacing: -0.02em; margin: 0;">Sombras</h2>
+      <div style="display: flex; gap: 28px; flex-wrap: wrap; padding: 8px 4px 24px;">
+        <sc-for list="{{ shadows }}" as="s" hint-placeholder-count="3">
+          <div style="display: flex; flex-direction: column; gap: 12px; align-items: center;">
+            <div style="width: 120px; height: 72px; background: #fff; border-radius: 14px; box-shadow: {{ s.value }};"></div>
+            <span style="font-family: var(--font-mono); font-size: 11.5px; color: var(--fg-3);">{{ s.label }}</span>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <section data-component="GlassCardSpec" style="display: flex; flex-direction: column; gap: 24px;">
+    <div style="display: flex; flex-direction: column; gap: 6px;">
+      <h2 style="font-family: var(--font-display); font-size: 34px; font-weight: 500; letter-spacing: -0.02em; margin: 0;">GlassCard</h2>
+      <p style="max-width: 860px; font-size: 14px; color: var(--fg-3); margin: 0;">La tarjeta de vidrio esmerilado del video. Es el componente que más aparece en pantalla: sobre ella se monta la tarjeta módulo (frame B) de cada producto. El fondo mesh usa el rojo de marca virando a azul y violeta, no la paleta de la referencia.</p>
+    </div>
+    <div style="position: relative; border-radius: 26px; overflow: hidden; padding: 64px; background: #0B0B18; display: flex; gap: 48px; align-items: flex-start;">
+      <div data-anim="mesh-bg" style="position: absolute; inset: -20%; background: radial-gradient(38% 40% at 22% 26%, rgba(210,10,17,.85) 0%, rgba(210,10,17,0) 68%), radial-gradient(40% 42% at 78% 22%, rgba(124,19,205,.75) 0%, rgba(124,19,205,0) 70%), radial-gradient(46% 46% at 62% 84%, rgba(42,111,219,.8) 0%, rgba(42,111,219,0) 70%), #14001C; animation: meshDrift 20s ease-in-out infinite;"></div>
+      <div style="position: relative; display: flex; gap: 40px; align-items: flex-start; flex-wrap: wrap;">
+
+        <div data-component="GlassCard" data-anim="glass-card" style="width: 380px; background: rgba(255,255,255,0.72); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); border-radius: 28px; border: 1px solid rgba(255,255,255,0.6); box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 8px 24px rgba(0,0,0,.08), 0 32px 64px rgba(0,0,0,.10); padding: 22px 24px 24px; display: flex; flex-direction: column; gap: 18px;">
+          <div data-anim="module-header" style="display: flex; align-items: center; gap: 12px;">
+            <span style="width: 38px; height: 38px; border-radius: 12px; background: var(--prod-pms); display: flex; align-items: center; justify-content: center; color: #fff;"><i data-lucide="building-2" style="width:20px;height:20px;"></i></span>
+            <div style="display: flex; flex-direction: column;">
+              <span style="font-family: var(--font-display); font-size: 17px; font-weight: 500; letter-spacing: -0.01em;">PMS</span>
+              <span style="font-size: 12px; color: var(--fg-3);">Hotel Demo Pxsol</span>
+            </div>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 2px;">
+            <sc-for list="{{ glassRows }}" as="row" hint-placeholder-count="5">
+              <div data-anim="module-row" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 11px 2px; border-top: 1px solid rgba(0,0,23,.07);">
+                <div style="display: flex; align-items: center; gap: 10px; min-width: 0;">
+                  <span style="width: 8px; height: 8px; border-radius: 50%; background: {{ row.dot }}; flex: none;"></span>
+                  <span style="font-size: 13.5px; color: var(--fg-1); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{ row.label }}</span>
+                </div>
+                <span style="font-size: 13px; font-weight: 500; color: var(--fg-2); white-space: nowrap;">{{ row.value }}</span>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+
+        <div style="width: 420px; display: flex; flex-direction: column; gap: 16px; color: #fff;">
+          <span style="font-size: 12px; font-weight: 600; letter-spacing: .13em; text-transform: uppercase; color: rgba(255,255,255,.66);">Spec</span>
+          <pre style="font-family: var(--font-mono); font-size: 12.5px; line-height: 1.75; color: rgba(255,255,255,.9); background: rgba(0,0,0,.28); border: 1px solid rgba(255,255,255,.14); border-radius: 16px; padding: 20px 22px; margin: 0; overflow: auto;">background: rgba(255,255,255,0.72);
+backdrop-filter: blur(24px);
+border-radius: 28px;
+border: 1px solid rgba(255,255,255,0.6);
+box-shadow:
+  0 1px 2px rgba(0,0,0,.04),
+  0 8px 24px rgba(0,0,0,.08),
+  0 32px 64px rgba(0,0,0,.10);</pre>
+          <p style="font-size: 13.5px; line-height: 1.65; color: rgba(255,255,255,.78); margin: 0;">Header con chip de color del producto + nombre, y 5 o 6 filas. Nada más. El icono del chip usa el color Base de la rampa; sobre fondos claros el texto pasa al Oscuro.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section data-component="AppSidebar" style="display: flex; flex-direction: column; gap: 24px;">
+    <div style="display: flex; flex-direction: column; gap: 6px;">
+      <h2 style="font-family: var(--font-display); font-size: 34px; font-weight: 500; letter-spacing: -0.02em; margin: 0;">AppSidebar</h2>
+      <p style="max-width: 900px; font-size: 14px; color: var(--fg-3); margin: 0;">Rail oscuro, icono e ítem apilados en vertical, badges rojos de conteo y candado en los módulos no contratados. Transcrito de la captura del PMS y coincide con el <code style="font-family: var(--font-mono); font-size: 12.5px;">PMSSidebar</code> del design system. Dos variantes de la misma estructura: <code style="font-family: var(--font-mono); font-size: 12.5px;">collapsed={false}</code> (108 px) y <code style="font-family: var(--font-mono); font-size: 12.5px;">collapsed={true}</code> (72 px, sin labels). El colapso es una animación del video, así que el ancho es una prop, no dos componentes.</p>
+    </div>
+    <div style="display: flex; gap: 32px; align-items: flex-start;">
+
+      <div data-anim="pms-sidebar" style="width: 108px; background: #0A0A0A; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="padding: 16px 0 12px; display: flex; align-items: center; justify-content: center;">
+          <img src="_ds/desing-system-pxsol-hoteles-web-97380cb3-9893-4f19-9f1c-4af222e7609b/assets/pxsol-isotipo-white.svg" alt="Pxsol" style="height: 26px; width: auto;">
+        </div>
+        <nav style="padding: 4px 0 14px; display: flex; flex-direction: column; align-items: center; gap: 3px;">
+          <sc-for list="{{ pmsNav }}" as="n" hint-placeholder-count="10">
+            <div data-anim="nav-item" style="position: relative; width: 92px; padding: 8px 0 7px; border-radius: 12px; display: flex; flex-direction: column; align-items: center; gap: 4px; background: {{ n.bgDark }};">
+              <i data-lucide="{{ n.icon }}" style="width:20px;height:20px;color:#fff;"></i>
+              <span style="font-family: var(--font-body); font-size: 11.5px; font-weight: 500; color: #fff; white-space: nowrap;">{{ n.label }}</span>
+              <sc-if value="{{ n.badge }}" hint-placeholder-val="{{ true }}">
+                <span data-anim="nav-badge" style="position: absolute; top: -3px; right: 4px; background: var(--pxs-red); color: #fff; font-size: 10px; font-weight: 700; border-radius: 100px; padding: 1px 5px;">{{ n.badge }}</span>
+              </sc-if>
+              <sc-if value="{{ n.locked }}" hint-placeholder-val="{{ true }}">
+                <span style="position: absolute; top: 5px; right: 9px; color: #fff; display: flex;"><i data-lucide="lock" style="width:11px;height:11px;"></i></span>
+              </sc-if>
+            </div>
+          </sc-for>
+        </nav>
+      </div>
+
+      <div data-anim="pms-sidebar" style="width: 72px; background: #0A0A0A; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="padding: 16px 0 12px; display: flex; align-items: center; justify-content: center;">
+          <img src="_ds/desing-system-pxsol-hoteles-web-97380cb3-9893-4f19-9f1c-4af222e7609b/assets/pxsol-isotipo-white.svg" alt="Pxsol" style="height: 26px; width: auto;">
+        </div>
+        <nav style="padding: 4px 0 14px; display: flex; flex-direction: column; align-items: center; gap: 3px;">
+          <sc-for list="{{ pmsNav }}" as="n" hint-placeholder-count="10">
+            <div data-anim="nav-item" style="position: relative; width: 56px; padding: 12px 0; border-radius: 12px; display: flex; align-items: center; justify-content: center; background: {{ n.bgDark }};">
+              <i data-lucide="{{ n.icon }}" style="width:20px;height:20px;color:#fff;"></i>
+              <sc-if value="{{ n.badge }}" hint-placeholder-val="{{ true }}">
+                <span data-anim="nav-badge" style="position: absolute; top: 2px; right: -2px; background: var(--pxs-red); color: #fff; font-size: 10px; font-weight: 700; border-radius: 100px; padding: 1px 5px;">{{ n.badge }}</span>
+              </sc-if>
+            </div>
+          </sc-for>
+        </nav>
+      </div>
+
+      <div style="flex: 1; display: flex; flex-direction: column; gap: 10px; padding-top: 4px;">
+        <span style="font-size: 12px; font-weight: 600; letter-spacing: .13em; text-transform: uppercase; color: var(--fg-4);">Props</span>
+        <pre style="font-family: var(--font-mono); font-size: 12.5px; line-height: 1.8; color: var(--fg-2); background: #fff; border: 1px solid var(--pxs-stroke); border-radius: 14px; padding: 18px 20px; margin: 0;">collapsed:  boolean   // 108px ↔ 72px
+active:     string    // id del item activo
+items:      NavItem[] // { label, icon, badge, locked }</pre>
+        <p style="font-size: 13px; line-height: 1.6; color: var(--fg-3); margin: 4px 0 0;">Los ítems, los badges y los candados salen del mismo array que usa la página 01. La 01.A no redeclara el rail: es este componente con datos reales.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <section data-component="AppTopbar" style="display: flex; flex-direction: column; gap: 24px;">
+    <div style="display: flex; flex-direction: column; gap: 6px;">
+      <h2 style="font-family: var(--font-display); font-size: 34px; font-weight: 500; letter-spacing: -0.02em; margin: 0;">AppTopbar</h2>
+      <p style="max-width: 900px; font-size: 14px; color: var(--fg-3); margin: 0;">Barra oscura, al ras del rail. A la izquierda el omnibox, el buscador del sistema; a la derecha el selector de alcance en tres niveles y las notificaciones. En el video el omnibox se escribe solo: el caret y el texto son animables por separado.</p>
+    </div>
+    <div data-anim="pms-topbar" style="background: #0A0A0A; border-radius: 16px; padding: 16px 22px; display: flex; align-items: center; gap: 28px;">
+      <div data-anim="omnibox" style="width: 420px; height: 44px; border-radius: 100px; background: #232323; display: flex; align-items: center; gap: 12px; padding: 0 18px;">
+        <i data-lucide="search" style="width:18px;height:18px;color:#fff;"></i>
+        <span style="font-size: 14.5px; color: #E8E8E8;">Buscar</span>
+        <span data-anim="omnibox-caret" style="width: 2px; height: 16px; background: #E8E8E8;"></span>
+        <i data-lucide="chevron-down" style="width:18px;height:18px;color:#fff;margin-left:auto;"></i>
+      </div>
+      <div style="margin-left: auto; display: flex; align-items: center; gap: 28px;">
+        <sc-for list="{{ pmsScope }}" as="s" hint-placeholder-count="3">
+          <div style="display: flex; flex-direction: column; gap: 2px;">
+            <span style="display: flex; align-items: center; gap: 5px; font-size: 10.5px; font-weight: 500; letter-spacing: .06em; color: #B8B8B8;"><i data-lucide="{{ s.icon }}" style="width:12px;height:12px;"></i>{{ s.label }}</span>
+            <span style="font-size: 14px; font-weight: 600; color: #fff;">{{ s.value }}</span>
+          </div>
+        </sc-for>
+        <div style="display: flex; align-items: center; gap: 12px;">
+          <span style="position: relative; width: 38px; height: 38px; border-radius: 50%; background: #fff; display: flex; align-items: center; justify-content: center;">
+            <i data-lucide="bell" style="width:19px;height:19px;color:#0A0A0A;"></i>
+            <span data-anim="nav-badge" style="position: absolute; top: -5px; right: -7px; background: var(--pxs-red); color: #fff; font-size: 10.5px; font-weight: 700; border-radius: 100px; padding: 1px 6px; border: 2px solid #0A0A0A;">521</span>
+          </span>
+          <span style="width: 38px; height: 38px; border-radius: 50%; background: linear-gradient(160deg,#5E5E68,#2B2B33); border: 2px solid #3A3A3A;"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section data-component="Primitives" style="display: flex; flex-direction: column; gap: 24px;">
+    <div style="display: flex; flex-direction: column; gap: 6px;">
+      <h2 style="font-family: var(--font-display); font-size: 34px; font-weight: 500; letter-spacing: -0.02em; margin: 0;">Primitivas</h2>
+      <p style="font-size: 14px; color: var(--fg-3); margin: 0;">Button · Badge · Avatar · Metric · Card. Las mismas piezas en todas las pantallas de producto.</p>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;">
+
+      <div style="background: #fff; border-radius: 16px; box-shadow: var(--shadow-card); padding: 24px; display: flex; flex-direction: column; gap: 16px;">
+        <span style="font-size: 12px; font-weight: 600; letter-spacing: .13em; text-transform: uppercase; color: var(--fg-4);">Button</span>
+        <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center;">
+          <button style="font-family: var(--font-body); font-size: 13.5px; font-weight: 500; color: #fff; background: var(--pxs-ink); border: none; border-radius: 100px; padding: 10px 20px; cursor: pointer;">Probar ahora</button>
+          <button style="font-family: var(--font-body); font-size: 13.5px; font-weight: 500; color: #fff; background: var(--pxs-red); border: none; border-radius: 100px; padding: 10px 20px; cursor: pointer;">Iniciar sesión</button>
+          <button style="font-family: var(--font-body); font-size: 13.5px; font-weight: 500; color: var(--pxs-ink); background: var(--pxs-sky); border: none; border-radius: 100px; padding: 10px 20px; cursor: pointer;">Ver más</button>
+          <button style="font-family: var(--font-body); font-size: 13.5px; font-weight: 500; color: var(--fg-2); background: transparent; border: 1px solid var(--pxs-stroke); border-radius: 100px; padding: 10px 20px; cursor: pointer;">Agregar</button>
+        </div>
+      </div>
+
+      <div style="background: #fff; border-radius: 16px; box-shadow: var(--shadow-card); padding: 24px; display: flex; flex-direction: column; gap: 16px;">
+        <span style="font-size: 12px; font-weight: 600; letter-spacing: .13em; text-transform: uppercase; color: var(--fg-4);">Badge</span>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+          <sc-for list="{{ badges }}" as="b" hint-placeholder-count="4">
+            <span style="font-size: 12px; font-weight: 500; color: {{ b.fg }}; background: {{ b.bg }}; border-radius: 100px; padding: 5px 12px;">{{ b.label }}</span>
+          </sc-for>
+        </div>
+      </div>
+
+      <div style="background: #fff; border-radius: 16px; box-shadow: var(--shadow-card); padding: 24px; display: flex; flex-direction: column; gap: 16px;">
+        <span style="font-size: 12px; font-weight: 600; letter-spacing: .13em; text-transform: uppercase; color: var(--fg-4);">Avatar</span>
+        <div style="display: flex; align-items: center; gap: -8px;">
+          <sc-for list="{{ avatars }}" as="a" hint-placeholder-count="4">
+            <span style="width: 38px; height: 38px; border-radius: 50%; background: {{ a.bg }}; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 600; border: 2px solid #fff; margin-right: -10px;">{{ a.initials }}</span>
+          </sc-for>
+        </div>
+      </div>
+
+      <div data-component="Metric" style="grid-column: span 2; background: #fff; border-radius: 16px; box-shadow: var(--shadow-card); padding: 24px; display: flex; flex-direction: column; gap: 16px;">
+        <span style="font-size: 12px; font-weight: 600; letter-spacing: .13em; text-transform: uppercase; color: var(--fg-4);">Metric · cada cifra es un contador animable</span>
+        <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px;">
+          <sc-for list="{{ metrics }}" as="m" hint-placeholder-count="4">
+            <div style="display: flex; flex-direction: column; gap: 4px;">
+              <span style="font-size: 12.5px; color: var(--fg-3);">{{ m.label }}</span>
+              <span style="display: flex; align-items: baseline; gap: 2px;">
+                <span data-anim="counter" style="font-family: var(--font-display); font-size: 38px; font-weight: 500; letter-spacing: -0.02em; color: var(--fg-1);">{{ m.value }}</span>
+                <span style="font-family: var(--font-display); font-size: 20px; font-weight: 500; color: var(--fg-3);">{{ m.suffix }}</span>
+              </span>
+              <span style="font-size: 12px; color: {{ m.deltaColor }};">{{ m.delta }}</span>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+
+      <div style="background: #fff; border-radius: 16px; box-shadow: var(--shadow-card); padding: 24px; display: flex; flex-direction: column; gap: 12px;">
+        <span style="font-size: 12px; font-weight: 600; letter-spacing: .13em; text-transform: uppercase; color: var(--fg-4);">Card</span>
+        <p style="font-size: 13.5px; line-height: 1.6; color: var(--fg-2); margin: 0;">Contenedor base: fondo blanco, radio 16, sombra suave. Nunca borde y sombra a la vez, nunca borde de color al costado.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <section data-component="DataTable" style="display: flex; flex-direction: column; gap: 24px;">
+    <div style="display: flex; flex-direction: column; gap: 6px;">
+      <h2 style="font-family: var(--font-display); font-size: 34px; font-weight: 500; letter-spacing: -0.02em; margin: 0;">DataTable</h2>
+      <p style="max-width: 860px; font-size: 14px; color: var(--fg-3); margin: 0;">Las filas salen de un array, nunca escritas una por una. Cada fila lleva <code style="font-family: var(--font-mono); font-size: 12.5px;">data-anim="table-row"</code> para poder escalonar la entrada en Remotion. Datos ficticios de un hotel demo.</p>
+    </div>
+    <div style="background: #fff; border: 1px solid var(--pxs-stroke); border-radius: 16px; overflow: hidden;">
+      <div style="display: grid; grid-template-columns: 1.4fr 1fr .9fr .9fr .8fr; gap: 16px; padding: 12px 20px; background: var(--pxs-paper-3); border-bottom: 1px solid var(--pxs-stroke);">
+        <sc-for list="{{ tableCols }}" as="col" hint-placeholder-count="5">
+          <span style="font-size: 11.5px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--fg-3);">{{ col }}</span>
+        </sc-for>
+      </div>
+      <sc-for list="{{ reservations }}" as="r" hint-placeholder-count="6">
+        <div data-anim="table-row" style="display: grid; grid-template-columns: 1.4fr 1fr .9fr .9fr .8fr; gap: 16px; align-items: center; padding: 13px 20px; border-bottom: 1px solid var(--pxs-stroke-3);">
+          <div style="display: flex; align-items: center; gap: 10px;">
+            <span style="width: 28px; height: 28px; border-radius: 50%; background: {{ r.avatarBg }}; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 600;">{{ r.initials }}</span>
+            <span style="font-size: 13.5px; color: var(--fg-1);">{{ r.guest }}</span>
+          </div>
+          <span style="font-size: 13px; color: var(--fg-2);">{{ r.room }}</span>
+          <span style="font-size: 13px; color: var(--fg-2);">{{ r.dates }}</span>
+          <span style="font-size: 13px; color: var(--fg-2);">{{ r.channel }}</span>
+          <span style="justify-self: start; font-size: 12px; font-weight: 500; color: {{ r.statusFg }}; background: {{ r.statusBg }}; border-radius: 100px; padding: 4px 11px;">{{ r.status }}</span>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <section data-component="AnimHooks" style="display: flex; flex-direction: column; gap: 24px;">
+    <div style="display: flex; flex-direction: column; gap: 6px;">
+      <h2 style="font-family: var(--font-display); font-size: 34px; font-weight: 500; letter-spacing: -0.02em; margin: 0;">Ganchos <code style="font-family: var(--font-mono); font-size: 26px;">data-anim</code></h2>
+      <p style="font-size: 14px; color: var(--fg-3); margin: 0;">Lo que Remotion tiene disponible en la página 00. Cada página de producto suma los suyos.</p>
+    </div>
+    <div style="background: #fff; border: 1px solid var(--pxs-stroke); border-radius: 16px; overflow: hidden;">
+      <sc-for list="{{ animHooks }}" as="h" hint-placeholder-count="8">
+        <div style="display: grid; grid-template-columns: 220px 190px 1fr; gap: 20px; padding: 12px 20px; border-bottom: 1px solid var(--pxs-stroke-3); align-items: center;">
+          <span style="font-family: var(--font-mono); font-size: 12.5px; color: var(--pxs-red);">{{ h.hook }}</span>
+          <span style="font-family: var(--font-mono); font-size: 12px; color: var(--fg-3);">{{ h.owner }}</span>
+          <span style="font-size: 13px; color: var(--fg-2);">{{ h.note }}</span>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <section style="display: flex; flex-direction: column; gap: 16px; border-top: 1px solid var(--pxs-stroke); padding-top: 32px;">
+    <h2 style="font-family: var(--font-display); font-size: 26px; font-weight: 500; letter-spacing: -0.02em; margin: 0;">Decisiones que tomé y hay que confirmar</h2>
+    <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px;">
+      <sc-for list="{{ openQuestions }}" as="q" hint-placeholder-count="4">
+        <div style="background: #fff; border: 1px solid var(--pxs-stroke); border-radius: 14px; padding: 18px 20px; display: flex; flex-direction: column; gap: 6px;">
+          <span style="font-size: 13.5px; font-weight: 600; color: var(--fg-1);">{{ q.title }}</span>
+          <span style="font-size: 13px; line-height: 1.55; color: var(--fg-2);">{{ q.body }}</span>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1680,&quot;height&quot;:1100}}">
+class Component extends DCLogic {
+  componentDidMount() { this.paintIcons(); }
+  componentDidUpdate() { this.paintIcons(); }
+  paintIcons() {
+    const go = () => { if (window.lucide) window.lucide.createIcons(); };
+    go(); setTimeout(go, 300); setTimeout(go, 1200);
+  }
+  renderVals() {
+    const products = [
+      { key: 'pms',     name: 'PMS',                 token: '--prod-pms',     dark: '#327664', base: '#67B09D', light: '#D3DEDB', icon: 'building-2',   widget: 'Plano de ocupación' },
+      { key: 'motor',   name: 'Motor de Reservas',   token: '--prod-motor',   dark: '#CB0101', base: '#F64545', light: '#F9DCDC', icon: 'calendar-days', widget: 'Selector de fechas + tarifas' },
+      { key: 'channel', name: 'Channel Manager',     token: '--prod-channel', dark: '#A34100', base: '#FF7316', light: '#F7D0B6', icon: 'shuffle',      widget: 'Grilla de canales sincronizados' },
+      { key: 'web',     name: 'Página Web',          token: '--prod-web',     dark: '#5E882B', base: '#95C160', light: '#DFE6D6', icon: 'monitor',      widget: 'Editor de módulos del sitio' },
+      { key: 'ads',     name: 'Pxsol ADS',           token: '--prod-ads',     dark: '#0C73A6', base: '#3CAEE7', light: '#CBE4F1', icon: 'megaphone',    widget: 'Métricas de campaña' },
+      { key: 'crm',     name: 'CRM Hotelero',        token: '--prod-crm',     dark: '#7A6600', base: '#EAC300', light: '#F3E291', icon: 'mail',         widget: 'Bandeja de consultas' },
+      { key: 'rms',     name: 'RMS',                 token: '--prod-rms',     dark: '#470877', base: '#8519D9', light: '#C9A2E7', icon: 'trending-up',  widget: 'Tarifas sugeridas por IA' },
+      { key: 'agentes', name: 'Agentes de IA',       token: '--prod-agentes', dark: '#5A6100', base: '#C3D100', light: '#E8F07A', icon: 'sparkles',     widget: 'Conversación del agente' }
+    ].map(p => ({ ...p, grad: `linear-gradient(135deg, ${p.dark} 0%, ${p.base} 100%)` }));
+
+    const kind = r => ({ ...r,
+      kindColor: r.kind === 'IN' ? '#1F8A5B' : '#D20A11',
+      kindIcon:  r.kind === 'IN' ? 'arrow-down-right' : 'arrow-up-right' });
+    return {
+      products,
+      pmsNav: [
+        { label: 'CRM',          icon: 'message-square',   badge: '569',   locked: false, active: false },
+        { label: 'Reservas',     icon: 'calendar-days',    badge: '17602', locked: false, active: false },
+        { label: 'Operaciones',  icon: 'cloud',            badge: '',      locked: false, active: true },
+        { label: 'Marketing',    icon: 'megaphone',        badge: '',      locked: false, active: false },
+        { label: 'Administra…',  icon: 'landmark',         badge: '',      locked: false, active: false },
+        { label: 'Servicios',    icon: 'martini',          badge: '',      locked: false, active: false },
+        { label: 'RMS',          icon: 'activity',         badge: '',      locked: true,  active: false },
+        { label: 'Huesped+',     icon: 'user-round-plus',  badge: '',      locked: true,  active: false },
+        { label: 'Pxsol IA',     icon: 'sparkles',         badge: '',      locked: true,  active: false },
+        { label: 'Hotel Ads',    icon: 'bar-chart-3',      badge: '',      locked: false, active: false }
+      ].map(n => ({ ...n, bgDark: n.active ? 'rgba(255,255,255,.12)' : 'transparent' })),
+      pmsScope: [
+        { icon: 'building-2', label: 'EMPRESA',        value: 'Grupo Demo',        sync: false },
+        { icon: 'hotel',      label: 'ESTABLECIMIENTO',value: 'Hotel Demo Pxsol',  sync: true },
+        { icon: 'store',      label: 'PUNTO DE VENTA', value: 'Hotel Demo Centro', sync: true }
+      ],
+      pmsArribos: [
+        { kind: 'IN',  name: 'VALENTINA ACOSTA',  dates: '10/08/26 → 12/08/26' },
+        { kind: 'IN',  name: 'MATEO GALARZA',     dates: '10/08/26 → 14/08/26' },
+        { kind: 'OUT', name: 'RENATA OVALLE',     dates: '07/08/26 → 10/08/26' },
+        { kind: 'OUT', name: 'BRUNO SAAVEDRA',    dates: '08/08/26 → 10/08/26' }
+      ].map(kind),
+      pmsReservas: [
+        { name: 'VALENTINA ACOSTA', dates: '13/08/26 → 14/08/26' },
+        { name: 'Camila Ferreyra',  dates: '14/08/26 → 18/08/26' },
+        { name: 'Ignacio Peralta',  dates: '15/08/26 → 17/08/26' }
+      ],
+      pmsApps: [
+        { label: 'Plano de Ocupación', icon: 'grid-3x3' },
+        { label: 'Nueva reserva',      icon: 'calendar-plus' },
+        { label: 'Tarifas',            icon: 'tags' },
+        { label: 'Canales de venta',   icon: 'shuffle' },
+        { label: 'Facturación',        icon: 'receipt' },
+        { label: 'Informes',           icon: 'bar-chart-3' }
+      ],
+      pmsNovedades: [
+        { date: '10 de agosto de 2026', tag: 'Mejora', title: 'Llegaron los paquetes!', body: 'Crea paquetes que combinen estadía y servicios en una sola reserva, con precios, cupos, ocupación y extras configurables según las necesidades de tu hotel.' },
+        { date: '9 de agosto de 2026',  tag: 'Mejora', title: 'Plano de Ocupación: más información sobre cada habitación', body: 'Continuamos incorporando mejoras al Plano de Ocupación para que recepción pueda contar con más información operativa directamente desde la grilla.' }
+      ],
+      pmsAvisos: [
+        { tag: 'Mantenimiento', tagFg: '#7A6600', tagBg: 'rgba(241,194,0,.18)', date: '10 de agosto de 2026', title: 'Ventana de mantenimiento programada', body: 'El martes 12/08 entre las 03:00 y las 04:00 se aplican actualizaciones. El sistema sigue operativo.' },
+        { tag: 'Seguridad',     tagFg: '#176A46', tagBg: '#E4F4EC',             date: '8 de agosto de 2026',  title: 'Verificación en dos pasos disponible', body: 'Ya podés activar el segundo factor para todos los usuarios del establecimiento desde Administración.' }
+      ],
+      pmsModuleRows: [
+        { kind: 'IN',  name: 'Valentina Acosta', room: 'Suite 402',  dates: '10 → 12 ago' },
+        { kind: 'IN',  name: 'Mateo Galarza',    room: 'Doble 218',  dates: '10 → 14 ago' },
+        { kind: 'IN',  name: 'Camila Ferreyra',  room: 'Doble 221',  dates: '10 → 13 ago' },
+        { kind: 'OUT', name: 'Renata Ovalle',    room: 'Single 105', dates: '07 → 10 ago' },
+        { kind: 'OUT', name: 'Bruno Saavedra',   room: 'Triple 310', dates: '08 → 10 ago' },
+        { kind: 'OUT', name: 'Ignacio Peralta',  room: 'Suite 401',  dates: '05 → 10 ago' }
+      ].map(kind),
+      pmsHooks: [
+        { hook: 'pms-sidebar',     owner: 'PmsSidebar',       note: 'Rail oscuro 108 px, colapso y badges' },
+        { hook: 'nav-badge',       owner: 'PmsSidebar',       note: 'Contador rojo, animable con counter' },
+        { hook: 'omnibox',         owner: 'PmsTopbar',        note: 'Buscador del sistema, tipeo + caret' },
+        { hook: 'greeting',        owner: 'PmsGreeting',      note: 'Saludo y fecha, entrada por palabra' },
+        { hook: 'usability-meter', owner: 'PmsUsabilityMeter',note: 'Barra 0 → 75 % + contador del porcentaje' },
+        { hook: 'shortcut-card',   owner: 'PmsShortcuts',     note: 'Grilla de accesos, entrada escalonada' },
+        { hook: 'arrival-row',     owner: 'PmsArrivals',      note: 'Filas de check-in / check-out' },
+        { hook: 'booking-row',     owner: 'PmsTodayBookings', note: 'Reservas del día' },
+        { hook: 'news-card',       owner: 'PmsNewsFeed',      note: 'Novedades, entran de a una' },
+        { hook: 'notice-card',     owner: 'PmsSystemNotices', note: 'Avisos del sistema' },
+        { hook: 'task-card',       owner: 'PmsNextTask',      note: 'Próxima tarea' },
+        { hook: 'module-card',     owner: 'PmsModuleCard',    note: 'Frame B completo: entrada, deriva y rotación 3D' }
+      ],
+      baseColors: [
+        { name: 'Rojo de marca', hex: '#D20A11', use: 'X del logo, CTA, error' },
+        { name: 'Ink',           hex: '#000017', use: 'Texto y bloque oscuro' },
+        { name: 'Body',          hex: '#2B2B33', use: 'Texto largo' },
+        { name: 'Muted',         hex: '#999999', use: 'Secundario, fechas' },
+        { name: 'Stroke',        hex: '#E4E4E7', use: 'Bordes y filetes' },
+        { name: 'Paper',         hex: '#FFFFFF', use: 'Superficie base' },
+        { name: 'Paper alt',     hex: '#F9F9F9', use: 'Banda cálida' },
+        { name: 'Paper frío',    hex: '#F6F7FB', use: 'Header de tabla' },
+        { name: 'Info / IA azul',hex: '#2A6FDB', use: 'Capa de IA, glow azul' },
+        { name: 'Violeta',       hex: '#7C13CD', use: 'Glow decorativo · nunca texto' },
+        { name: 'Éxito',         hex: '#1F8A5B', use: 'Confirmada, sincronizado' },
+        { name: 'Warning',       hex: '#F1C200', use: 'Pendiente' }
+      ],
+      typeScale: [
+        { token: 'display/xl',  use: 'Titular de beat',        family: 'var(--font-display)', px: '46px', weight: 600, track: '-0.04em', sample: 'Gestionar un hotel', spec: 'Work Sans 600 · 132px @1080' },
+        { token: 'display/l',   use: 'Titular secundario',     family: 'var(--font-display)', px: '34px', weight: 500, track: '-0.02em', sample: 'El ecosistema hotelero', spec: 'Work Sans 500 · 84px @1080' },
+        { token: 'card/title',  use: 'Nombre en tarjeta',      family: 'var(--font-display)', px: '20px', weight: 500, track: '-0.01em', sample: 'Channel Manager', spec: 'Work Sans 500 · 34px' },
+        { token: 'ui/base',     use: 'Texto de interfaz',      family: 'var(--font-body)',    px: '14px', weight: 400, track: '0',       sample: 'Reservas confirmadas para hoy', spec: 'Inter 400 · 14px' },
+        { token: 'ui/label',    use: 'Label de tabla',         family: 'var(--font-body)',    px: '12px', weight: 600, track: '0.06em',  sample: 'HUÉSPED · HABITACIÓN · CANAL', spec: 'Inter 600 · 12px' },
+        { token: 'ui/mono',     use: 'Tokens y specs',         family: 'var(--font-mono)',    px: '13px', weight: 400, track: '0',       sample: '--prod-channel: #FF7316;', spec: 'Mono de sistema · 13px' }
+      ],
+      radii: [
+        { label: '14 · card web', value: '14px' },
+        { label: '16 · card / captura', value: '16px' },
+        { label: '20 · contenedor', value: '20px' },
+        { label: '28 · GlassCard', value: '28px' },
+        { label: '100 · pill', value: '100px' }
+      ],
+      shadows: [
+        { label: '--shadow-card', value: '0 1px 2px rgba(0,0,23,.05), 0 10px 30px rgba(0,0,23,.07)' },
+        { label: '--shadow-elevated', value: '0 22px 50px rgba(0,0,23,.18)' },
+        { label: 'GlassCard', value: '0 1px 2px rgba(0,0,0,.04), 0 8px 24px rgba(0,0,0,.08), 0 32px 64px rgba(0,0,0,.10)' }
+      ],
+      glassRows: [
+        { label: 'Ocupación de hoy',      value: '87 %',  dot: '#1F8A5B' },
+        { label: 'Check-in pendientes',   value: '12',    dot: '#F1C200' },
+        { label: 'Check-out del día',     value: '9',     dot: '#2A6FDB' },
+        { label: 'Habitaciones limpias',  value: '41/48', dot: '#67B09D' },
+        { label: 'Tarifa media diaria',   value: '$ 96.400', dot: '#D20A11' }
+      ],
+      navItems: [
+        { id: 'panel',    label: 'Panel de bienvenida', icon: 'layout-dashboard', bg: 'rgba(0,0,23,.06)', fg: '#000017', weight: 600 },
+        { id: 'plano',    label: 'Plano de ocupación',  icon: 'grid-3x3',        bg: 'transparent', fg: '#555555', weight: 400 },
+        { id: 'reservas', label: 'Reservas',            icon: 'calendar-days',   bg: 'transparent', fg: '#555555', weight: 400 },
+        { id: 'tarifas',  label: 'Tarifas y disponibilidad', icon: 'tags',       bg: 'transparent', fg: '#555555', weight: 400 },
+        { id: 'canales',  label: 'Canales de venta',    icon: 'shuffle',         bg: 'transparent', fg: '#555555', weight: 400 },
+        { id: 'huespedes',label: 'Huéspedes',           icon: 'users',           bg: 'transparent', fg: '#555555', weight: 400 },
+        { id: 'motor',    label: 'Motor de reservas',   icon: 'globe',           bg: 'transparent', fg: '#555555', weight: 400 },
+        { id: 'informes', label: 'Informes',            icon: 'bar-chart-3',     bg: 'transparent', fg: '#555555', weight: 400 },
+        { id: 'config',   label: 'Configuración',       icon: 'settings',        bg: 'transparent', fg: '#555555', weight: 400 }
+      ],
+      badges: [
+        { label: 'Confirmada',   fg: '#176A46', bg: '#E4F4EC' },
+        { label: 'Pendiente',    fg: '#7A6600', bg: 'rgba(241,194,0,.18)' },
+        { label: 'Cancelada',    fg: '#D20A11', bg: '#FCE2E3' },
+        { label: 'Sincronizado', fg: '#113D83', bg: '#E8F2FF' }
+      ],
+      avatars: [
+        { initials: 'MF', bg: '#2A6FDB' },
+        { initials: 'LR', bg: '#67B09D' },
+        { initials: 'CB', bg: '#C03676' },
+        { initials: 'JT', bg: '#000017' }
+      ],
+      metrics: [
+        { label: 'Ocupación',        value: '87',   suffix: '%',  delta: '+6 pts vs. semana pasada', deltaColor: '#1F8A5B' },
+        { label: 'Reservas directas',value: '134',  suffix: '',   delta: '+20 % en el mes',          deltaColor: '#1F8A5B' },
+        { label: 'ADR',              value: '96.400', suffix: '$', delta: 'Estable',                  deltaColor: '#999999' },
+        { label: 'Canales activos',  value: '18',   suffix: '',   delta: 'Todos sincronizados',      deltaColor: '#1F8A5B' }
+      ],
+      tableCols: ['Huésped', 'Habitación', 'Fechas', 'Canal', 'Estado'],
+      reservations: [
+        { guest: 'Camila Ferreyra',  initials: 'CF', room: 'Suite 402',    dates: '12 – 15 ago', channel: 'Motor directo', status: 'Confirmada',  statusFg: '#176A46', statusBg: '#E4F4EC', avatarBg: '#2A6FDB' },
+        { guest: 'Tomás Bidegain',   initials: 'TB', room: 'Doble 218',    dates: '12 – 14 ago', channel: 'Booking',       status: 'Confirmada',  statusFg: '#176A46', statusBg: '#E4F4EC', avatarBg: '#67B09D' },
+        { guest: 'Renata Ovalle',    initials: 'RO', room: 'Doble 221',    dates: '13 – 18 ago', channel: 'Expedia',       status: 'Pendiente',   statusFg: '#7A6600', statusBg: 'rgba(241,194,0,.18)', avatarBg: '#C03676' },
+        { guest: 'Ignacio Peralta',  initials: 'IP', room: 'Single 105',   dates: '13 – 14 ago', channel: 'Airbnb',        status: 'Confirmada',  statusFg: '#176A46', statusBg: '#E4F4EC', avatarBg: '#8519D9' },
+        { guest: 'Malena Ruiz Díaz', initials: 'MR', room: 'Suite 401',    dates: '14 – 20 ago', channel: 'Motor directo', status: 'Confirmada',  statusFg: '#176A46', statusBg: '#E4F4EC', avatarBg: '#FF7316' },
+        { guest: 'Bruno Saavedra',   initials: 'BS', room: 'Triple 310',   dates: '15 – 17 ago', channel: 'Despegar',      status: 'Cancelada',   statusFg: '#D20A11', statusBg: '#FCE2E3', avatarBg: '#000017' }
+      ],
+      animHooks: [
+        { hook: 'mesh-bg',        owner: 'Fondo del video', note: 'Deriva del gradiente mesh, ciclo de 20 s' },
+        { hook: 'glass-card',     owner: 'GlassCard',       note: 'Entrada, deriva, rotación en el mosaico y el vórtice' },
+        { hook: 'module-header',  owner: 'GlassCard',       note: 'Chip de color + nombre, entran antes que las filas' },
+        { hook: 'module-row',     owner: 'GlassCard',       note: 'Filas escalonadas, 2–3 frames de offset entre cada una' },
+        { hook: 'pms-sidebar',    owner: 'AppSidebar',      note: 'Colapso 108 → 72 px' },
+        { hook: 'nav-item',       owner: 'AppSidebar',      note: 'Label que se desvanece al colapsar' },
+        { hook: 'nav-badge',      owner: 'AppSidebar',      note: 'Contador rojo, animable con counter' },
+        { hook: 'pms-topbar',     owner: 'AppTopbar',       note: 'Barra oscura, entrada desde arriba' },
+        { hook: 'omnibox',        owner: 'AppTopbar',       note: 'Foco del buscador' },
+        { hook: 'omnibox-caret',  owner: 'AppTopbar',       note: 'Caret parpadeante del tipeo' },
+        { hook: 'counter',        owner: 'Metric',          note: 'Cifra de 0 al valor final' },
+        { hook: 'table-row',      owner: 'DataTable',       note: 'Entrada escalonada de filas' }
+      ],
+      openQuestions: [
+        { title: 'Design system', body: 'El brief nombra "DS Shadcn v1 - Pxsol" (base zinc). Lo que está cargado en el proyecto es el design system Pxsol Hoteles Web. Usé este último. Si el PMS real corre sobre shadcn/zinc, los grises de las pantallas 01–08 hay que reemplazarlos por los tokens de sidebar de shadcn.' },
+        { title: 'Rojo de marca', body: '02-tokens.md dice #c41414 (leído del theme-color de pxsol.com). El design system dice #D20A11. Tomé #D20A11. Confirmar cuál manda antes de renderizar.' },
+        { title: 'Acentos de producto', body: 'Salen de las rampas oficiales del design system, no inventados. RMS = violeta #8519D9 y Agentes de IA = lima #C3D100 quedan bien diferenciados de los seis canónicos en el mosaico.' },
+        { title: 'Menú lateral', body: 'Ya transcrito de la captura: rail oscuro de 108 px, ítems apilados, badges de conteo y candado en RMS, Huesped+ y Pxsol IA. La 01.A usa este mismo componente, no una variante suelta.' },
+        { title: 'Componentes del design system', body: 'El kit PMS del design system trae PMSSidebar, PMSTopBar y PMSReservations, pero no aceptan props: el rail no colapsa, los ítems están fijos en el JSX y no hay ganchos data-anim. Como el requisito del brief es exactamente lo contrario — datos en arrays, estados como props, todo animable por partes — reconstruí sidebar, topbar y tabla con los mismos tokens y la misma estructura, pero parametrizados. Las primitivas (Button, Badge, Avatar) siguen la geometría del kit Figma.' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

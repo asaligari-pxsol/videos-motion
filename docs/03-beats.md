@@ -60,7 +60,7 @@ Base: Storyboard v3 de Edición. Cambios de v3 → v4:
 - Los beats de producto pasan de 5,5 s a **6,5 s** (legibilidad en stand)
 - Copy de cierre definido: **"Software hotelero all in one"**
 - Copy del beat 10 definido: **"Todos tus agentes de IA en un solo lugar"**
-- Duración total: **1:43**
+- Duración total: **1:30** (era 1:43 con 10 productos)
 
 **Fuente de las pantallas: el proyecto de Claude Design** (11 páginas, export en `assets/claude-design/`). El centro de ayuda queda solo como referencia histórica, no se bajan capturas de ahí.
 
@@ -68,10 +68,10 @@ Base: Storyboard v3 de Edición. Cambios de v3 → v4:
 
 ```
 0:00 ─ 0:24   Intro                    24 s
-0:24 ─ 1:29   10 productos × 6,5 s     65 s
-1:29 ─ 1:43   Convergencia + cierre    14 s
+0:24 ─ 1:16    8 productos × 6,5 s     52 s
+1:16 ─ 1:30   Convergencia + cierre    14 s
               ─────────────────────────────
-                                      103 s = 1:43
+                                       90 s = 1:30
 ```
 
 ### 1 · Intro (0:00 – 0:24)
@@ -90,38 +90,93 @@ Sin cambios respecto a v3. Tipografía cinética pura, cero UI de producto.
 | 0:16 – 0:19 | Puente | "Conocé" |
 | 0:19 – 0:24 | Reveal de marca | Logo PXSOL + "Software Hotelero all-in-one" |
 
-**Nota:** el fondo del frame 0:00 tiene que ser el mismo que el del frame final (1:43) para que el loop no tenga costura.
+**Nota:** el loop tiene que cerrar sin costura. **Decisión del 18 ago 2026:** con la arquitectura de lienzo (`docs/11-motion-spec.md`) ya no alcanza con que coincida el fondo — el video **abre y cierra en el mismo encuadre**, el plano general del mapa completo. El frame 0 es el mapa a zoom bajo, la cámara entra hacia el dolor 1, y el último frame vuelve exactamente ahí.
 
-### 2 · Los 10 productos (0:24 – 1:29 · 6,5 s cada uno)
+### 2 · Los 8 productos paraguas (0:24 – 1:16 · 6,5 s cada uno)
+
+> **Actualizado 18 ago 2026.** Eran 10. Ahora son **8 paraguas**, y los dos que salían de la lista — GDS/B2B y Huésped+ — **no se eliminan: entran como chips** dentro de la tarjeta del paraguas que los contiene (`docs/05-productos.md`). El orden narrativo de Edición queda **intacto**: sacando #5 y #8 de la lista de 10, los otros ocho conservan su secuencia.
+>
+> Los chips van en el acento del paraguas, sin color propio.
 
 Orden narrativo de Edición, confirmado. Agrupa por momento del negocio, no por número de archivo.
 
-| # | Producto | Color | Ícono | Widget | Copy |
-|---|---|---|---|---|---|
-| 1 | PMS | Verde `#67B09D` | `building-2` | Plano de ocupación | |
-| 2 | Motor de Reservas | Rojo `#F64545` | `calendar-days` | Selector de fechas + tarifas | |
-| 3 | Página Web y Publicidad | Verde claro `#95C160` | `monitor` | Editor del sitio + métricas de campaña | |
-| 4 | Channel Manager | Naranja `#FF7316` | `shuffle` | Grilla de canales sincronizados | |
-| 5 | GDS y B2B | Azul profundo `#3D6FD9` ⚠️ | `globe` | Portal B2B y conexiones GDS | |
-| 6 | RMS | Violeta `#8519D9` | `trending-up` | Tarifas sugeridas por IA | |
-| 7 | CRM Hotelero | Amarillo `#EAC300` | `mail` | Guest 360 + bandeja de consultas | |
-| 8 | Huésped Plus | Rosa `#E0498F` ⚠️ | `qr-code` | Check-in y tareas del huésped | |
-| 9 | ERP y POS | Acero `#4C7EA6` ⚠️ | `receipt` | Caja, facturación y proveedores | |
-| 10 | **Agentes de IA** | Lima `#C3D100` | `sparkles` | Conversación del agente | **"Todos tus agentes de IA en un solo lugar"** |
+| # | Paraguas | Chips | Color | Ícono | Widget | Copy |
+|---|---|---|---|---|---|---|
+| 1 | **PMS** 🔍 | — | Verde `#67B09D` | `building-2` | Plano de ocupación | |
+| 2 | Motor de Reservas | — | Rojo `#F64545` | `calendar-days` | Selector de fechas + tarifas | |
+| 3 | Página Web | Publicidad/ADS · Marketing | Verde claro `#95C160` | `monitor` | Editor del sitio + métricas de campaña | |
+| 4 | Channel Manager | GDS · B2B | Naranja `#FF7316` | `shuffle` | Grilla de canales sincronizados | |
+| 5 | RMS | — | Violeta `#8519D9` | `trending-up` | Tarifas sugeridas por IA | |
+| 6 | CRM Hotelero | Huésped+ | Amarillo `#EAC300` | `mail` | Guest 360 + bandeja de consultas | |
+| 7 | ERP | POS · Costos · Facturador | Marrón `#6D4B4B` | `receipt` | Caja, facturación y proveedores | |
+| 8 | **Agentes de IA** 🔍 | Asistente 24/7 · Chatbot | Lima `#C3D100` | `sparkles` | Conversación del agente | **"Todos tus agentes de IA en un solo lugar"** |
 
-⚠️ = color propuesto por el equipo, sin color oficial de marca definido. Los tres son productos de capa ecosistema (aparecen sobre todo en mosaico y vórtice, chicos y juntos), así que el color exacto pesa poco. **No es un bloqueo.**
+🔍 = **zoom profundo al widget real.** Solo dos productos lo tienen: el PMS porque **abre** la serie, y Agentes de IA porque **cierra** y es el diferencial de Pxsol IA que pedía el brief original. Si el único zoom profundo fuera el PMS, el momento de IA quedaría como un producto cualquiera. Los otros seis van con plano de nombre + tarjeta 01.C parametrizada.
 
-**Lógica del orden:** conseguir la reserva (PMS → Motor) → que te encuentren y vendas en todos lados (Web/Publicidad → Channel Manager → GDS/B2B) → cobrar mejor esa demanda (RMS) → cuidar la relación con el huésped (CRM → Huésped Plus) → la trastienda que sostiene todo (ERP/POS) → cierre con la IA que conecta todo (Agentes de IA), como puente al outro.
+**Los tres ⚠️ de color sin definir desaparecen:** GDS y Huésped+ pasan a ser chips y heredan el acento de su paraguas; ERP toma `#6D4B4B`, que sí es oficial (tablero "Productos" del `.fig`, `docs/02-tokens.md`).
+
+**Lógica del orden, sin cambios:** conseguir la reserva (PMS → Motor) → que te encuentren y vendas en todos lados (Página Web *con ADS* → Channel Manager *con GDS/B2B*) → cobrar mejor esa demanda (RMS) → cuidar la relación con el huésped (CRM *con Huésped+*) → la trastienda que sostiene todo (ERP *con POS*) → cierre con la IA que conecta todo (Agentes de IA), como puente al outro.
+
+Los chips mantienen cada sub-producto en el tramo del relato donde Edición lo había puesto: GDS y B2B siguen en "vendé en todos lados", Huésped+ sigue en "cuidá la relación".
 
 #### Requisito de legibilidad en stand
 
 **Cada beat de producto lleva el nombre del producto en pantalla, grande y legible a 3-4 metros.** No basta la tarjeta con el widget.
 
-Motivo: a 1:43, cualquiera que pase ve 5 u 8 segundos de 103. Puede caer en el medio del producto 7 sin saber qué está mirando. El nombre es lo que hace que un fragmento aislado siga comunicando.
+Motivo: a 1:30, cualquiera que pase ve 5 u 8 segundos de 90. Puede caer en el medio del producto 7 sin saber qué está mirando. El nombre es lo que hace que un fragmento aislado siga comunicando.
+
+**Cómo se resuelve** (`docs/11-motion-spec.md`, "Una sola palabra por plano"): el nombre del producto es un **plano de una sola palabra**, enorme, que la cámara ve antes de acercarse a la tarjeta. Se lee siempre, incluso a 3-4 metros y de reojo.
+
+#### Mapa de interacciones — qué hace cada producto en pantalla
+
+> **Diseño, 18 ago 2026.** Cada producto tiene que mostrarse **usándose**, con una operación real de Pxsol. No animaciones de presentación.
+>
+> **Requisito duro:** si el `.dc` de Claude Design no tiene el elemento, no se inventa. Mostrar un toggle que en el producto real no existe es inventar interfaz, y `CLAUDE.md` regla dura #1 lo prohíbe.
+
+Primitivas ya construidas y reutilizables: `Product-Cursor` · `ClickReveal` · `TypedSearch` · `CountUp` · `ChartDraw`.
+
+Verificado con `grep` sobre los `data-anim` reales de cada `.dc` (18 ago 2026).
+
+| # | Producto | Interacción | Ganchos reales del `.dc` | Estado |
+|---|---|---|---|---|
+| 1 | **PMS** | Buscador del sistema tipeado + colapso de categorías del plano + barras dibujándose | `omnibox` · `omnibox-caret` · `hide-categories` · `plan-bar` · `plan-count` | ⚠️ **cambiada** |
+| 2 | Motor de Reservas | Se seleccionan fechas y aparece la tarifa | `date-range` · `date-strip` · `rate-cell` · `search-cta` · `voucher-card` | ✅ |
+| 3 | Página Web | Se publica una página + se dibujan las métricas de campaña | `page-status` · `publish` · `traffic-line` · `donut-arc` · `funnel-step` | ⚠️ **cambiada** |
+| 4 | Channel Manager | Se actualiza una tarifa y los canales sincronizan en cascada | `sync-apply` · `sync-log-row` · `channel-status` · `channel-row` | ✅ |
+| 5 | RMS | Se dibuja la curva sugerida, aparece la recomendación y **se acepta** | `line-suggested` · `recommendation` · `decision-accept` · `suggested-rate` | ✅ **mejor que lo propuesto** |
+| 6 | CRM | Entra una consulta y se dispara la respuesta con plantilla | `thread-item` · `template-switch` · `compose` · `case-state` | ✅ |
+| 7 | ERP | Los números de caja diaria cuentan hacia arriba | `counter` · `balance-card` · `stock-value` · `supplier-balance` | ✅ |
+| 8 | **Agentes de IA** | Llega el mensaje del huésped, el agente tipea y responde | `chat-bubble` · `chat-typing` · `agent-action` · `workflow-node` | 🔴 **bloqueado** |
+
+**Las dos que cambiaron, y por qué:**
+
+- **PMS** — *"una reserva se expande y muestra el detalle"* **no existe**. El `.dc` tiene las barras del plano (`plan-bar`) pero ningún panel de detalle ni estado expandido. Lo que sí existe y es operación real: el buscador del sistema tipeándose (`omnibox` + `omnibox-caret`) y el colapso de categorías (`hide-categories`), que es un botón real del Plano de Ocupación.
+- **Página Web** — *"los módulos del editor se arrastran y ensamblan"* **no existe**. El `.dc` lo dice él mismo: *"el gestor y la lista de páginas, pero no el editor modular abierto — que es el argumento del producto. Pedime una captura de Editar en una página."* Lo que sí existe: publicar una página y las métricas de campaña dibujándose, que además cubre la mitad "y Publicidad" del producto.
+
+**🔴 El bloqueo de Agentes de IA**
+
+El `.dc` declara: *"No tengo ninguna captura del módulo real. En el sidebar del PMS aparece con candado. Necesito: la pantalla del módulo, un hilo de Conversaciones con un agente, y la configuración de un workflow.* **Sin eso, la 04.B y la 04.D son estructura propuesta, no transcripción.**"
+
+O sea: las dos regiones que necesita la interacción de chat (`04.B AgentConversation` y `04.D AgentWorkflow`) **no son transcripciones de una captura real**. Animarlas viola la regla dura #1 igual que inventarlas acá.
+
+Es el producto que cierra el video y el diferencial de Pxsol IA, así que no se puede resolver bajando el beat. **Hace falta pedir la captura** — el módulo está con candado en la cuenta demo, así que se necesita una cuenta interna que lo tenga activo, o capturas de un hotel cliente con los datos tapados.
+
+**Otras capturas que los `.dc` piden y conviene juntar en el mismo pedido:**
+
+| Producto | Qué falta |
+|---|---|
+| ERP y POS | La comanda abierta con productos, mesa y total, y la carta — *"la pieza más animable del POS"* |
+| CRM | La ficha de un contacto |
+| Motor de Reservas | Definir si el video muestra **v8 o v10** del motor — v10 es opt-in; si se captura v8, el video nace viejo |
+| Huésped+ | El check-in online (hoy es chip de CRM, así que no bloquea) |
+
+---
 
 #### Alerta de color
 
-**Motor de Reservas es `#F64545` y la marca es `#D20A11`.** Los dos leen "rojo". En el mosaico, Motor va a parecer "el del color de la marca" y le va a robar jerarquía al resto. Revisar cuando estén las 10 tarjetas juntas.
+**Motor de Reservas es `#F64545` y la marca es `#D20A11`.** Los dos leen "rojo". En el mosaico, Motor va a parecer "el del color de la marca" y le va a robar jerarquía al resto. Revisar cuando estén las 8 tarjetas juntas.
+
+Se agrava con la Capa 3: los **pulsos de los caminos también son `#D20A11`**. En el plano general del mapa, Motor y los pulsos van a compartir color. Verificar en el frame 0, que es donde se ven todos juntos.
 
 #### Animación de los beats de producto
 
@@ -139,7 +194,7 @@ Cada producto usa 2 o 3 de estos según lo que su widget realmente haga (docs/05
 
 Los `data-anim` de cada pantalla (`docs/08-ganchos.md`) son el punto de enganche: cada gancho que llega de Claude Design debería mapear a una de estas técnicas.
 
-### 3 · Convergencia + cierre (1:29 – 1:43 · 14 s)
+### 3 · Convergencia + cierre (1:16 – 1:30 · 14 s)
 
 Lo que faltaba en v3. **No es decoración: es el argumento visual de la tagline.**
 
@@ -147,16 +202,16 @@ Tal como estaba, el video decía "tenemos diez productos". Con esta secuencia di
 
 | Tiempo | Beat | Visual | Texto |
 |---|---|---|---|
-| 1:29 – 1:33 | **Mosaico** | Las 10 tarjetas aparecen juntas en grilla suelta, cada una rotada 2-4°, con deriva lenta. Se ven los 10 colores | — |
-| 1:33 – 1:36 | **Colapso en mazo** | El mosaico se apila en un mazo 3D. Los cantos de las tarjetas dejan ver los 10 colores | — |
-| 1:36 – 1:40 | **Vórtice radial** | El mazo se abre en círculo, tarjetas apuntando hacia afuera a 36°, girando lento | **"Software hotelero all in one"** |
-| 1:40 – 1:43 | **Cierre** | El vórtice colapsa de nuevo en mazo y el mazo se convierte en el logo PXSOL. Los 10 colores quedan como cantos | Logo + "Software Hotelero all-in-one" + HOTELGA 2026 |
+| 1:16 – 1:20 | **Mosaico** | Las 8 tarjetas aparecen juntas en grilla suelta, cada una rotada 2-4°, con deriva lenta. Se ven los 8 colores | — |
+| 1:20 – 1:23 | **Colapso en mazo** | El mosaico se apila en un mazo 3D. Los cantos de las tarjetas dejan ver los 8 colores | — |
+| 1:23 – 1:27 | **Vórtice radial** | El mazo se abre en círculo, tarjetas apuntando hacia afuera a 45°, girando lento | **"Software hotelero all in one"** |
+| 1:27 – 1:30 | **Cierre** | El vórtice colapsa de nuevo en mazo y el mazo se convierte en el logo PXSOL. Los 8 colores quedan como cantos | Logo + "Software Hotelero all-in-one" + HOTELGA 2026 |
 
-**El cierre de v3 no es una placa aparte: es el frame final de esta animación.** Los "10 colores de producto" que pedía el guion son literalmente los cantos de las tarjetas apiladas.
+**El cierre de v3 no es una placa aparte: es el frame final de esta animación.** Los "colores de producto" que pedía el guion son literalmente los cantos de las tarjetas apiladas.
 
 #### Por qué "Software hotelero all in one" y no la alternativa
 
-Se evaluó "Todos tus agentes de IA en un solo lugar" para este momento y se descartó por incoherencia con la imagen: en el vórtice giran 10 tarjetas de producto (PMS, Channel, GDS, ERP, POS...), y solo una es Agentes de IA. El texto prometería agentes mientras la imagen muestra un ERP.
+Se evaluó "Todos tus agentes de IA en un solo lugar" para este momento y se descartó por incoherencia con la imagen: en el vórtice giran 8 tarjetas de producto (PMS, Channel, GDS, ERP, POS...), y solo una es Agentes de IA. El texto prometería agentes mientras la imagen muestra un ERP.
 
 Esa frase se reubicó en el **beat 10**, donde el widget es la conversación del agente y el visual sí es de IA. Además deja el video entrando a la convergencia con la nota de IA alta, que es lo que pedía el brief original ("que se identifique el ecosistema de Pxsol IA").
 
@@ -164,10 +219,10 @@ Esa frase se reubicó en el **beat 10**, donde el widget es la conversación del
 
 **"Software Hotelero all-in-one" es la tagline oficial de Pxsol** (manual de marca 2026 — tarjetas personales, tote bag, tazas, lanyard). Reemplaza a "Tu hotel, un solo sistema", que no figura en el manual y se elimina del proyecto.
 
-Aparece en el reveal de marca (0:19) y en el cierre (1:40): al principio es una promesa; al final, con las 10 tarjetas girando detrás, es una demostración. Cierra el círculo.
+Aparece en el reveal de marca (0:19) y en el cierre (1:27): al principio es una promesa; al final, con las 8 tarjetas girando detrás, es una demostración. Cierra el círculo.
 
-⚠️ **A confirmar:** con este cambio, la frase también queda en el vórtice radial (1:36–1:40, fila de arriba) — es decir, se lee dos veces seguidas en 7 segundos (vórtice → cierre). Puede leerse como refuerzo (la promesa se repite hasta que se convierte en el logo) o como redundante. Si se quiere evitar la repetición inmediata, la opción más simple es sacar el texto del vórtice y dejar la tagline únicamente en el cierre, donde tiene más peso (logo + tarjetas convergiendo).
+⚠️ **A confirmar:** con este cambio, la frase también queda en el vórtice radial (1:23–1:27, fila de arriba) — es decir, se lee dos veces seguidas en 7 segundos (vórtice → cierre). Puede leerse como refuerzo (la promesa se repite hasta que se convierte en el logo) o como redundante. Si se quiere evitar la repetición inmediata, la opción más simple es sacar el texto del vórtice y dejar la tagline únicamente en el cierre, donde tiene más peso (logo + tarjetas convergiendo).
 
 ### Margen
 
-103 s de 105 objetivo. Quedan 2 s de colchón. Si hace falta recortar, los beats de producto bajan de 6,5 a 6 s (−5 s) sin tocar intro ni convergencia.
+90 s. Con 8 productos en vez de 10, el margen dejó de ser un problema: sobran 15 s contra el objetivo de 105. Si en algún momento hiciera falta estirar, los beats de producto pueden subir de 6,5 a 7,5 s sin tocar intro ni convergencia.

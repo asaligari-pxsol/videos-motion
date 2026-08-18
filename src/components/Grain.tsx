@@ -12,6 +12,23 @@ import { Interactive, useCurrentFrame } from "remotion";
  * `Interactive.Svg` de más afuera, así son editables desde el Studio sin
  * tocar código: seleccioná "Grano de película" y ajustá `opacity`.
  */
+/**
+ * Cada cuántos frames se repite el patrón de grano.
+ *
+ * ⚠️ **Tiene que dividir la duración del video.** 90 frames = 3 s, y
+ * 2700/90 = 30 ciclos exactos.
+ *
+ * Sin esto el seed era el número de frame crudo, así que en el último frame el
+ * grano tenía otro patrón que en el primero — y como el grano cubre **todo el
+ * cuadro**, el loop saltaba en cada vuelta. En la medición aparecía como el
+ * 52 % de los píxeles cambiando con un delta chico: mucha superficie, poca
+ * intensidad. Exactamente la firma de una capa de ruido a baja opacidad.
+ *
+ * Que el patrón se repita cada 3 s es imperceptible: es ruido, no una textura
+ * reconocible.
+ */
+export const GRAIN_CYCLE_FRAMES = 90;
+
 export const Grain: React.FC = () => {
   const frame = useCurrentFrame();
 
@@ -33,7 +50,7 @@ export const Grain: React.FC = () => {
           type="fractalNoise"
           baseFrequency={0.85}
           numOctaves={2}
-          seed={frame}
+          seed={frame % GRAIN_CYCLE_FRAMES}
           stitchTiles="stitch"
         />
         <feColorMatrix type="saturate" values="0" />

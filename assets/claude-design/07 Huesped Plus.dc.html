@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="design_doc_mode" content="canvas">
+<link rel="stylesheet" href="_ds/desing-system-pxsol-hoteles-web-97380cb3-9893-4f19-9f1c-4af222e7609b/colors_and_type.css">
+<link rel="stylesheet" href="_ds/desing-system-pxsol-hoteles-web-97380cb3-9893-4f19-9f1c-4af222e7609b/ui_kits/pms-app/pms.css">
+<link rel="stylesheet" href="_ds/desing-system-pxsol-hoteles-web-97380cb3-9893-4f19-9f1c-4af222e7609b/styles.css">
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<script src="_ds/desing-system-pxsol-hoteles-web-97380cb3-9893-4f19-9f1c-4af222e7609b/_ds_bundle.js"></script>
+<style>
+  body { margin: 0; background: #EDEDF0; }
+  a { color: var(--pxs-red); text-decoration: none; }
+  a:hover { color: var(--pxs-red-600); }
+  @keyframes meshDrift { 0% { transform: translate3d(0,0,0) scale(1.1); } 50% { transform: translate3d(-4%,3%,0) scale(1.25); } 100% { transform: translate3d(0,0,0) scale(1.1); } }
+</style>
+</helmet>
+
+<div style="font-family: var(--font-body); color: var(--fg-1); padding: 56px 64px 120px; display: flex; flex-direction: column; gap: 72px; max-width: 1560px; margin: 0 auto;">
+
+  <header style="display: flex; flex-direction: column; gap: 18px; border-bottom: 1px solid var(--pxs-stroke); padding-bottom: 32px;">
+    <div style="display: flex; align-items: center; gap: 14px;">
+      <span style="width: 12px; height: 12px; border-radius: 50%; background: var(--prod-huesped);"></span>
+      <span style="font-size: 12px; font-weight: 600; letter-spacing: .13em; text-transform: uppercase; color: var(--prod-huesped-dark);">Video televisor TV Hotelga · acento --prod-huesped #2C6ED8</span>
+    </div>
+    <h1 style="font-family: var(--font-display); font-size: 60px; font-weight: 500; letter-spacing: -0.03em; line-height: 1.02; margin: 0;">07 · Huésped+</h1>
+    <p style="max-width: 840px; font-size: 16px; line-height: 1.6; color: var(--fg-2); margin: 0;">La guía digital del hotel, editada por secciones y publicada al instante. El huésped la abre por QR sin instalar nada. Del otro lado, lo que el huésped pide entra como orden de trabajo en Tareas.</p>
+    <p style="max-width: 840px; font-size: 14px; line-height: 1.6; color: var(--fg-3); margin: 0;">Transcrito de dos capturas: el editor del Hotel Directory con su vista previa, y la pantalla de Tareas. Los datos son de un hotel demo.</p>
+  </header>
+
+  <section data-component="GuestEditor" data-screen-label="07.A" style="display: flex; flex-direction: column; gap: 20px;">
+    <div style="display: flex; align-items: baseline; gap: 14px;">
+      <h2 style="font-family: var(--font-display); font-size: 34px; font-weight: 500; letter-spacing: -0.02em; margin: 0;">07.A · Pantalla completa — Hotel Directory</h2>
+      <span style="font-family: var(--font-mono); font-size: 12.5px; color: var(--fg-4);">1920 × 1000 · al 80 %</span>
+    </div>
+    <div style="width: 1536px; height: 800px;">
+      <div style="width: 1920px; height: 1000px; transform: scale(.8); transform-origin: top left; background: #FFFFFF; border-radius: 20px; overflow: hidden; display: grid; grid-template-columns: 110px 1fr;">
+
+        <nav data-anim="rail" style="background: #0A0A0A; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 18px 0;">
+          <img src="_ds/desing-system-pxsol-hoteles-web-97380cb3-9893-4f19-9f1c-4af222e7609b/assets/pxsol-isotipo-white.svg" alt="Pxsol" style="height: 38px; width: auto; margin-bottom: 12px;">
+          <span style="width: 46px; height: 1px; background: rgba(255,255,255,.22); margin-bottom: 10px;"></span>
+          <sc-for list="{{ rail }}" as="r" hint-placeholder-count="4">
+            <div data-anim="rail-item" style="width: 96px; padding: 13px 0 11px; border-radius: 12px; display: flex; flex-direction: column; align-items: center; gap: 6px; background: {{ r.bg }};">
+              <i data-lucide="{{ r.icon }}" style="width:25px;height:25px;color:#fff;"></i>
+              <span style="font-size: 13.5px; font-weight: 500; color: #fff; white-space: nowrap;">{{ r.label }}</span>
+            </div>
+          </sc-for>
+        </nav>
+
+        <div style="display: flex; flex-direction: column; overflow: hidden;">
+          <div data-anim="topbar" style="height: 70px; flex: none; display: flex; align-items: center; gap: 20px; padding: 0 26px;">
+            <span style="display: flex; align-items: center; gap: 12px; width: 620px; height: 44px; border: 1px solid #E4E4E7; border-radius: 100px; padding: 0 20px; color: #999;">
+              <i data-lucide="search" style="width:19px;height:19px;"></i>
+              <span style="font-size: 15.5px;">Buscar aplicaciones, contactos, correos…</span>
+            </span>
+            <span style="margin-left: auto; display: flex; align-items: center; gap: 14px;">
+              <span style="display: flex; align-items: center; gap: 9px; font-size: 15px; font-weight: 500; color: #0A0A0A; border: 1px solid #F1C200; border-radius: 10px; padding: 10px 16px;"><i data-lucide="sparkles" style="width:17px;height:17px;color:#B39100;"></i>Sugerir mejora</span>
+              <span style="display: flex; align-items: center; gap: 9px; font-size: 15px; font-weight: 500; color: #0A0A0A; border: 1px solid #F0B4B6; border-radius: 10px; padding: 10px 16px;"><i data-lucide="alert-triangle" style="width:17px;height:17px;color:var(--pxs-red);"></i>Reportar problema</span>
+              <i data-lucide="languages" style="width:20px;height:20px;color:#555;"></i>
+            </span>
+          </div>
+
+          <div style="flex: none; display: flex; align-items: center; gap: 18px; padding: 0 26px 18px;">
+            <span style="display: flex; align-items: center; gap: 10px; font-size: 17px; color: #777;">
+              Hotel Demo Pxsol <span style="color: #C4C4CC;">/</span> Huésped+ <span style="color: #C4C4CC;">/</span> <strong style="color: #0A0A0A; font-weight: 600;">Hotel Directory</strong>
+            </span>
+            <span style="margin-left: auto; display: flex; align-items: center; gap: 14px; flex: none;">
+              <span style="display: flex; align-items: center; gap: 10px; width: 300px; font-size: 15px; color: #999; border: 1px solid #E4E4E7; border-radius: 100px; padding: 10px 18px;"><i data-lucide="search" style="width:17px;height:17px;"></i>Buscar secciones, contenidos.<span style="margin-left: auto; font-family: var(--font-mono); font-size: 12px; color: #999;">⌘K</span></span>
+              <span style="display: flex; align-items: center; gap: 9px; font-size: 15.5px; color: #0A0A0A; border: 1px solid #E4E4E7; border-radius: 100px; padding: 11px 18px;"><i data-lucide="qr-code" style="width:17px;height:17px;"></i>Ver QR</span>
+              <span style="display: flex; align-items: center; gap: 9px; font-size: 15.5px; color: var(--pxs-red); border: 1px solid #F0B4B6; border-radius: 100px; padding: 11px 18px;"><i data-lucide="eye" style="width:17px;height:17px;"></i>Vista previa</span>
+              <span data-anim="publish" style="display: flex; align-items: center; gap: 9px; font-size: 15.5px; font-weight: 500; color: #fff; background: var(--pxs-red); border-radius: 100px; padding: 11px 20px;"><i data-lucide="check" style="width:17px;height:17px;"></i>Publicar cambios</span>
+            </span>
+          </div>
+
+          <main style="flex: 1; display: grid; grid-template-columns: 350px 1fr 500px; gap: 0; border-top: 1px solid #ECECF1; overflow: hidden;">
+            <div style="border-right: 1px solid #ECECF1; padding: 22px 20px; display: flex; flex-direction: column; gap: 6px;">
+              <span style="display: flex; align-items: center; justify-content: space-between; font-size: 14px; font-weight: 600; letter-spacing: .08em; color: #777; padding-bottom: 12px;">SECCIONES <i data-lucide="plus" style="width:19px;height:19px;color:var(--pxs-red);"></i></span>
+              <sc-for list="{{ sections }}" as="s" hint-placeholder-count="12">
+                <div data-anim="section-item" style="display: flex; align-items: center; gap: 12px; padding: 11px 12px; border-radius: 9px; background: {{ s.bg }};">
+                  <sc-if value="{{ s.draggable }}" hint-placeholder-val="{{ true }}">
+                    <i data-lucide="grip-vertical" style="width:15px;height:15px;color:#C4C4CC;flex:none;"></i>
+                  </sc-if>
+                  <i data-lucide="{{ s.icon }}" style="width:18px;height:18px;color:{{ s.iconFg }};flex:none;"></i>
+                  <span style="font-size: 16px; font-weight: {{ s.weight }}; color: {{ s.fg }};">{{ s.label }}</span>
+                  <sc-if value="{{ s.toggle }}" hint-placeholder-val="{{ true }}">
+                    <span data-anim="section-switch" style="margin-left: auto; width: 44px; height: 24px; border-radius: 100px; background: var(--pxs-success); display: flex; align-items: center; justify-content: flex-end; padding: 0 3px; flex: none;"><span style="width: 18px; height: 18px; border-radius: 50%; background: #fff; display: block;"></span></span>
+                  </sc-if>
+                </div>
+              </sc-for>
+            </div>
+
+            <div style="padding: 22px 24px; overflow: hidden;">
+              <div data-anim="editor-card" style="border: 1px solid #E4E4E7; border-radius: 12px; overflow: hidden;">
+                <div style="padding: 22px 26px 20px; border-bottom: 1px solid #ECECF1; display: flex; flex-direction: column; gap: 5px;">
+                  <span style="font-size: 24px; font-weight: 600; color: #0A0A0A;">Bienvenida</span>
+                  <span style="font-size: 16px; color: #777;">Lo primero que ven los huéspedes al abrir la guía.</span>
+                </div>
+                <div style="padding: 22px 26px 26px; display: flex; flex-direction: column; gap: 22px;">
+                  <div style="display: flex; flex-direction: column; gap: 9px;">
+                    <span style="font-size: 13.5px; font-weight: 600; letter-spacing: .06em; color: #777;">TÍTULO</span>
+                    <span data-anim="field-title" style="display: block; font-size: 17px; color: #0A0A0A; background: #F2F2F4; border-radius: 8px; padding: 14px 18px;">Bienvenido al Hotel Demo Pxsol</span>
+                  </div>
+                  <div style="display: flex; flex-direction: column; gap: 9px;">
+                    <span style="display: flex; align-items: center; gap: 14px;">
+                      <span style="font-size: 13.5px; font-weight: 600; letter-spacing: .06em; color: #777;">TEXTO DE BIENVENIDA</span>
+                      <span data-anim="ai-suggest" style="margin-left: auto; display: flex; align-items: center; gap: 8px; font-size: 14px; color: #0A0A0A; background: #F2F2F4; border-radius: 8px; padding: 8px 14px;"><i data-lucide="sparkles" style="width:15px;height:15px;color:#B39100;"></i>Sugerir con IA</span>
+                    </span>
+                    <span style="display: block; min-height: 96px; font-size: 17px; color: #999; border: 1px solid #E4E4E7; border-radius: 8px; padding: 14px 18px;">Contales a tus huéspedes qué hace especial al hotel.</span>
+                  </div>
+                  <div style="display: flex; flex-direction: column; gap: 12px;">
+                    <span style="font-size: 13.5px; font-weight: 600; letter-spacing: .06em; color: #777;">IMAGEN DE PORTADA</span>
+                    <div style="display: flex; align-items: flex-start; gap: 20px;">
+                      <span style="width: 176px; height: 108px; border-radius: 8px; background: linear-gradient(150deg,#C9CFD4,#9BA5AC); flex: none;"></span>
+                      <div style="display: flex; flex-direction: column; gap: 12px;">
+                        <span style="font-size: 15.5px; color: #777;">Subí una foto o elegí un preset abajo.</span>
+                        <span style="display: flex; align-items: center; gap: 9px; align-self: flex-start; font-size: 15px; color: var(--pxs-red); border: 1px solid #F0B4B6; border-radius: 8px; padding: 11px 18px;"><i data-lucide="upload" style="width:17px;height:17px;"></i>Subir foto</span>
+                      </div>
+                    </div>
+                    <div style="display: flex; gap: 12px; padding-top: 4px;">
+                      <sc-for list="{{ presets }}" as="p" hint-placeholder-count="6">
+                        <span data-anim="preset-swatch" style="width: 74px; height: 44px; border-radius: 8px; display: block; background: {{ p.tone }};"></span>
+                      </sc-for>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div style="border-left: 1px solid #ECECF1; background: #F6F7FB; padding: 22px 24px; display: flex; flex-direction: column; gap: 16px; overflow: hidden;">
+              <div style="display: flex; align-items: center; gap: 14px;">
+                <span style="font-size: 15px; font-weight: 600; color: #0A0A0A; background: #fff; border-radius: 8px; padding: 9px 16px;">Vista del huésped</span>
+                <span style="margin-left: auto; display: flex; align-items: center; gap: 9px; font-size: 15px; color: #2B2B33; background: #fff; border: 1px solid #E4E4E7; border-radius: 8px; padding: 9px 14px;">Inicio <i data-lucide="chevron-down" style="width:15px;height:15px;"></i></span>
+              </div>
+              <div data-anim="guest-preview" style="flex: 1; border-radius: 22px 22px 0 0; overflow: hidden; background: #fff; box-shadow: var(--shadow-elevated); display: flex; flex-direction: column;">
+                <div style="height: 62px; flex: none; background: #10233F; display: flex; align-items: center; gap: 14px; padding: 0 20px;">
+                  <i data-lucide="languages" style="width:22px;height:22px;color:#fff;"></i>
+                  <span style="font-family: var(--font-display); font-size: 20px; font-weight: 400; letter-spacing: .12em; color: #fff;">HOTEL DEMO</span>
+                  <i data-lucide="user" style="width:22px;height:22px;color:#fff;margin-left:auto;"></i>
+                </div>
+                <div data-anim="preview-hero" style="height: 250px; flex: none; position: relative; background: linear-gradient(160deg,#C9CFD4,#7E8A93); display: flex; align-items: flex-end; padding: 24px 26px;">
+                  <span style="font-size: 28px; font-weight: 700; color: #fff; line-height: 1.2; text-shadow: 0 2px 12px rgba(0,0,0,.35);">Bienvenido al Hotel<br>Demo Pxsol</span>
+                </div>
+                <div style="padding: 22px 24px; display: flex; flex-direction: column; gap: 16px;">
+                  <span style="font-size: 24px; font-weight: 700; color: #0A0A0A;">Tu estadía</span>
+                  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px;">
+                    <sc-for list="{{ previewTiles }}" as="t" hint-placeholder-count="4">
+                      <div data-anim="preview-tile" style="border-radius: 14px; padding: 18px 16px; display: flex; flex-direction: column; gap: 10px; background: {{ t.bg }};">
+                        <i data-lucide="{{ t.icon }}" style="width:22px;height:22px;color:{{ t.fg }};"></i>
+                        <span style="font-size: 16px; font-weight: 600; color: #1A1A20;">{{ t.label }}</span>
+                      </div>
+                    </sc-for>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </main>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section data-component="GuestTasks" data-screen-label="07.B" style="display: flex; flex-direction: column; gap: 20px;">
+    <div style="display: flex; flex-direction: column; gap: 6px;">
+      <h2 style="font-family: var(--font-display); font-size: 34px; font-weight: 500; letter-spacing: -0.02em; margin: 0;">07.B · Tareas</h2>
+      <p style="max-width: 900px; font-size: 14px; color: var(--fg-3); margin: 0;">El otro lado del producto: lo que el huésped pide se convierte en orden de trabajo asignada a una persona y una habitación. En el video una fila pasa de Pendiente a Resuelta mientras el contador baja.</p>
+    </div>
+    <div style="background: #fff; border-radius: 14px; box-shadow: var(--shadow-card); padding: 28px 30px 32px; display: flex; flex-direction: column; gap: 24px;">
+      <div style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: 20px;">
+        <div style="display: flex; flex-direction: column; gap: 8px; flex: 1; min-width: 480px;">
+          <span style="display: flex; align-items: center; gap: 14px;">
+            <span style="font-size: 34px; font-weight: 600; color: #0A0A0A; letter-spacing: -0.01em;">Tareas</span>
+            <span data-anim="counter" style="font-size: 17px; font-weight: 600; color: #2B2B33; background: #F2F2F4; border-radius: 100px; padding: 5px 16px;">48</span>
+          </span>
+          <span style="max-width: 640px; font-size: 16.5px; line-height: 1.5; color: #777;">Órdenes de trabajo operativas: mantenimiento, limpieza, room service y más. Se asignan a personas, equipos, habitaciones y reservas.</span>
+        </div>
+        <button data-anim="new-task" style="font-family: var(--font-body); flex: none; display: flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 500; color: #fff; background: var(--pxs-red); border: none; border-radius: 10px; padding: 14px 24px; cursor: pointer;"><i data-lucide="plus" style="width:18px;height:18px;"></i>Nueva tarea</button>
+      </div>
+
+      <span style="display: flex; align-items: center; gap: 12px; align-self: flex-start; width: 340px; font-size: 16px; color: #999; border: 1px solid #E4E4E7; border-radius: 100px; padding: 12px 20px;"><i data-lucide="search" style="width:18px;height:18px;"></i>Buscar por título o descripción..</span>
+
+      <div style="border: 1px solid var(--pxs-stroke-3); border-radius: 12px; overflow: hidden;">
+        <div style="display: grid; grid-template-columns: 44px 1.7fr 1fr .9fr .9fr 1.1fr .8fr 1fr; gap: 14px; padding: 16px 20px; background: var(--pxs-paper-3);">
+          <span style="width: 17px; height: 17px; border: 1.5px solid #C4C4CC; border-radius: 3px; display: block;"></span>
+          <sc-for list="{{ taskCols }}" as="c" hint-placeholder-count="7">
+            <span style="display: flex; align-items: center; gap: 7px; font-size: 14.5px; font-weight: 500; color: #2B2B33;">{{ c.label }}<sc-if value="{{ c.sortable }}" hint-placeholder-val="{{ true }}"><i data-lucide="arrow-up-down" style="width:14px;height:14px;color:#999;"></i></sc-if></span>
+          </sc-for>
+        </div>
+        <sc-for list="{{ tasks }}" as="t" hint-placeholder-count="8">
+          <div data-anim="task-row" style="display: grid; grid-template-columns: 44px 1.7fr 1fr .9fr .9fr 1.1fr .8fr 1fr; gap: 14px; align-items: center; padding: 15px 20px; border-top: 1px solid var(--pxs-stroke-3);">
+            <span style="width: 17px; height: 17px; border: 1.5px solid #C4C4CC; border-radius: 3px; display: block;"></span>
+            <div style="display: flex; flex-direction: column; gap: 2px;">
+              <span style="font-size: 16.5px; color: #0A0A0A;">{{ t.title }}</span>
+              <span style="font-size: 14px; color: #777;">{{ t.detail }}</span>
+            </div>
+            <span style="justify-self: start; font-size: 14.5px; color: #2B2B33; background: #F2F2F4; border-radius: 100px; padding: 6px 15px;">{{ t.type }}</span>
+            <span data-anim="task-priority" style="justify-self: start; font-size: 14.5px; font-weight: 500; border-radius: 100px; padding: 6px 15px; color: {{ t.prioFg }}; background: {{ t.prioBg }};">{{ t.priority }}</span>
+            <span data-anim="task-state" style="justify-self: start; font-size: 14.5px; font-weight: 500; border-radius: 100px; padding: 6px 15px; color: {{ t.stateFg }}; background: {{ t.stateBg }};">{{ t.state }}</span>
+            <span style="font-size: 15.5px; color: #2B2B33;">{{ t.assignee }}</span>
+            <span style="font-size: 15.5px; color: #2B2B33;">{{ t.room }}</span>
+            <span style="font-size: 15.5px; color: {{ t.windowFg }};">{{ t.window }}</span>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <section data-component="GuestModuleCard" data-screen-label="07.C" style="display: flex; flex-direction: column; gap: 20px;">
+    <div style="display: flex; align-items: baseline; gap: 14px;">
+      <h2 style="font-family: var(--font-display); font-size: 34px; font-weight: 500; letter-spacing: -0.02em; margin: 0;">07.C · Tarjeta módulo</h2>
+      <span style="font-family: var(--font-mono); font-size: 12.5px; color: var(--fg-4);">Retrato 720 · la guía en el teléfono</span>
+    </div>
+    <div style="position: relative; border-radius: 26px; overflow: hidden; padding: 56px 64px; background: #0B0B18; display: flex; flex-wrap: wrap; gap: 56px; align-items: center;">
+      <div data-anim="mesh-bg" style="position: absolute; inset: -20%; background: radial-gradient(38% 40% at 22% 26%, rgba(210,10,17,.85) 0%, rgba(210,10,17,0) 68%), radial-gradient(40% 42% at 78% 22%, rgba(124,19,205,.75) 0%, rgba(124,19,205,0) 70%), radial-gradient(46% 46% at 62% 84%, rgba(42,111,219,.8) 0%, rgba(42,111,219,0) 70%), #14001C; animation: meshDrift 20s ease-in-out infinite;"></div>
+
+      <div data-anim="module-card" style="position: relative; width: 720px; flex: none; background: rgba(255,255,255,0.72); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); border-radius: 28px; border: 1px solid rgba(255,255,255,0.6); box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 8px 24px rgba(0,0,0,.08), 0 32px 64px rgba(0,0,0,.10); padding: 36px 38px 38px; display: flex; flex-direction: column; gap: 26px;">
+        <div data-anim="module-header" style="display: flex; align-items: center; gap: 16px;">
+          <span style="width: 56px; height: 56px; border-radius: 16px; background: var(--prod-huesped); display: flex; align-items: center; justify-content: center; color: #fff;"><i data-lucide="user-round-plus" style="width:28px;height:28px;"></i></span>
+          <div style="display: flex; flex-direction: column; gap: 2px;">
+            <span style="font-family: var(--font-display); font-size: 26px; font-weight: 500; letter-spacing: -0.02em; color: #0A0A0A;">Huésped+</span>
+            <span style="font-size: 16px; color: #555555;">Guía digital · sin instalar nada</span>
+          </div>
+          <span style="margin-left: auto; display: flex; align-items: center; gap: 10px;">
+            <span style="width: 44px; height: 44px; border-radius: 10px; background: #0A0A0A; display: flex; align-items: center; justify-content: center;"><i data-lucide="qr-code" style="width:24px;height:24px;color:#fff;"></i></span>
+          </span>
+        </div>
+
+        <div style="display: flex; flex-direction: column;">
+          <sc-for list="{{ cardSections }}" as="c" hint-placeholder-count="5">
+            <div data-anim="module-row" style="display: flex; align-items: center; gap: 15px; padding: 15px 2px; border-top: 1px solid rgba(0,0,23,.09);">
+              <span style="width: 42px; height: 42px; border-radius: 12px; display: flex; align-items: center; justify-content: center; flex: none; background: {{ c.bg }}; color: {{ c.fg }};"><i data-lucide="{{ c.icon }}" style="width:20px;height:20px;"></i></span>
+              <div style="display: flex; flex-direction: column; gap: 1px; min-width: 0;">
+                <span style="font-size: 18px; font-weight: 600; color: #0A0A0A; white-space: nowrap;">{{ c.label }}</span>
+                <span style="font-size: 14px; color: #555555;">{{ c.detail }}</span>
+              </div>
+              <span data-anim="section-switch" style="margin-left: auto; width: 46px; height: 26px; border-radius: 100px; background: var(--pxs-success); display: flex; align-items: center; justify-content: flex-end; padding: 0 3px; flex: none;"><span style="width: 20px; height: 20px; border-radius: 50%; background: #fff; display: block;"></span></span>
+            </div>
+          </sc-for>
+        </div>
+
+        <div style="display: flex; align-items: center; gap: 16px; padding-top: 4px; border-top: 1px solid rgba(0,0,23,.09);">
+          <span style="font-size: 15.5px; color: #555;">Pedidos que entraron hoy</span>
+          <span style="margin-left: auto; display: flex; align-items: baseline; gap: 6px;">
+            <span data-anim="counter" style="font-family: var(--font-display); font-size: 30px; font-weight: 500; color: var(--prod-huesped-dark);">48</span>
+            <span style="font-size: 15px; color: #555;">como tareas</span>
+          </span>
+        </div>
+      </div>
+
+      <div style="position: relative; flex: 1; min-width: 280px; display: flex; flex-direction: column; gap: 14px;">
+        <span style="font-size: 12px; font-weight: 600; letter-spacing: .13em; text-transform: uppercase; color: rgba(255,255,255,.66);">En el video</span>
+        <p style="font-size: 15px; line-height: 1.7; color: rgba(255,255,255,.82); margin: 0;">Los switches se encienden de arriba hacia abajo, y el QR pulsa al final. Es el plano que dice "esto se publica en un clic".</p>
+      </div>
+    </div>
+  </section>
+
+  <section data-component="GuestFlow" data-screen-label="07.D" style="display: flex; flex-direction: column; gap: 20px;">
+    <div style="display: flex; flex-direction: column; gap: 6px;">
+      <h2 style="font-family: var(--font-display); font-size: 34px; font-weight: 500; letter-spacing: -0.02em; margin: 0;">07.D · Flujo de tareas</h2>
+      <p style="max-width: 900px; font-size: 14px; color: var(--fg-3); margin: 0;">Del pedido del huésped a la tarea resuelta. El paso 02 lo puede tomar el Agente de Recepción de la página 04.</p>
+    </div>
+    <div data-anim="flow" style="background: #fff; border: 1px solid var(--pxs-stroke); border-radius: 18px; padding: 40px 38px;">
+      <div style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px;">
+        <sc-for list="{{ flow }}" as="f" hint-placeholder-count="5">
+          <div data-anim="flow-step" style="display: flex; flex-direction: column; gap: 12px;">
+            <span style="display: flex; align-items: center; gap: 10px;">
+              <span style="width: 40px; height: 40px; border-radius: 12px; display: flex; align-items: center; justify-content: center; background: {{ f.chipBg }}; color: {{ f.chipFg }};"><i data-lucide="{{ f.icon }}" style="width:20px;height:20px;"></i></span>
+              <span style="font-family: var(--font-mono); font-size: 12px; color: var(--fg-4);">{{ f.step }}</span>
+            </span>
+            <span style="font-size: 17px; font-weight: 600; color: #0A0A0A; line-height: 1.3;">{{ f.title }}</span>
+            <span style="font-size: 14px; line-height: 1.55; color: var(--fg-2);">{{ f.body }}</span>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <section data-component="GuestAnimHooks" style="display: flex; flex-direction: column; gap: 20px;">
+    <h2 style="font-family: var(--font-display); font-size: 26px; font-weight: 500; letter-spacing: -0.02em; margin: 0;">Ganchos <code style="font-family: var(--font-mono); font-size: 22px;">data-anim</code> de la página 07</h2>
+    <div style="background: #fff; border: 1px solid var(--pxs-stroke); border-radius: 16px; overflow: hidden;">
+      <sc-for list="{{ hooks }}" as="h" hint-placeholder-count="16">
+        <div style="display: grid; grid-template-columns: 220px 230px 1fr; gap: 20px; padding: 12px 20px; border-bottom: 1px solid var(--pxs-stroke-3); align-items: center;">
+          <span style="font-family: var(--font-mono); font-size: 12.5px; color: var(--prod-huesped-dark);">{{ h.hook }}</span>
+          <span style="font-family: var(--font-mono); font-size: 12px; color: var(--fg-3);">{{ h.owner }}</span>
+          <span style="font-size: 13px; color: var(--fg-2);">{{ h.note }}</span>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <section style="display: flex; flex-direction: column; gap: 16px; border-top: 1px solid var(--pxs-stroke); padding-top: 32px;">
+    <h2 style="font-family: var(--font-display); font-size: 26px; font-weight: 500; letter-spacing: -0.02em; margin: 0;">Lo que necesito para cerrar esta página</h2>
+    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;">
+      <sc-for list="{{ pending }}" as="p" hint-placeholder-count="3">
+        <div style="background: #fff; border: 1px solid var(--pxs-stroke); border-radius: 14px; padding: 18px 20px; display: flex; flex-direction: column; gap: 6px;">
+          <span style="font-size: 13.5px; font-weight: 600; color: var(--fg-1);">{{ p.title }}</span>
+          <span style="font-size: 13px; line-height: 1.55; color: var(--fg-2);">{{ p.body }}</span>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1680,&quot;height&quot;:1100}}">
+class Component extends DCLogic {
+  componentDidMount() { this.paintIcons(); }
+  componentDidUpdate() { this.paintIcons(); }
+  paintIcons() {
+    const go = () => { if (window.lucide) window.lucide.createIcons(); };
+    go(); setTimeout(go, 300); setTimeout(go, 1200);
+  }
+  renderVals() {
+    const pend = { stateFg: '#7A6600', stateBg: 'rgba(241,194,0,.20)', state: 'Pendiente' };
+    const prio = {
+      Alta:  { prioFg: '#B3090F', prioBg: '#FCE2E3' },
+      Media: { prioFg: '#7A6600', prioBg: 'rgba(241,194,0,.20)' },
+      Baja:  { prioFg: '#555555', prioBg: '#F2F2F4' }
+    };
+
+    return {
+      rail: [
+        { label: 'Huésped+',  icon: 'user-round-plus', active: true },
+        { label: 'POS',       icon: 'store',           active: false },
+        { label: 'RMS',       icon: 'trending-up',     active: false },
+        { label: 'Hotel Ads', icon: 'bar-chart-3',     active: false }
+      ].map(r => ({ ...r, bg: r.active ? 'var(--pxs-red)' : 'transparent' })),
+      sections: [
+        { label: 'Bienvenida',            icon: 'home',          active: true,  toggle: false, draggable: false },
+        { label: 'Marca',                 icon: 'sparkles',      active: false, toggle: false, draggable: false },
+        { label: 'Navegación',            icon: 'layout-grid',   active: false, toggle: false, draggable: false },
+        { label: 'Tótems de check-in',    icon: 'monitor',       active: false, toggle: false, draggable: false },
+        { label: 'Wi-Fi',                 icon: 'wifi',          active: false, toggle: true,  draggable: true },
+        { label: 'Guía local',            icon: 'map-pin',       active: false, toggle: true,  draggable: true },
+        { label: 'Servicios y horarios',  icon: 'clock',         active: false, toggle: true,  draggable: true },
+        { label: 'Información práctica',  icon: 'info',          active: false, toggle: true,  draggable: true },
+        { label: 'Actividades del día',   icon: 'calendar',      active: false, toggle: true,  draggable: true },
+        { label: 'Directorio de contactos', icon: 'phone',       active: false, toggle: true,  draggable: true },
+        { label: 'Preguntas frecuentes',  icon: 'help-circle',   active: false, toggle: true,  draggable: true },
+        { label: 'Cartas',                icon: 'utensils',      active: false, toggle: true,  draggable: true }
+      ].map(s => ({ ...s,
+        bg: s.active ? '#FDF2F2' : 'transparent',
+        fg: s.active ? 'var(--pxs-red)' : '#2B2B33',
+        iconFg: s.active ? 'var(--pxs-red)' : '#555555',
+        weight: s.active ? 600 : 400 })),
+      presets: ['#F8C4C0','#F8DFB0','#C3D2F2','#C4E8C8','#DCC7EE','#241A16'].map(tone => ({ tone })),
+      previewTiles: [
+        { label: 'Wi-Fi del hotel',   icon: 'wifi',     bg: '#DCE8FA', fg: '#113D83' },
+        { label: 'Servicios',         icon: 'clock',    bg: '#E4EEE9', fg: '#327664' },
+        { label: 'Guía de Mendoza',   icon: 'map-pin',  bg: '#F7E8CE', fg: '#A34100' },
+        { label: 'Cartas del restó',  icon: 'utensils', bg: '#F3DCE7', fg: '#6D183F' }
+      ],
+      taskCols: [
+        { label: 'Tarea',      sortable: false },
+        { label: 'TIPO',       sortable: true },
+        { label: 'PRIORIDAD',  sortable: true },
+        { label: 'ESTADO',     sortable: true },
+        { label: 'ASIGNADOS',  sortable: true },
+        { label: 'Habitación', sortable: false },
+        { label: 'Ventana',    sortable: false }
+      ],
+      tasks: [
+        { title: 'Picaporte 408',            detail: 'PICAPORTE FLOJO PUERTA',  type: 'Mantenimiento', priority: 'Media', assignee: 'MALEN SORIA', room: '408',      window: '10 de ago de 2026' },
+        { title: 'Mochila 401',              detail: 'goma descarga mochila',   type: 'Mantenimiento', priority: 'Alta',  assignee: 'MALEN SORIA', room: '401',      window: '—' },
+        { title: 'Mochila baño 708',         detail: 'boton de mochila roto',   type: 'Mantenimiento', priority: 'Alta',  assignee: 'MALEN SORIA', room: '708',      window: '—' },
+        { title: 'Ver porta foco',           detail: '',                        type: 'Mantenimiento', priority: 'Baja',  assignee: 'Sandra Peña', room: '406',      window: '—' },
+        { title: 'Tapa del inodoro le falta un tornillo', detail: '',           type: 'Mantenimiento', priority: 'Baja',  assignee: 'Sandra Peña', room: '508',      window: '—' },
+        { title: 'Lampara suelta',           detail: '',                        type: 'Mantenimiento', priority: 'Baja',  assignee: 'Sandra Peña', room: '405',      window: '—' },
+        { title: 'rama desayunador',         detail: '',                        type: 'Mantenimiento', priority: 'Baja',  assignee: 'MALEN SORIA', room: 'SALA 12',  window: '—' },
+        { title: 'Lamapara mesa de luz descolgada', detail: '',                 type: 'Mantenimiento', priority: 'Baja',  assignee: 'MALEN SORIA', room: '405',      window: '—' }
+      ].map(t => ({ ...t, ...pend, ...prio[t.priority], windowFg: t.window === '—' ? '#999999' : '#B39100' })),
+      cardSections: [
+        { label: 'Wi-Fi del hotel',       detail: 'Red y contraseña, con copiar',      icon: 'wifi',        bg: 'var(--prod-huesped-light)', fg: 'var(--prod-huesped-dark)' },
+        { label: 'Servicios y horarios',  detail: 'Desayuno, spa, pileta',             icon: 'clock',       bg: 'var(--prod-pms-light)',     fg: 'var(--prod-pms-dark)' },
+        { label: 'Guía local',            detail: '6 experiencias de la zona',         icon: 'map-pin',     bg: 'var(--prod-channel-light)', fg: 'var(--prod-channel-dark)' },
+        { label: 'Cartas',                detail: 'Restó y room service',             icon: 'utensils',    bg: 'var(--prod-pos-light)',     fg: 'var(--prod-pos-dark)' },
+        { label: 'Preguntas frecuentes',  detail: 'Check-out, mascotas, traslados',    icon: 'help-circle', bg: 'var(--prod-crm-light)',     fg: 'var(--prod-crm-dark)' }
+      ],
+      flow: [
+        { step: '01', icon: 'qr-code',        title: 'El huésped escanea el QR',   body: 'Abre la guía del hotel en el navegador. No instala ninguna app.' },
+        { step: '02', icon: 'message-circle', title: 'Pide algo desde la guía',    body: 'Room service, una toalla, un traslado, o avisa que algo no funciona.' },
+        { step: '03', icon: 'clipboard-list', title: 'Entra como tarea',           body: 'Con tipo, prioridad, habitación y reserva ya cargados.' },
+        { step: '04', icon: 'user-check',     title: 'Se asigna al equipo',        body: 'Mantenimiento, limpieza o recepción, según el tipo.' },
+        { step: '05', icon: 'check-circle-2', title: 'Se resuelve y se avisa',     body: 'La tarea pasa a Resuelta y el huésped recibe el aviso en la guía.' }
+      ].map((f, i) => ({ ...f,
+        chipBg: i === 1 ? 'var(--prod-agentes-light)' : 'var(--prod-huesped-light)',
+        chipFg: i === 1 ? 'var(--prod-agentes-dark)'  : 'var(--prod-huesped-dark)' })),
+      hooks: [
+        { hook: 'rail',            owner: 'AppRail',        note: 'Rail oscuro, activo en bloque rojo' },
+        { hook: 'topbar',          owner: 'AppTopbar',      note: 'Barra clara con Sugerir mejora' },
+        { hook: 'section-item',    owner: 'GuestEditor',    note: 'Secciones de la guía, arrastrables' },
+        { hook: 'section-switch',  owner: 'GuestEditor',    note: 'Switches que se encienden en cascada' },
+        { hook: 'editor-card',     owner: 'GuestEditor',    note: 'Tarjeta del formulario' },
+        { hook: 'field-title',     owner: 'GuestEditor',    note: 'Título que se escribe solo' },
+        { hook: 'ai-suggest',      owner: 'GuestEditor',    note: 'Sugerir con IA, pulso antes de rellenar el texto' },
+        { hook: 'preset-swatch',   owner: 'GuestEditor',    note: 'Presets de portada, entrada escalonada' },
+        { hook: 'publish',         owner: 'GuestEditor',    note: 'Publicar cambios — remate del beat' },
+        { hook: 'guest-preview',   owner: 'GuestEditor',    note: 'Teléfono de vista previa' },
+        { hook: 'preview-hero',    owner: 'GuestEditor',    note: 'Portada que cambia al elegir preset' },
+        { hook: 'preview-tile',    owner: 'GuestEditor',    note: 'Tiles de la guía, entrada escalonada' },
+        { hook: 'task-row',        owner: 'GuestTasks',     note: 'Filas de tarea, entrada escalonada' },
+        { hook: 'task-state',      owner: 'GuestTasks',     note: 'Pendiente → Resuelta' },
+        { hook: 'task-priority',   owner: 'GuestTasks',     note: 'Pill de prioridad' },
+        { hook: 'new-task',        owner: 'GuestTasks',     note: 'Nueva tarea — CTA rojo' },
+        { hook: 'module-card',     owner: 'GuestModuleCard',note: 'Frame B: deriva y rotación 3D' },
+        { hook: 'flow-step',       owner: 'GuestFlow',      note: 'Pasos que se encienden por turno' },
+        { hook: 'counter',         owner: 'varios',         note: 'Toda cifra animable de 0 al valor final' }
+      ],
+      pending: [
+        { title: 'La app en el teléfono', body: 'La vista previa la reconstruí del panel derecho de la captura, que está recortado. Para el frame B ideal necesito la guía abierta en un teléfono real — o me confirmás y uso un mockup del banco (iphone-15-pro, realme-11).' },
+        { title: 'Web check-in', body: 'En el CRM hay plantillas de WEB CHECK IN, así que el flujo existe, pero no tengo la pantalla. Es la pieza más fuerte que le falta a esta página: pedime la captura del check-in online del huésped.' },
+        { title: 'Tótems de check-in', body: 'Aparece como sección en el editor. Si el video muestra el tótem físico, necesito una captura de esa pantalla y me decís si va acá o en el PMS.' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

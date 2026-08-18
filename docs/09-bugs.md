@@ -1,14 +1,18 @@
-# Bugs abiertos
+# Bugs
+
+**No hay bugs abiertos.** Los tres que había (1, 2 y 3) están resueltos en `ea8ed97`.
 
 Documento vivo. Cada bug tiene: qué se ve, dónde está en el código, y la causa raíz confirmada contra el render — no una hipótesis sin chequear.
 
 Verificado con `npx remotion still Intro --frame=N` sobre la composición `Intro` completa, no sobre los beats sueltos (los bugs 1 y 3 son de la interacción *entre* dos beats, no se ven aislando uno solo).
 
-**Estado (18 ago 2026):** los bugs 1, 2 y 3 están arreglados y verificados contra stills antes/después. Diagnóstico: los tres venían de apilar demasiadas capas de animación en simultáneo sobre el mismo corte (stagger + secondary animation + scale transition + opacity crossfade del fondo). El arreglo en los tres casos fue **sacar una capa**, no agregar código para compensarla. `npx tsc --noEmit` corrido después de cada arreglo, sin errores.
+**Estado (18 ago 2026):** los bugs 1, 2 y 3 están **RESUELTOS** en el commit [`ea8ed97`](../../commit/ea8ed97) — *"fix: arreglar los 3 bugs de la intro (scale transitions + overflow Beat 3)"*, de Edición. Verificados contra stills antes/después. Diagnóstico: los tres venían de apilar demasiadas capas de animación en simultáneo sobre el mismo corte (stagger + secondary animation + scale transition + opacity crossfade del fondo). El arreglo en los tres casos fue **sacar una capa**, no agregar código para compensarla. `npx tsc --noEmit` corrido después de cada arreglo, sin errores.
 
 ---
 
-## 1 · Solape excesivo en las scale transitions — ARREGLADO
+## 1 · Solape excesivo en las scale transitions — RESUELTO en `ea8ed97`
+
+> Arreglado por Edición el 18 ago 2026. Archivos tocados: `Beat2Planillas.tsx`, `Beat3Canales.tsx`, `Beat6Puente.tsx`.
 
 **Qué se veía:** en 2→3, durante varios frames se leían **las dos frases enteras superpuestas** — "Cada canal, un mundo aparte." encima de "Planillas que no se hablan entre sí." Confirmado también en 3→4 y 6→7.
 
@@ -20,7 +24,9 @@ Verificado con `npx remotion still Intro --frame=N` sobre la composición `Intro
 
 ---
 
-## 2 · Texto fuera de cuadro en Beat 3 — ARREGLADO
+## 2 · Texto fuera de cuadro en Beat 3 — RESUELTO en `ea8ed97`
+
+> Arreglado por Edición el 18 ago 2026. Archivo tocado: `Beat3Canales.tsx`.
 
 **Qué se veía:** en Beat 3, la línea "un mundo aparte." se salía directamente del cuadro de 1080px por los dos lados — se perdía la "u" de "un" a la izquierda y el final de "aparte." a la derecha. Confirmado con un still de la composición standalone `Intro-Beat3-Canales` (bug estático, no de transición).
 
@@ -30,7 +36,9 @@ Verificado con `npx remotion still Intro --frame=N` sobre la composición `Intro
 
 ---
 
-## 3 · Fondo fuera de paleta durante las scale transitions — ARREGLADO
+## 3 · Fondo fuera de paleta durante las scale transitions — RESUELTO en `ea8ed97`
+
+> Arreglado por Edición el 18 ago 2026 (mismo cambio que el bug 1 — es la misma línea de estilo).
 
 **Qué se veía:** durante 2→3 y 3→4, el fondo completo se veía de un gris medio fuera de paleta (~`#9a9a9a`) — ni `#F9F9F9` ni `#1A1A1A`, un tercer color que no existe en `docs/02-tokens.md`.
 

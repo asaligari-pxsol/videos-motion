@@ -1,5 +1,6 @@
-import { Easing, Interactive, interpolate, useCurrentFrame } from "remotion";
+import { Interactive, interpolate, useCurrentFrame } from "remotion";
 import { z } from "zod";
+import { EASE_PXS } from "../tokens";
 
 /**
  * Cursor que se mueve hasta un elemento y hace clic — técnica 1 de
@@ -58,7 +59,7 @@ export const Cursor: React.FC<{
     [startFrame, startFrame + motion.moveDurationFrames],
     [0, 1],
     {
-      easing: Easing.bezier(0.16, 1, 0.3, 1),
+      easing: EASE_PXS,
       extrapolateLeft: "clamp",
       extrapolateRight: "clamp",
     },
@@ -84,7 +85,7 @@ export const Cursor: React.FC<{
     ],
     [1, motion.pressScale, 1],
     {
-      easing: Easing.bezier(0.34, 1.56, 0.64, 1),
+      easing: EASE_PXS,
       extrapolateLeft: "clamp",
       extrapolateRight: "clamp",
     },

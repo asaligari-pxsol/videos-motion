@@ -1,4 +1,5 @@
-import { Easing, interpolate } from "remotion";
+import { interpolate } from "remotion";
+import { EASE_PXS } from "../tokens";
 
 /**
  * Progreso (0 a 1) de la reacción de un elemento a un clic — técnica 2 de
@@ -14,7 +15,7 @@ export const clickRevealProgress = (
   frame: number,
   clickFrame: number,
   durationFrames: number,
-  easing: (t: number) => number = Easing.bezier(0.16, 1, 0.3, 1),
+  easing: (t: number) => number = EASE_PXS,
 ): number =>
   interpolate(frame, [clickFrame, clickFrame + durationFrames], [0, 1], {
     easing,

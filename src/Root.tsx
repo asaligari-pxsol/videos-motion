@@ -3,18 +3,8 @@ import { Composition, Folder } from "remotion";
 import { MyComposition } from "./Composition";
 import { GrainPreview } from "./previews/GrainPreview";
 import { MeshGradientPreview } from "./previews/MeshGradientPreview";
-import { GlassCardPreview } from "./previews/GlassCardPreview";
+import { SolidCardPreview } from "./previews/SolidCardPreview";
 import { Perspective3DPreview } from "./previews/Perspective3DPreview";
-import { Intro, IntroSchema } from "./scenes/intro/Intro";
-import { Beat1Sistemas, Beat1Schema } from "./scenes/intro/Beat1Sistemas";
-import { Beat2Planillas, Beat2Schema } from "./scenes/intro/Beat2Planillas";
-import { Beat3Canales, Beat3Schema } from "./scenes/intro/Beat3Canales";
-import { Beat4Contexto } from "./scenes/intro/Beat4Contexto";
-import { Beat5Pivot, Beat5Schema } from "./scenes/intro/Beat5Pivot";
-import { Beat6Puente, Beat6Schema } from "./scenes/intro/Beat6Puente";
-import { Beat7Reveal } from "./scenes/intro/Beat7Reveal";
-import { DEFAULT_WORD_VARIANCE } from "./scenes/intro/wordVariance";
-import { DEFAULT_SCALE_TRANSITION } from "./scenes/intro/sceneTransitions";
 import { DEFAULT_CURSOR_MOTION } from "./components/Cursor";
 import { DEFAULT_COUNT_UP_MOTION } from "./components/CountUp";
 import { DEFAULT_CHART_DRAW } from "./components/strokeDraw";
@@ -38,98 +28,25 @@ import {
   ProductChartDrawPreview,
   ProductChartDrawPreviewSchema,
 } from "./previews/ProductChartDrawPreview";
+import { ProductBeat } from "./scenes/products/ProductBeat";
+import {
+  DEFAULT_PRODUCT_BEAT,
+  ProductBeatSchema,
+} from "./scenes/products/products";
+import { PmsScreenFull, PmsOccupancyPlan, PmsModuleCard } from "./screens/pms";
+import { AgentesRoster, RutinasList } from "./screens/agentes";
+import { AgentesWizardScreen } from "./screens/agentes/AgentesWizardScreen";
+import { CameraRigPreview } from "./world/CameraRigPreview";
+import { World } from "./world/World";
+import { VIDEO_DURATION_FRAMES } from "./world/idle";
 
 export const RemotionRoot: React.FC = () => {
   return (
     <>
       <MyComposition />
       {/*
-        Intro (docs/03-beats.md, Parte B §1) — 0:00 a 0:24, 720 frames.
-        Cada beat es su propia composición para poder editarlo y
-        renderizarlo suelto (CLAUDE.md, "una composición por beat"); la
-        composición "Intro" los encadena con flashes y grano (src/scenes/intro/Intro.tsx).
-      */}
-      <Folder name="Intro">
-        <Composition
-          id="Intro-Beat1-Sistemas"
-          component={Beat1Sistemas}
-          durationInFrames={90}
-          fps={30}
-          width={1080}
-          height={1920}
-          schema={Beat1Schema}
-          defaultProps={{ variance: DEFAULT_WORD_VARIANCE }}
-        />
-        <Composition
-          id="Intro-Beat2-Planillas"
-          component={Beat2Planillas}
-          durationInFrames={90}
-          fps={30}
-          width={1080}
-          height={1920}
-          schema={Beat2Schema}
-          defaultProps={{ framesPerChar: 2 }}
-        />
-        <Composition
-          id="Intro-Beat3-Canales"
-          component={Beat3Canales}
-          durationInFrames={90}
-          fps={30}
-          width={1080}
-          height={1920}
-          schema={Beat3Schema}
-          defaultProps={{ variance: DEFAULT_WORD_VARIANCE }}
-        />
-        <Composition
-          id="Intro-Beat4-Contexto"
-          component={Beat4Contexto}
-          durationInFrames={90}
-          fps={30}
-          width={1080}
-          height={1920}
-        />
-        <Composition
-          id="Intro-Beat5-Pivot"
-          component={Beat5Pivot}
-          durationInFrames={120}
-          fps={30}
-          width={1080}
-          height={1920}
-          schema={Beat5Schema}
-          defaultProps={{ variance: DEFAULT_WORD_VARIANCE }}
-        />
-        <Composition
-          id="Intro-Beat6-Puente"
-          component={Beat6Puente}
-          durationInFrames={90}
-          fps={30}
-          width={1080}
-          height={1920}
-          schema={Beat6Schema}
-          defaultProps={{ framesPerChar: 2 }}
-        />
-        <Composition
-          id="Intro-Beat7-Reveal"
-          component={Beat7Reveal}
-          durationInFrames={150}
-          fps={30}
-          width={1080}
-          height={1920}
-        />
-        <Composition
-          id="Intro"
-          component={Intro}
-          durationInFrames={720}
-          fps={30}
-          width={1080}
-          height={1920}
-          schema={IntroSchema}
-          defaultProps={{ scaleTransition: DEFAULT_SCALE_TRANSITION }}
-        />
-      </Folder>
-      {/*
         Carpeta "Base" — composiciones de referencia para tunear la capa
-        base del video (Grain, MeshGradient, GlassCard, helpers 3D) desde
+        base del video (Grain, MeshGradient, SolidCard, helpers 3D) desde
         el Studio. No son beats: cuando se armen las escenas reales, estos
         componentes se importan ahí directamente.
       */}
@@ -151,8 +68,8 @@ export const RemotionRoot: React.FC = () => {
           height={1920}
         />
         <Composition
-          id="Base-GlassCard"
-          component={GlassCardPreview}
+          id="Base-SolidCard"
+          component={SolidCardPreview}
           durationInFrames={150}
           fps={30}
           width={1080}
@@ -226,6 +143,108 @@ export const RemotionRoot: React.FC = () => {
           height={1920}
           schema={ProductChartDrawPreviewSchema}
           defaultProps={{ chartDraw: DEFAULT_CHART_DRAW }}
+        />
+      </Folder>
+      {/*
+        Carpeta "Beats" — los beats de producto reales. Hoy solo el PMS:
+        `ProductBeat` está parametrizado por props, así que los otros nueve
+        productos entran cambiando `productKey` (src/scenes/products/products.ts),
+        no escribiendo animaciones nuevas.
+      */}
+      <Folder name="Beats">
+        <Composition
+          id="Beat-PMS"
+          component={ProductBeat}
+          durationInFrames={150}
+          fps={30}
+          width={1080}
+          height={1920}
+          schema={ProductBeatSchema}
+          defaultProps={DEFAULT_PRODUCT_BEAT}
+        />
+      </Folder>
+      {/*
+        Carpeta "Screens" — las pantallas transpiladas de Claude Design, a
+        tamaño nativo y sin animación. No son beats: sirven para revisar que
+        la transcripción esté fiel al `.dc` antes de animarla, y para que
+        Edición las mire de cerca. NO SE EDITAN (CLAUDE.md, regla dura #1).
+      */}
+      <Folder name="Screens">
+        <Composition
+          id="Screen-PMS-01A-PanelBienvenida"
+          component={PmsScreenFull}
+          durationInFrames={1}
+          fps={30}
+          width={1920}
+          height={1000}
+        />
+        <Composition
+          id="Screen-PMS-01B-PlanoOcupacion"
+          component={PmsOccupancyPlan}
+          durationInFrames={1}
+          fps={30}
+          width={1920}
+          height={1000}
+        />
+        <Composition
+          id="Screen-PMS-01C-TarjetaModulo"
+          component={PmsModuleCard}
+          durationInFrames={1}
+          fps={30}
+          width={720}
+          height={1000}
+        />
+        <Composition
+          id="Screen-IA-04A-Agentes"
+          component={AgentesRoster}
+          durationInFrames={1}
+          fps={30}
+          width={1920}
+          height={1000}
+        />
+        <Composition
+          id="Screen-IA-04B-CrearAgente"
+          component={AgentesWizardScreen}
+          durationInFrames={1}
+          fps={30}
+          width={1920}
+          height={1000}
+        />
+        <Composition
+          id="Screen-IA-04C-Rutinas"
+          component={RutinasList}
+          durationInFrames={1}
+          fps={30}
+          width={1920}
+          height={1000}
+        />
+      </Folder>
+      {/*
+        Carpeta "World" — la arquitectura nueva (docs/11-motion-spec.md): un
+        lienzo donde todos los nodos coexisten y lo que se recorre es una
+        cámara.
+
+        `World-CameraRig` es el ANDAMIO de F1: los 15 nodos como cajas de
+        colores, con las posiciones y el recorrido reales. Sirve para validar
+        el encuadre, el zoom, la respiración de la cámara y el idle motion
+        antes de montar contenido real. Se borra cuando F2/F3 lo reemplacen.
+      */}
+      <Folder name="World">
+        <Composition
+          id="World"
+          component={World}
+          durationInFrames={VIDEO_DURATION_FRAMES}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="World-CameraRig"
+          component={CameraRigPreview}
+          durationInFrames={VIDEO_DURATION_FRAMES}
+          fps={30}
+          width={1080}
+          height={1920}
         />
       </Folder>
     </>

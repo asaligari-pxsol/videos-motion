@@ -1,4 +1,5 @@
 import { Interactive, useCurrentFrame } from "remotion";
+import { tracking } from "../../tokens";
 
 /**
  * Texto que se escribe letra por letra, con un caret que parpadea al
@@ -57,6 +58,8 @@ export const Typewriter: React.FC<{
         fontSize,
         fontWeight,
         textAlign,
+        // Tracking de la fila `display` del DS — ver StaggeredWord.
+        letterSpacing: tracking.display,
       }}
     >
       {lines.map((line, i) => (

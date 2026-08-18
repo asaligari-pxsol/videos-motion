@@ -1,5 +1,6 @@
-import { Easing, Interactive, interpolate, useCurrentFrame } from "remotion";
+import { Interactive, interpolate, useCurrentFrame } from "remotion";
 import { z } from "zod";
+import { EASE_PXS } from "../tokens";
 
 /**
  * Contador de métrica subiendo de 0 (o de `from`) al valor final —
@@ -58,7 +59,7 @@ export const CountUp: React.FC<{
     [startFrame, startFrame + motion.durationFrames],
     [from, to],
     {
-      easing: Easing.bezier(0.16, 1, 0.3, 1),
+      easing: EASE_PXS,
       extrapolateLeft: "clamp",
       extrapolateRight: "clamp",
     },

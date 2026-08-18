@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="design_doc_mode" content="canvas">
+<link rel="stylesheet" href="_ds/desing-system-pxsol-hoteles-web-97380cb3-9893-4f19-9f1c-4af222e7609b/colors_and_type.css">
+<link rel="stylesheet" href="_ds/desing-system-pxsol-hoteles-web-97380cb3-9893-4f19-9f1c-4af222e7609b/ui_kits/pms-app/pms.css">
+<link rel="stylesheet" href="_ds/desing-system-pxsol-hoteles-web-97380cb3-9893-4f19-9f1c-4af222e7609b/styles.css">
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<script src="_ds/desing-system-pxsol-hoteles-web-97380cb3-9893-4f19-9f1c-4af222e7609b/_ds_bundle.js"></script>
+<style>
+  body { margin: 0; background: #EDEDF0; }
+  a { color: var(--pxs-red); text-decoration: none; }
+  a:hover { color: var(--pxs-red-600); }
+  @keyframes meshDrift { 0% { transform: translate3d(0,0,0) scale(1.1); } 50% { transform: translate3d(-4%,3%,0) scale(1.25); } 100% { transform: translate3d(0,0,0) scale(1.1); } }
+</style>
+</helmet>
+
+<div style="font-family: var(--font-body); color: var(--fg-1); padding: 56px 64px 120px; display: flex; flex-direction: column; gap: 72px; max-width: 1560px; margin: 0 auto;">
+
+  <header style="display: flex; flex-direction: column; gap: 18px; border-bottom: 1px solid var(--pxs-stroke); padding-bottom: 32px;">
+    <div style="display: flex; align-items: center; gap: 14px;">
+      <span style="width: 12px; height: 12px; border-radius: 50%; background: var(--prod-rms);"></span>
+      <span style="font-size: 12px; font-weight: 600; letter-spacing: .13em; text-transform: uppercase; color: var(--prod-rms-dark);">Video televisor TV Hotelga · acento --prod-rms #8519D9</span>
+    </div>
+    <h1 style="font-family: var(--font-display); font-size: 60px; font-weight: 500; letter-spacing: -0.03em; line-height: 1.02; margin: 0;">05 · RMS</h1>
+    <p style="max-width: 840px; font-size: 16px; line-height: 1.6; color: var(--fg-2); margin: 0;">Revenue management sobre datos propios. Mira la ocupación, el pace contra el año pasado y el set competitivo, y propone una tarifa por fecha. Al aplicar un escenario la tarifa se escribe en el PMS y se sincroniza a los canales conectados.</p>
+    <p style="max-width: 840px; font-size: 14px; line-height: 1.6; color: var(--fg-3); margin: 0;">Transcrito de tres capturas. Los números son los de la captura, con el hotel renombrado. El módulo está en beta y el aviso va en pantalla, tal como aparece.</p>
+  </header>
+
+  <section data-component="RmsChrome" data-screen-label="05.chrome" style="display: flex; flex-direction: column; gap: 20px;">
+    <div style="display: flex; flex-direction: column; gap: 6px;">
+      <h2 style="font-family: var(--font-display); font-size: 34px; font-weight: 500; letter-spacing: -0.02em; margin: 0;">Chrome nuevo · rail y topbar</h2>
+      <p style="max-width: 900px; font-size: 14px; color: var(--fg-3); margin: 0;">Las capturas de RMS, CRM, Huésped+ y Hotel Ads usan un chrome distinto al del PMS clásico: topbar clara con el buscador de aplicaciones, "Sugerir mejora" y "Reportar problema", y el rail con el ítem activo en un bloque rojo. Este par se reusa en las cuatro páginas nuevas.</p>
+    </div>
+    <div style="display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start;">
+      <div data-anim="rail" style="width: 110px; flex: none; background: #0A0A0A; border-radius: 16px; padding: 18px 0 26px; display: flex; flex-direction: column; align-items: center; gap: 6px;">
+        <img src="_ds/desing-system-pxsol-hoteles-web-97380cb3-9893-4f19-9f1c-4af222e7609b/assets/pxsol-isotipo-white.svg" alt="Pxsol" style="height: 34px; width: auto; margin-bottom: 10px;">
+        <span style="width: 44px; height: 1px; background: rgba(255,255,255,.22); margin-bottom: 8px;"></span>
+        <sc-for list="{{ rail }}" as="r" hint-placeholder-count="4">
+          <div data-anim="rail-item" style="position: relative; width: 96px; padding: 12px 0 10px; border-radius: 12px; display: flex; flex-direction: column; align-items: center; gap: 6px; background: {{ r.bg }};">
+            <i data-lucide="{{ r.icon }}" style="width:24px;height:24px;color:#fff;"></i>
+            <span style="font-size: 13px; font-weight: 500; color: #fff; white-space: nowrap;">{{ r.label }}</span>
+          </div>
+        </sc-for>
+      </div>
+
+      <div style="flex: 1; min-width: 620px; display: flex; flex-direction: column; gap: 18px;">
+        <div data-anim="topbar" style="background: #fff; border: 1px solid var(--pxs-stroke); border-radius: 14px; padding: 14px 20px; display: flex; align-items: center; gap: 20px;">
+          <span style="display: flex; align-items: center; gap: 12px; width: 380px; height: 44px; border: 1px solid #E4E4E7; border-radius: 100px; padding: 0 18px; color: #999;">
+            <i data-lucide="search" style="width:19px;height:19px;"></i>
+            <span style="font-size: 15px;">Buscar aplicaciones, contactos, correos…</span>
+          </span>
+          <span style="margin-left: auto; display: flex; align-items: center; gap: 14px;">
+            <span style="display: flex; align-items: center; gap: 9px; font-size: 15px; font-weight: 500; color: #0A0A0A; border: 1px solid #F1C200; border-radius: 10px; padding: 10px 16px;"><i data-lucide="sparkles" style="width:17px;height:17px;color:#B39100;"></i>Sugerir mejora</span>
+            <span style="display: flex; align-items: center; gap: 9px; font-size: 15px; font-weight: 500; color: #0A0A0A; border: 1px solid #F0B4B6; border-radius: 10px; padding: 10px 16px;"><i data-lucide="alert-triangle" style="width:17px;height:17px;color:var(--pxs-red);"></i>Reportar problema</span>
+            <span style="width: 1px; height: 26px; background: var(--pxs-stroke);"></span>
+            <i data-lucide="languages" style="width:20px;height:20px;color:#555;"></i>
+            <span style="position: relative; display: flex;">
+              <i data-lucide="bell" style="width:20px;height:20px;color:#555;"></i>
+              <span data-anim="counter" style="position: absolute; top: -7px; right: -8px; background: var(--pxs-red); color: #fff; font-size: 10.5px; font-weight: 700; border-radius: 100px; padding: 1px 5px;">1</span>
+            </span>
+          </span>
+        </div>
+        <pre style="font-family: var(--font-mono); font-size: 12.5px; line-height: 1.8; color: var(--fg-2); background: #fff; border: 1px solid var(--pxs-stroke); border-radius: 14px; padding: 18px 20px; margin: 0;">&lt;AppRail  active="rms" items={rail} /&gt;      // activo = bloque rojo
+&lt;AppTopbar suggestImprove reportProblem notifications={1} /&gt;</pre>
+      </div>
+    </div>
+  </section>
+
+  <section data-component="RmsDaily" data-screen-label="05.A" style="display: flex; flex-direction: column; gap: 20px;">
+    <div style="display: flex; align-items: baseline; gap: 14px;">
+      <h2 style="font-family: var(--font-display); font-size: 34px; font-weight: 500; letter-spacing: -0.02em; margin: 0;">05.A · Pantalla completa — Diario</h2>
+      <span style="font-family: var(--font-mono); font-size: 12.5px; color: var(--fg-4);">1920 × 1000 · al 80 %</span>
+    </div>
+    <div style="width: 1536px; height: 800px;">
+      <div style="width: 1920px; height: 1000px; transform: scale(.8); transform-origin: top left; background: #F2F2F4; border-radius: 20px; overflow: hidden; display: grid; grid-template-columns: 110px 1fr;">
+
+        <nav data-anim="rail" style="background: #0A0A0A; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 18px 0;">
+          <img src="_ds/desing-system-pxsol-hoteles-web-97380cb3-9893-4f19-9f1c-4af222e7609b/assets/pxsol-isotipo-white.svg" alt="Pxsol" style="height: 38px; width: auto; margin-bottom: 12px;">
+          <span style="width: 46px; height: 1px; background: rgba(255,255,255,.22); margin-bottom: 10px;"></span>
+          <sc-for list="{{ rail }}" as="r" hint-placeholder-count="4">
+            <div data-anim="rail-item" style="width: 96px; padding: 13px 0 11px; border-radius: 12px; display: flex; flex-direction: column; align-items: center; gap: 6px; background: {{ r.bg }};">
+              <i data-lucide="{{ r.icon }}" style="width:25px;height:25px;color:#fff;"></i>
+              <span style="font-size: 13.5px; font-weight: 500; color: #fff; white-space: nowrap;">{{ r.label }}</span>
+            </div>
+          </sc-for>
+        </nav>
+
+        <div style="display: flex; flex-direction: column; overflow: hidden;">
+          <div data-anim="topbar" style="height: 74px; flex: none; background: #fff; display: flex; align-items: center; gap: 20px; padding: 0 26px; border-bottom: 1px solid #ECECF1;">
+            <span style="display: flex; align-items: center; gap: 12px; width: 580px; height: 46px; border: 1px solid #E4E4E7; border-radius: 100px; padding: 0 20px; color: #999;">
+              <i data-lucide="search" style="width:20px;height:20px;"></i>
+              <span style="font-size: 16px;">Buscar aplicaciones, contactos, correos…</span>
+            </span>
+            <span style="margin-left: auto; display: flex; align-items: center; gap: 16px;">
+              <span style="display: flex; align-items: center; gap: 9px; font-size: 16px; font-weight: 500; color: #0A0A0A; border: 1px solid #F1C200; border-radius: 10px; padding: 11px 18px;"><i data-lucide="sparkles" style="width:18px;height:18px;color:#B39100;"></i>Sugerir mejora</span>
+              <span style="display: flex; align-items: center; gap: 9px; font-size: 16px; font-weight: 500; color: #0A0A0A; border: 1px solid #F0B4B6; border-radius: 10px; padding: 11px 18px;"><i data-lucide="alert-triangle" style="width:18px;height:18px;color:var(--pxs-red);"></i>Reportar problema</span>
+              <span style="width: 1px; height: 28px; background: var(--pxs-stroke);"></span>
+              <i data-lucide="languages" style="width:21px;height:21px;color:#555;"></i>
+              <span style="position: relative; display: flex;">
+                <i data-lucide="bell" style="width:21px;height:21px;color:#555;"></i>
+                <span style="position: absolute; top: -8px; right: -9px; background: var(--pxs-red); color: #fff; font-size: 11px; font-weight: 700; border-radius: 100px; padding: 1px 6px;">1</span>
+              </span>
+            </span>
+          </div>
+
+          <main style="flex: 1; padding: 26px 30px; display: flex; flex-direction: column; gap: 22px; overflow: hidden;">
+            <div style="display: flex; align-items: flex-start; gap: 20px;">
+              <div style="display: flex; flex-direction: column; gap: 5px;">
+                <h3 style="font-family: var(--font-body); font-size: 32px; font-weight: 600; color: #0A0A0A; margin: 0;">Diario</h3>
+                <span style="font-size: 15.5px; color: #555555;">Mar 11 Ago · Resumen del negocio. Los KPIs de arriba resumen los últimos 60 días (según el rango del filtro); el calendario y la tabla muestran el detalle por día.</span>
+              </div>
+              <div style="margin-left: auto; display: flex; align-items: center; gap: 14px; flex: none;">
+                <span style="display: flex; background: #fff; border: 1px solid #E4E4E7; border-radius: 10px; overflow: hidden;">
+                  <span style="font-size: 15.5px; font-weight: 500; color: #2B2B33; padding: 10px 18px;">ARS</span>
+                  <span style="font-size: 15.5px; font-weight: 500; color: #fff; background: #0A0A0A; padding: 10px 18px;">USD</span>
+                </span>
+                <span style="display: flex; align-items: center; gap: 9px; font-size: 15.5px; color: #0A0A0A; background: #fff; border: 1px solid #E4E4E7; border-radius: 10px; padding: 10px 18px;"><i data-lucide="filter" style="width:17px;height:17px;"></i>Filtros</span>
+              </div>
+            </div>
+
+            <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px;">
+              <sc-for list="{{ kpis }}" as="k" hint-placeholder-count="4">
+                <div data-anim="kpi-card" style="background: #fff; border-radius: 12px; box-shadow: var(--shadow-card); padding: 22px 24px; display: flex; flex-direction: column; gap: 6px;">
+                  <span style="font-size: 13.5px; font-weight: 500; letter-spacing: .04em; color: #777;">{{ k.label }}</span>
+                  <span style="display: flex; align-items: baseline; gap: 2px;">
+                    <span data-anim="counter" style="font-size: 36px; font-weight: 600; color: #0A0A0A; letter-spacing: -0.01em;">{{ k.value }}</span>
+                    <span style="font-size: 19px; font-weight: 500; color: #555;">{{ k.suffix }}</span>
+                  </span>
+                  <span style="font-size: 13.5px; color: #999;">{{ k.alt }}</span>
+                  <span style="font-size: 13.5px; color: #777; margin-top: 8px;">{{ k.note }}</span>
+                </div>
+              </sc-for>
+            </div>
+
+            <div data-anim="beta-banner" style="display: flex; align-items: center; gap: 16px; background: #EDEDF0; border-radius: 12px; padding: 20px 24px;">
+              <span style="width: 40px; height: 40px; border-radius: 10px; background: #fff; display: flex; align-items: center; justify-content: center; flex: none;"><i data-lucide="info" style="width:20px;height:20px;color:#555;"></i></span>
+              <span style="font-size: 16.5px; color: #2B2B33;"><strong style="color: #0A0A0A;">RMS en beta</strong> · al aplicar un escenario, la tarifa se escribe en tu PMS y se sincroniza a tus canales conectados.</span>
+            </div>
+
+            <div data-anim="pickup-card" style="background: #fff; border-radius: 12px; box-shadow: var(--shadow-card); padding: 24px 26px; display: flex; flex-direction: column; gap: 20px;">
+              <div style="display: flex; align-items: center; gap: 14px;">
+                <span style="font-size: 20px; font-weight: 600; color: #0A0A0A;">Pick up</span>
+                <span style="font-size: 16px; color: #777;">Reservas cargadas y las fechas que afectan</span>
+                <span style="margin-left: auto; display: flex; align-items: center; gap: 12px;">
+                  <span style="display: flex; background: #F2F2F4; border-radius: 10px; overflow: hidden;">
+                    <span style="font-size: 15px; font-weight: 500; color: #fff; background: #0A0A0A; padding: 10px 18px; border-radius: 10px;">Últimas 24 h</span>
+                    <span style="font-size: 15px; font-weight: 500; color: #2B2B33; padding: 10px 18px;">Últimas 72 h</span>
+                  </span>
+                  <span style="width: 40px; height: 38px; border-radius: 9px; background: #0A0A0A; display: flex; align-items: center; justify-content: center;"><i data-lucide="table" style="width:18px;height:18px;color:#fff;"></i></span>
+                  <span style="width: 40px; height: 38px; border-radius: 9px; background: #F2F2F4; display: flex; align-items: center; justify-content: center;"><i data-lucide="activity" style="width:18px;height:18px;color:#555;"></i></span>
+                </span>
+              </div>
+              <span style="font-size: 15.5px; color: #555;">Captación últimas 24 h</span>
+              <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px;">
+                <sc-for list="{{ pickup }}" as="p" hint-placeholder-count="3">
+                  <div style="display: flex; flex-direction: column; gap: 12px;">
+                    <span data-anim="pickup-rule" style="height: 2px; background: {{ p.color }}; display: block;"></span>
+                    <span style="font-size: 14px; font-weight: 500; letter-spacing: .04em; color: #777;">{{ p.label }}</span>
+                    <span data-anim="pickup-value" style="width: 26px; height: 3px; background: {{ p.color }}; display: block;"></span>
+                  </div>
+                </sc-for>
+              </div>
+              <span style="display: flex; align-items: center; gap: 10px; font-size: 16px; color: #777; padding-top: 6px;"><i data-lucide="clock" style="width:18px;height:18px;"></i>Cargando reservas nuevas…</span>
+            </div>
+          </main>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section data-component="RmsPace" data-screen-label="05.B" style="display: flex; flex-direction: column; gap: 20px;">
+    <div style="display: flex; flex-direction: column; gap: 6px;">
+      <h2 style="font-family: var(--font-display); font-size: 34px; font-weight: 500; letter-spacing: -0.02em; margin: 0;">05.B · Pace de revenue</h2>
+      <p style="max-width: 900px; font-size: 14px; color: var(--fg-3); margin: 0;">La comparación contra las mismas noches del año pasado, y la recomendación que sale de ahí. Las dos barras crecen desde cero, el +25,2 % cuenta, y la franja verde de recomendación entra al final.</p>
+    </div>
+    <div style="background: #fff; border-radius: 14px; box-shadow: var(--shadow-card); padding: 28px 30px 30px; display: flex; flex-direction: column; gap: 22px;">
+      <div style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: 20px;">
+        <div style="display: flex; flex-direction: column; gap: 4px; min-width: 480px; flex: 1;">
+          <span style="font-size: 21px; font-weight: 600; color: #0A0A0A;">Pace de revenue — Mes</span>
+          <span style="max-width: 780px; font-size: 15.5px; line-height: 1.5; color: #777;">Tu revenue on-the-books (reservas ya cargadas) vs las mismas noches del año pasado (STLY). Como el período está en curso es normal ir por debajo: las noches futuras siguen sumando reservas.</span>
+        </div>
+        <span style="margin-left: auto; display: flex; background: #F2F2F4; border-radius: 10px; overflow: hidden; flex: none;">
+          <sc-for list="{{ paceTabs }}" as="t" hint-placeholder-count="3">
+            <span style="font-size: 15px; font-weight: 500; padding: 10px 20px; border-radius: 10px; color: {{ t.fg }}; background: {{ t.bg }};">{{ t.label }}</span>
+          </sc-for>
+        </span>
+      </div>
+
+      <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: stretch;">
+        <div style="width: 400px; flex: none; background: #F2F2F4; border-radius: 12px; padding: 24px; display: flex; flex-direction: column; align-items: center; gap: 12px;">
+          <span style="font-size: 16px; color: #555;">Pace de revenue vs STLY</span>
+          <span data-anim="counter" style="font-size: 44px; font-weight: 700; color: var(--pxs-success); letter-spacing: -0.02em;">+25.2%</span>
+          <div style="display: flex; align-items: flex-end; gap: 46px; margin-top: 4px;">
+            <div style="display: flex; flex-direction: column; align-items: center; gap: 10px;">
+              <span style="font-size: 15px; font-weight: 600; color: #0A0A0A;">USD 20k</span>
+              <span data-anim="bar" style="width: 46px; height: 74px; background: #A8A8AE; border-radius: 4px; display: block;"></span>
+              <span style="font-size: 14px; color: #555;">STLY</span>
+            </div>
+            <div style="display: flex; flex-direction: column; align-items: center; gap: 10px;">
+              <span style="font-size: 15px; font-weight: 600; color: #0A0A0A;">USD 25k</span>
+              <span data-anim="bar" style="width: 46px; height: 96px; background: #2F7D4E; border-radius: 4px; display: block;"></span>
+              <span style="font-size: 14px; color: #555; text-align: center; line-height: 1.3;">OTB<br>actual</span>
+            </div>
+          </div>
+          <span style="font-size: 14.5px; color: #777; margin-top: 8px;">Hotel: 56 habitaciones</span>
+        </div>
+
+        <div style="flex: 1; min-width: 560px; border: 1px solid var(--pxs-stroke-3); border-radius: 12px; overflow: hidden;">
+          <div style="display: grid; grid-template-columns: 1.1fr 1fr 1fr 1fr; gap: 14px; padding: 14px 22px; background: var(--pxs-paper-3);">
+            <sc-for list="{{ paceCols }}" as="c" hint-placeholder-count="4">
+              <span style="font-size: 13.5px; font-weight: 600; letter-spacing: .04em; color: #777;">{{ c.label }}</span>
+            </sc-for>
+          </div>
+          <sc-for list="{{ paceRows }}" as="r" hint-placeholder-count="4">
+            <div data-anim="pace-row" style="display: grid; grid-template-columns: 1.1fr 1fr 1fr 1fr; gap: 14px; align-items: center; padding: 17px 22px; border-top: 1px solid var(--pxs-stroke-3);">
+              <span style="font-size: 16px; font-weight: 600; color: #0A0A0A;">{{ r.metric }}</span>
+              <span style="font-size: 16px; color: #2B2B33;">{{ r.otb }}</span>
+              <span style="font-size: 16px; color: #2B2B33;">{{ r.stly }}</span>
+              <span style="display: flex; align-items: center; gap: 7px; font-size: 16px; color: var(--pxs-success);"><i data-lucide="arrow-up" style="width:15px;height:15px;"></i>{{ r.delta }}</span>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+
+      <div data-anim="recommendation" style="display: flex; align-items: center; gap: 14px; background: #EAF6EE; border-radius: 10px; padding: 18px 22px;">
+        <i data-lucide="sparkles" style="width:19px;height:19px;color:var(--pxs-success);"></i>
+        <span style="font-size: 16.5px; color: #2B2B33;"><strong style="color: #14603A;">Subí la tarifa.</strong> Pace acelerado: revenue +25.2% vs mismo período año pasado. Subir tarifa para capturar mayor disposición a pagar.</span>
+      </div>
+    </div>
+  </section>
+
+  <section data-component="RmsRateChart" data-screen-label="05.C" style="display: flex; flex-direction: column; gap: 20px;">
+    <div style="display: flex; flex-direction: column; gap: 6px;">
+      <h2 style="font-family: var(--font-display); font-size: 34px; font-weight: 500; letter-spacing: -0.02em; margin: 0;">05.C · Tarifa hotel vs. tarifa sugerida</h2>
+      <p style="max-width: 900px; font-size: 14px; color: var(--fg-3); margin: 0;">El gráfico que resume el producto: la línea roja es lo que cobra el hotel, la dorada lo que el RMS sugiere. La brecha entre las dos es el dinero que queda sobre la mesa. Las dos polilíneas se dibujan con <code style="font-family: var(--font-mono); font-size: 12.5px;">stroke-dasharray</code>, la sugerida un poco después.</p>
+    </div>
+    <div style="background: #fff; border-radius: 14px; box-shadow: var(--shadow-card); padding: 28px 30px 30px; display: flex; flex-direction: column; gap: 24px;">
+      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px;">
+        <span style="font-size: 20px; font-weight: 600; color: #0A0A0A; white-space: nowrap;">Tarifa hotel vs. tarifa sugerida</span>
+        <span style="font-size: 15.5px; color: #777;">Últimos 7 días y próximos 22 — overlay: Promedio set competitivo</span>
+        <span style="margin-left: auto; display: flex; align-items: center; gap: 14px; flex: none;">
+          <span style="display: flex; align-items: center; gap: 8px; font-size: 15px; color: #2B2B33; background: #F2F2F4; border-radius: 100px; padding: 8px 16px;"><span style="width: 9px; height: 9px; border-radius: 50%; background: var(--pxs-red);"></span>Hotel <strong style="color:#0A0A0A;">USD 38</strong></span>
+          <span style="display: flex; align-items: center; gap: 8px; font-size: 15px; color: #2B2B33; background: #F2F2F4; border-radius: 100px; padding: 8px 16px;"><span style="width: 9px; height: 9px; border-radius: 50%; background: #1F8A5B;"></span>Sugerida</span>
+          <span style="display: flex; align-items: center; gap: 9px; font-size: 15px; color: #2B2B33; border: 1px solid #E4E4E7; border-radius: 8px; padding: 9px 14px;">Promedio set competitivo <i data-lucide="chevron-down" style="width:15px;height:15px;"></i></span>
+        </span>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 96px 1fr; gap: 14px;">
+        <div style="display: flex; flex-direction: column; justify-content: space-between; padding: 2px 0 22px; align-items: flex-end;">
+          <sc-for list="{{ yAxis }}" as="y" hint-placeholder-count="5">
+            <span style="font-size: 13.5px; color: #777;">{{ y.label }}</span>
+          </sc-for>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 8px;">
+          <svg viewBox="0 0 1200 300" preserveAspectRatio="none" style="width: 100%; height: 300px; display: block;">
+            <sc-for list="{{ gridLines }}" as="g" hint-placeholder-count="5">
+              <line x1="0" y1="{{ g.y }}" x2="1200" y2="{{ g.y }}" stroke="#ECECF1" stroke-width="1" stroke-dasharray="3 5"></line>
+            </sc-for>
+            <polyline data-anim="line-suggested" points="{{ suggestedPoints }}" fill="none" stroke="#B8912A" stroke-width="3" stroke-linejoin="round"></polyline>
+            <polyline data-anim="line-hotel" points="{{ hotelPoints }}" fill="none" stroke="#D20A11" stroke-width="3" stroke-linejoin="round"></polyline>
+          </svg>
+          <div style="display: flex; justify-content: space-between;">
+            <sc-for list="{{ xAxis }}" as="x" hint-placeholder-count="6">
+              <span style="font-size: 13.5px; color: #777;">{{ x.label }}</span>
+            </sc-for>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section data-component="RmsDecisionGrid" data-screen-label="05.D" style="display: flex; flex-direction: column; gap: 20px;">
+    <div style="display: flex; flex-direction: column; gap: 6px;">
+      <h2 style="font-family: var(--font-display); font-size: 34px; font-weight: 500; letter-spacing: -0.02em; margin: 0;">05.D · Grilla de decisión</h2>
+      <p style="max-width: 900px; font-size: 14px; color: var(--fg-3); margin: 0;">60 días con todas las variables del modelo, agrupadas en cinco bloques de color. La columna de decisión es donde el revenue manager acepta o corrige. En el video se anima una fila: se enciende la sugerencia, aparece el pulgar arriba, y el precio salta al nuevo valor.</p>
+    </div>
+    <div style="width: 1440px; overflow: hidden; background: #fff; border-radius: 14px; box-shadow: var(--shadow-card); padding: 26px 28px 30px; display: flex; flex-direction: column; gap: 20px;">
+      <div style="display: flex; align-items: flex-start; gap: 20px;">
+        <div style="display: flex; flex-direction: column; gap: 8px;">
+          <span style="font-size: 20px; font-weight: 600; color: #0A0A0A;">Grilla de tarifas — 60 días con todas las variables del modelo</span>
+          <span style="font-size: 15px; color: #777;">acepta · rechaza y corrige · al aplicar, la tarifa se escribe en tu PMS y se sincroniza a tus canales</span>
+          <span style="display: flex; align-items: center; gap: 10px;">
+            <span style="font-size: 13.5px; font-weight: 600; color: #14603A; background: #E4F4EC; border-radius: 6px; padding: 3px 9px;">✓ agente</span>
+            <span style="font-size: 15px; color: #777;">en Pick up = aplicaste la tarifa del agente y hubo pickup positivo después</span>
+          </span>
+        </div>
+        <span style="margin-left: auto; display: flex; align-items: center; gap: 18px; flex: none;">
+          <span style="display: flex; background: #F2F2F4; border-radius: 10px; overflow: hidden;">
+            <span style="font-size: 15px; font-weight: 500; color: #2B2B33; padding: 10px 20px;">Compacto</span>
+            <span style="font-size: 15px; font-weight: 500; color: #fff; background: #0A0A0A; padding: 10px 20px; border-radius: 10px;">Completo</span>
+          </span>
+          <span style="font-size: 14.5px; color: #777;">0 aceptadas · 0 rechazadas · 0 corregidas</span>
+        </span>
+      </div>
+
+      <div data-anim="decision-grid" style="border: 1px solid var(--pxs-stroke-3); border-radius: 10px; overflow: hidden;">
+        <div style="display: grid; grid-template-columns: 130px repeat(4, 62px) repeat(3, 78px) 44px 76px repeat(2, 96px) 250px;">
+          <sc-for list="{{ groupHeaders }}" as="g" hint-placeholder-count="6">
+            <div style="grid-column: {{ g.span }}; padding: 10px 0; text-align: center; font-size: 13px; font-weight: 700; letter-spacing: .06em; color: {{ g.fg }}; background: {{ g.bg }}; border-top: 3px solid {{ g.rule }};">{{ g.label }}</div>
+          </sc-for>
+          <sc-for list="{{ colHeaders }}" as="c" hint-placeholder-count="13">
+            <div style="padding: 12px 6px; font-size: 11.5px; font-weight: 600; color: #555; text-align: {{ c.align }}; background: {{ c.bg }}; border-bottom: 1px solid var(--pxs-stroke-3);">{{ c.label }}</div>
+          </sc-for>
+
+          <sc-for list="{{ decisionRows }}" as="r" hint-placeholder-count="6">
+            <div data-anim="decision-row" style="grid-column: 1 / -1; display: grid; grid-template-columns: 130px repeat(4, 62px) repeat(3, 78px) 44px 76px repeat(2, 96px) 250px; align-items: center; border-top: 1px solid var(--pxs-stroke-3); background: {{ r.rowBg }};">
+              <div style="padding: 14px 10px; display: flex; align-items: center; gap: 8px;">
+                <sc-if value="{{ r.today }}" hint-placeholder-val="{{ true }}">
+                  <span style="font-size: 10.5px; font-weight: 700; color: #fff; background: var(--pxs-red); border-radius: 5px; padding: 2px 6px;">HOY</span>
+                </sc-if>
+                <span style="font-size: 14px; font-weight: 600; color: #0A0A0A; white-space: nowrap;">{{ r.date }}</span>
+              </div>
+              <div style="padding: 14px 4px; display: flex; flex-direction: column; align-items: center; gap: 3px; background: #F4F8FD;">
+                <span style="font-size: 14px; font-weight: 600; color: #0A0A0A;">{{ r.ocup }}</span>
+                <span style="font-size: 10px; color: #14603A; background: #E4F4EC; border-radius: 4px; padding: 1px 5px;">Plano</span>
+              </div>
+              <div style="padding: 14px 4px; display: flex; flex-direction: column; align-items: center; gap: 3px; background: #F4F8FD;">
+                <span style="font-size: 14px; color: #2B2B33;">{{ r.ocup1 }}</span>
+                <sc-if value="{{ r.live }}" hint-placeholder-val="{{ true }}">
+                  <span style="font-size: 10px; color: #14603A; background: #E4F4EC; border-radius: 4px; padding: 1px 5px;">live</span>
+                </sc-if>
+              </div>
+              <div style="padding: 14px 4px; text-align: center; font-size: 14px; color: #2B2B33; background: #F4F8FD;">{{ r.ocup7 }}</div>
+              <div style="padding: 14px 4px; text-align: center; font-size: 14px; color: #2B2B33; background: #F4F8FD;">{{ r.ocup30 }}</div>
+              <div style="padding: 14px 4px; text-align: center; font-size: 13.5px; color: #2B2B33; background: #FDF9F0;">{{ r.compA }}</div>
+              <div style="padding: 14px 4px; text-align: center; font-size: 13.5px; color: #2B2B33; background: #FDF9F0;">{{ r.compB }}</div>
+              <div style="padding: 14px 4px; text-align: center; font-size: 13.5px; color: #2B2B33; background: #FDF9F0;">{{ r.compC }}</div>
+              <div style="padding: 14px 2px; text-align: center; font-size: 13px; color: #555; background: #FDF9F0;">{{ r.bw }}</div>
+              <div style="padding: 14px 6px; display: flex; flex-direction: column; gap: 5px; align-items: flex-end;">
+                <span style="display: flex; align-items: center; gap: 6px;">
+                  <span data-anim="pickup-bar" style="width: {{ r.pickupW }}; height: 3px; background: #1F8A5B; display: block;"></span>
+                  <span style="font-size: 13.5px; font-weight: 600; color: #0A0A0A;">{{ r.pickup }}</span>
+                </span>
+                <span style="display: flex; align-items: center; gap: 6px;">
+                  <span style="width: 22px; height: 3px; background: #D9D9DE; display: block;"></span>
+                  <span style="font-size: 12px; color: #999;">{{ r.pickupAlt }}</span>
+                </span>
+              </div>
+              <div style="padding: 14px 4px; text-align: center; font-size: 15px; font-weight: 600; color: var(--pxs-red); background: #FDF2F2;">{{ r.hotelRate }}</div>
+              <div style="padding: 14px 4px; text-align: center; font-size: 14px; color: #999; background: #FDF2F2;">—</div>
+              <div style="padding: 12px 10px; display: flex; flex-direction: column; gap: 8px; background: #F3FAF6;">
+                <span style="display: flex; align-items: center; gap: 8px;">
+                  <i data-lucide="arrow-up" style="width:14px;height:14px;color:#14603A;"></i>
+                  <span data-anim="suggested-rate" style="font-size: 15px; font-weight: 600; color: #0A0A0A;">{{ r.suggested }}</span>
+                  <span style="font-size: 12.5px; color: #14603A;">{{ r.suggestedDelta }}</span>
+                  <span style="display: flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 600; color: #7A6600; background: rgba(241,194,0,.22); border-radius: 5px; padding: 2px 7px; white-space: nowrap;"><i data-lucide="alert-triangle" style="width:11px;height:11px;"></i>SEÑAL DÉBIL</span>
+                </span>
+                <span style="display: flex; align-items: center; gap: 12px;">
+                  <span style="width: 15px; height: 15px; border: 1.5px solid #C4C4CC; border-radius: 3px; display: block;"></span>
+                  <i data-anim="decision-reject" data-lucide="thumbs-down" style="width:17px;height:17px;color:#B39100;"></i>
+                  <i data-anim="decision-accept" data-lucide="thumbs-up" style="width:17px;height:17px;color:#B39100;"></i>
+                </span>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section data-component="RmsModuleCard" data-screen-label="05.E" style="display: flex; flex-direction: column; gap: 20px;">
+    <div style="display: flex; align-items: baseline; gap: 14px;">
+      <h2 style="font-family: var(--font-display); font-size: 34px; font-weight: 500; letter-spacing: -0.02em; margin: 0;">05.E · Tarjeta módulo</h2>
+      <span style="font-family: var(--font-mono); font-size: 12.5px; color: var(--fg-4);">Retrato 720 · tarifas sugeridas</span>
+    </div>
+    <div style="position: relative; border-radius: 26px; overflow: hidden; padding: 56px 64px; background: #0B0B18; display: flex; flex-wrap: wrap; gap: 56px; align-items: center;">
+      <div data-anim="mesh-bg" style="position: absolute; inset: -20%; background: radial-gradient(38% 40% at 22% 26%, rgba(210,10,17,.85) 0%, rgba(210,10,17,0) 68%), radial-gradient(40% 42% at 78% 22%, rgba(124,19,205,.75) 0%, rgba(124,19,205,0) 70%), radial-gradient(46% 46% at 62% 84%, rgba(42,111,219,.8) 0%, rgba(42,111,219,0) 70%), #14001C; animation: meshDrift 20s ease-in-out infinite;"></div>
+
+      <div data-anim="module-card" style="position: relative; width: 720px; flex: none; background: rgba(255,255,255,0.72); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); border-radius: 28px; border: 1px solid rgba(255,255,255,0.6); box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 8px 24px rgba(0,0,0,.08), 0 32px 64px rgba(0,0,0,.10); padding: 36px 38px 38px; display: flex; flex-direction: column; gap: 26px;">
+        <div data-anim="module-header" style="display: flex; align-items: center; gap: 16px;">
+          <span style="width: 56px; height: 56px; border-radius: 16px; background: var(--prod-rms); display: flex; align-items: center; justify-content: center; color: #fff;"><i data-lucide="trending-up" style="width:28px;height:28px;"></i></span>
+          <div style="display: flex; flex-direction: column; gap: 2px;">
+            <span style="font-family: var(--font-display); font-size: 26px; font-weight: 500; letter-spacing: -0.02em; color: #0A0A0A;">RMS</span>
+            <span style="font-size: 16px; color: #555555;">Tarifas sugeridas · próximos 6 días</span>
+          </div>
+          <span style="margin-left: auto; font-size: 13px; font-weight: 600; color: var(--prod-rms-dark); background: var(--prod-rms-light); border-radius: 100px; padding: 6px 14px;">Beta</span>
+        </div>
+
+        <div style="display: flex; flex-direction: column;">
+          <sc-for list="{{ cardRates }}" as="c" hint-placeholder-count="6">
+            <div data-anim="module-row" style="display: grid; grid-template-columns: 110px 1fr auto auto; gap: 16px; align-items: center; padding: 15px 2px; border-top: 1px solid rgba(0,0,23,.09);">
+              <span style="font-size: 17px; font-weight: 600; color: #0A0A0A;">{{ c.date }}</span>
+              <span style="display: flex; align-items: center; gap: 10px;">
+                <span style="flex: 1; height: 8px; border-radius: 100px; background: rgba(0,0,23,.08); overflow: hidden; display: block;">
+                  <span data-anim="bar" style="display: block; height: 100%; border-radius: 100px; background: var(--prod-rms); width: {{ c.occW }};"></span>
+                </span>
+                <span style="font-size: 14px; color: #555; width: 44px;">{{ c.occ }}</span>
+              </span>
+              <span style="font-size: 16px; color: #999; text-decoration: line-through;">{{ c.now }}</span>
+              <span style="display: flex; align-items: center; gap: 7px; white-space: nowrap;">
+                <i data-lucide="arrow-up" style="width:15px;height:15px;color:var(--pxs-success);"></i>
+                <span data-anim="counter" style="font-family: var(--font-display); font-size: 22px; font-weight: 500; color: var(--prod-rms-dark);">{{ c.suggested }}</span>
+              </span>
+            </div>
+          </sc-for>
+        </div>
+
+        <div style="display: flex; align-items: center; gap: 16px; padding-top: 4px; border-top: 1px solid rgba(0,0,23,.09);">
+          <span style="font-size: 15.5px; color: #555;">Pace vs. año pasado</span>
+          <span style="margin-left: auto; display: flex; align-items: baseline; gap: 6px;">
+            <span data-anim="counter" style="font-family: var(--font-display); font-size: 30px; font-weight: 500; color: var(--pxs-success);">+25,2 %</span>
+          </span>
+        </div>
+      </div>
+
+      <div style="position: relative; flex: 1; min-width: 280px; display: flex; flex-direction: column; gap: 14px;">
+        <span style="font-size: 12px; font-weight: 600; letter-spacing: .13em; text-transform: uppercase; color: rgba(255,255,255,.66);">En el video</span>
+        <p style="font-size: 15px; line-height: 1.7; color: rgba(255,255,255,.82); margin: 0;">Las barras de ocupación crecen primero, después el precio tachado se desvanece y la tarifa sugerida cuenta hacia arriba. El pace es el remate.</p>
+      </div>
+    </div>
+  </section>
+
+  <section data-component="RmsFlow" data-screen-label="05.F" style="display: flex; flex-direction: column; gap: 20px;">
+    <div style="display: flex; flex-direction: column; gap: 6px;">
+      <h2 style="font-family: var(--font-display); font-size: 34px; font-weight: 500; letter-spacing: -0.02em; margin: 0;">05.F · Flujo de tareas</h2>
+      <p style="max-width: 900px; font-size: 14px; color: var(--fg-3); margin: 0;">Del dato a la tarifa publicada. Los últimos dos pasos son los del Channel Manager, así que este flujo se puede encadenar con el de la página 03.</p>
+    </div>
+    <div data-anim="flow" style="background: #fff; border: 1px solid var(--pxs-stroke); border-radius: 18px; padding: 40px 38px;">
+      <div style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px;">
+        <sc-for list="{{ flow }}" as="f" hint-placeholder-count="5">
+          <div data-anim="flow-step" style="display: flex; flex-direction: column; gap: 12px;">
+            <span style="display: flex; align-items: center; gap: 10px;">
+              <span style="width: 40px; height: 40px; border-radius: 12px; display: flex; align-items: center; justify-content: center; background: {{ f.chipBg }}; color: {{ f.chipFg }};"><i data-lucide="{{ f.icon }}" style="width:20px;height:20px;"></i></span>
+              <span style="font-family: var(--font-mono); font-size: 12px; color: var(--fg-4);">{{ f.step }}</span>
+            </span>
+            <span style="font-size: 17px; font-weight: 600; color: #0A0A0A; line-height: 1.3;">{{ f.title }}</span>
+            <span style="font-size: 14px; line-height: 1.55; color: var(--fg-2);">{{ f.body }}</span>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <section data-component="RmsAnimHooks" style="display: flex; flex-direction: column; gap: 20px;">
+    <h2 style="font-family: var(--font-display); font-size: 26px; font-weight: 500; letter-spacing: -0.02em; margin: 0;">Ganchos <code style="font-family: var(--font-mono); font-size: 22px;">data-anim</code> de la página 05</h2>
+    <div style="background: #fff; border: 1px solid var(--pxs-stroke); border-radius: 16px; overflow: hidden;">
+      <sc-for list="{{ hooks }}" as="h" hint-placeholder-count="18">
+        <div style="display: grid; grid-template-columns: 220px 230px 1fr; gap: 20px; padding: 12px 20px; border-bottom: 1px solid var(--pxs-stroke-3); align-items: center;">
+          <span style="font-family: var(--font-mono); font-size: 12.5px; color: var(--prod-rms-dark);">{{ h.hook }}</span>
+          <span style="font-family: var(--font-mono); font-size: 12px; color: var(--fg-3);">{{ h.owner }}</span>
+          <span style="font-size: 13px; color: var(--fg-2);">{{ h.note }}</span>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <section style="display: flex; flex-direction: column; gap: 16px; border-top: 1px solid var(--pxs-stroke); padding-top: 32px;">
+    <h2 style="font-family: var(--font-display); font-size: 26px; font-weight: 500; letter-spacing: -0.02em; margin: 0;">Lo que necesito para cerrar esta página</h2>
+    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;">
+      <sc-for list="{{ pending }}" as="p" hint-placeholder-count="3">
+        <div style="background: #fff; border: 1px solid var(--pxs-stroke); border-radius: 14px; padding: 18px 20px; display: flex; flex-direction: column; gap: 6px;">
+          <span style="font-size: 13.5px; font-weight: 600; color: var(--fg-1);">{{ p.title }}</span>
+          <span style="font-size: 13px; line-height: 1.55; color: var(--fg-2);">{{ p.body }}</span>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1680,&quot;height&quot;:1100}}">
+class Component extends DCLogic {
+  componentDidMount() { this.paintIcons(); }
+  componentDidUpdate() { this.paintIcons(); }
+  paintIcons() {
+    const go = () => { if (window.lucide) window.lucide.createIcons(); };
+    go(); setTimeout(go, 300); setTimeout(go, 1200);
+  }
+  poly(vals, min, max, total) {
+    const n = total || vals.length;
+    const skip = (total || vals.length) - vals.length;
+    return vals.map((v, i) => {
+      const x = ((i + skip) / (n - 1)) * 1200;
+      const y = 300 - ((v - min) / (max - min)) * 280 - 10;
+      return `${x.toFixed(0)},${y.toFixed(1)}`;
+    }).join(' ');
+  }
+  renderVals() {
+    const hotel = [45,42,44,47,43,40,38,38,34,34,34,42,42,42,38,38,38,42,42,38,38,38,42,46,42,38,38,38,42,42];
+    const sugg  = [72,78,92,95,95,88,84,88,86,84,80,82,96,84,80,82,84,80,80,94,92,90,90,90];
+
+    return {
+      rail: [
+        { label: 'Huésped+',  icon: 'user-round-plus', active: false },
+        { label: 'POS',       icon: 'store',           active: false },
+        { label: 'RMS',       icon: 'trending-up',     active: true },
+        { label: 'Hotel Ads', icon: 'bar-chart-3',     active: false }
+      ].map(r => ({ ...r, bg: r.active ? 'var(--pxs-red)' : 'transparent' })),
+      kpis: [
+        { label: 'OCUPACIÓN',     value: '58.2', suffix: '%', alt: '',                    note: 'Promedio últimos 60 días' },
+        { label: 'ADR',           value: 'USD 30', suffix: '', alt: '≈ ARS 45.317,34',    note: 'Promedio últimos 60 días' },
+        { label: 'REVPAR',        value: 'USD 18', suffix: '', alt: '≈ ARS 26.381,43',    note: 'Promedio últimos 60 días' },
+        { label: 'REVENUE TOTAL', value: 'USD 59k', suffix: '', alt: '≈ ARS 88.655k',     note: 'Acumulado últimos 60 días' }
+      ],
+      pickup: [
+        { label: 'RESERVAS NUEVAS',   color: '#2A6FDB' },
+        { label: 'NOCHES DE ESTADÍA', color: '#1F8A5B' },
+        { label: 'INGRESO',           color: '#1F8A5B' }
+      ],
+      paceTabs: [
+        { label: 'Día',    active: false },
+        { label: 'Semana', active: false },
+        { label: 'Mes',    active: true }
+      ].map(t => ({ ...t, fg: t.active ? '#fff' : '#2B2B33', bg: t.active ? '#0A0A0A' : 'transparent' })),
+      paceCols: ['MÉTRICA', 'OTB ACTUAL', 'STLY', '% COMPARATIVO'].map(label => ({ label })),
+      paceRows: [
+        { metric: 'Ocupación', otb: '45.3%',     stly: '45.2%',     delta: '+0.1 pp' },
+        { metric: 'ADR',       otb: 'USD 31.91', stly: 'USD 25.52', delta: '+25.0%' },
+        { metric: 'RevPAR',    otb: 'USD 14.45', stly: 'USD 11.54', delta: '+25.2%' },
+        { metric: 'Revenue',   otb: 'USD 25k',   stly: 'USD 20k',   delta: '+25.2%' }
+      ],
+      yAxis: ['USD 95.55','USD 79.48','USD 63.42','USD 47.35','USD 31.28'].map(label => ({ label })),
+      xAxis: ['4/8','9/8','14/8','19/8','24/8','29/8','2/9'].map(label => ({ label })),
+      gridLines: [10, 80, 150, 220, 290].map(y => ({ y })),
+      hotelPoints: this.poly(hotel, 28, 100),
+      suggestedPoints: this.poly(sugg, 28, 100, hotel.length),
+      groupHeaders: [
+        { label: '',           span: '1',      fg: '#555',    bg: '#F6F7FB', rule: '#F6F7FB' },
+        { label: 'OCUPACIÓN',  span: '2 / 6',  fg: '#2A6FDB', bg: '#F4F8FD', rule: '#2A6FDB' },
+        { label: 'COMPSET',    span: '6 / 10', fg: '#B39100', bg: '#FDF9F0', rule: '#E8C24A' },
+        { label: 'PICK UP',    span: '10 / 11',fg: '#14603A', bg: '#F3FAF6', rule: '#1F8A5B' },
+        { label: 'TARIFAS ★',  span: '11 / 13',fg: '#B3090F', bg: '#FDF2F2', rule: '#D20A11' },
+        { label: 'DECISIÓN ★', span: '13 / 14',fg: '#14603A', bg: '#F3FAF6', rule: '#1F8A5B' }
+      ],
+      colHeaders: [
+        { label: 'FECHA',    align: 'left',   bg: '#F6F7FB' },
+        { label: 'OCUP',     align: 'center', bg: '#F4F8FD' },
+        { label: 'OCUP-1',   align: 'center', bg: '#F4F8FD' },
+        { label: 'OCUP-7',   align: 'center', bg: '#F4F8FD' },
+        { label: 'OCUP-30',  align: 'center', bg: '#F4F8FD' },
+        { label: 'COMP A',   align: 'center', bg: '#FDF9F0' },
+        { label: 'COMP B',   align: 'center', bg: '#FDF9F0' },
+        { label: 'COMP C',   align: 'center', bg: '#FDF9F0' },
+        { label: 'BW',       align: 'center', bg: '#FDF9F0' },
+        { label: 'PICK UP',  align: 'right',  bg: '#F3FAF6' },
+        { label: 'TARIFA HOTEL (MÍN.)', align: 'center', bg: '#FDF2F2' },
+        { label: 'REGLAS',   align: 'center', bg: '#FDF2F2' },
+        { label: 'TARIFA SUGERIDA / ACCIÓN', align: 'left', bg: '#F3FAF6' }
+      ],
+      decisionRows: [
+        { date: '11/8 Mar', today: true,  ocup: '78%', ocup1: '52%', live: false, ocup7: '46%', ocup30: '93%', compA: 'USD 76.27', compB: 'USD 65.34', compC: '—',       bw: '13d', pickup: '+19', pickupAlt: '~0', pickupW: '30px', hotelRate: 'USD 38', suggested: 'USD 51', suggestedDelta: '+34.2%', rowBg: '#FDF6F6' },
+        { date: '12/8 Mié', today: false, ocup: '65%', ocup1: '68%', live: true,  ocup7: '68%', ocup30: '93%', compA: 'USD 76.27', compB: 'USD 65.34', compC: 'USD 90',  bw: '17d', pickup: '+23', pickupAlt: '~0', pickupW: '34px', hotelRate: 'USD 34', suggested: 'USD 54', suggestedDelta: '+58.8%', rowBg: '#FFFFFF' },
+        { date: '13/8 Jue', today: false, ocup: '48%', ocup1: '61%', live: true,  ocup7: '45%', ocup30: '98%', compA: 'USD 76.27', compB: 'USD 65.34', compC: 'USD 90',  bw: '20d', pickup: '+10', pickupAlt: '~3', pickupW: '20px', hotelRate: 'USD 34', suggested: 'USD 59', suggestedDelta: '+73.5%', rowBg: '#FFFFFF' },
+        { date: '14/8 Vie', today: false, ocup: '50%', ocup1: '45%', live: true,  ocup7: '46%', ocup30: '96%', compA: 'USD 76.27', compB: 'USD 83.85', compC: 'USD 112', bw: '13d', pickup: '+5',  pickupAlt: '~0', pickupW: '12px', hotelRate: 'USD 34', suggested: 'USD 62', suggestedDelta: '+82.4%', rowBg: '#FFFFFF' },
+        { date: '15/8 Sáb', today: false, ocup: '46%', ocup1: '50%', live: true,  ocup7: '45%', ocup30: '80%', compA: 'USD 76.27', compB: 'USD 83.85', compC: 'USD 112', bw: '14d', pickup: '+6',  pickupAlt: '~2', pickupW: '14px', hotelRate: 'USD 42', suggested: 'USD 63', suggestedDelta: '+50.0%', rowBg: '#FFFFFF' },
+        { date: '16/8 Dom', today: false, ocup: '83%', ocup1: '46%', live: true,  ocup7: '43%', ocup30: '27%', compA: 'USD 76.27', compB: 'USD 83.85', compC: 'USD 112', bw: '37d', pickup: '0',   pickupAlt: '~0', pickupW: '4px',  hotelRate: 'USD 42', suggested: 'USD 55', suggestedDelta: '+31.0%', rowBg: '#FFFFFF' }
+      ],
+      cardRates: [
+        { date: '11 ago', occ: '78 %', occW: '78%', now: 'USD 38', suggested: 'USD 51' },
+        { date: '12 ago', occ: '65 %', occW: '65%', now: 'USD 34', suggested: 'USD 54' },
+        { date: '13 ago', occ: '48 %', occW: '48%', now: 'USD 34', suggested: 'USD 59' },
+        { date: '14 ago', occ: '50 %', occW: '50%', now: 'USD 34', suggested: 'USD 62' },
+        { date: '15 ago', occ: '46 %', occW: '46%', now: 'USD 42', suggested: 'USD 63' },
+        { date: '16 ago', occ: '83 %', occW: '83%', now: 'USD 42', suggested: 'USD 55' }
+      ],
+      flow: [
+        { step: '01', icon: 'database',        title: 'Lee tus propios datos',    body: 'Ocupación del plano en vivo, pick up de las últimas 24 h y el histórico del hotel.' },
+        { step: '02', icon: 'users',           title: 'Compara el set competitivo', body: 'Tres competidores y el booking window de cada fecha.' },
+        { step: '03', icon: 'trending-up',     title: 'Calcula el pace',          body: 'Revenue on-the-books contra las mismas noches del año pasado.' },
+        { step: '04', icon: 'thumbs-up',       title: 'Vos decidís',              body: 'Aceptás, rechazás o corregís la tarifa sugerida. El modelo no publica solo.' },
+        { step: '05', icon: 'refresh-ccw',     title: 'Se escribe y se propaga',  body: 'La tarifa entra al PMS y el Channel Manager la manda a todos los canales.' }
+      ].map((f, i) => ({ ...f,
+        chipBg: i === 4 ? 'var(--prod-channel-light)' : 'var(--prod-rms-light)',
+        chipFg: i === 4 ? 'var(--prod-channel-dark)'  : 'var(--prod-rms-dark)' })),
+      hooks: [
+        { hook: 'rail',            owner: 'AppRail',          note: 'Rail oscuro, activo en bloque rojo' },
+        { hook: 'rail-item',       owner: 'AppRail',          note: 'Ítems, entrada escalonada' },
+        { hook: 'topbar',          owner: 'AppTopbar',        note: 'Barra clara, entra desde arriba' },
+        { hook: 'kpi-card',        owner: 'RmsDaily',         note: 'Las cuatro tarjetas de KPI' },
+        { hook: 'beta-banner',     owner: 'RmsDaily',         note: 'Aviso de beta' },
+        { hook: 'pickup-card',     owner: 'RmsDaily',         note: 'Bloque de captación' },
+        { hook: 'pickup-rule',     owner: 'RmsDaily',         note: 'Reglas de color que se dibujan' },
+        { hook: 'pace-row',        owner: 'RmsPace',          note: 'Filas de la tabla comparativa' },
+        { hook: 'bar',             owner: 'RmsPace · card',   note: 'Barras que crecen desde cero' },
+        { hook: 'recommendation',  owner: 'RmsPace',          note: 'Franja verde, entra al final' },
+        { hook: 'line-hotel',      owner: 'RmsRateChart',     note: 'Polilínea roja, se dibuja con dasharray' },
+        { hook: 'line-suggested',  owner: 'RmsRateChart',     note: 'Polilínea dorada, entra después' },
+        { hook: 'decision-grid',   owner: 'RmsDecisionGrid',  note: 'Grilla completa: entrada y escala' },
+        { hook: 'decision-row',    owner: 'RmsDecisionGrid',  note: 'Filas escalonadas' },
+        { hook: 'suggested-rate',  owner: 'RmsDecisionGrid',  note: 'El precio sugerido cuenta hacia arriba' },
+        { hook: 'decision-accept', owner: 'RmsDecisionGrid',  note: 'Pulgar arriba, pulso al aceptar' },
+        { hook: 'pickup-bar',      owner: 'RmsDecisionGrid',  note: 'Barra de pick up por fila' },
+        { hook: 'module-card',     owner: 'RmsModuleCard',    note: 'Frame B: deriva y rotación 3D' },
+        { hook: 'flow-step',       owner: 'RmsFlow',          note: 'Pasos que se encienden por turno' },
+        { hook: 'counter',         owner: 'varios',           note: 'Toda cifra animable de 0 al valor final' }
+      ],
+      pending: [
+        { title: 'El Pick up con datos', body: 'En la captura el bloque está cargando ("Cargando reservas nuevas…"), así que lo dejé en ese estado. Si me pasás una captura con datos ya resueltos, lo cambio por las cifras reales — es un buen momento animable.' },
+        { title: 'Grilla en modo Compacto', body: 'Solo tengo la vista Completo. Si el video necesita un plano más corto, la vista Compacto entra mejor en el canvas vertical de 1080.' },
+        { title: 'Calendario y tabla por día', body: 'El texto de Diario menciona un calendario y una tabla de detalle por día que quedan más abajo en el scroll. Si los querés en el video, mandame esa parte.' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

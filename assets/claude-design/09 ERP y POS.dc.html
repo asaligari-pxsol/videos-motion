@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="design_doc_mode" content="canvas">
+<link rel="stylesheet" href="_ds/desing-system-pxsol-hoteles-web-97380cb3-9893-4f19-9f1c-4af222e7609b/colors_and_type.css">
+<link rel="stylesheet" href="_ds/desing-system-pxsol-hoteles-web-97380cb3-9893-4f19-9f1c-4af222e7609b/ui_kits/pms-app/pms.css">
+<link rel="stylesheet" href="_ds/desing-system-pxsol-hoteles-web-97380cb3-9893-4f19-9f1c-4af222e7609b/styles.css">
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<script src="_ds/desing-system-pxsol-hoteles-web-97380cb3-9893-4f19-9f1c-4af222e7609b/_ds_bundle.js"></script>
+<style>
+  body { margin: 0; background: #EDEDF0; }
+  a { color: var(--pxs-red); text-decoration: none; }
+  a:hover { color: var(--pxs-red-600); }
+  @keyframes meshDrift { 0% { transform: translate3d(0,0,0) scale(1.1); } 50% { transform: translate3d(-4%,3%,0) scale(1.25); } 100% { transform: translate3d(0,0,0) scale(1.1); } }
+</style>
+</helmet>
+
+<div style="font-family: var(--font-body); color: var(--fg-1); padding: 56px 64px 120px; display: flex; flex-direction: column; gap: 72px; max-width: 1560px; margin: 0 auto;">
+
+  <header style="display: flex; flex-direction: column; gap: 18px; border-bottom: 1px solid var(--pxs-stroke); padding-bottom: 32px;">
+    <div style="display: flex; align-items: center; gap: 14px;">
+      <span style="width: 12px; height: 12px; border-radius: 50%; background: var(--prod-erp);"></span>
+      <span style="width: 12px; height: 12px; border-radius: 50%; background: var(--prod-pos);"></span>
+      <span style="font-size: 12px; font-weight: 600; letter-spacing: .13em; text-transform: uppercase; color: var(--prod-erp-dark);">Video televisor TV Hotelga · acentos --prod-erp #6D4B4B + --prod-pos #C03676</span>
+    </div>
+    <h1 style="font-family: var(--font-display); font-size: 60px; font-weight: 500; letter-spacing: -0.03em; line-height: 1.02; margin: 0;">09 · ERP y POS</h1>
+    <p style="max-width: 840px; font-size: 16px; line-height: 1.6; color: var(--fg-2); margin: 0;">La plata del hotel, de los dos lados. El ERP lleva la caja diaria, los proveedores y la facturación electrónica; el POS vende y descuenta el stock por receta. Lo que se vende en el bar o el restó cae en la misma caja que la habitación.</p>
+    <p style="max-width: 840px; font-size: 14px; line-height: 1.6; color: var(--fg-3); margin: 0;">Transcrito de cinco capturas. Los montos son los de las capturas con el hotel renombrado; los proveedores, nombres genéricos. El ERP corre sobre el chrome clásico del PMS y el POS sobre el rail nuevo, tal como aparecen.</p>
+  </header>
+
+  <section data-component="ErpCashDesk" data-screen-label="09.A" style="display: flex; flex-direction: column; gap: 20px;">
+    <div style="display: flex; align-items: baseline; gap: 14px;">
+      <h2 style="font-family: var(--font-display); font-size: 34px; font-weight: 500; letter-spacing: -0.02em; margin: 0;">09.A · Pantalla completa — Caja Diaria</h2>
+      <span style="font-family: var(--font-mono); font-size: 12.5px; color: var(--fg-4);">1920 × 1000 · al 80 %</span>
+    </div>
+    <div style="width: 1536px; height: 800px;">
+      <div style="width: 1920px; height: 1000px; transform: scale(.8); transform-origin: top left; background: #0A0A0A; border-radius: 20px; overflow: hidden; display: grid; grid-template-columns: 112px 1fr; grid-template-rows: 92px 1fr;">
+
+        <div style="grid-column: 1; grid-row: 1; display: flex; align-items: center; justify-content: center;">
+          <img src="_ds/desing-system-pxsol-hoteles-web-97380cb3-9893-4f19-9f1c-4af222e7609b/assets/pxsol-isotipo-white.svg" alt="Pxsol" style="height: 42px; width: auto;">
+        </div>
+
+        <div data-anim="topbar" style="grid-column: 2; grid-row: 1; display: flex; align-items: center; gap: 28px; padding: 0 28px 0 6px;">
+          <div data-anim="omnibox" style="width: 500px; height: 50px; border-radius: 12px; background: #232323; display: flex; align-items: center; gap: 14px; padding: 0 20px;">
+            <i data-lucide="search" style="width:20px;height:20px;color:#fff;"></i>
+            <span style="font-size: 17px; color: #B8B8B8;">Buscar</span>
+            <i data-lucide="chevron-down" style="width:20px;height:20px;color:#fff;margin-left:auto;"></i>
+          </div>
+          <div style="margin-left: auto; display: flex; align-items: center; gap: 30px;">
+            <sc-for list="{{ scope }}" as="s" hint-placeholder-count="3">
+              <div style="display: flex; flex-direction: column; gap: 2px;">
+                <span style="display: flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 500; letter-spacing: .06em; color: #B8B8B8;"><i data-lucide="{{ s.icon }}" style="width:13px;height:13px;"></i>{{ s.label }}</span>
+                <span style="font-size: 16px; font-weight: 600; color: #fff;">{{ s.value }}</span>
+              </div>
+            </sc-for>
+            <div style="display: flex; align-items: center; gap: 14px;">
+              <span style="position: relative; display: flex;">
+                <i data-lucide="bell" style="width:24px;height:24px;color:#fff;"></i>
+                <span data-anim="counter" style="position: absolute; top: -9px; right: -13px; background: var(--pxs-red); color: #fff; font-size: 11.5px; font-weight: 700; border-radius: 100px; padding: 2px 7px;">418</span>
+              </span>
+              <span style="width: 42px; height: 42px; border-radius: 50%; background: linear-gradient(160deg,#5E5E68,#2B2B33);"></span>
+            </div>
+          </div>
+        </div>
+
+        <nav data-anim="rail" style="grid-column: 1; grid-row: 2; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 0;">
+          <sc-for list="{{ rail }}" as="r" hint-placeholder-count="9">
+            <div data-anim="rail-item" style="position: relative; width: 100px; padding: 10px 0 9px; border-radius: 12px; display: flex; flex-direction: column; align-items: center; gap: 5px; background: {{ r.bg }};">
+              <i data-lucide="{{ r.icon }}" style="width:23px;height:23px;color:#fff;"></i>
+              <span style="font-size: 12.5px; font-weight: 500; color: #fff; white-space: nowrap;">{{ r.label }}</span>
+              <sc-if value="{{ r.badge }}" hint-placeholder-val="{{ true }}">
+                <span data-anim="nav-badge" style="position: absolute; top: -3px; right: 12px; background: var(--pxs-red); color: #fff; font-size: 11px; font-weight: 700; border-radius: 100px; padding: 1px 6px;">{{ r.badge }}</span>
+              </sc-if>
+            </div>
+          </sc-for>
+        </nav>
+
+        <main style="grid-column: 2; grid-row: 2; background: #FFFFFF; border-top-left-radius: 22px; padding: 26px 30px; display: flex; flex-direction: column; gap: 24px; overflow: hidden;">
+          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 20px;">
+            <h3 style="font-family: var(--font-body); font-size: 34px; font-weight: 400; color: #0A0A0A; margin: 0;">Caja Diaria - Hotel Demo Pxsol</h3>
+            <span style="margin-left: auto; display: flex; align-items: center; gap: 14px; flex: none;">
+              <span style="display: flex; align-items: center; gap: 10px; font-size: 15.5px; font-weight: 600; letter-spacing: .04em; color: #0A0A0A; background: #F2F2F4; border-radius: 8px; padding: 14px 22px;">IR A MOVIMIENTOS <i data-lucide="arrow-down" style="width:17px;height:17px;"></i></span>
+              <span style="display: flex; align-items: center; gap: 10px; font-size: 15.5px; font-weight: 600; letter-spacing: .04em; color: #0A0A0A; background: #F2F2F4; border-radius: 8px; padding: 14px 22px;">IR A FACTURACIÓN <i data-lucide="arrow-down" style="width:17px;height:17px;"></i></span>
+              <span style="display: flex; align-items: center; gap: 10px; font-size: 15.5px; font-weight: 500; color: #fff; background: var(--pxs-info); border-radius: 8px; padding: 14px 22px;"><i data-lucide="book-open" style="width:17px;height:17px;"></i>GUÍA</span>
+            </span>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 340px 1fr; gap: 26px; overflow: hidden;">
+            <div style="display: flex; flex-direction: column; gap: 20px;">
+              <div data-anim="balance-card" style="border: 1px solid #E4E4E7; border-radius: 12px; padding: 24px 26px 26px; display: flex; flex-direction: column; gap: 18px;">
+                <span style="font-size: 28px; font-weight: 400; color: #0A0A0A;">Saldos</span>
+                <span style="font-size: 20px; font-weight: 600; color: var(--pxs-red); border-bottom: 2px solid var(--pxs-red); padding-bottom: 10px;">Efectivo</span>
+                <sc-for list="{{ balances }}" as="b" hint-placeholder-count="3">
+                  <div data-anim="balance-row" style="display: flex; flex-direction: column; gap: 3px;">
+                    <span style="font-size: 16px; color: #555;">{{ b.label }}</span>
+                    <span data-anim="counter" style="font-size: 24px; font-weight: 600; color: #0A0A0A; letter-spacing: -0.01em;">{{ b.value }}</span>
+                  </div>
+                </sc-for>
+              </div>
+              <div style="border: 1px solid #E4E4E7; border-radius: 12px; padding: 22px 26px 24px; display: flex; flex-direction: column; gap: 8px;">
+                <span style="font-size: 26px; font-weight: 400; color: #0A0A0A;">Movimientos</span>
+                <span style="font-size: 16px; color: #777;">No hay movimientos registrados</span>
+              </div>
+              <div style="display: flex; gap: 12px; border: 1px solid #E4E4E7; border-radius: 12px; padding: 18px 20px;">
+                <i data-lucide="info" style="width:18px;height:18px;color:#555;flex:none;"></i>
+                <span style="font-size: 15.5px; line-height: 1.5; color: #2B2B33;"><strong style="color:#0A0A0A;">Importante:</strong> Sólo se listan los movimientos y comprobantes del punto de venta activo.</span>
+              </div>
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 22px; overflow: hidden;">
+              <div style="display: flex; align-items: center; gap: 20px;">
+                <span style="font-size: 26px; font-weight: 400; color: #0A0A0A;">Movimientos</span>
+                <span style="margin-left: auto; display: flex; align-items: center; gap: 22px; flex: none;">
+                  <span style="font-size: 14.5px; color: #777;">PÁG. 1 / 1</span>
+                  <span style="display: flex; align-items: center; gap: 7px; font-size: 15px; font-weight: 600; color: var(--pxs-red);">ACCIONES <i data-lucide="chevron-down" style="width:15px;height:15px;"></i></span>
+                </span>
+              </div>
+              <span style="font-size: 16px; color: #777; border-bottom: 1px solid #ECECF1; padding-bottom: 18px;">No hay movimientos registrados todavia</span>
+
+              <div style="display: flex; align-items: center; gap: 20px;">
+                <span style="font-size: 26px; font-weight: 400; color: #0A0A0A;">Facturación</span>
+                <span style="margin-left: auto; display: flex; align-items: center; gap: 7px; font-size: 15px; font-weight: 600; color: var(--pxs-red); flex: none;">ACCIONES <i data-lucide="chevron-down" style="width:15px;height:15px;"></i></span>
+              </div>
+
+              <div data-anim="invoice-table" style="display: flex; flex-direction: column;">
+                <div style="display: grid; grid-template-columns: 110px 130px 160px 110px 180px 1fr 140px 130px; gap: 14px; padding: 0 8px 14px; border-bottom: 1px solid #ECECF1;">
+                  <sc-for list="{{ cashCols }}" as="c" hint-placeholder-count="8">
+                    <span style="font-size: 15px; font-weight: 600; color: #0A0A0A; text-align: {{ c.align }};">{{ c.label }}</span>
+                  </sc-for>
+                </div>
+                <sc-for list="{{ cashRows }}" as="r" hint-placeholder-count="6">
+                  <div data-anim="invoice-row" style="display: grid; grid-template-columns: 110px 130px 160px 110px 180px 1fr 140px 130px; gap: 14px; align-items: center; padding: 15px 8px; border-bottom: 1px solid #F2F2F5;">
+                    <span data-anim="invoice-state" style="font-size: 16px; color: {{ r.stateFg }};">{{ r.state }}</span>
+                    <span style="font-size: 16px; color: #2B2B33;">{{ r.date }}</span>
+                    <span style="font-size: 16px; color: {{ r.typeFg }};">{{ r.type }}</span>
+                    <span style="font-size: 16px; color: {{ r.numFg }};">{{ r.number }}</span>
+                    <span style="font-size: 16px; color: #999;">N/A</span>
+                    <span style="font-size: 16px; font-weight: 600; color: #0A0A0A; text-align: right;">{{ r.total }}</span>
+                    <span style="display: flex; align-items: center; gap: 7px; font-size: 16px; color: var(--pxs-red);">{{ r.booking }} <i data-lucide="external-link" style="width:14px;height:14px;"></i></span>
+                    <span style="display: flex; align-items: center; gap: 7px; justify-self: end; font-size: 15px; font-weight: 600; color: var(--pxs-red);">ACCIONES <i data-lucide="chevron-down" style="width:15px;height:15px;"></i></span>
+                  </div>
+                </sc-for>
+              </div>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+  </section>
+
+  <section data-component="ErpSuppliers" data-screen-label="09.B" style="display: flex; flex-direction: column; gap: 20px;">
+    <div style="display: flex; flex-direction: column; gap: 6px;">
+      <h2 style="font-family: var(--font-display); font-size: 34px; font-weight: 500; letter-spacing: -0.02em; margin: 0;">09.B · Cuentas de Proveedores</h2>
+      <p style="max-width: 900px; font-size: 14px; color: var(--fg-3); margin: 0;">216 proveedores con su saldo. Los saldos en rojo son lo que el hotel debe: el total por pagar arriba es la cifra que importa. En el video ese número cuenta y las filas en rojo se encienden después.</p>
+    </div>
+    <div style="background: #fff; border-radius: 14px; box-shadow: var(--shadow-card); padding: 26px 28px 28px; display: flex; flex-direction: column; gap: 22px;">
+      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 18px;">
+        <span style="display: flex; align-items: center; gap: 12px;">
+          <span style="position: relative; width: 34px; height: 34px; border-radius: 50%; background: #F2F2F4; display: flex; align-items: center; justify-content: center;">
+            <i data-lucide="refresh-ccw" style="width:17px;height:17px;color:#555;"></i>
+            <span style="position: absolute; top: -10px; left: -4px; font-size: 9.5px; font-weight: 700; color: #fff; background: var(--pxs-red); border-radius: 4px; padding: 1px 5px;">INT</span>
+          </span>
+          <span style="font-size: 28px; font-weight: 500; color: #0A0A0A;">Cuentas de Proveedores</span>
+        </span>
+        <span style="margin-left: auto; display: flex; align-items: center; gap: 14px; flex: none;">
+          <span style="display: flex; align-items: center; gap: 10px; width: 250px; font-size: 15.5px; color: #999; border: 1px solid #E4E4E7; border-radius: 8px; padding: 12px 16px;"><i data-lucide="search" style="width:17px;height:17px;"></i>Buscar cuenta por nombre</span>
+          <i data-lucide="more-horizontal" style="width:20px;height:20px;color:#555;"></i>
+          <button data-anim="new-account" style="font-family: var(--font-body); display: flex; align-items: center; gap: 9px; font-size: 15.5px; font-weight: 500; color: #fff; background: var(--pxs-red); border: none; border-radius: 8px; padding: 13px 20px; cursor: pointer;"><i data-lucide="plus" style="width:17px;height:17px;"></i>Nueva Cuenta</button>
+        </span>
+      </div>
+
+      <div data-anim="payable-card" style="display: flex; flex-wrap: wrap; align-items: center; gap: 20px; background: #F6F7FB; border-radius: 10px; padding: 20px 24px;">
+        <span style="font-size: 16.5px; font-weight: 600; color: var(--pxs-red);">CTAs POR PAGAR</span>
+        <span data-anim="counter" style="font-size: 20px; font-weight: 600; color: #0A0A0A;">$ARS -54.069,03</span>
+        <span style="display: flex; align-items: center; gap: 7px; font-size: 15px; color: var(--pxs-red);"><i data-lucide="external-link" style="width:15px;height:15px;"></i>VER INFORME</span>
+        <span style="margin-left: auto; display: flex; align-items: center; gap: 10px; font-size: 15.5px; color: #0A0A0A; background: #fff; border: 1px solid #E4E4E7; border-radius: 8px; padding: 12px 18px; flex: none;"><i data-lucide="list-filter" style="width:17px;height:17px;"></i>Ver facturas pendientes</span>
+      </div>
+
+      <div style="border: 1px solid #ECECF1; border-radius: 10px; overflow: hidden;">
+        <div style="display: flex; align-items: center; gap: 12px; padding: 14px 20px; background: #F6F7FB; border-bottom: 1px solid #ECECF1;">
+          <i data-lucide="list" style="width:17px;height:17px;color:#777;"></i>
+          <span style="font-size: 15.5px; color: #777;">Arrastre aquí para establecer los grupos de filas</span>
+          <span style="margin-left: auto; display: flex; align-items: center; gap: 8px; font-size: 15px; color: #2B2B33; background: #fff; border: 1px solid #E4E4E7; border-radius: 8px; padding: 8px 14px;"><i data-lucide="rotate-ccw" style="width:15px;height:15px;"></i>Restablecer</span>
+        </div>
+        <div style="display: grid; grid-template-columns: 1.3fr 1fr 1fr 1fr 1.2fr 110px; gap: 0;">
+          <sc-for list="{{ supplierCols }}" as="c" hint-placeholder-count="6">
+            <span style="display: flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 600; color: #0A0A0A; padding: 16px 18px; border-bottom: 1px solid #ECECF1; border-right: 1px solid #F2F2F5;">{{ c.label }}<sc-if value="{{ c.filter }}" hint-placeholder-val="{{ true }}"><span style="margin-left: auto; display: flex; align-items: center; gap: 10px; color: #999;"><i data-lucide="filter" style="width:14px;height:14px;"></i><i data-lucide="more-vertical" style="width:14px;height:14px;"></i></span></sc-if></span>
+          </sc-for>
+          <sc-for list="{{ suppliers }}" as="s" hint-placeholder-count="10">
+            <div data-anim="supplier-row" style="grid-column: 1 / -1; display: grid; grid-template-columns: 1.3fr 1fr 1fr 1fr 1.2fr 110px; align-items: center; border-bottom: 1px solid #F2F2F5;">
+              <span style="display: flex; align-items: center; gap: 10px; font-size: 16px; color: #2B2B33; padding: 14px 18px;"><i data-lucide="external-link" style="width:14px;height:14px;color:#777;"></i>{{ s.name }}</span>
+              <span data-anim="supplier-balance" style="font-size: 16px; color: {{ s.fg }}; padding: 14px 18px;">{{ s.balance }}</span>
+              <span style="font-size: 16px; color: #2B2B33; padding: 14px 18px;">ARS</span>
+              <span style="font-size: 16px; color: #999; padding: 14px 18px;">N/A</span>
+              <span style="font-size: 16px; color: {{ s.moveFg }}; padding: 14px 18px;">{{ s.lastMove }}</span>
+              <i data-lucide="more-horizontal" style="width:19px;height:19px;color:#555;justify-self:center;"></i>
+            </div>
+          </sc-for>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 20px; padding: 14px 20px; background: #F6F7FB;">
+          <span style="font-size: 15.5px; color: #2B2B33;">Filas: 216</span>
+          <span style="margin-left: auto; display: flex; align-items: center; gap: 16px; font-size: 15.5px; color: #2B2B33; flex: none;">
+            Tamaño de Página: <span style="display: flex; align-items: center; gap: 8px; background: #fff; border: 1px solid #E4E4E7; border-radius: 6px; padding: 6px 12px;">25 <i data-lucide="chevron-down" style="width:14px;height:14px;"></i></span>
+            <span>1 a 25 de 216</span>
+            <span style="display: flex; align-items: center; gap: 12px; color: #777;">
+              <i data-lucide="chevrons-left" style="width:17px;height:17px;"></i>
+              <i data-lucide="chevron-left" style="width:17px;height:17px;"></i>
+              <span style="color: #2B2B33;">Página 1 de 9</span>
+              <i data-lucide="chevron-right" style="width:17px;height:17px;"></i>
+              <i data-lucide="chevrons-right" style="width:17px;height:17px;"></i>
+            </span>
+          </span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section data-component="ErpBilling" data-screen-label="09.C" style="display: flex; flex-direction: column; gap: 20px;">
+    <div style="display: flex; flex-direction: column; gap: 6px;">
+      <h2 style="font-family: var(--font-display); font-size: 34px; font-weight: 500; letter-spacing: -0.02em; margin: 0;">09.C · Facturación electrónica</h2>
+      <p style="max-width: 900px; font-size: 14px; color: var(--fg-3); margin: 0;">27.915 comprobantes emitidos. La tabla tiene 14 columnas: es densa a propósito, y el pill verde de <em>Emitido</em> es lo que se anima. En el video una fila pasa de <em>Preparado</em> a <em>Emitido</em> y aparece el número de CAE.</p>
+    </div>
+    <div style="width: 1440px; overflow: hidden; background: #fff; border-radius: 14px; box-shadow: var(--shadow-card); padding: 26px 28px 28px; display: flex; flex-direction: column; gap: 22px;">
+      <div style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: 18px;">
+        <div style="display: flex; align-items: flex-start; gap: 14px;">
+          <span style="position: relative; width: 34px; height: 34px; border-radius: 50%; background: #F2F2F4; display: flex; align-items: center; justify-content: center; margin-top: 6px;">
+            <i data-lucide="refresh-ccw" style="width:17px;height:17px;color:#555;"></i>
+            <span style="position: absolute; top: -10px; left: -4px; font-size: 9.5px; font-weight: 700; color: #fff; background: var(--pxs-red); border-radius: 4px; padding: 1px 5px;">INT</span>
+          </span>
+          <div style="display: flex; flex-direction: column; gap: 2px;">
+            <span style="font-size: 32px; font-weight: 700; color: #0A0A0A; letter-spacing: -0.01em;">Facturación</span>
+            <span style="font-size: 17px; color: #777;">Gestiona tus comprobantes y facturación electrónica</span>
+          </div>
+        </div>
+        <span style="margin-left: auto; display: flex; align-items: center; gap: 14px; flex: none;">
+          <i data-lucide="more-horizontal" style="width:20px;height:20px;color:#555;"></i>
+          <button data-anim="new-invoice" style="font-family: var(--font-body); display: flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 500; color: #fff; background: var(--pxs-red); border: none; border-radius: 8px; padding: 14px 22px; cursor: pointer;"><i data-lucide="plus-circle" style="width:18px;height:18px;"></i>Nuevo Comprobante</button>
+        </span>
+      </div>
+
+      <div style="border: 1px solid #ECECF1; border-radius: 10px; overflow: hidden;">
+        <div style="display: flex; align-items: center; gap: 12px; padding: 13px 18px; background: #F6F7FB; border-bottom: 1px solid #ECECF1;">
+          <i data-lucide="list" style="width:16px;height:16px;color:#777;"></i>
+          <span style="font-size: 14.5px; color: #777;">Arrastre aquí para establecer los grupos de filas</span>
+          <span style="margin-left: auto; display: flex; align-items: center; gap: 8px; font-size: 14px; color: #2B2B33; background: #fff; border: 1px solid #E4E4E7; border-radius: 8px; padding: 7px 13px;"><i data-lucide="rotate-ccw" style="width:14px;height:14px;"></i>Restablecer</span>
+        </div>
+        <div style="display: grid; grid-template-columns: 104px 118px 98px 74px 106px 108px 106px 62px 106px 106px 100px 66px 118px 74px;">
+          <sc-for list="{{ billCols }}" as="c" hint-placeholder-count="14">
+            <span style="display: flex; align-items: center; gap: 5px; font-size: 13.5px; font-weight: 600; color: #2B2B33; padding: 14px 8px; border-bottom: 1px solid #ECECF1; border-right: 1px solid #F2F2F5; overflow: hidden;">{{ c.label }}<sc-if value="{{ c.filter }}" hint-placeholder-val="{{ true }}"><span style="margin-left: auto; display: flex; gap: 4px; color: #B4B4BB; flex: none;"><i data-lucide="filter" style="width:12px;height:12px;"></i><i data-lucide="more-vertical" style="width:12px;height:12px;"></i></span></sc-if></span>
+          </sc-for>
+          <sc-for list="{{ bills }}" as="b" hint-placeholder-count="9">
+            <div data-anim="bill-row" style="grid-column: 1 / -1; display: grid; grid-template-columns: 104px 118px 98px 74px 106px 108px 106px 62px 106px 106px 100px 66px 118px 74px; align-items: center; border-bottom: 1px solid #F2F2F5;">
+              <span style="font-size: 13.5px; color: #2B2B33; padding: 13px 8px;">{{ b.date }}</span>
+              <span style="display: flex; align-items: center; gap: 5px; font-size: 13.5px; color: var(--pxs-red); padding: 13px 8px;">{{ b.id }}<i data-lucide="external-link" style="width:12px;height:12px;"></i></span>
+              <span style="padding: 13px 8px;">
+                <sc-if value="{{ b.type }}" hint-placeholder-val="{{ true }}">
+                  <span style="font-size: 12.5px; color: #2B2B33; background: #F2F2F4; border-radius: 6px; padding: 4px 9px; white-space: nowrap;">{{ b.type }}</span>
+                </sc-if>
+                <sc-if value="{{ b.noType }}" hint-placeholder-val="{{ true }}">
+                  <span style="font-size: 13.5px; color: #B4B4BB;">N/A</span>
+                </sc-if>
+              </span>
+              <span style="font-size: 13.5px; color: {{ b.numFg }}; padding: 13px 8px;">{{ b.number }}</span>
+              <span style="font-size: 13.5px; color: {{ b.nameFg }}; padding: 13px 8px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">{{ b.name }}</span>
+              <span style="font-size: 13.5px; color: #2B2B33; padding: 13px 8px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">{{ b.detail }}</span>
+              <span style="font-size: 14px; font-weight: 700; color: #0A0A0A; padding: 13px 8px; text-align: right;">{{ b.total }}</span>
+              <span style="padding: 13px 6px;"><span style="font-size: 12px; color: #2B2B33; background: #F2F2F4; border-radius: 5px; padding: 3px 7px;">ARS</span></span>
+              <span style="padding: 13px 8px;"><span data-anim="bill-state" style="font-size: 12.5px; font-weight: 500; border-radius: 6px; padding: 5px 11px; white-space: nowrap; color: {{ b.stateFg }}; background: {{ b.stateBg }};">{{ b.state }}</span></span>
+              <span style="font-size: 13px; color: {{ b.caeFg }}; padding: 13px 8px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">{{ b.cae }}</span>
+              <span style="font-size: 13px; color: {{ b.codeFg }}; padding: 13px 8px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">{{ b.code }}</span>
+              <span style="font-size: 13px; color: #B4B4BB; padding: 13px 8px;">N/A</span>
+              <span style="font-size: 13px; color: #2B2B33; padding: 13px 8px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">{{ b.origin }}</span>
+              <i data-lucide="more-horizontal" style="width:18px;height:18px;color:#555;justify-self:center;"></i>
+            </div>
+          </sc-for>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 20px; padding: 14px 18px; background: #F6F7FB;">
+          <span style="font-size: 15px; color: #2B2B33;">Filas: 50</span>
+          <span style="margin-left: auto; display: flex; align-items: center; gap: 18px; font-size: 15px; color: #2B2B33; flex: none;">
+            <span>1-50 de 27915</span>
+            <i data-lucide="arrow-left" style="width:17px;height:17px;color:#777;"></i>
+            <span>Página 1 de 559</span>
+            <i data-lucide="arrow-right" style="width:17px;height:17px;color:#777;"></i>
+          </span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section data-component="ErpCollectAccounts" data-screen-label="09.D" style="display: flex; flex-direction: column; gap: 20px;">
+    <div style="display: flex; flex-direction: column; gap: 6px;">
+      <h2 style="font-family: var(--font-display); font-size: 34px; font-weight: 500; letter-spacing: -0.02em; margin: 0;">09.D · Cuentas Recaudadoras</h2>
+      <p style="max-width: 900px; font-size: 14px; color: var(--fg-3); margin: 0;">Las doce cuentas donde entra la plata: efectivo en dos monedas, cheque, LINK, Mercado Pago y las tarjetas. Es la pieza que muestra que el hotel cobra por donde quiera y todo cae en el mismo lugar.</p>
+    </div>
+    <div style="background: #fff; border-radius: 14px; box-shadow: var(--shadow-card); padding: 26px 28px 28px; display: flex; flex-direction: column; gap: 22px;">
+      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 18px;">
+        <span style="display: flex; align-items: center; gap: 12px;">
+          <span style="position: relative; width: 34px; height: 34px; border-radius: 50%; background: #F2F2F4; display: flex; align-items: center; justify-content: center;">
+            <i data-lucide="refresh-ccw" style="width:17px;height:17px;color:#555;"></i>
+            <span style="position: absolute; top: -10px; left: -4px; font-size: 9.5px; font-weight: 700; color: #fff; background: var(--pxs-red); border-radius: 4px; padding: 1px 5px;">PX</span>
+          </span>
+          <span style="font-size: 28px; font-weight: 500; color: #0A0A0A;">Cuentas Recaudadoras</span>
+        </span>
+        <span style="margin-left: auto; display: flex; align-items: center; gap: 14px; flex: none;">
+          <span style="display: flex; align-items: center; gap: 10px; width: 250px; font-size: 15.5px; color: #999; border: 1px solid #E4E4E7; border-radius: 10px; padding: 13px 18px;"><i data-lucide="search" style="width:17px;height:17px;"></i>Buscar cuenta</span>
+          <button style="font-family: var(--font-body); display: flex; align-items: center; gap: 9px; font-size: 15.5px; font-weight: 600; letter-spacing: .03em; color: #fff; background: var(--pxs-red); border: none; border-radius: 8px; padding: 14px 22px; cursor: pointer;">NUEVA CUENTA <i data-lucide="plus" style="width:16px;height:16px;"></i></button>
+          <span style="width: 44px; height: 44px; border-radius: 50%; background: var(--pxs-red); display: flex; align-items: center; justify-content: center;"><i data-lucide="book-open" style="width:19px;height:19px;color:#fff;"></i></span>
+        </span>
+      </div>
+
+      <div style="display: flex; flex-direction: column;">
+        <div style="display: grid; grid-template-columns: 1.4fr 1.2fr 1fr 1.3fr 150px; gap: 14px; padding: 0 8px 16px; border-bottom: 1px solid #ECECF1;">
+          <sc-for list="{{ collectCols }}" as="c" hint-placeholder-count="5">
+            <span style="font-size: 16px; font-weight: 600; color: #0A0A0A;">{{ c.label }}</span>
+          </sc-for>
+        </div>
+        <sc-for list="{{ collectAccounts }}" as="a" hint-placeholder-count="12">
+          <div data-anim="account-row" style="display: grid; grid-template-columns: 1.4fr 1.2fr 1fr 1.3fr 150px; gap: 14px; align-items: center; padding: 15px 8px; border-bottom: 1px solid #F2F2F5;">
+            <span style="display: flex; align-items: center; gap: 10px; font-size: 16.5px; color: #2B2B33;"><i data-lucide="{{ a.icon }}" style="width:16px;height:16px;color:#777;"></i>{{ a.name }}</span>
+            <span data-anim="counter" style="font-size: 16.5px; color: #0A0A0A;">{{ a.balance }}</span>
+            <span style="font-size: 16.5px; color: #2B2B33;">{{ a.currency }}</span>
+            <span style="font-size: 16.5px; color: #2B2B33;">{{ a.lastMove }}</span>
+            <span style="display: flex; align-items: center; gap: 7px; justify-self: end; font-size: 15px; font-weight: 600; color: var(--pxs-red);">ACCIONES <i data-lucide="chevron-down" style="width:15px;height:15px;"></i></span>
+          </div>
+        </sc-for>
+      </div>
+      <span style="align-self: flex-end; display: flex; align-items: center; gap: 16px; font-size: 15.5px; color: #2B2B33;">
+        1 A 12 De 12
+        <span style="display: flex; align-items: center; gap: 12px; color: #777;">
+          <i data-lucide="chevrons-left" style="width:17px;height:17px;"></i>
+          <i data-lucide="chevron-left" style="width:17px;height:17px;"></i>
+          <span style="color: #2B2B33;">Página 1 De 1</span>
+          <i data-lucide="chevron-right" style="width:17px;height:17px;"></i>
+          <i data-lucide="chevrons-right" style="width:17px;height:17px;"></i>
+        </span>
+      </span>
+    </div>
+  </section>
+
+  <section data-component="PosInventory" data-screen-label="09.E" style="display: flex; flex-direction: column; gap: 20px;">
+    <div style="display: flex; align-items: baseline; gap: 14px;">
+      <h2 style="font-family: var(--font-display); font-size: 34px; font-weight: 500; letter-spacing: -0.02em; margin: 0;">09.E · POS — Inventario</h2>
+      <span style="font-family: var(--font-mono); font-size: 12.5px; color: var(--fg-4);">1920 × 1000 · al 80 % · chrome nuevo, acento POS</span>
+    </div>
+    <div style="width: 1536px; height: 800px;">
+      <div style="width: 1920px; height: 1000px; transform: scale(.8); transform-origin: top left; background: #F2F2F4; border-radius: 20px; overflow: hidden; display: grid; grid-template-columns: 110px 1fr;">
+
+        <nav data-anim="rail" style="background: #0A0A0A; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 18px 0;">
+          <img src="_ds/desing-system-pxsol-hoteles-web-97380cb3-9893-4f19-9f1c-4af222e7609b/assets/pxsol-isotipo-white.svg" alt="Pxsol" style="height: 38px; width: auto; margin-bottom: 12px;">
+          <span style="width: 46px; height: 1px; background: rgba(255,255,255,.22); margin-bottom: 10px;"></span>
+          <sc-for list="{{ posRail }}" as="r" hint-placeholder-count="4">
+            <div data-anim="rail-item" style="width: 96px; padding: 13px 0 11px; border-radius: 12px; display: flex; flex-direction: column; align-items: center; gap: 6px; background: {{ r.bg }};">
+              <i data-lucide="{{ r.icon }}" style="width:25px;height:25px;color:#fff;"></i>
+              <span style="font-size: 13.5px; font-weight: 500; color: #fff; white-space: nowrap;">{{ r.label }}</span>
+            </div>
+          </sc-for>
+        </nav>
+
+        <div style="display: flex; flex-direction: column; overflow: hidden;">
+          <div data-anim="topbar" style="height: 74px; flex: none; display: flex; align-items: center; gap: 20px; padding: 0 26px;">
+            <span style="display: flex; align-items: center; gap: 12px; width: 580px; height: 46px; border: 1px solid #E4E4E7; border-radius: 100px; padding: 0 20px; background: #fff; color: #999;">
+              <i data-lucide="search" style="width:20px;height:20px;"></i>
+              <span style="font-size: 16px;">Buscar aplicaciones, contactos, correos…</span>
+            </span>
+            <span style="margin-left: auto; display: flex; align-items: center; gap: 16px;">
+              <span style="display: flex; align-items: center; gap: 9px; font-size: 16px; font-weight: 500; color: #0A0A0A; border: 1px solid #F1C200; border-radius: 10px; padding: 11px 18px;"><i data-lucide="sparkles" style="width:18px;height:18px;color:#B39100;"></i>Sugerir mejora</span>
+              <span style="display: flex; align-items: center; gap: 9px; font-size: 16px; font-weight: 500; color: #0A0A0A; border: 1px solid #F0B4B6; border-radius: 10px; padding: 11px 18px;"><i data-lucide="alert-triangle" style="width:18px;height:18px;color:var(--pxs-red);"></i>Reportar problema</span>
+              <span style="width: 1px; height: 28px; background: var(--pxs-stroke);"></span>
+              <i data-lucide="languages" style="width:21px;height:21px;color:#555;"></i>
+              <i data-lucide="bell" style="width:21px;height:21px;color:#555;"></i>
+            </span>
+          </div>
+
+          <main style="flex: 1; padding: 8px 30px 26px; display: flex; flex-direction: column; gap: 24px; overflow: hidden;">
+            <div style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: 20px;">
+              <div style="display: flex; flex-direction: column; gap: 8px; flex: 1; min-width: 520px;">
+                <span style="display: flex; align-items: center; gap: 14px;">
+                  <span style="font-size: 34px; font-weight: 600; color: #0A0A0A; letter-spacing: -0.01em;">Inventario</span>
+                  <span data-anim="counter" style="font-size: 17px; font-weight: 600; color: #2B2B33; background: #fff; border: 1px solid #E4E4E7; border-radius: 100px; padding: 5px 16px;">12</span>
+                </span>
+                <span style="max-width: 640px; font-size: 16.5px; line-height: 1.5; color: #777;">Insumos consumibles con su stock y movimientos. El stock se descuenta por receta al vender y se ajusta a mano con recuentos.</span>
+              </div>
+              <span style="margin-left: auto; display: flex; align-items: center; gap: 14px; flex: none;">
+                <span style="display: flex; align-items: center; gap: 10px; font-size: 16px; color: #0A0A0A; background: #fff; border: 1px solid #E4E4E7; border-radius: 10px; padding: 13px 20px;"><i data-lucide="warehouse" style="width:18px;height:18px;"></i>Depósitos</span>
+                <span style="display: flex; align-items: center; gap: 10px; font-size: 16px; color: #0A0A0A; background: #fff; border: 1px solid #E4E4E7; border-radius: 10px; padding: 13px 20px;"><i data-lucide="download" style="width:18px;height:18px;"></i>Importar de Pxsol</span>
+                <button data-anim="new-item" style="font-family: var(--font-body); display: flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 500; color: #fff; background: var(--pxs-red); border: none; border-radius: 10px; padding: 14px 22px; cursor: pointer;"><i data-lucide="plus" style="width:18px;height:18px;"></i>Nuevo insumo</button>
+              </span>
+            </div>
+
+            <div data-anim="inventory-card" style="background: #fff; border-radius: 14px; box-shadow: var(--shadow-card); padding: 22px 24px 24px; display: flex; flex-direction: column; gap: 20px; overflow: hidden;">
+              <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px;">
+                <span style="display: flex; align-items: center; gap: 10px; width: 300px; font-size: 15.5px; color: #999; border: 1px solid #E4E4E7; border-radius: 10px; padding: 12px 18px;"><i data-lucide="search" style="width:17px;height:17px;"></i>Buscar por nombre o código…</span>
+                <span style="display: flex; align-items: center; gap: 9px; font-size: 15.5px; color: #2B2B33; border: 1px solid #E4E4E7; border-radius: 10px; padding: 12px 18px;"><i data-lucide="alert-triangle" style="width:17px;height:17px;color:#777;"></i>Solo negativos</span>
+                <span style="display: flex; align-items: center; gap: 40px; font-size: 15.5px; color: #2B2B33; border: 1px solid #E4E4E7; border-radius: 10px; padding: 12px 18px;">Todos los depósitos <i data-lucide="chevron-down" style="width:17px;height:17px;color:#777;"></i></span>
+                <span style="margin-left: auto; display: flex; align-items: center; gap: 9px; font-size: 15.5px; color: #2B2B33; border: 1px solid #E4E4E7; border-radius: 100px; padding: 12px 18px; flex: none;"><i data-lucide="warehouse" style="width:17px;height:17px;color:#777;"></i>Ver por depósito</span>
+              </div>
+
+              <div style="display: flex; flex-direction: column;">
+                <div style="display: grid; grid-template-columns: 44px 1.7fr 1fr 1fr .8fr 1fr .8fr 1.1fr 60px; gap: 14px; padding: 0 8px 16px; border-bottom: 1px solid #ECECF1;">
+                  <span style="width: 17px; height: 17px; border: 1.5px solid #C4C4CC; border-radius: 3px; display: block;"></span>
+                  <sc-for list="{{ invCols }}" as="c" hint-placeholder-count="8">
+                    <span style="display: flex; align-items: center; gap: 6px; font-size: 13.5px; font-weight: 600; letter-spacing: .04em; color: #777; justify-content: {{ c.justify }};">{{ c.label }}<sc-if value="{{ c.sortable }}" hint-placeholder-val="{{ true }}"><i data-lucide="arrow-up-down" style="width:13px;height:13px;color:#B4B4BB;"></i></sc-if><sc-if value="{{ c.filter }}" hint-placeholder-val="{{ true }}"><i data-lucide="filter" style="width:13px;height:13px;color:#B4B4BB;"></i></sc-if></span>
+                  </sc-for>
+                </div>
+                <sc-for list="{{ inventory }}" as="i" hint-placeholder-count="8">
+                  <div data-anim="inventory-row" style="display: grid; grid-template-columns: 44px 1.7fr 1fr 1fr .8fr 1fr .8fr 1.1fr 60px; gap: 14px; align-items: center; padding: 15px 8px; border-bottom: 1px solid #F2F2F5;">
+                    <span style="width: 17px; height: 17px; border: 1.5px solid #C4C4CC; border-radius: 3px; display: block;"></span>
+                    <div style="display: flex; flex-direction: column; gap: 2px;">
+                      <span style="display: flex; align-items: center; gap: 10px;">
+                        <span style="font-size: 17px; color: {{ i.nameFg }};">{{ i.name }}</span>
+                        <sc-if value="{{ i.inactive }}" hint-placeholder-val="{{ true }}">
+                          <span style="font-size: 12.5px; color: #777; background: #F2F2F4; border-radius: 100px; padding: 3px 10px;">Inactivo</span>
+                        </sc-if>
+                      </span>
+                      <span style="font-family: var(--font-mono); font-size: 14px; color: #999;">{{ i.code }}</span>
+                    </div>
+                    <span style="font-size: 16px; color: {{ i.catFg }};">{{ i.category }}</span>
+                    <span style="font-size: 16px; color: #B4B4BB;">—</span>
+                    <span style="font-size: 16px; color: #2B2B33;">UNI</span>
+                    <span data-anim="stock-value" style="font-size: 16.5px; font-weight: 700; color: {{ i.stockFg }}; text-align: right;">{{ i.stock }}</span>
+                    <span style="font-size: 16px; color: #B4B4BB; text-align: center;">—</span>
+                    <span style="font-size: 16px; color: {{ i.moveFg }};">{{ i.lastMove }}</span>
+                    <i data-lucide="more-horizontal" style="width:19px;height:19px;color:#555;justify-self:center;"></i>
+                  </div>
+                </sc-for>
+              </div>
+            </div>
+          </main>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section data-component="ErpPosModuleCards" data-screen-label="09.F" style="display: flex; flex-direction: column; gap: 20px;">
+    <div style="display: flex; align-items: baseline; gap: 14px;">
+      <h2 style="font-family: var(--font-display); font-size: 34px; font-weight: 500; letter-spacing: -0.02em; margin: 0;">09.F · Tarjetas módulo</h2>
+      <span style="font-family: var(--font-mono); font-size: 12.5px; color: var(--fg-4);">Dos tarjetas · una por producto</span>
+    </div>
+    <div style="position: relative; border-radius: 26px; overflow: hidden; padding: 56px 60px; background: #0B0B18; display: flex; flex-wrap: wrap; gap: 40px; align-items: center; justify-content: center;">
+      <div data-anim="mesh-bg" style="position: absolute; inset: -20%; background: radial-gradient(38% 40% at 22% 26%, rgba(210,10,17,.85) 0%, rgba(210,10,17,0) 68%), radial-gradient(40% 42% at 78% 22%, rgba(124,19,205,.75) 0%, rgba(124,19,205,0) 70%), radial-gradient(46% 46% at 62% 84%, rgba(42,111,219,.8) 0%, rgba(42,111,219,0) 70%), #14001C; animation: meshDrift 20s ease-in-out infinite;"></div>
+
+      <div data-anim="module-card" style="position: relative; width: 640px; flex: none; background: rgba(255,255,255,0.72); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); border-radius: 28px; border: 1px solid rgba(255,255,255,0.6); box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 8px 24px rgba(0,0,0,.08), 0 32px 64px rgba(0,0,0,.10); padding: 34px 36px 36px; display: flex; flex-direction: column; gap: 24px;">
+        <div data-anim="module-header" style="display: flex; align-items: center; gap: 16px;">
+          <span style="width: 54px; height: 54px; border-radius: 16px; background: var(--prod-erp); display: flex; align-items: center; justify-content: center; color: #fff;"><span style="width:27px;height:27px;background:currentColor;-webkit-mask:url(assets/iconos/erp.svg) center/contain no-repeat;mask:url(assets/iconos/erp.svg) center/contain no-repeat;"></span></span>
+          <div style="display: flex; flex-direction: column; gap: 2px;">
+            <span style="font-family: var(--font-display); font-size: 25px; font-weight: 500; letter-spacing: -0.02em; color: #0A0A0A;">ERP</span>
+            <span style="font-size: 15.5px; color: #555555;">Caja de hoy · Hotel Demo Pxsol</span>
+          </div>
+          <span style="margin-left: auto; font-size: 13px; font-weight: 600; color: var(--prod-erp-dark); background: var(--prod-erp-light); border-radius: 100px; padding: 6px 14px;">Al día</span>
+        </div>
+        <div style="display: flex; flex-direction: column;">
+          <sc-for list="{{ cardErp }}" as="c" hint-placeholder-count="5">
+            <div data-anim="module-row" style="display: flex; align-items: center; gap: 14px; padding: 14px 2px; border-top: 1px solid rgba(0,0,23,.09);">
+              <span style="width: 38px; height: 38px; border-radius: 11px; background: var(--prod-erp-light); color: var(--prod-erp-dark); display: flex; align-items: center; justify-content: center; flex: none;"><i data-lucide="{{ c.icon }}" style="width:18px;height:18px;"></i></span>
+              <span style="font-size: 17px; font-weight: 600; color: #0A0A0A;">{{ c.label }}</span>
+              <span data-anim="counter" style="margin-left: auto; font-size: 17px; font-weight: 600; color: {{ c.fg }}; white-space: nowrap;">{{ c.value }}</span>
+            </div>
+          </sc-for>
+        </div>
+        <div style="display: flex; align-items: center; gap: 16px; padding-top: 4px; border-top: 1px solid rgba(0,0,23,.09);">
+          <span style="font-size: 15px; color: #555;">Comprobantes emitidos</span>
+          <span style="margin-left: auto; display: flex; align-items: baseline; gap: 6px;">
+            <span data-anim="counter" style="font-family: var(--font-display); font-size: 26px; font-weight: 500; color: var(--prod-erp-dark);">27.915</span>
+          </span>
+        </div>
+      </div>
+
+      <div data-anim="module-card" style="position: relative; width: 640px; flex: none; background: rgba(255,255,255,0.72); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); border-radius: 28px; border: 1px solid rgba(255,255,255,0.6); box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 8px 24px rgba(0,0,0,.08), 0 32px 64px rgba(0,0,0,.10); padding: 34px 36px 36px; display: flex; flex-direction: column; gap: 24px;">
+        <div data-anim="module-header" style="display: flex; align-items: center; gap: 16px;">
+          <span style="width: 54px; height: 54px; border-radius: 16px; background: var(--prod-pos); display: flex; align-items: center; justify-content: center; color: #fff;"><span style="width:27px;height:27px;background:currentColor;-webkit-mask:url(assets/iconos/punto-de-venta.svg) center/contain no-repeat;mask:url(assets/iconos/punto-de-venta.svg) center/contain no-repeat;"></span></span>
+          <div style="display: flex; flex-direction: column; gap: 2px;">
+            <span style="font-family: var(--font-display); font-size: 25px; font-weight: 500; letter-spacing: -0.02em; color: #0A0A0A;">POS</span>
+            <span style="font-size: 15.5px; color: #555555;">Stock por receta</span>
+          </div>
+          <span style="margin-left: auto; display: flex; align-items: baseline; gap: 4px;">
+            <span data-anim="counter" style="font-family: var(--font-display); font-size: 34px; font-weight: 500; color: var(--prod-pos-dark);">12</span>
+            <span style="font-size: 15px; color: #555;">insumos</span>
+          </span>
+        </div>
+        <div style="display: flex; flex-direction: column;">
+          <sc-for list="{{ cardPos }}" as="c" hint-placeholder-count="5">
+            <div data-anim="module-row" style="display: flex; align-items: center; gap: 14px; padding: 14px 2px; border-top: 1px solid rgba(0,0,23,.09);">
+              <span style="width: 38px; height: 38px; border-radius: 11px; background: var(--prod-pos-light); color: var(--prod-pos-dark); display: flex; align-items: center; justify-content: center; flex: none;"><i data-lucide="{{ c.icon }}" style="width:18px;height:18px;"></i></span>
+              <div style="display: flex; flex-direction: column; gap: 1px;">
+                <span style="font-size: 17px; font-weight: 600; color: #0A0A0A;">{{ c.label }}</span>
+                <span style="font-family: var(--font-mono); font-size: 13.5px; color: #777;">{{ c.code }}</span>
+              </div>
+              <span data-anim="stock-value" style="margin-left: auto; font-size: 17px; font-weight: 700; color: {{ c.fg }}; white-space: nowrap;">{{ c.stock }}</span>
+            </div>
+          </sc-for>
+        </div>
+        <div style="display: flex; align-items: center; gap: 16px; padding-top: 4px; border-top: 1px solid rgba(0,0,23,.09);">
+          <span style="font-size: 15px; color: #555;">Se descuenta al vender</span>
+          <span style="margin-left: auto; font-size: 15px; font-weight: 600; color: var(--prod-pos-dark);">Automático</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section data-component="ErpPosFlow" data-screen-label="09.G" style="display: flex; flex-direction: column; gap: 20px;">
+    <div style="display: flex; flex-direction: column; gap: 6px;">
+      <h2 style="font-family: var(--font-display); font-size: 34px; font-weight: 500; letter-spacing: -0.02em; margin: 0;">09.G · Flujo de tareas</h2>
+      <p style="max-width: 900px; font-size: 14px; color: var(--fg-3); margin: 0;">De un trago en el bar a la factura fiscal. Los dos primeros pasos son del POS, los tres siguientes del ERP: es el mismo movimiento de plata visto por los dos productos.</p>
+    </div>
+    <div data-anim="flow" style="background: #fff; border: 1px solid var(--pxs-stroke); border-radius: 18px; padding: 40px 38px;">
+      <div style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px;">
+        <sc-for list="{{ flow }}" as="f" hint-placeholder-count="5">
+          <div data-anim="flow-step" style="display: flex; flex-direction: column; gap: 12px;">
+            <span style="display: flex; align-items: center; gap: 10px;">
+              <span style="width: 40px; height: 40px; border-radius: 12px; display: flex; align-items: center; justify-content: center; background: {{ f.chipBg }}; color: {{ f.chipFg }};"><i data-lucide="{{ f.icon }}" style="width:20px;height:20px;"></i></span>
+              <span style="font-family: var(--font-mono); font-size: 12px; color: var(--fg-4);">{{ f.step }}</span>
+            </span>
+            <span style="font-size: 17px; font-weight: 600; color: #0A0A0A; line-height: 1.3;">{{ f.title }}</span>
+            <span style="font-size: 14px; line-height: 1.55; color: var(--fg-2);">{{ f.body }}</span>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <section data-component="ErpPosAnimHooks" style="display: flex; flex-direction: column; gap: 20px;">
+    <h2 style="font-family: var(--font-display); font-size: 26px; font-weight: 500; letter-spacing: -0.02em; margin: 0;">Ganchos <code style="font-family: var(--font-mono); font-size: 22px;">data-anim</code> de la página 09</h2>
+    <div style="background: #fff; border: 1px solid var(--pxs-stroke); border-radius: 16px; overflow: hidden;">
+      <sc-for list="{{ hooks }}" as="h" hint-placeholder-count="18">
+        <div style="display: grid; grid-template-columns: 220px 230px 1fr; gap: 20px; padding: 12px 20px; border-bottom: 1px solid var(--pxs-stroke-3); align-items: center;">
+          <span style="font-family: var(--font-mono); font-size: 12.5px; color: {{ h.color }};">{{ h.hook }}</span>
+          <span style="font-family: var(--font-mono); font-size: 12px; color: var(--fg-3);">{{ h.owner }}</span>
+          <span style="font-size: 13px; color: var(--fg-2);">{{ h.note }}</span>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <section style="display: flex; flex-direction: column; gap: 16px; border-top: 1px solid var(--pxs-stroke); padding-top: 32px;">
+    <h2 style="font-family: var(--font-display); font-size: 26px; font-weight: 500; letter-spacing: -0.02em; margin: 0;">Lo que necesito para cerrar esta página</h2>
+    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;">
+      <sc-for list="{{ pending }}" as="p" hint-placeholder-count="3">
+        <div style="background: #fff; border: 1px solid var(--pxs-stroke); border-radius: 14px; padding: 18px 20px; display: flex; flex-direction: column; gap: 6px;">
+          <span style="font-size: 13.5px; font-weight: 600; color: var(--fg-1);">{{ p.title }}</span>
+          <span style="font-size: 13px; line-height: 1.55; color: var(--fg-2);">{{ p.body }}</span>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1680,&quot;height&quot;:1100}}">
+class Component extends DCLogic {
+  componentDidMount() { this.paintIcons(); }
+  componentDidUpdate() { this.paintIcons(); }
+  paintIcons() {
+    const go = () => { if (window.lucide) window.lucide.createIcons(); };
+    go(); setTimeout(go, 300); setTimeout(go, 1200);
+  }
+  renderVals() {
+    const emit = { state: 'Emitido',   stateFg: '#176A46', stateBg: '#E4F4EC' };
+    const prep = { state: 'Preparado', stateFg: '#7A6600', stateBg: 'rgba(241,194,0,.22)' };
+
+    return {
+      scope: [
+        { icon: 'building-2', label: 'EMPRESA',         value: 'Hotel Demo Pxsol' },
+        { icon: 'hotel',      label: 'ESTABLECIMIENTO', value: 'Hotel Demo Pxsol' },
+        { icon: 'store',      label: 'PUNTO DE VENTA',  value: 'Hotel Demo Pxsol' }
+      ],
+      rail: [
+        { label: 'CRM',         icon: 'message-square',  badge: '40', active: false },
+        { label: 'Reservas',    icon: 'calendar-days',   badge: '4',  active: false },
+        { label: 'Operaciones', icon: 'cloud',           badge: '',   active: false },
+        { label: 'Marketing',   icon: 'megaphone',       badge: '',   active: false },
+        { label: 'Administra…', icon: 'landmark',        badge: '',   active: true },
+        { label: 'Servicios',   icon: 'martini',         badge: '',   active: false },
+        { label: 'RMS',         icon: 'activity',        badge: '',   active: false },
+        { label: 'Huesped+',    icon: 'user-round-plus', badge: '',   active: false },
+        { label: 'Pxsol IA',    icon: 'sparkles',        badge: '',   active: false }
+      ].map(r => ({ ...r, bg: r.active ? 'rgba(255,255,255,.12)' : 'transparent' })),
+      posRail: [
+        { label: 'Huésped+',  icon: 'user-round-plus', active: false },
+        { label: 'POS',       icon: 'store',           active: true },
+        { label: 'RMS',       icon: 'trending-up',     active: false },
+        { label: 'Hotel Ads', icon: 'bar-chart-3',     active: false }
+      ].map(r => ({ ...r, bg: r.active ? 'var(--pxs-red)' : 'transparent' })),
+      balances: [
+        { label: 'Efectivo Dolares',        value: '$USD 81807.07' },
+        { label: 'Efectivo Pesos Argentinos', value: '$ARS 72947716.97' },
+        { label: 'Cheque',                  value: '$ARS 156782169.31' }
+      ],
+      cashCols: [
+        { label: 'Estado',        align: 'left' },
+        { label: 'Fecha',         align: 'left' },
+        { label: 'Tipo',          align: 'left' },
+        { label: 'Numero',        align: 'left' },
+        { label: 'Pago asociado', align: 'left' },
+        { label: 'Total',         align: 'right' },
+        { label: 'Reserva',       align: 'left' },
+        { label: 'Acciones',      align: 'right' }
+      ],
+      cashRows: [
+        { state: 'Nuevo',   date: '11/08/2026', type: 'No definido', number: 'N/A',   total: '$245586',    booking: '11189089' },
+        { state: 'Emitido', date: '11/08/2026', type: 'Factura A',   number: '6389',  total: '$73200',     booking: '11698653' },
+        { state: 'Emitido', date: '11/08/2026', type: 'Factura B',   number: '14219', total: '$255000',    booking: '11673907' },
+        { state: 'Nuevo',   date: '20/07/2026', type: 'No definido', number: 'N/A',   total: '$181096',    booking: '10842355' },
+        { state: 'Nuevo',   date: '29/06/2026', type: 'No definido', number: 'N/A',   total: '$303996.91', booking: '11333071' },
+        { state: 'Nuevo',   date: '30/04/2026', type: 'Factura B',   number: 'N/A',   total: '$313413',    booking: '8793416' }
+      ].map(r => ({ ...r,
+        stateFg: r.state === 'Emitido' ? '#176A46' : '#2B2B33',
+        typeFg:  r.type === 'No definido' ? '#B4B4BB' : '#2B2B33',
+        numFg:   r.number === 'N/A' ? '#B4B4BB' : '#2B2B33' })),
+      supplierCols: [
+        { label: 'Nombre',            filter: true },
+        { label: 'Saldo',             filter: true },
+        { label: 'Moneda',            filter: true },
+        { label: 'Estado',            filter: true },
+        { label: 'Último movimiento', filter: true },
+        { label: 'Acciones',          filter: false }
+      ],
+      suppliers: [
+        { name: 'ALIMENTOS DEL VALLE',   balance: '0,00 ARS',      lastMove: 'N/A' },
+        { name: 'AB',                    balance: '0,00 ARS',      lastMove: 'N/A' },
+        { name: 'ABEL',                  balance: '0,00 ARS',      lastMove: 'N/A' },
+        { name: 'AGUA YA',               balance: '0,00 ARS',      lastMove: '27/04/2020' },
+        { name: 'AGUAS EMBOTELLADAS DE…', balance: '0,00 ARS',     lastMove: 'N/A' },
+        { name: 'AGUAS DEL OESTE',       balance: '-3243,42 ARS',  lastMove: '07/07/2020' },
+        { name: 'AIRCOM',                balance: '0,00 ARS',      lastMove: 'N/A' },
+        { name: 'ALEMAN MARIA VICT…',    balance: '0,00 ARS',      lastMove: 'N/A' },
+        { name: 'ALFER',                 balance: '-2782,00 ARS',  lastMove: '07/07/2020' },
+        { name: 'ALMACEN SUELAS',        balance: '0,00 ARS',      lastMove: 'N/A' }
+      ].map(s => ({ ...s,
+        fg: s.balance.startsWith('-') ? 'var(--pxs-red)' : '#1F8A5B',
+        moveFg: s.lastMove === 'N/A' ? '#B4B4BB' : '#2B2B33' })),
+      billCols: [
+        { label: 'Fec…',  filter: true },
+        { label: 'Nº …',  filter: true },
+        { label: 'Tip…',  filter: true },
+        { label: 'N° …',  filter: true },
+        { label: 'No…',   filter: true },
+        { label: 'De…',   filter: true },
+        { label: 'Total', filter: true },
+        { label: 'Mo…',   filter: true },
+        { label: 'Est…',  filter: true },
+        { label: 'Nú…',   filter: true },
+        { label: 'Có…',   filter: true },
+        { label: 'Sa…',   filter: true },
+        { label: 'Ori…',  filter: true },
+        { label: 'Acciones', filter: false }
+      ],
+      bills: [
+        { date: '11/08/2026', id: '11189089', type: '',          number: 'N/A',   name: 'N/A',           detail: 'Alojamie…', total: '245.586,00', cae: 'N/A',        code: 'N/A',        origin: 'Cuenta recaud', ...prep },
+        { date: '11/08/2026', id: '11698653', type: 'Factura A', number: '6389',  name: 'Comercial S.A.', detail: 'ALOJAMI…', total: '73.200,00',  cae: '3070962…',   code: '8632784…',   origin: 'Cuenta recaud', ...emit },
+        { date: '11/08/2026', id: '11673907', type: 'Factura B', number: '14219', name: 'Florencia G.',   detail: 'ALOJAMI…', total: '255.000,00', cae: '39292388',   code: '8632784…',   origin: 'Cuenta recaud', ...emit },
+        { date: '10/08/2026', id: '11697685', type: 'Factura A', number: '6388',  name: 'Bruke S.a.',     detail: 'Alojamie…', total: '73.198,00', cae: '3071198…',   code: '8632782…',   origin: 'Cuenta recaud', ...emit },
+        { date: '10/08/2026', id: '11660172', type: 'Factura B', number: '14218', name: 'Juan A. P…',     detail: 'Alojamie…', total: '85.000,00', cae: '12229226',   code: '8632782…',   origin: 'Cuenta recaud', ...emit },
+        { date: '10/08/2026', id: '11590034', type: 'Recibo X',  number: '3127',  name: 'Cecilia Q…',     detail: 'Alojamie…', total: '340.000,00', cae: '13039240',  code: 'N/A',        origin: 'Cuenta recaud', ...emit },
+        { date: '10/08/2026', id: '11654719', type: 'Factura T',  number: '3142',  name: 'EDGAR C…',      detail: 'Alojamie…', total: '179.080,00', cae: '71716986',  code: '8632770…',   origin: 'Cuenta recaud', ...emit },
+        { date: '10/08/2026', id: '11655551', type: 'Factura A',  number: '6387',  name: 'Vier Mob…',     detail: 'Alojamie…', total: '300.000,00', cae: '3371753…',  code: '8632769…',   origin: 'Facturación',   ...emit },
+        { date: '10/08/2026', id: '11526193', type: 'Factura A',  number: '6386',  name: 'Organiza…',     detail: 'ALOJAMI…', total: '203.280,00',  cae: '3061206…',  code: '8632767…',   origin: 'Facturación',   ...emit }
+      ].map(b => ({ ...b,
+        noType: !b.type,
+        numFg:  b.number === 'N/A' ? '#B4B4BB' : '#2B2B33',
+        nameFg: b.name === 'N/A' ? '#B4B4BB' : '#2B2B33',
+        caeFg:  b.cae === 'N/A' ? '#B4B4BB' : '#2B2B33',
+        codeFg: b.code === 'N/A' ? '#B4B4BB' : '#2B2B33' })),
+      collectCols: ['Nombre','Saldo','Moneda','Fecha último movimiento','Acciones'].map(label => ({ label })),
+      collectAccounts: [
+        { name: 'Cheque',                  balance: '$ 156.782.169,31', currency: '$ ARS', lastMove: '15/04/2026', icon: 'file-check' },
+        { name: 'Efectivo Dolares',        balance: '$ 81.807,07',      currency: '$ USD', lastMove: '03/08/2026', icon: 'banknote' },
+        { name: 'Efectivo Pesos Argentinos', balance: '$ 72.947.716,97', currency: '$ ARS', lastMove: '10/08/2026', icon: 'banknote' },
+        { name: 'LINK',                    balance: '$ 40.566.467,17',  currency: '$ ARS', lastMove: '10/08/2026', icon: 'link' },
+        { name: 'Mercado Pago',            balance: '$ 53.470,00',      currency: '$ ARS', lastMove: '17/12/2018', icon: 'wallet' },
+        { name: 'Tarjeta de Crédito Amex', balance: '$ 85.240.607,77',  currency: '$ ARS', lastMove: '09/08/2026', icon: 'credit-card' },
+        { name: 'Tarjeta de Crédito Cabal', balance: '$ 3.256.608,94',  currency: '$ ARS', lastMove: '12/11/2025', icon: 'credit-card' },
+        { name: 'Tarjeta de Crédito Master', balance: '$ 215.687.171,61', currency: '$ ARS', lastMove: '08/08/2026', icon: 'credit-card' },
+        { name: 'Tarjeta de Crédito Visa', balance: '$ 564.742.873,66', currency: '$ ARS', lastMove: '10/08/2026', icon: 'credit-card' },
+        { name: 'Tarjeta de Débito Master', balance: '$ 37.990.513,78', currency: '$ ARS', lastMove: '04/08/2026', icon: 'credit-card' },
+        { name: 'Tarjeta de Débito Visa',  balance: '$ 117.870.411,57', currency: '$ ARS', lastMove: '10/08/2026', icon: 'credit-card' },
+        { name: 'Transferencia bancaria',  balance: '$ 96.412.008,40',  currency: '$ ARS', lastMove: '10/08/2026', icon: 'arrow-left-right' }
+      ],
+      invCols: [
+        { label: 'INSUMO',           sortable: true,  filter: true,  justify: 'flex-start' },
+        { label: 'CATEGORÍA',        sortable: true,  filter: true,  justify: 'flex-start' },
+        { label: 'DEPÓSITO',         sortable: false, filter: false, justify: 'flex-start' },
+        { label: 'UNIDAD',           sortable: true,  filter: true,  justify: 'flex-start' },
+        { label: 'STOCK',            sortable: true,  filter: false, justify: 'flex-end' },
+        { label: 'ALERTA',           sortable: false, filter: false, justify: 'center' },
+        { label: 'ÚLTIMO MOVIMIENTO', sortable: false, filter: false, justify: 'flex-start' },
+        { label: '',                 sortable: false, filter: false, justify: 'center' }
+      ],
+      inventory: [
+        { name: 'ALOJAMIENTO',    code: '0006', category: '—',     stock: '37.035 UNI',  lastMove: '16 jul 2026', inactive: false },
+        { name: 'DESAYUNO',       code: '0014', category: 'Extra', stock: '0 UNI',       lastMove: '—',           inactive: false },
+        { name: 'EARLY CHECK IN', code: '0003', category: '—',     stock: '0 UNI',       lastMove: '—',           inactive: true },
+        { name: 'FRIGOBAR',       code: '0001', category: '—',     stock: '0 UNI',       lastMove: '—',           inactive: false },
+        { name: 'LATE CHECK OUT', code: '0005', category: 'Extra', stock: '499.965 UNI', lastMove: '16 jul 2026', inactive: false },
+        { name: 'LAVANDERIA',     code: '0004', category: 'Extra', stock: '48.915 UNI',  lastMove: '16 jul 2026', inactive: false },
+        { name: 'VARIOS',         code: '0012', category: '—',     stock: '0 UNI',       lastMove: '—',           inactive: false },
+        { name: 'Vino Bodega Los Andes Blend Rose', code: '0018', category: '—', stock: '46 UNI', lastMove: '16 jul 2026', inactive: true }
+      ].map(i => ({ ...i,
+        nameFg: i.inactive ? '#555555' : '#0A0A0A',
+        catFg:  i.category === '—' ? '#B4B4BB' : '#2B2B33',
+        stockFg: i.stock.startsWith('0 ') ? '#555555' : '#0A0A0A',
+        moveFg: i.lastMove === '—' ? '#B4B4BB' : '#B39100' })),
+      cardErp: [
+        { label: 'Efectivo ARS',    value: '$ 72.947.717', icon: 'banknote',        fg: '#0A0A0A' },
+        { label: 'Efectivo USD',    value: '$ 81.807',     icon: 'dollar-sign',     fg: '#0A0A0A' },
+        { label: 'Tarjetas',        value: '$ 564.742.874', icon: 'credit-card',    fg: '#0A0A0A' },
+        { label: 'A pagar',         value: '-$ 54.069',    icon: 'file-minus',      fg: 'var(--pxs-red)' },
+        { label: 'Proveedores',     value: '216',          icon: 'truck',           fg: '#0A0A0A' }
+      ],
+      cardPos: [
+        { label: 'LATE CHECK OUT', code: '0005', stock: '499.965 UNI', icon: 'log-out',  fg: '#0A0A0A' },
+        { label: 'LAVANDERIA',     code: '0004', stock: '48.915 UNI',  icon: 'shirt',    fg: '#0A0A0A' },
+        { label: 'ALOJAMIENTO',    code: '0006', stock: '37.035 UNI',  icon: 'bed-double', fg: '#0A0A0A' },
+        { label: 'Vino Blend Rose', code: '0018', stock: '46 UNI',     icon: 'wine',     fg: 'var(--prod-pos-dark)' },
+        { label: 'FRIGOBAR',       code: '0001', stock: '0 UNI',       icon: 'refrigerator', fg: 'var(--pxs-red)' }
+      ],
+      flow: [
+        { step: '01', icon: 'store',          title: 'Se vende en el bar',      body: 'El mozo carga el pedido en el POS y lo asocia a la habitación.', pos: true },
+        { step: '02', icon: 'package-minus',  title: 'Baja el stock por receta', body: 'Cada trago descuenta sus insumos del depósito, sin cargarlo a mano.', pos: true },
+        { step: '03', icon: 'receipt',        title: 'Entra a la caja diaria',   body: 'El consumo se suma a la cuenta del huésped y al movimiento del día.', pos: false },
+        { step: '04', icon: 'file-check',     title: 'Se emite el comprobante',  body: 'Factura A, B o recibo X con CAE. Facturación electrónica desde el sistema.', pos: false },
+        { step: '05', icon: 'landmark',       title: 'Cae en la cuenta que cobró', body: 'Efectivo, tarjeta, LINK o Mercado Pago: cada cuenta recaudadora con su saldo.', pos: false }
+      ].map(f => ({ ...f,
+        chipBg: f.pos ? 'var(--prod-pos-light)' : 'var(--prod-erp-light)',
+        chipFg: f.pos ? 'var(--prod-pos-dark)'  : 'var(--prod-erp-dark)' })),
+      hooks: [
+        { hook: 'rail',              owner: 'ErpRail · PosRail',   note: 'Los dos chromes: clásico para ERP, rail nuevo para POS', erp: true },
+        { hook: 'omnibox',           owner: 'ErpTopbar',           note: 'Buscador del sistema', erp: true },
+        { hook: 'balance-card',      owner: 'ErpCashDesk',         note: 'Tarjeta de saldos', erp: true },
+        { hook: 'balance-row',       owner: 'ErpCashDesk',         note: 'Los tres saldos, uno por uno', erp: true },
+        { hook: 'invoice-table',     owner: 'ErpCashDesk',         note: 'Tabla de facturación del día', erp: true },
+        { hook: 'invoice-row',       owner: 'ErpCashDesk',         note: 'Filas escalonadas', erp: true },
+        { hook: 'invoice-state',     owner: 'ErpCashDesk',         note: 'Nuevo → Emitido', erp: true },
+        { hook: 'payable-card',      owner: 'ErpSuppliers',        note: 'CTAs por pagar: la cifra cuenta', erp: true },
+        { hook: 'supplier-row',      owner: 'ErpSuppliers',        note: 'Filas de proveedor', erp: true },
+        { hook: 'supplier-balance',  owner: 'ErpSuppliers',        note: 'Saldos; los rojos se encienden después', erp: true },
+        { hook: 'bill-row',          owner: 'ErpBilling',          note: 'Comprobantes, entrada escalonada', erp: true },
+        { hook: 'bill-state',        owner: 'ErpBilling',          note: 'Preparado → Emitido, con el CAE que aparece', erp: true },
+        { hook: 'new-invoice',       owner: 'ErpBilling',          note: 'Nuevo Comprobante — CTA rojo', erp: true },
+        { hook: 'account-row',       owner: 'ErpCollectAccounts',  note: 'Las 12 cuentas recaudadoras', erp: true },
+        { hook: 'inventory-card',    owner: 'PosInventory',        note: 'Tarjeta del inventario', erp: false },
+        { hook: 'inventory-row',     owner: 'PosInventory',        note: 'Filas de insumo', erp: false },
+        { hook: 'stock-value',       owner: 'PosInventory · card', note: 'El stock baja al vender — el gancho clave del POS', erp: false },
+        { hook: 'new-item',          owner: 'PosInventory',        note: 'Nuevo insumo — CTA rojo', erp: false },
+        { hook: 'module-card',       owner: 'ErpPosModuleCards',   note: 'Dos tarjetas: entran una tras otra', erp: false },
+        { hook: 'flow-step',         owner: 'ErpPosFlow',          note: 'Pasos que se encienden por turno', erp: false },
+        { hook: 'counter',           owner: 'varios',              note: 'Toda cifra animable de 0 al valor final', erp: false }
+      ].map(h => ({ ...h, color: h.erp ? 'var(--prod-erp-dark)' : 'var(--prod-pos-dark)' })),
+      pending: [
+        { title: 'La pantalla de venta del POS', body: 'Solo tengo Inventario. Falta lo que vende: la comanda abierta con productos, mesa y total, y la carta. Es la pieza más animable del POS y la que hace falta para el frame B propio. Pedime esas dos capturas.' },
+        { title: 'Carga de un gasto y cierre de caja', body: 'Del ERP tengo consulta pero no carga: el alta de un comprobante de proveedor y el cierre de caja o turno. Con eso el flujo 09.G se puede transcribir en lugar de proponerlo.' },
+        { title: 'Nombres de proveedores', body: 'Reemplacé los nombres reales de la captura por genéricos, y los montos los dejé. Si preferís que también cambie las cifras, decime y las ajusto.' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>
