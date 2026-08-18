@@ -220,16 +220,22 @@ export const assertLoopCloses = (durationInFrames: number): void => {
 /**
  * Duración total del video, en frames. Un solo lugar donde vive el número.
  *
- * **2:00 (3600 frames).** Subió de 1:30 el 18 ago 2026, cuando cada producto
- * pasó de "nombre + tarjeta" a usar también las regiones intermedias de su
- * `.dc` — calendarios, modales, gráficos, flujos. Con eso un beat de producto
- * pasa de ~6,5 s a ~10 s, y ocho productos no entran en 90 s.
+ * **2:15 (4050 frames).** Dos subidas, las dos por la misma razón:
  *
- * ⚠️ **3600 no es un número redondo cualquiera: es múltiplo de 450**, que es
+ * | Fecha | De → a | Por qué |
+ * |---|---|---|
+ * | 18 ago 2026 | 1:30 → 2:00 | Cada producto pasó de "nombre + tarjeta" a usar también las regiones intermedias de su `.dc` |
+ * | 18 ago 2026 | 2:00 → 2:15 | Los ocho `.dc` sumaron su **flujo de cinco pasos**, y seis de ellos una segunda pantalla de escena |
+ *
+ * Con las ocho escenas completas, los seis productos que tienen región de
+ * flujo necesitan ~50 frames más cada uno solo para leerlo. Recortar eso sería
+ * poner el argumento del producto en pantalla y no dejarlo leer.
+ *
+ * ⚠️ **4050 no es un número redondo cualquiera: es múltiplo de 450**, que es
  * el mínimo común múltiplo de los ciclos de las tres capas periódicas
  * (idle 150 · fondo 450 · grano 90). Cualquier duración nueva tiene que
  * seguir siéndolo o el loop salta — lo verifica `assertLoopCloses()`.
  *
- * Múltiplos válidos cerca: 3150 (1:45) · 3600 (2:00) · 4050 (2:15).
+ * Múltiplos válidos cerca: 3600 (2:00) · 4050 (2:15) · 4500 (2:30).
  */
-export const VIDEO_DURATION_FRAMES = 3600;
+export const VIDEO_DURATION_FRAMES = 4050;

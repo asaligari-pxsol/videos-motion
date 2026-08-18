@@ -135,14 +135,105 @@ No sale del `.dc`: sale de `assets/capturas/`. El export declaraba sus regiones
 
 ---
 
-## 02 · 05 · 06 · 08 · 09 — pendientes de transpilar
+## 02 Motor de Reservas — `src/screens/motor/`
 
-**Motor de Reservas · RMS · CRM · Página Web · ERP.** Mientras tanto usan la
-tarjeta genérica parametrizada como puente — **estado temporal, no final**
-(CLAUDE.md §8b).
+Regiones `02.D` tarjeta · `02.F` escenarios · `02.G` chat del agente · `02.H` flujo.
+
+| `data-anim` | Región | Qué anima |
+|---|---|---|
+| `module-card` · `module-header` · `counter` | 02.D | La tarjeta y el contador de reservas directas |
+| `date-cell` | 02.D | La tira de fechas pintándose de izquierda a derecha |
+| `rate-row` · `rate-accent` | 02.D | Las tarifas cayendo escalonadas |
+| `delta` | 02.D | **El "+20 %" — último en aparecer, es lo que justifica el producto** |
+| `scenario-row` · `new-scenario` | 02.F | Las reglas por intervalo |
+| `bubble` · `typing` · `outcome` | 02.G | El agente cotizando y la reserva confirmada |
+| `flow` · `flow-step` | 02.H | El argumento en cinco frases |
+
+---
+
+## 05 RMS — `src/screens/rms/`
+
+Regiones `05.E` tarjeta · `05.D` grilla de decisión · `05.F` flujo.
+
+| `data-anim` | Región | Qué anima |
+|---|---|---|
+| `module-card` · `module-header` · `counter` | 05.E | La tarjeta y el contador de fechas |
+| `module-row` | 05.E | Las fechas entrando con su barra de ocupación |
+| `suggested-rate` | 05.E · 05.D | La tarifa sugerida contra la actual tachada |
+| `decision-grid` · `decision-row` | 05.D | La grilla completa |
+| `decision-accept` | 05.D | **El gesto del beat: se ACEPTAN las sugerencias, una por una.** El paso 04 del flujo es textual — *"el modelo no publica solo"* |
+| `flow` · `flow-step` | 05.F | El argumento en cinco frases |
+
+---
+
+## 06 CRM — `src/screens/crm/`
+
+Regiones `06.A` bandeja · `06.B` plantillas · `06.C` tarjeta · `06.D` flujo.
+
+| `data-anim` | Región | Qué anima |
+|---|---|---|
+| `module-card` · `module-header` · `counter` | 06.C | La tarjeta y el contador de consultas |
+| `thread-row` | 06.A · 06.C | Los hilos cayendo en la misma bandeja, con el chip de su canal |
+| `thread-open` | 06.A | **El hilo que se abre** |
+| `assign` | 06.A | "Sin responsable" → una persona del equipo (paso 02) |
+| `template-pick` | 06.B | La plantilla que se elige en vez de escribir (paso 03) |
+| `flow` · `flow-step` | 06.D | El argumento en cinco frases |
+
+---
+
+## 08 Página Web y Publicidad — `src/screens/web/`
+
+Regiones `08.A`+`08.B` páginas · `08.C` canales · `08.D` embudo · `08.E` flujo.
+
+| `data-anim` | Región | Qué anima |
+|---|---|---|
+| `module-card` · `module-header` · `counter` | — | La tarjeta y el contador de páginas |
+| `module-row` | — | Las páginas publicándose |
+| `page-row` | 08.A · 08.B | **La grilla de módulos armando el sitio** |
+| `funnel-step` | 08.D | El embudo del buscador al pago, escalón por escalón |
+| `channel-bar` | 08.C | De dónde vino cada sesión |
+| `flow` · `flow-step` | 08.E | El argumento en cinco frases |
+
+⚠️ El `.dc` le da a cada canal un color propio (azul, amarillo, verde, violeta,
+magenta). **No se transpila así**: cinco de esos son acentos de otros productos
+y meterlos en el beat de Web viola la regla de superficie (CLAUDE.md §2a). Va
+el acento de Web y la comparación la hace el largo de la barra.
+
+---
+
+## 09 ERP y POS — `src/screens/erp/`
+
+Regiones `09.A`+`09.B` caja · `09.C` saldos · `09.D` inventario · `09.E`+`09.F`
+venta · `09.G` flujo.
+
+| `data-anim` | Región | Qué anima |
+|---|---|---|
+| `module-card` · `module-header` · `counter` | 09.C · 09.D | **Las dos tarjetas**: saldos del período e inventario del bar |
+| `module-row` | 09.C · 09.D | Saldos y artículos entrando |
+| `pos-sale` | 09.E | El trago cargado a la habitación |
+| `stock-drop` | 09.F | **La receta descontando sus insumos sola — el argumento del módulo** |
+| `account-row` | 09.A · 09.B | Cada cobro cayendo en la cuenta que lo recaudó |
+| `flow` · `flow-step` | 09.G | El argumento en cinco frases |
+
+Es el único nodo con **dos acentos propios**: ERP `#6D4B4B` y POS `#C03676`.
+Son dos rampas del `.fig` y dos regiones del `.dc` — un solo módulo contado
+desde el mostrador y desde la contaduría. No rompe §2a: los dos son acentos de
+*este* beat.
+
+---
+
+## Nota transversal · el flujo va último
+
+Los seis `.dc` con región de flujo (`02.H`, `03.G`, `05.F`, `06.D`, `08.E`,
+`09.G`) lo animan **al final de la escena**, nunca antes: primero se ve la
+operación, después se lee el resumen. Al revés es un folleto.
+
+Dos pasos llevan **el acento de otro producto**, y no es un error de
+transcripción — lo definen los `.dc`. Es el argumento "all-in-one" dicho a
+escala de una tarjeta: los módulos se hablan.
 
 ⚠️ `02.C MotorPublicEngine` está marcada como **sospechosa de ser v8**
-(`docs/04-capturas.md`). No animar hasta recapturar de un motor con v10.
+(`docs/04-capturas.md`). No se transpiló.
 
 El listado real de los ganchos de cualquiera se saca así:
 

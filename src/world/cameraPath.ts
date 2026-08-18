@@ -318,23 +318,27 @@ export const CAMERA_PATH: readonly CameraStop[] = [
 
   { at: { node: "p2-motor", dy: PRODUCT_LAYOUT.nameDy }, zoom: Z_NAME, travelFrames: 20, holdFrames: 35, note: "Motor de Reservas — nombre" },
   { at: { node: "p2-motor", dy: PRODUCT_LAYOUT.cardDy }, zoom: Z_CARD, travelFrames: 12, holdFrames: 82, note: "Motor de Reservas — tarjeta" },
-  { at: { node: "p2-motor", dy: PRODUCT_LAYOUT.sceneDy }, zoom: Z_SCENE, travelFrames: 14, holdFrames: 140, note: "Motor — escenarios y el agente cotizando · ÉNFASIS" },
+  { at: { node: "p2-motor", dy: PRODUCT_LAYOUT.sceneDy }, zoom: Z_SCENE, travelFrames: 14, holdFrames: 173, note: "Motor — escenarios, el agente cotizando y el flujo · ÉNFASIS" },
 
   { at: { node: "p3-web", dy: PRODUCT_LAYOUT.nameDy }, zoom: Z_NAME, travelFrames: 22, holdFrames: 30, note: "Página Web — nombre" },
   { at: { node: "p3-web", dy: PRODUCT_LAYOUT.cardDy }, zoom: Z_CARD, travelFrames: 12, holdFrames: 95, note: "Página Web — tarjeta" },
+  { at: { node: "p3-web", dy: PRODUCT_LAYOUT.sceneDy }, zoom: Z_SCENE, travelFrames: 14, holdFrames: 180, note: "Página Web — el sitio por módulos, el embudo y el flujo" },
 
   { at: { node: "p4-channel", dy: PRODUCT_LAYOUT.nameDy }, zoom: Z_NAME, travelFrames: 20, holdFrames: 30, note: "Channel Manager — nombre" },
   { at: { node: "p4-channel", dy: PRODUCT_LAYOUT.cardDy }, zoom: Z_CARD, travelFrames: 12, holdFrames: 72, note: "Channel Manager — tarjeta" },
-  { at: { node: "p4-channel", dy: PRODUCT_LAYOUT.sceneDy }, zoom: Z_SCENE, travelFrames: 14, holdFrames: 120, note: "Channel Manager — sincronizar masivamente · ÉNFASIS" },
+  { at: { node: "p4-channel", dy: PRODUCT_LAYOUT.sceneDy }, zoom: Z_SCENE, travelFrames: 14, holdFrames: 201, note: "Channel Manager — sincronizar masivamente y el flujo · ÉNFASIS" },
 
   { at: { node: "p5-rms", dy: PRODUCT_LAYOUT.nameDy }, zoom: Z_NAME, travelFrames: 22, holdFrames: 30, note: "RMS — nombre" },
   { at: { node: "p5-rms", dy: PRODUCT_LAYOUT.cardDy }, zoom: Z_CARD, travelFrames: 12, holdFrames: 95, note: "RMS — tarjeta" },
+  { at: { node: "p5-rms", dy: PRODUCT_LAYOUT.sceneDy }, zoom: Z_SCENE, travelFrames: 14, holdFrames: 150, note: "RMS — la grilla de decisión · ÉNFASIS (se aceptan las sugerencias)" },
 
   { at: { node: "p6-crm", dy: PRODUCT_LAYOUT.nameDy }, zoom: Z_NAME, travelFrames: 20, holdFrames: 30, note: "CRM Hotelero — nombre" },
   { at: { node: "p6-crm", dy: PRODUCT_LAYOUT.cardDy }, zoom: Z_CARD, travelFrames: 12, holdFrames: 95, note: "CRM Hotelero — tarjeta" },
+  { at: { node: "p6-crm", dy: PRODUCT_LAYOUT.sceneDy }, zoom: Z_SCENE, travelFrames: 14, holdFrames: 145, note: "CRM — se abre el hilo, se asigna, se elige plantilla" },
 
   { at: { node: "p7-erp", dy: PRODUCT_LAYOUT.nameDy }, zoom: Z_NAME, travelFrames: 22, holdFrames: 30, note: "ERP — nombre" },
-  { at: { node: "p7-erp", dy: PRODUCT_LAYOUT.cardDy }, zoom: Z_CARD, travelFrames: 12, holdFrames: 90, note: "ERP — tarjeta" },
+  { at: { node: "p7-erp", dy: PRODUCT_LAYOUT.cardDy }, zoom: Z_CARD, travelFrames: 12, holdFrames: 90, note: "ERP y POS — las dos tarjetas: saldos e inventario del bar" },
+  { at: { node: "p7-erp", dy: PRODUCT_LAYOUT.sceneDy }, zoom: Z_SCENE, travelFrames: 14, holdFrames: 175, note: "ERP y POS — la venta baja el stock y cae en la caja" },
 
   { at: { node: "p8-agentes", dy: PRODUCT_LAYOUT.nameDy }, zoom: Z_NAME, travelFrames: 20, holdFrames: 45, note: "Agentes de IA — nombre" },
   { at: { node: "p8-agentes", dy: PRODUCT_LAYOUT.cardDy }, zoom: Z_CARD, travelFrames: 12, holdFrames: 90, note: "Agentes de IA — tarjeta" },
@@ -348,7 +352,7 @@ export const CAMERA_PATH: readonly CameraStop[] = [
   {
     at: WORLD_CENTER,
     zoom: WIDE_SHOT_ZOOM,
-    travelFrames: 916,
+    travelFrames: 546,
     holdFrames: 0,
     note: "Convergencia → plano general · cierra el loop",
   },

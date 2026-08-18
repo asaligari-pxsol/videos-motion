@@ -1,11 +1,23 @@
 import { TextBlock } from "../text/TextBlock";
 import { PmsModuleCard } from "../../screens/pms";
-import { ChannelBulkSync, ChannelModuleCard } from "../../screens/channel";
+import { ChannelBulkSync, ChannelFlow, ChannelModuleCard } from "../../screens/channel";
 import { RANGE_MONTHS } from "../../screens/channel/ChannelBulkSync";
 import { syncLog } from "../../screens/channel/data";
-import { MotorAgentChat, MotorModuleCard, MotorScenarios } from "../../screens/motor";
+import { MotorAgentChat, MotorFlow, MotorModuleCard, MotorScenarios } from "../../screens/motor";
 import { cardDays, cardRates, chat } from "../../screens/motor/data";
 import { cardChannels } from "../../screens/channel/data";
+import { RmsDecisionGrid, RmsFlow, RmsModuleCard, decisionRows } from "../../screens/rms";
+import { CrmFlow, CrmInbox, CrmModuleCard } from "../../screens/crm";
+import { WebFlow, WebFunnel, WebModuleCard, WebPages, funnel, pages } from "../../screens/web";
+import {
+  ErpCash,
+  ErpFlow,
+  ErpModuleCard,
+  ErpPosCard,
+  ErpPosSale,
+  accounts,
+  recipe,
+} from "../../screens/erp";
 import { interpolate, useCurrentFrame } from "remotion";
 import { EASE_PXS } from "../../tokens";
 import { productRamps, colors } from "../../tokens";
@@ -98,14 +110,32 @@ const NODE_W = 2400;
 const NODE_H = 5200;
 
 /**
+ * Cuenta de 0 a `n` entre `from` y `from + n * step`, con el easing del video.
+ *
+ * Es el gesto que más se repite en las ocho escenas — filas entrando, meses
+ * pintándose, stock bajando — y estaba copiado en cada una con los mismos seis
+ * argumentos. Una sola vez, con el `EASE_PXS` de §8 adentro.
+ */
+const rampCount = (t: number, from: number, n: number, step: number) =>
+  Math.round(
+    interpolate(t, [from, from + n * step], [0, n], {
+      easing: EASE_PXS,
+      extrapolateLeft: "clamp",
+      extrapolateRight: "clamp",
+    }),
+  );
+
+/**
  * **La escena de cada producto** — las regiones intermedias del `.dc`.
  *
- * Channel: `03.C Sincronizar masivamente`, los dos calendarios pintando los 7
- * meses de AGO 2026 a FEB 2027 mientras el contador sube, el botón APLICAR, y
- * el panel de propagación con sus tres estados.
+ * Cada producto encadena sus regiones en el orden en que cuentan el argumento,
+ * y **todas terminan en su flujo de cinco pasos** (`02.H`, `03.G`, `05.F`,
+ * `06.D`, `08.E`, `09.G`). El flujo va último a propósito: primero se ve la
+ * operación, después se lee el resumen. Al revés es un folleto.
  *
- * Es **el momento del producto** y la contraprueba directa del beat 3 de la
- * intro: un cambio de tarifa se carga una vez y sale a todos lados.
+ * Los tramos se miden en frames desde la llegada de la cámara, y el hold de la
+ * parada de escena en `cameraPath.ts` tiene que cubrirlos — si el hold es más
+ * corto, el último tramo no llega a verse.
  */
 const ProductScene: React.FC<{
   readonly id: string;
@@ -114,24 +144,84 @@ const ProductScene: React.FC<{
   const frame = useCurrentFrame();
   const t = frame - startFrame;
 
+  // ── RMS · la grilla de decisión, y después el argumento ──────────────
+  //
+  // El gesto es `decision-accept`: las tarifas sugeridas se **aceptan** una
+  // por una. El paso 04 del flujo lo dice — "el modelo no publica solo" — y
+  // es la diferencia entre IA que ayuda e IA que decide por vos.
+  if (id === "p5-rms") {
+    const FLOW_AT = 96;
+    if (t < FLOW_AT) {
+      const rows = rampCount(t, 8, decisionRows.length, 6);
+      const accepted = rampCount(t, 52, decisionRows.length, 7);
+      return <RmsDecisionGrid rowsIn={rows} accepted={accepted} />;
+    }
+    return <RmsFlow revealed={rampCount(t - FLOW_AT, 6, 5, 9)} />;
+  }
+
+  // ── CRM · la bandeja: se abre el hilo, se asigna, se elige plantilla ─
+  if (id === "p6-crm") {
+    const FLOW_AT = 92;
+    if (t < FLOW_AT) {
+      return (
+        <CrmInbox
+          opened={t > 14 ? 0 : -1}
+          assigned={t > 40}
+          template={t > 62 ? 0 : -1}
+        />
+      );
+    }
+    return <CrmFlow revealed={rampCount(t - FLOW_AT, 6, 5, 9)} />;
+  }
+
+  // ── Web · primero se arma el sitio, después se mide ──────────────────
+  if (id === "p3-web") {
+    const FUNNEL_AT = 60;
+    const FLOW_AT = 130;
+    if (t < FUNNEL_AT) {
+      return <WebPages built={rampCount(t, 8, pages.length, 8)} />;
+    }
+    if (t < FLOW_AT) {
+      const ft = t - FUNNEL_AT;
+      return (
+        <WebFunnel
+          stepsIn={rampCount(ft, 6, funnel.length, 8)}
+          barGrow={interpolate(ft, [6, 34], [0, 1], {
+            easing: EASE_PXS,
+            extrapolateLeft: "clamp",
+            extrapolateRight: "clamp",
+          })}
+        />
+      );
+    }
+    return <WebFlow revealed={rampCount(t - FLOW_AT, 6, 5, 9)} />;
+  }
+
+  // ── ERP y POS · la venta baja el stock, y cae en la caja ─────────────
+  //
+  // El orden es la causa: ticket → depósito → caja. Mostrar la caja primero
+  // deja el paso 02 sin explicación.
+  if (id === "p7-erp") {
+    const CASH_AT = 66;
+    const FLOW_AT = 122;
+    if (t < CASH_AT) {
+      return <ErpPosSale sold={t > 12} dropped={rampCount(t, 26, recipe.length, 9)} />;
+    }
+    if (t < FLOW_AT) {
+      return <ErpCash rowsIn={rampCount(t - CASH_AT, 6, accounts.length, 9)} />;
+    }
+    return <ErpFlow revealed={rampCount(t - FLOW_AT, 6, 5, 9)} />;
+  }
+
   if (id === "p4-channel") {
-    const months = Math.round(
-      interpolate(t, [10, 10 + RANGE_MONTHS * 7], [0, RANGE_MONTHS], {
-        easing: EASE_PXS,
-        extrapolateLeft: "clamp",
-        extrapolateRight: "clamp",
-      }),
-    );
+    const FLOW_AT = 150;
+    if (t >= FLOW_AT) {
+      return <ChannelFlow revealed={rampCount(t - FLOW_AT, 6, 5, 9)} />;
+    }
+    const months = rampCount(t, 10, RANGE_MONTHS, 7);
     const applied = t > 10 + RANGE_MONTHS * 7 + 6;
     const rows = applied
-      ? Math.round(
-          interpolate(
-            t,
-            [10 + RANGE_MONTHS * 7 + 10, 10 + RANGE_MONTHS * 7 + 10 + syncLog.length * 8],
-            [0, syncLog.length],
-            { easing: EASE_PXS, extrapolateLeft: "clamp", extrapolateRight: "clamp" },
-          ),
-        )
+      ? rampCount(t - (10 + RANGE_MONTHS * 7 + 10), 0, syncLog.length, 8)
       : 0;
     return <ChannelBulkSync monthsPainted={months} logRows={rows} applied={applied} />;
   }
@@ -142,24 +232,15 @@ const ProductScene: React.FC<{
   // vio de dónde sale el número. La regla del intervalo se aplica sola.
   if (id === "p2-motor") {
     const chatStart = 46;
+    const FLOW_AT = 122;
+    if (t >= FLOW_AT) {
+      return <MotorFlow revealed={rampCount(t - FLOW_AT, 6, 5, 9)} />;
+    }
     if (t < chatStart) {
-      const rows = Math.round(
-        interpolate(t, [8, 8 + 4 * 8], [0, 4], {
-          easing: EASE_PXS,
-          extrapolateLeft: "clamp",
-          extrapolateRight: "clamp",
-        }),
-      );
-      return <MotorScenarios rowsIn={rows} />;
+      return <MotorScenarios rowsIn={rampCount(t, 8, 4, 8)} />;
     }
     const ct = t - chatStart;
-    const bubbles = Math.round(
-      interpolate(ct, [0, chat.length * 14], [0, chat.length], {
-        easing: EASE_PXS,
-        extrapolateLeft: "clamp",
-        extrapolateRight: "clamp",
-      }),
-    );
+    const bubbles = rampCount(ct, 0, chat.length, 14);
     return (
       <MotorAgentChat
         bubblesIn={bubbles}
@@ -246,6 +327,35 @@ const ProductCard: React.FC<{
         showDelta={t > ratesStart + cardRates.length * 7 + 10}
         chips={p.chips}
       />
+    );
+  }
+
+  // ── RMS · las fechas entran y aparece la tarifa sugerida ─────────────
+  if (id === "p5-rms") {
+    return <RmsModuleCard rowsIn={rampCount(frame - startFrame, 12, 6, 7)} chips={p.chips} />;
+  }
+
+  // ── CRM · las consultas cayendo en la misma bandeja ──────────────────
+  if (id === "p6-crm") {
+    return <CrmModuleCard rowsIn={rampCount(frame - startFrame, 12, 5, 8)} chips={p.chips} />;
+  }
+
+  // ── Página Web · las páginas publicándose ────────────────────────────
+  if (id === "p3-web") {
+    return <WebModuleCard rowsIn={rampCount(frame - startFrame, 12, 5, 8)} chips={p.chips} />;
+  }
+
+  // ── ERP y POS · saldos primero, inventario del bar después ───────────
+  //
+  // Es el único nodo con dos tarjetas: ERP y POS son dos rampas del `.fig`
+  // y dos regiones del `.dc` (09.C y 09.D). Contarlo con una sola deja
+  // afuera la mitad del módulo.
+  if (id === "p7-erp") {
+    const t = frame - startFrame;
+    return t < 74 ? (
+      <ErpModuleCard rowsIn={rampCount(t, 12, 5, 8)} chips={p.chips} />
+    ) : (
+      <ErpPosCard rowsIn={rampCount(t - 74, 6, 5, 8)} />
     );
   }
 
