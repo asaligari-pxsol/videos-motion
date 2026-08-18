@@ -16,6 +16,7 @@ import {
   chat as chatMsgs,
 } from "../../screens/agentes/tiles";
 import { NAME_DY, NAME_FONT_SIZE, NODE_REGIONS } from "./regions";
+import { RAIL_TARGET, RailPlane } from "../../screens/shared/RailPlane";
 import { regionArrivalFrame } from "../cameraPath";
 import { CrmFlow, CrmInbox, CrmModuleCard } from "../../screens/crm";
 import { WebFlow, WebFunnel, WebModuleCard, WebPages, funnel, pages } from "../../screens/web";
@@ -400,6 +401,22 @@ const ProductRegion: React.FC<{
   readonly region: string;
   readonly t: number;
 }> = ({ node, region, t }) => {
+  // ── El rail, transversal a los ocho ─────────────────────────────────
+  //
+  // El cursor entra, hace clic, el ítem se enciende y el submenú baja de a un
+  // renglón. Los tiempos son los del design system (§8): 6 frames el clic,
+  // 15 el despliegue.
+  if (region === "rail") {
+    return (
+      <RailPlane
+        node={node}
+        showCursor={t > 6}
+        clicked={t > 20}
+        submenuIn={rampCount(t, 26, RAIL_TARGET[node].submenu.length, 7)}
+      />
+    );
+  }
+
   if (node === "p5-rms") {
     if (region === "kpis")
       return (

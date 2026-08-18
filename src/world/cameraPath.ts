@@ -435,8 +435,12 @@ export const CAMERA_PATH: readonly CameraStop[] = [
   { at: { node: "p4-channel", dy: PRODUCT_LAYOUT.cardDy }, zoom: Z_CARD, travelFrames: 12, holdFrames: 72, note: "Channel Manager — tarjeta" },
   { at: { node: "p4-channel", dy: PRODUCT_LAYOUT.sceneDy }, zoom: Z_SCENE, travelFrames: 14, holdFrames: 201, note: "Channel Manager — sincronizar masivamente y el flujo · ÉNFASIS" },
 
-  // RMS · 4 regiones del `.dc`, cada una con su plano y su zoom calculado.
-  nameStop("p5-rms", 22, 34),
+  // RMS · abre en el rail del PMS y sigue por sus 4 regiones del `.dc`.
+  //
+  // El plano del nombre gigante **se saca**: el rail con "RMS" encendido dice
+  // lo mismo y además dice dónde estamos. Un cartel con el nombre del producto
+  // es lo que hace cualquier video de software; el rail es lo que solo puede
+  // hacer un all-in-one.
   ...regionStops("p5-rms"),
 
   { at: { node: "p6-crm", dy: PRODUCT_LAYOUT.nameDy }, zoom: Z_NAME, travelFrames: 20, holdFrames: 30, note: "CRM Hotelero — nombre" },
@@ -460,7 +464,7 @@ export const CAMERA_PATH: readonly CameraStop[] = [
   {
     at: WORLD_CENTER,
     zoom: WIDE_SHOT_ZOOM,
-    travelFrames: 389,
+    travelFrames: 344,
     holdFrames: 0,
     note: "Convergencia → plano general · cierra el loop",
   },

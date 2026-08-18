@@ -73,7 +73,11 @@ export const NODE_REGIONS: Readonly<Record<string, readonly NodeRegion[]>> = {
   // los datos → cómo va contra el año pasado → cuánto deja sobre la mesa →
   // quién decide. La última es la que importa: el modelo no publica solo.
   "p5-rms": stack([
-    { id: "kpis", label: "05.A · Ocupación, ADR, RevPAR y Revenue contando", w: 420, h: 713, bodyFontSize: 16, displayFontSize: 34, travelFrames: 20, holdFrames: 95 },
+    // El beat abre en el rail: se ve que esto es un módulo DENTRO del PMS de
+    // Pxsol, no una pantalla suelta. El cursor hace clic, el ítem se enciende
+    // en rojo y baja el submenú. Recién después se entra al contenido.
+    { id: "rail", label: "Rail del PMS · clic en RMS y se despliega el submenú", w: 420, h: 620, bodyFontSize: 16, travelFrames: 20, holdFrames: 85 },
+    { id: "kpis", label: "05.A · Ocupación, ADR, RevPAR y Revenue contando", w: 420, h: 713, bodyFontSize: 16, displayFontSize: 34, travelFrames: 16, holdFrames: 95 },
     { id: "pace", label: "05.B · Pace contra el año pasado — el +25,2 %", w: 420, h: 522, bodyFontSize: 16, travelFrames: 14, holdFrames: 90 },
     { id: "chart", label: "05.C · Tu tarifa contra la sugerida — el gap", w: 420, h: 443, bodyFontSize: 17, travelFrames: 14, holdFrames: 110 },
     { id: "decision", label: "05.D · Se aceptan las sugerencias · ÉNFASIS", w: 420, h: 609, bodyFontSize: 16, travelFrames: 16, holdFrames: 130 },

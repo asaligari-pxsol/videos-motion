@@ -51,39 +51,43 @@ const tile: React.CSSProperties = {
 };
 
 /**
- * Los avatares de **Diseño**, que vienen por capas: base de piel, remera y una
- * de las 8 piezas de pelo. Cada agente lleva una pieza distinta para que el
- * equipo se lea como siete personas y no como siete copias.
+ * **Los siete chibis originales de Diseño**, uno por agente.
+ *
+ * ⚠️ No son los del personalizador de `AgenteWizardModal` (base de piel +
+ * remera + una de las 8 piezas de pelo). Esos sirven para **el wizard**, que
+ * es donde alguien arma un agente nuevo y elige peinado.
+ *
+ * Estos siete están dibujados de entrada, y cada uno lleva el color del
+ * producto que opera: Reservas en rojo, Recepción en verde del PMS, Revenue en
+ * violeta del RMS, Marketing en amarillo del CRM. Eso los vuelve la pieza que
+ * **refuerza el código de color de todo el video** en un solo plano — el
+ * equipo entero, con los ocho módulos leídos como colores.
+ *
+ * Optimizados de 6,8 MB a 880 KB (lanczos a 340px de ancho, RGBA intacto).
  */
-const AVATAR_BASE = staticFile("avatares-ia/CHIBI_base-piel.png");
-const AVATAR_SHIRT = staticFile("avatares-ia/CHIBI_remera.png");
-const hairFor = (i: number) => staticFile(`avatares-ia/CHIBI_pelo-0${(i % 8) + 1}.png`);
-
-const layer: React.CSSProperties = {
-  position: "absolute",
-  inset: 0,
-  width: "100%",
-  height: "100%",
-  objectFit: "contain",
-};
+const AVATARS = [
+  "pxsol-ia",
+  "reservas",
+  "recepcion",
+  "revenue",
+  "customer-experience",
+  "marketing",
+  "operaciones",
+] as const;
 
 const Avatar: React.FC<{ readonly index: number; readonly size: number }> = ({ index, size }) => (
-  <div
+  <Img
     data-anim="agent-avatar"
+    src={staticFile(`agentes/${AVATARS[index % AVATARS.length]}.png`)}
     style={{
-      position: "relative",
       width: size,
       height: size,
       borderRadius: 100,
-      background: ramp.light,
+      objectFit: "cover",
       flex: "none",
-      overflow: "hidden",
+      background: ramp.light,
     }}
-  >
-    <Img src={AVATAR_BASE} style={layer} />
-    <Img src={AVATAR_SHIRT} style={layer} />
-    <Img src={hairFor(index)} style={layer} />
-  </div>
+  />
 );
 
 // ─────────────────────────────────────────────────────────────────────────
