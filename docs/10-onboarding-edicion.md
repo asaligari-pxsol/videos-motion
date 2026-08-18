@@ -26,7 +26,7 @@ npm run dev
 
 - **Los 10 beats de producto** (0:24 a 1:29): esperan a que lleguen las pantallas de Claude Design. Ver `docs/08-ganchos.md` — hoy solo PMS tiene `data-anim` cargados.
 - **Convergencia + cierre** (1:29 a 1:43): mosaico → colapso en mazo → vórtice radial → logo. `src/components/perspective3d.ts` tiene las funciones de pose (`mosaicTileTransform`, `radialVortexTransform`) pero todavía no hay ninguna escena armada con ellas.
-- **Los 4 bugs abiertos de la intro** — ver `docs/09-bugs.md` antes de tocar los beats 2, 3, 4 o sus cortes. En particular, no uses Beat 3 como referencia de layout — usá Beat 4, que es el único sin problemas.
+- **Los bugs de la intro (docs/09-bugs.md) ya están arreglados** (18 ago 2026) — igual conviene leer ese documento antes de tocar los beats 2, 3 o 6: explica por qué el fondo de un beat con scale transition nunca debe llevar `opacity`, solo `scale` (el patrón que ya seguía Beat 4 desde el principio).
 
 ## 4 · Reparto de carpetas
 

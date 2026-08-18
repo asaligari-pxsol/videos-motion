@@ -35,7 +35,16 @@ const DURATION = 90;
  * Este beat es **scale transition** (`sceneTransitions.ts`) en los dos
  * cortes que lo tocan: entra encogiéndose desde afuera (recibe la salida
  * de Beat 2) y sale encogiéndose hacia adentro (entrega la entrada de
- * Beat 4, montado acá con su propio peek).
+ * Beat 4, montado acá con su propio peek). El fondo blanco solo hace
+ * `scale` — nunca `opacity` — para no cruzar en transparencia contra el
+ * negro de Beat 2/Beat 4 y mezclar un gris fuera de paleta a mitad de
+ * camino (docs/09-bugs.md, bug 3); el fade de salida vive en el
+ * contenedor de contenido, no en el de fondo.
+ *
+ * `fontSize` en 92 (antes 120): a 120 la línea "un mundo aparte." no
+ * entraba en los 840px de zona segura y se recortaba por los dos lados
+ * (docs/09-bugs.md, bug 2) — Beat 4 (una palabra por línea) nunca pisaba
+ * ese límite porque sus líneas son mucho más cortas.
  */
 export const Beat3Schema = z.object({
   variance: WordVarianceSchema,
@@ -57,7 +66,7 @@ export const Beat3Canales: React.FC<
   const exitOpacity = scaleTransitionExitOpacity(frame, DURATION, scaleTransition);
 
   const baseExitStartFrame = 82;
-  const fontSize = 120;
+  const fontSize = 92;
 
   return (
     <AbsoluteFill>
@@ -79,7 +88,6 @@ export const Beat3Canales: React.FC<
             // duración]) — se multiplican porque cada una vale 1 fuera de
             // su propia ventana.
             scale: enterScale * exitScale,
-            opacity: exitOpacity,
           }}
         >
           <AbsoluteFill
@@ -87,6 +95,7 @@ export const Beat3Canales: React.FC<
               justifyContent: "center",
               alignItems: "center",
               padding: "0 120px",
+              opacity: exitOpacity,
             }}
           >
             <div

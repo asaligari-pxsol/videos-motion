@@ -29,9 +29,12 @@ const DURATION = 90;
  * Segundo (y último) beat con **typewriter** — el otro es Beat 2.
  *
  * Sale por **scale transition** hacia Beat 7 (`sceneTransitions.ts`):
- * encoge y se desvanece en los últimos `overlapFrames`, con Beat 7 ya
- * montado detrás. Beat 5→6 sigue siendo el único corte con flash — se
- * deja uno solo para no perder el recurso (docs/03-beats.md).
+ * encoge en los últimos `overlapFrames`, con Beat 7 ya montado detrás.
+ * El `MeshGradient` de fondo solo hace `scale`, nunca `opacity` — el fade
+ * de salida vive en el contenedor del texto, no en el del fondo, mismo
+ * criterio que Beat2/Beat3 (docs/09-bugs.md, bug 3). Beat 5→6 sigue
+ * siendo el único corte con flash — se deja uno solo para no perder el
+ * recurso (docs/03-beats.md).
  */
 export const Beat6Schema = z.object({
   framesPerChar: z.number().min(1).max(8),
@@ -62,7 +65,7 @@ export const Beat6Puente: React.FC<
       </Sequence>
 
       <AbsoluteFill style={{ scale: cameraDrift }}>
-        <AbsoluteFill style={{ scale: exitScale, opacity: exitOpacity }}>
+        <AbsoluteFill style={{ scale: exitScale }}>
           <MeshGradient frame={BEAT_START_FRAME + frame} />
 
           <AbsoluteFill
@@ -71,6 +74,7 @@ export const Beat6Puente: React.FC<
               justifyContent: "center",
               alignItems: "center",
               fontFamily: introFontFamily,
+              opacity: exitOpacity,
             }}
           >
             <Typewriter

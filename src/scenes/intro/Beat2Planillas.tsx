@@ -33,8 +33,13 @@ const DURATION = 90;
  * Este beat es el destino del *camera pass-through* de Beat1→2 (ver
  * `Beat1Sistemas.tsx`), y el origen de la **scale transition** hacia
  * Beat3 (`sceneTransitions.ts`, tercer tipo de corte de la intro): en los
- * últimos `overlapFrames` este beat entero (fondo + texto) encoge y se
- * desvanece, y Beat 3 ya está montado detrás, espiando.
+ * últimos `overlapFrames` el texto se desvanece y el fondo encoge
+ * (`exitScale`), pero el fondo **no** hace fade de opacidad — se corta
+ * seco al terminar el beat. Si el fondo también cruzara en opacidad
+ * contra el blanco de Beat 3, el compositor mezclaría los dos colores a
+ * mitad de camino y daría un gris fuera de paleta (docs/09-bugs.md, bug
+ * 3) — separar "qué capa hace scale" de "qué capa hace fade" es lo que
+ * lo evita.
  */
 export const Beat2Schema = z.object({
   framesPerChar: z.number().min(1).max(8),
@@ -74,7 +79,6 @@ export const Beat2Planillas: React.FC<
           style={{
             backgroundColor: "#1A1A1A",
             scale: exitScale,
-            opacity: exitOpacity,
           }}
         >
           <AbsoluteFill
@@ -83,6 +87,7 @@ export const Beat2Planillas: React.FC<
               alignItems: "center",
               padding: "0 120px",
               fontFamily: introFontFamily,
+              opacity: exitOpacity,
             }}
           >
             <Typewriter

@@ -64,7 +64,7 @@ Estos cuatro archivos son el **contrato entre las tres herramientas**. Claude De
 - [x] Manual de Marca 2026 recibido y cargado — color de marca real `#D20A11` (no `#c41414`, que era del `theme-color` del sitio), Work Sans, tokens completos en `docs/02-tokens.md`
 - [x] Guion oficial: Storyboard v4 (ver `docs/03-beats.md`)
 - [x] Copy de intro **aprobado** (13 ago 2026) — tagline oficial "Software Hotelero all-in-one"
-- [x] **Intro animada completa, 0:00–0:24** (7 beats, 3 tipos de corte) — **con 4 bugs abiertos, ver `docs/09-bugs.md` antes de seguir animando beats 2, 3 o 4**
+- [x] **Intro animada completa, 0:00–0:24** (7 beats, 3 tipos de corte) — los 3 bugs de las scale transitions y el overflow de Beat 3 quedaron arreglados el 18 ago 2026 (ver `docs/09-bugs.md`)
 - [x] Primitivas reutilizables para los beats de producto (Fase A: Cursor, CountUp, gráficos animados) — sin cablear todavía, esperan pantallas reales
 - [x] Repo creado y compartido con Edición — ver `docs/10-onboarding-edicion.md`
 - [ ] Confirmar versión de UI a mostrar por producto (conviven v8 y v10) → **pendiente**
