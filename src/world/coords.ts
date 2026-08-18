@@ -94,12 +94,23 @@ export const INTRO_NODES = [
  * PMS → Motor → Web → Channel → RMS → CRM → ERP → Agentes de IA.
  */
 /**
- * Los nodos de producto son **mucho más altos** que los de intro: apilan el
- * nombre (plano de una palabra) sobre la tarjeta, ~2900 px en total contra los
- * 1920 de un plano de intro. Por eso las dos filas van separadas 3400 y no
- * `STEP_Y` — con 2200 se pisaban.
+ * Separación vertical entre las dos filas de productos.
+ *
+ * Los nodos de producto son **mucho más altos** que los de intro. Desde que
+ * cada uno apila el nombre y sus 4 regiones (`nodes/regions.ts`), un nodo mide
+ * ~5340 px de punta a punta contra los 1920 de un plano de intro.
+ *
+ * ⚠️ El valor anterior era 5800, y **se veía**: en el plano del nombre de RMS
+ * (zoom 0,88) el flujo del Channel Manager —que está en la fila de arriba—
+ * asomaba en el tercio superior del cuadro. No es un detalle estético: es
+ * contenido de otro producto contaminando un plano de marca, y a 3-4 metros se
+ * lee como que el video está mal armado.
+ *
+ * 9000 deja ~1800 px de aire entre el borde de abajo de una fila y el de
+ * arriba de la siguiente, que a los zooms de nombre (0,55–1,3) alcanza para
+ * que el vecino nunca entre.
  */
-const PRODUCT_ROW_GAP = 5800;
+const PRODUCT_ROW_GAP = 9000;
 
 /**
  * Separación horizontal entre productos — **más ancha que la de la intro**.

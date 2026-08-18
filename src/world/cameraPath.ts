@@ -1,5 +1,8 @@
 import { Easing, interpolate } from "remotion";
 import { WIDE_SHOT_ZOOM, WORLD_CENTER, nodeById } from "./coords";
+import { NAME_DY, NAME_FONT_SIZE, NODE_REGIONS } from "./nodes/regions";
+import { USABLE_H, USABLE_W, zoomToFrame } from "./framing";
+import { productById } from "./nodes/products";
 import { VIDEO_DURATION_FRAMES } from "./idle";
 import { PRODUCT_LAYOUT } from "./nodes/ProductNode";
 
@@ -221,7 +224,50 @@ export type CameraState = {
   readonly x: number;
   readonly y: number;
   readonly zoom: number;
+  /**
+   * Si la cámara está **parada sobre un plano** en este frame.
+   *
+   * Lo consume `Node.tsx` para apagar el idle: con texto de 16px, una deriva
+   * de medio píxel es shimmer, y shimmer sobre texto chico es lo que hace que
+   * la pantalla se lea "movida". Ver `HOLD_RANGES`.
+   */
+  readonly holding: boolean;
 };
+
+/** Por encima de este zoom, un hold apaga el idle. Igual a `detail.ts` → `FAR_BELOW`. */
+export const IDLE_OFF_ABOVE_ZOOM = 0.25;
+
+/**
+ * **Los tramos en que la cámara está quieta**, en frames absolutos.
+ *
+ * El plano general no cuenta como parada a estos efectos: ahí el idle **sí**
+ * tiene que correr, porque es lo que le da vida al mundo visto de lejos y no
+ * hay texto chico que proteger. El corte es el mismo umbral que usa el LOD
+ * (`detail.ts` → `FAR_BELOW`), y no es casualidad: por debajo de ese zoom no
+ * se está leyendo nada.
+ *
+ * Se calcula perezosamente porque `CAMERA_PATH` se declara más abajo en el
+ * archivo: leerlo acá directamente sería usarlo antes de inicializarlo.
+ */
+let holdRanges: readonly { from: number; to: number }[] | null = null;
+
+export const getHoldRanges = (): readonly { from: number; to: number }[] => {
+  if (holdRanges) return holdRanges;
+  const out: { from: number; to: number }[] = [];
+  let cursor = 0;
+  for (const stop of CAMERA_PATH) {
+    cursor += stop.travelFrames;
+    if (stop.holdFrames > 0) {
+      if (stop.zoom >= IDLE_OFF_ABOVE_ZOOM) out.push({ from: cursor, to: cursor + stop.holdFrames });
+      cursor += stop.holdFrames;
+    }
+  }
+  holdRanges = out;
+  return out;
+};
+
+const isHolding = (frame: number): boolean =>
+  getHoldRanges().some((r) => frame >= r.from && frame <= r.to);
 
 /**
  * Estado de la cámara en un frame.
@@ -245,6 +291,7 @@ export const cameraAt = (frame: number, kf: CameraKeyframes): CameraState => {
       easing: kf.easings,
       output: "perceptual-scale",
     }),
+    holding: isHolding(frame),
   };
 };
 
@@ -293,6 +340,66 @@ const Z_SCENE = 0.66;
  * en el plano general, mismo encuadre y mismo zoom, para que el loop empalme
  * sin costura.
  */
+
+/**
+ * **Las paradas de un producto, generadas desde su tabla de regiones.**
+ *
+ * El zoom **no se elige**: sale de `zoomToFrame()` con el ancho y el alto de
+ * la región. Es lo que garantiza las dos cosas que fallaban cuando cada
+ * parada traía su número a mano — que el elemento entre entero y que el
+ * cuerpo llegue a 30px en cuadro.
+ *
+ * El plano del nombre va aparte porque su restricción es otra: no encuadra una
+ * caja, encuadra una palabra. Ver `NAME_ZOOM`.
+ */
+const regionStops = (node: string): readonly CameraStop[] =>
+  (NODE_REGIONS[node] ?? []).map((r) => ({
+    at: { node, dy: r.dy },
+    zoom: zoomToFrame(r),
+    travelFrames: r.travelFrames,
+    holdFrames: r.holdFrames,
+    note: `${productById(node).name} — ${r.label}`,
+  }));
+
+/**
+ * **El plano de una sola palabra.**
+ *
+ * Se calcula para que la línea más larga entre **completa** con los márgenes
+ * del manual. Las que mandan son "Motor de Reservas" y "Channel Manager"; si
+ * el zoom se calibra con una corta, esas dos se salen de cuadro y se ven dos
+ * letras, que es exactamente lo que pasaba.
+ *
+ * El ancho de una línea se estima con el factor de avance de Work Sans en
+ * SemiBold. La estimación es **deliberadamente generosa**: sobrar margen en un
+ * plano de una palabra no se nota, faltar se nota siempre.
+ *
+ * ⚠️ El primer valor fue 0,54 em y **estaba mal**. Es el avance de la minúscula
+ * media; los nombres de producto van en mayúsculas, y una mayúscula de Work
+ * Sans SemiBold mide ~0,72 em. Con 0,54, "RMS" salía a zoom 1,30 y se comía la
+ * S contra el borde derecho — el mismo síntoma de "solo se ven dos letras" que
+ * se reportó de "Reservas". Medido sobre el still: el ancho real daba ≥0,67 em
+ * por carácter. 0,80 deja margen por encima de eso.
+ */
+const CHAR_ADVANCE = 0.8;
+
+export const nameZoom = (nameLines: readonly string[]): number => {
+  const longest = Math.max(...nameLines.map((l) => l.length));
+  const widthWorld = longest * CHAR_ADVANCE * NAME_FONT_SIZE;
+  const heightWorld = nameLines.length * NAME_FONT_SIZE * 1.02;
+  return Math.min(USABLE_W / widthWorld, USABLE_H / heightWorld);
+};
+
+const nameStop = (node: string, travelFrames: number, holdFrames: number): CameraStop => {
+  const p = productById(node);
+  return {
+    at: { node, dy: NAME_DY },
+    zoom: nameZoom(p.nameLines),
+    travelFrames,
+    holdFrames,
+    note: `${p.name} — nombre`,
+  };
+};
+
 export const CAMERA_PATH: readonly CameraStop[] = [
   // ── Apertura ────────────────────────────────────────────────────────
   { at: WORLD_CENTER, zoom: WIDE_SHOT_ZOOM, travelFrames: 0, holdFrames: 60, note: "Plano general — abre el loop" },
@@ -328,9 +435,9 @@ export const CAMERA_PATH: readonly CameraStop[] = [
   { at: { node: "p4-channel", dy: PRODUCT_LAYOUT.cardDy }, zoom: Z_CARD, travelFrames: 12, holdFrames: 72, note: "Channel Manager — tarjeta" },
   { at: { node: "p4-channel", dy: PRODUCT_LAYOUT.sceneDy }, zoom: Z_SCENE, travelFrames: 14, holdFrames: 201, note: "Channel Manager — sincronizar masivamente y el flujo · ÉNFASIS" },
 
-  { at: { node: "p5-rms", dy: PRODUCT_LAYOUT.nameDy }, zoom: Z_NAME, travelFrames: 22, holdFrames: 30, note: "RMS — nombre" },
-  { at: { node: "p5-rms", dy: PRODUCT_LAYOUT.cardDy }, zoom: Z_CARD, travelFrames: 12, holdFrames: 95, note: "RMS — tarjeta" },
-  { at: { node: "p5-rms", dy: PRODUCT_LAYOUT.sceneDy }, zoom: Z_SCENE, travelFrames: 14, holdFrames: 150, note: "RMS — la grilla de decisión · ÉNFASIS (se aceptan las sugerencias)" },
+  // RMS · 4 regiones del `.dc`, cada una con su plano y su zoom calculado.
+  nameStop("p5-rms", 22, 34),
+  ...regionStops("p5-rms"),
 
   { at: { node: "p6-crm", dy: PRODUCT_LAYOUT.nameDy }, zoom: Z_NAME, travelFrames: 20, holdFrames: 30, note: "CRM Hotelero — nombre" },
   { at: { node: "p6-crm", dy: PRODUCT_LAYOUT.cardDy }, zoom: Z_CARD, travelFrames: 12, holdFrames: 95, note: "CRM Hotelero — tarjeta" },
@@ -340,9 +447,10 @@ export const CAMERA_PATH: readonly CameraStop[] = [
   { at: { node: "p7-erp", dy: PRODUCT_LAYOUT.cardDy }, zoom: Z_CARD, travelFrames: 12, holdFrames: 90, note: "ERP y POS — las dos tarjetas: saldos e inventario del bar" },
   { at: { node: "p7-erp", dy: PRODUCT_LAYOUT.sceneDy }, zoom: Z_SCENE, travelFrames: 14, holdFrames: 175, note: "ERP y POS — la venta baja el stock y cae en la caja" },
 
-  { at: { node: "p8-agentes", dy: PRODUCT_LAYOUT.nameDy }, zoom: Z_NAME, travelFrames: 20, holdFrames: 45, note: "Agentes de IA — nombre" },
-  { at: { node: "p8-agentes", dy: PRODUCT_LAYOUT.cardDy }, zoom: Z_CARD, travelFrames: 12, holdFrames: 90, note: "Agentes de IA — tarjeta" },
-  { at: { node: "p8-agentes", dy: PRODUCT_LAYOUT.detailDy }, zoom: Z_DETAIL, travelFrames: 14, holdFrames: 130, note: "Agentes de IA — detalle · ÉNFASIS (cierra)" },
+  // Agentes de IA · el cierre. 04.A equipo → 04.B conversación → 04.B log
+  // del sistema (el mejor plano del video) → 04.C rutina.
+  nameStop("p8-agentes", 20, 40),
+  ...regionStops("p8-agentes"),
 
   // ── Convergencia y cierre ───────────────────────────────────────────
   // Este NO es un vuelo entre nodos: es la convergencia (F5), donde el mundo
@@ -352,7 +460,7 @@ export const CAMERA_PATH: readonly CameraStop[] = [
   {
     at: WORLD_CENTER,
     zoom: WIDE_SHOT_ZOOM,
-    travelFrames: 546,
+    travelFrames: 389,
     holdFrames: 0,
     note: "Convergencia → plano general · cierra el loop",
   },
@@ -376,6 +484,37 @@ export const firstArrivalFrame: Record<string, number> = (() => {
     const id = nodeIdOf(stop.at);
     if (id && !(id in out)) {
       out[id] = cursor;
+    }
+    cursor += stop.holdFrames;
+  }
+  return out;
+})();
+
+/**
+ * Frame en que la cámara llega a **cada región**, con clave `"nodo.region"`.
+ *
+ * Cada plano arranca su animación cuando se lo está mirando, no cuando la
+ * cámara entró al nodo: si las cuatro regiones de RMS contaran desde la
+ * llegada al nodo, la última terminaría de animarse antes de que la cámara
+ * llegue a verla.
+ */
+export const regionArrivalFrame: Record<string, number> = (() => {
+  const out: Record<string, number> = {};
+  let cursor = 0;
+  for (const stop of CAMERA_PATH) {
+    cursor += stop.travelFrames;
+    const node = nodeIdOf(stop.at);
+    if (node) {
+      const regions = NODE_REGIONS[node];
+      if (regions) {
+        // El primer stop de un nodo con regiones es el nombre; los que siguen
+        // van en el orden de la tabla.
+        const seen = Object.keys(out).filter((k) => k.startsWith(`${node}.`)).length;
+        const r = regions[seen];
+        if (r && Math.abs(resolvePoint(stop.at).y - (nodeById(node).y + r.dy)) < 1) {
+          out[`${node}.${r.id}`] = cursor;
+        }
+      }
     }
     cursor += stop.holdFrames;
   }

@@ -83,6 +83,7 @@ export const Node: React.FC<
     camY: cam.y,
     camZoom: cam.zoom,
     frameHeight: height,
+    holding: cam.holding,
   });
 
   const idle = idleTransformCss(idleMotion(index, frame, ALL_NODES.length), damping);

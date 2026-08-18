@@ -12,7 +12,7 @@ import type { CameraState } from "./cameraPath";
  * para que `<Node>` siga tomando solo un `id` — si cada nodo tuviera que
  * recibir la cámara a mano, sería quince lugares donde olvidarse.
  */
-const CameraContext = createContext<CameraState>({ x: 0, y: 0, zoom: 1 });
+const CameraContext = createContext<CameraState>({ x: 0, y: 0, zoom: 1, holding: false });
 
 export const useCamera = (): CameraState => useContext(CameraContext);
 

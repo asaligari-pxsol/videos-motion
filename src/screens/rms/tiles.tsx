@@ -1,0 +1,387 @@
+import { Icon } from "../pms/icons";
+import { displayFontFamily, uiFontFamily } from "../fonts";
+import { dcCardSurface } from "../shared/dcSurface";
+import { TILE_W } from "../../world/framing";
+import { productRamps } from "../../tokens";
+
+/**
+ * **RMS · las cuatro regiones, en piezas verticales.**
+ *
+ * | Pieza | Región del `.dc` | Qué encuadra |
+ * |---|---|---|
+ * | `RmsKpis` | 05.A Diario | Ocupación · ADR · RevPAR · Revenue |
+ * | `RmsPace` | 05.B Pace de revenue | El **+25,2 %** contra el año pasado |
+ * | `RmsRateChart` | 05.C Tarifa hotel vs sugerida | Las dos líneas y el gap |
+ * | `RmsDecisionTile` | 05.D Grilla de decisión | Se aceptan las sugerencias |
+ *
+ * **NO EDITAR** los datos (CLAUDE.md, regla dura #1) — salen de `renderVals()`.
+ *
+ * ## Por qué son verticales y no las pantallas del `.dc`
+ *
+ * Las pantallas del `.dc` son 1920×1000 apaisadas. El video es 1080×1920. Para
+ * que una pieza apaisada entre completa hay que alejarse hasta zoom 0,66, y
+ * ahí el cuerpo de 16px del `.dc` renderiza a **10,6px en cuadro**: ilegible en
+ * un monitor, invisible a 3-4 metros.
+ *
+ * El arreglo no es agrandar la fuente ni alejar menos: es que **la cámara deje
+ * de encuadrar la pantalla y encuadre una región**. A `TILE_W` (420px) con el
+ * cuerpo de 16px del `.dc`, el zoom que calcula `framing.ts` da 2,0 y el texto
+ * sale a 32px. Los datos, la estructura y los `data-anim` son los mismos; lo
+ * que cambia es cuánto entra en un plano.
+ *
+ * Ganchos: `kpi`, `counter`, `pace-row`, `pace-delta`, `line-hotel`,
+ * `line-suggested`, `recommendation`, `decision-row`, `decision-accept`.
+ */
+
+const ramp = productRamps.rms;
+
+const tile: React.CSSProperties = {
+  ...dcCardSurface,
+  width: TILE_W,
+  fontFamily: uiFontFamily,
+  display: "flex",
+  flexDirection: "column",
+};
+
+/** 05.A · los cuatro KPI del diario. Las cifras cuentan hacia arriba. */
+export const kpis = [
+  { label: "OCUPACIÓN", value: 58.2, suffix: " %", decimals: 1, note: "Promedio últimos 60 días" },
+  { label: "ADR", value: 30, prefix: "USD ", suffix: "", decimals: 0, note: "Promedio últimos 60 días" },
+  { label: "REVPAR", value: 18, prefix: "USD ", suffix: "", decimals: 0, note: "Promedio últimos 60 días" },
+  { label: "REVENUE TOTAL", value: 59, prefix: "USD ", suffix: "k", decimals: 0, note: "Acumulado últimos 60 días" },
+] as const;
+
+/**
+ * **05.A · Diario.**
+ *
+ * `progress` va de 0 a 1 y cuenta las cuatro cifras hacia arriba a la vez. Es
+ * el gancho `counter` del `.dc`: el RMS abre mostrando de dónde saca todo, que
+ * son los datos del propio hotel.
+ */
+export const RmsKpis: React.FC<{ readonly progress?: number }> = ({ progress = 1 }) => (
+  <div style={{ ...tile, padding: "30px 28px", gap: 18 }}>
+    <span style={{ fontSize: 22, fontWeight: 700, color: "#0A0A0A" }}>
+      Tus propios datos
+    </span>
+    {kpis.map((k) => {
+      const v = k.value * progress;
+      return (
+        <div
+          key={k.label}
+          data-anim="kpi"
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            gap: 4,
+            padding: "16px 0",
+            borderTop: "1px solid rgba(0,0,23,.09)",
+          }}
+        >
+          <span style={{ fontSize: 14, fontWeight: 600, letterSpacing: ".06em", color: "#999999" }}>
+            {k.label}
+          </span>
+          {/* 34px de componente × zoom 2,0 = 68px en cuadro: pasa el mínimo de
+              60 que pide una cifra (framing.ts → MIN_DISPLAY_PX). */}
+          <span
+            data-anim="counter"
+            style={{
+              fontFamily: displayFontFamily,
+              fontSize: 34,
+              fontWeight: 600,
+              letterSpacing: "-0.02em",
+              color: "#0A0A0A",
+            }}
+          >
+            {"prefix" in k ? k.prefix : ""}
+            {v.toFixed(k.decimals)}
+            {k.suffix}
+          </span>
+          <span style={{ fontSize: 16, color: "#555555" }}>{k.note}</span>
+        </div>
+      );
+    })}
+  </div>
+);
+
+/** 05.B · pace: on-the-books contra las mismas noches del año pasado. */
+export const paceRows = [
+  { metric: "Ocupación", otb: "45,3 %", stly: "45,2 %", delta: "+0,1 pp" },
+  { metric: "ADR", otb: "USD 31,91", stly: "USD 25,52", delta: "+25,0 %" },
+  { metric: "RevPAR", otb: "USD 14,45", stly: "USD 11,54", delta: "+25,2 %" },
+  { metric: "Revenue", otb: "USD 25k", stly: "USD 20k", delta: "+25,2 %" },
+] as const;
+
+/**
+ * **05.B · Pace de revenue.**
+ *
+ * A 420px de ancho las cuatro columnas del `.dc` no entran, así que cada
+ * métrica va en dos renglones: arriba el nombre y el delta, abajo el par
+ * on-the-books contra el año pasado. Es la misma información y la misma
+ * comparación; lo que cambia es que el delta queda en la línea que se lee
+ * primero, que es el dato del que se trata la región.
+ */
+export const RmsPace: React.FC<{ readonly rowsIn?: number }> = ({
+  rowsIn = paceRows.length,
+}) => (
+  <div style={{ ...tile, padding: "30px 28px", gap: 16 }}>
+    <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+      <span style={{ fontSize: 22, fontWeight: 700, color: "#0A0A0A", flex: 1 }}>Pace</span>
+      <span
+        style={{
+          fontSize: 15,
+          fontWeight: 600,
+          color: "#fff",
+          background: "#0A0A0A",
+          borderRadius: 100,
+          padding: "7px 15px",
+        }}
+      >
+        Mes
+      </span>
+    </div>
+
+    {paceRows.slice(0, rowsIn).map((r) => (
+      <div
+        key={r.metric}
+        data-anim="pace-row"
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          gap: 7,
+          padding: "15px 0",
+          borderTop: "1px solid rgba(0,0,23,.09)",
+        }}
+      >
+        <div style={{ display: "flex", alignItems: "baseline", gap: 10 }}>
+          <span style={{ fontSize: 19, fontWeight: 600, color: "#0A0A0A", flex: 1 }}>
+            {r.metric}
+          </span>
+          <span
+            data-anim="pace-delta"
+            style={{ fontSize: 19, fontWeight: 700, color: "#176A46" }}
+          >
+            {r.delta}
+          </span>
+        </div>
+        <div style={{ display: "flex", alignItems: "baseline", gap: 8, fontSize: 16 }}>
+          <span style={{ color: "#0A0A0A", fontWeight: 600 }}>{r.otb}</span>
+          <span style={{ color: "#999999" }}>vs</span>
+          <span style={{ color: "#555555" }}>{r.stly}</span>
+          <span style={{ color: "#999999" }}>año pasado</span>
+        </div>
+      </div>
+    ))}
+  </div>
+);
+
+// ─────────────────────────────────────────────────────────────────────────
+// 05.C · Tarifa del hotel contra la sugerida
+// ─────────────────────────────────────────────────────────────────────────
+
+/** Las dos series del gráfico, en USD. El gap entre ellas es el argumento. */
+const hotel = [38, 34, 34, 34, 42, 42, 40];
+const sugerida = [51, 54, 59, 62, 63, 55, 58];
+const xLabels = ["4/8", "9/8", "14/8", "19/8", "24/8", "29/8", "2/9"];
+
+const CH_W = 364;
+const CH_H = 210;
+const Y_MIN = 28;
+const Y_MAX = 70;
+
+const px = (i: number, v: number) => {
+  const x = (i / (hotel.length - 1)) * CH_W;
+  const y = CH_H - ((v - Y_MIN) / (Y_MAX - Y_MIN)) * CH_H;
+  return [x, y] as const;
+};
+
+const path = (serie: readonly number[], upTo: number) =>
+  serie
+    .slice(0, Math.max(2, upTo))
+    .map((v, i) => {
+      const [x, y] = px(i, v);
+      return `${i === 0 ? "M" : "L"}${x.toFixed(1)},${y.toFixed(1)}`;
+    })
+    .join(" ");
+
+/**
+ * **05.C · Tarifa del hotel contra la sugerida.**
+ *
+ * `drawn` va de 0 a 1 y dibuja las dos líneas a la vez. El gap entre ellas
+ * **es** el producto: lo que el hotel cobra hoy contra lo que el modelo dice
+ * que puede cobrar. Por eso el gráfico va antes de la grilla de decisión — se
+ * ve el tamaño de la diferencia antes de que alguien la acepte.
+ */
+export const RmsRateChart: React.FC<{
+  readonly drawn?: number;
+  readonly showGap?: boolean;
+}> = ({ drawn = 1, showGap = true }) => {
+  const upTo = Math.max(2, Math.round(drawn * hotel.length));
+  const last = upTo - 1;
+  const [gx, gyHotel] = px(last, hotel[last]);
+  const [, gySug] = px(last, sugerida[last]);
+
+  return (
+    <div style={{ ...tile, padding: "30px 28px", gap: 18 }}>
+      <span style={{ fontSize: 22, fontWeight: 700, color: "#0A0A0A" }}>
+        Tu tarifa contra la sugerida
+      </span>
+
+      <svg width={CH_W} height={CH_H} style={{ overflow: "visible" }}>
+        {[0, 1, 2, 3, 4].map((i) => (
+          <line
+            key={i}
+            x1={0}
+            x2={CH_W}
+            y1={(i / 4) * CH_H}
+            y2={(i / 4) * CH_H}
+            stroke="#ECECF1"
+            strokeWidth={1}
+          />
+        ))}
+        {/* El gap dibujado como una banda: es el dato, no decoración. */}
+        {showGap && upTo > 1 ? (
+          <line
+            x1={gx}
+            x2={gx}
+            y1={gySug}
+            y2={gyHotel}
+            stroke={ramp.base}
+            strokeWidth={3}
+            strokeDasharray="5 4"
+            opacity={0.7}
+          />
+        ) : null}
+        <path
+          data-anim="line-hotel"
+          d={path(hotel, upTo)}
+          fill="none"
+          stroke="#999999"
+          strokeWidth={3}
+          strokeLinejoin="round"
+        />
+        <path
+          data-anim="line-suggested"
+          d={path(sugerida, upTo)}
+          fill="none"
+          stroke={ramp.base}
+          strokeWidth={4}
+          strokeLinejoin="round"
+        />
+      </svg>
+
+      <div style={{ display: "flex", justifyContent: "space-between", fontSize: 14, color: "#999999" }}>
+        {xLabels.map((l) => (
+          <span key={l}>{l}</span>
+        ))}
+      </div>
+
+      <div style={{ display: "flex", flexDirection: "column", gap: 10, marginTop: 4 }}>
+        {[
+          { c: "#999999", t: "Tu tarifa de hoy", v: "USD 40" },
+          { c: ramp.base, t: "Sugerida por el modelo", v: "USD 58" },
+        ].map((s) => (
+          <span key={s.t} style={{ display: "flex", alignItems: "center", gap: 10, fontSize: 17 }}>
+            <span style={{ width: 22, height: 4, borderRadius: 2, background: s.c, flex: "none" }} />
+            <span style={{ color: "#555555", flex: 1 }}>{s.t}</span>
+            <span style={{ fontWeight: 700, color: "#0A0A0A" }}>{s.v}</span>
+          </span>
+        ))}
+      </div>
+
+      {showGap ? (
+        <span
+          data-anim="recommendation"
+          style={{
+            display: "flex",
+            alignItems: "center",
+            gap: 10,
+            fontSize: 17,
+            fontWeight: 600,
+            color: ramp.dark,
+            background: ramp.light,
+            borderRadius: 12,
+            padding: "13px 16px",
+          }}
+        >
+          <Icon name="trendingUp" size={18} />
+          +45 % sobre lo que cobrás hoy
+        </span>
+      ) : null}
+    </div>
+  );
+};
+
+/** 05.D · las fechas con sugerencia, recortadas a lo que entra en vertical. */
+export const decisionTileRows = [
+  { date: "11/8 Mar", hotel: "USD 38", suggested: "USD 51", delta: "+34,2 %" },
+  { date: "12/8 Mié", hotel: "USD 34", suggested: "USD 54", delta: "+58,8 %" },
+  { date: "13/8 Jue", hotel: "USD 34", suggested: "USD 59", delta: "+73,5 %" },
+  { date: "14/8 Vie", hotel: "USD 34", suggested: "USD 62", delta: "+82,4 %" },
+] as const;
+
+/**
+ * **05.D · La grilla de decisión.**
+ *
+ * El gesto del beat, y lo que separa al RMS de "la IA decide por vos": las
+ * sugerencias **se aceptan una por una**. El paso 04 del flujo del `.dc` es
+ * textual — *"Aceptás, rechazás o corregís. El modelo no publica solo."*
+ */
+export const RmsDecisionTile: React.FC<{
+  readonly rowsIn?: number;
+  readonly accepted?: number;
+}> = ({ rowsIn = decisionTileRows.length, accepted = 0 }) => (
+  <div style={{ ...tile, padding: "30px 28px", gap: 14 }}>
+    <span style={{ fontSize: 22, fontWeight: 700, color: "#0A0A0A" }}>Vos decidís</span>
+
+    {decisionTileRows.slice(0, rowsIn).map((r, i) => {
+      const ok = i < accepted;
+      return (
+        <div
+          key={r.date}
+          data-anim="decision-row"
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            gap: 10,
+            padding: "16px 14px",
+            borderRadius: 14,
+            background: ok ? "#E4F4EC" : "#F7F7F8",
+          }}
+        >
+          <div style={{ display: "flex", alignItems: "baseline", gap: 10 }}>
+            <span style={{ fontSize: 18, fontWeight: 600, color: "#0A0A0A", flex: 1 }}>
+              {r.date}
+            </span>
+            <span style={{ fontSize: 16, color: "#999999", textDecoration: "line-through" }}>
+              {r.hotel}
+            </span>
+            <span style={{ fontSize: 20, fontWeight: 700, color: ramp.dark }}>{r.suggested}</span>
+          </div>
+          <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+            <span style={{ fontSize: 16, fontWeight: 600, color: "#176A46", flex: 1 }}>
+              {r.delta}
+            </span>
+            <span
+              data-anim="decision-accept"
+              style={{
+                display: "flex",
+                alignItems: "center",
+                gap: 7,
+                fontSize: 16,
+                fontWeight: 600,
+                color: ok ? "#176A46" : "#0A0A0A",
+                background: ok ? "transparent" : "#FFFFFF",
+                border: ok ? "none" : "1px solid #D2D2D2",
+                borderRadius: 9,
+                padding: "9px 15px",
+              }}
+            >
+              <Icon name={ok ? "checkCircle2" : "thumbsUp"} size={16} />
+              {ok ? "Aplicada" : "Aceptar"}
+            </span>
+          </div>
+        </div>
+      );
+    })}
+  </div>
+);

@@ -111,8 +111,27 @@ export const idleDamping = (params: {
   readonly camY: number;
   readonly camZoom: number;
   readonly frameHeight: number;
+  /** Si la cámara está parada sobre un plano (`CameraState.holding`). */
+  readonly holding: boolean;
 }): number => {
-  const { nodeX, nodeY, camX, camY, camZoom, frameHeight } = params;
+  const { nodeX, nodeY, camX, camY, camZoom, frameHeight, holding } = params;
+
+  // ── La regla que manda: en una parada, el idle es CERO ────────────────
+  //
+  // No "casi cero", no "amortiguado por cercanía": cero. Con cuerpo de 16px a
+  // zoom 2,0, medio píxel de deriva es shimmer, y shimmer sobre texto chico es
+  // lo que hace que una pantalla se lea movida y amateur.
+  //
+  // ⚠️ La amortiguación por distancia de abajo NO alcanzaba, y el motivo es
+  // sutil: mide del **centro del nodo** al centro del cuadro. Desde que cada
+  // producto apila sus regiones a ±2600px de su centro, un plano de región
+  // está lejísimos del centro de su propio nodo — a zoom 2,0 son más de 5000px
+  // de pantalla. `proximity` daba 0, la amortiguación daba 1, y el nodo que se
+  // estaba leyendo derivaba con amplitud completa. Justo al revés de lo que
+  // buscaba la fórmula.
+  //
+  // Con esto el idle queda donde tiene sentido: los vuelos y el plano general.
+  if (holding) return 0;
 
   // Cuánto llena el cuadro.
   //
@@ -220,12 +239,20 @@ export const assertLoopCloses = (durationInFrames: number): void => {
 /**
  * Duración total del video, en frames. Un solo lugar donde vive el número.
  *
- * **2:15 (4050 frames).** Dos subidas, las dos por la misma razón:
+ * **2:30 (4500 frames).** Tres subidas, todas por la misma razón: el material
+ * del `.dc` necesita más planos de los que se habían presupuestado.
  *
  * | Fecha | De → a | Por qué |
  * |---|---|---|
  * | 18 ago 2026 | 1:30 → 2:00 | Cada producto pasó de "nombre + tarjeta" a usar también las regiones intermedias de su `.dc` |
  * | 18 ago 2026 | 2:00 → 2:15 | Los ocho `.dc` sumaron su **flujo de cinco pasos**, y seis de ellos una segunda pantalla de escena |
+ * | 18 ago 2026 | 2:15 → 2:30 | RMS y Agentes pasaron de 3 paradas a 5, al encuadrar **una región por plano** en vez de una pantalla entera |
+ *
+ * ⚠️ **Este número es provisorio y va a BAJAR.** Los otros seis productos
+ * siguen con el layout viejo (nombre + tarjeta + una escena apaisada). Cuando
+ * se conviertan a regiones se recorta el material que hoy está de más, y el
+ * objetivo es volver a 4050 o incluso 3600 — para un loop de stand, más corto
+ * es mejor: más vueltas por hora y más gente que ve el arco completo.
  *
  * Con las ocho escenas completas, los seis productos que tienen región de
  * flujo necesitan ~50 frames más cada uno solo para leerlo. Recortar eso sería
@@ -238,4 +265,4 @@ export const assertLoopCloses = (durationInFrames: number): void => {
  *
  * Múltiplos válidos cerca: 3600 (2:00) · 4050 (2:15) · 4500 (2:30).
  */
-export const VIDEO_DURATION_FRAMES = 4050;
+export const VIDEO_DURATION_FRAMES = 4500;

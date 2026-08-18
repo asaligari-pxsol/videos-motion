@@ -29,7 +29,9 @@
     "dev": "remotion studio",
     "build": "remotion bundle",
     "upgrade": "remotion upgrade",
-    "lint": "eslint src && tsc"
+    "lint": "eslint src && tsc",
+    "encuadre": "tsx scripts/encuadre.ts",
+    "recorrido": "tsx scripts/recorrido.ts"
   },
   "sideEffects": [
     "*.css"

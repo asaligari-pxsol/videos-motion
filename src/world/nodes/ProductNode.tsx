@@ -7,6 +7,16 @@ import { MotorAgentChat, MotorFlow, MotorModuleCard, MotorScenarios } from "../.
 import { cardDays, cardRates, chat } from "../../screens/motor/data";
 import { cardChannels } from "../../screens/channel/data";
 import { RmsDecisionGrid, RmsFlow, RmsModuleCard, decisionRows } from "../../screens/rms";
+import { RmsDecisionTile, RmsKpis, RmsPace, RmsRateChart } from "../../screens/rms/tiles";
+import {
+  AgenteConversation,
+  AgenteRoutine,
+  AgenteSystemLog,
+  AgentesTeam,
+  chat as chatMsgs,
+} from "../../screens/agentes/tiles";
+import { NAME_DY, NAME_FONT_SIZE, NODE_REGIONS } from "./regions";
+import { regionArrivalFrame } from "../cameraPath";
 import { CrmFlow, CrmInbox, CrmModuleCard } from "../../screens/crm";
 import { WebFlow, WebFunnel, WebModuleCard, WebPages, funnel, pages } from "../../screens/web";
 import {
@@ -52,16 +62,6 @@ import { productById } from "./products";
  * está mirando.
  */
 
-/**
- * Tamaño del nombre, en unidades de mundo.
- *
- * A zoom 0,35 son 140 px en pantalla. El ancho útil a ese zoom es
- * 840/0,35 = 2400 px de mundo, y una línea de 7 caracteres a 400 mide ~1540 —
- * entra con margen. Los nombres largos van partidos en dos líneas
- * (`nameLines` en `products.ts`); si alguien los junta en una, se salen del
- * cuadro.
- */
-const NAME_FONT_SIZE = 400;
 
 /** Dónde se apila cada parte, respecto del centro del nodo. */
 export const PRODUCT_LAYOUT = {
@@ -106,6 +106,15 @@ const Part: React.FC<{ readonly dy: number; readonly children: React.ReactNode }
 );
 
 /** Tamaño del nodo en el mundo. Tiene que contener el nombre y la tarjeta. */
+/**
+ * Cuántos frames antes y después de su ventana sigue montada una región.
+ *
+ * Cubre el redondeo del empalme entre el vuelo y el hold: sin este colchón,
+ * el frame exacto de llegada podía caer fuera de la ventana y la región
+ * parpadeaba.
+ */
+const REGION_FADE_FRAMES = 3;
+
 const NODE_W = 2400;
 const NODE_H = 5200;
 
@@ -374,6 +383,65 @@ const ProductCard: React.FC<{
   );
 };
 
+/**
+ * **Una región del `.dc`, encuadrada sola.**
+ *
+ * Cada pieza mide `TILE_W` de ancho y se mira con el zoom que calcula
+ * `framing.ts` — no con un zoom elegido a mano. Eso es lo que arregla los dos
+ * problemas que se vieron en el primer render: el texto ilegible (cuerpo a
+ * 10,6px en cuadro) y los planos que encuadraban fragmentos ("de IA",
+ * "atbot", dos letras de "Reservas").
+ *
+ * `t` son los frames desde que la cámara **llegó a esta región**, no desde que
+ * llegó al nodo: cada plano arranca su animación cuando se lo está mirando.
+ */
+const ProductRegion: React.FC<{
+  readonly node: string;
+  readonly region: string;
+  readonly t: number;
+}> = ({ node, region, t }) => {
+  if (node === "p5-rms") {
+    if (region === "kpis")
+      return (
+        <RmsKpis
+          progress={interpolate(t, [6, 46], [0, 1], {
+            easing: EASE_PXS,
+            extrapolateLeft: "clamp",
+            extrapolateRight: "clamp",
+          })}
+        />
+      );
+    if (region === "pace") return <RmsPace rowsIn={rampCount(t, 6, 4, 9)} />;
+    if (region === "chart")
+      return (
+        <RmsRateChart
+          drawn={interpolate(t, [8, 52], [0, 1], {
+            easing: EASE_PXS,
+            extrapolateLeft: "clamp",
+            extrapolateRight: "clamp",
+          })}
+          showGap={t > 56}
+        />
+      );
+    if (region === "decision")
+      return <RmsDecisionTile rowsIn={rampCount(t, 6, 4, 7)} accepted={rampCount(t, 56, 4, 14)} />;
+  }
+
+  if (node === "p8-agentes") {
+    if (region === "team") return <AgentesTeam rowsIn={rampCount(t, 6, 7, 8)} />;
+    if (region === "chat") {
+      const bubbles = rampCount(t, 8, chatMsgs.length, 16);
+      return <AgenteConversation bubblesIn={bubbles} typing={bubbles > 0 && bubbles < chatMsgs.length} />;
+    }
+    if (region === "log")
+      return <AgenteSystemLog rowsIn={rampCount(t, 24, 5, 16)} showBadge={t > 12} />;
+    if (region === "routine-a") return <AgenteRoutine from={0} to={2} stepsIn={rampCount(t, 6, 2, 14)} />;
+    if (region === "routine-b") return <AgenteRoutine from={2} to={5} stepsIn={rampCount(t, 6, 3, 13)} />;
+  }
+
+  return null;
+};
+
 export const ProductNode: React.FC<{
   readonly id: string;
   /** Frame en que la cámara llega al nodo. */
@@ -381,6 +449,60 @@ export const ProductNode: React.FC<{
 }> = ({ id, startFrame }) => {
   const p = productById(id);
   const detail = useDetail();
+  const frame = useCurrentFrame();
+  const regions = NODE_REGIONS[id];
+
+  // ── Los productos con regiones propias ──────────────────────────────
+  //
+  // RMS y Agentes de IA ya no muestran "nombre + tarjeta + una escena
+  // apaisada": muestran el nombre y después 4 planos, uno por región del
+  // `.dc`, cada uno a escala legible. El resto sigue con el layout viejo
+  // hasta que se les haga lo mismo.
+  if (regions) {
+    return (
+      <div style={{ position: "relative", width: NODE_W, height: NODE_H }}>
+        <Part dy={NAME_DY}>
+          <TextBlock
+            on="dark"
+            color={colors.white}
+            fontSize={NAME_FONT_SIZE}
+            startFrame={startFrame}
+            lineHeight={1.02}
+            lines={p.nameLines.map((l) => l.split(" ").map((w) => ({ text: w })))}
+          />
+        </Part>
+
+        {detail === "far"
+          ? null
+          : regions.map((r) => {
+              // ── Una región se dibuja SOLO mientras es el sujeto ────────
+              //
+              // No es una optimización: es la regla de cobertura. Con las
+              // regiones a 1150 px una de otra, en el plano del nombre —que es
+              // el más abierto del beat— la primera tarjeta asomaba por el
+              // borde de abajo. Un plano de marca con media tarjeta entrando
+              // en cuadro es exactamente "encuadrar la nada".
+              //
+              // Se podría haber separado más las regiones, pero eso empuja el
+              // nodo hasta chocar con la fila de al lado. Recortar por ventana
+              // de tiempo lo resuelve sin tocar la geometría, y de paso baja
+              // el costo de render: en cualquier frame hay una sola región
+              // montada por nodo en vez de cinco.
+              const arrival = regionArrivalFrame[`${id}.${r.id}`];
+              if (arrival == null) return null;
+              const from = arrival - r.travelFrames - REGION_FADE_FRAMES;
+              const to = arrival + r.holdFrames + REGION_FADE_FRAMES;
+              if (frame < from || frame > to) return null;
+
+              return (
+                <Part key={r.id} dy={r.dy}>
+                  <ProductRegion node={id} region={r.id} t={frame - arrival} />
+                </Part>
+              );
+            })}
+      </div>
+    );
+  }
 
   return (
     <div style={{ position: "relative", width: NODE_W, height: NODE_H }}>
