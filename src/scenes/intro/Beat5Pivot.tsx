@@ -3,7 +3,20 @@ import { z } from "zod";
 import { MeshGradient } from "../../components/MeshGradient";
 import { introFontFamily, workSansWeight } from "./fonts";
 import { StaggeredWord } from "./StaggeredWord";
-import { DEFAULT_WORD_VARIANCE, WordVarianceSchema } from "./wordVariance";
+import {
+  DEFAULT_WORD_VARIANCE,
+  WordVarianceSchema,
+  wordEntranceDuration,
+} from "./wordVariance";
+
+/** Índice de la palabra "el caos." — el mismo que su `StaggeredWord` más abajo. */
+const CAOS_WORD_INDEX = 5;
+const CAOS_WORD_START_FRAME = 35;
+/** Frames de pausa después de que la palabra se asienta, antes de tacharla —
+ * si el tachado arrancara en el mismo frame que la entrada, se leerían las
+ * dos animaciones a la vez y "caos" nunca se leería entero antes de cruzarse. */
+const CAOS_STRIKE_PAUSE_FRAMES = 10;
+const CAOS_STRIKE_DURATION_FRAMES = 14;
 
 /** Frame absoluto en el que arranca este beat — ver comentario en MeshGradient.tsx. */
 const BEAT_START_FRAME = 360;
@@ -40,6 +53,28 @@ export const Beat5Pivot: React.FC<z.infer<typeof Beat5Schema>> = ({
 
   const baseExitStartFrame = 112; // 8 frames antes del corte (120 frames de beat)
   const fontSize = 92;
+
+  // "caos" se tacha una vez que terminó de entrar (misma duración
+  // determinística que usa StaggeredWord para esta palabra) más una
+  // pausa breve — si no, se leería la entrada y el tachado a la vez.
+  const caosSettledFrame =
+    CAOS_WORD_START_FRAME +
+    wordEntranceDuration(
+      CAOS_WORD_INDEX,
+      variance.entranceDurationBase,
+      variance.entranceDurationJitter,
+    );
+  const caosStrikeStart = caosSettledFrame + CAOS_STRIKE_PAUSE_FRAMES;
+  const caosStrikeProgress = interpolate(
+    frame,
+    [caosStrikeStart, caosStrikeStart + CAOS_STRIKE_DURATION_FRAMES],
+    [0, 1],
+    {
+      easing: Easing.bezier(0.65, 0, 0.35, 1),
+      extrapolateLeft: "clamp",
+      extrapolateRight: "clamp",
+    },
+  );
 
   return (
     <div style={{ position: "absolute", inset: 0, scale: cameraDrift }}>
@@ -153,16 +188,32 @@ export const Beat5Pivot: React.FC<z.infer<typeof Beat5Schema>> = ({
             }}
           >
             <StaggeredWord
-              name="Titular — el caos (acento)"
+              name="Titular — el caos (acento, tachado)"
               color="#D20A11"
               fontSize={fontSize}
               fontWeight={workSansWeight.medium}
-              startFrame={35}
-              index={5}
+              startFrame={CAOS_WORD_START_FRAME}
+              index={CAOS_WORD_INDEX}
               baseExitStartFrame={baseExitStartFrame}
               variance={variance}
             >
-              el caos.
+              el{" "}
+              <span style={{ position: "relative", display: "inline-block" }}>
+                caos
+                <span
+                  style={{
+                    position: "absolute",
+                    left: 0,
+                    top: "50%",
+                    width: "100%",
+                    height: "0.09em",
+                    backgroundColor: "#D20A11",
+                    transform: `translateY(-50%) scaleX(${caosStrikeProgress})`,
+                    transformOrigin: "left center",
+                  }}
+                />
+              </span>
+              .
             </StaggeredWord>
           </div>
         </div>

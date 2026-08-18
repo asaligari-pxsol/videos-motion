@@ -26,10 +26,15 @@ import {
  * `startFrame` es el único valor de timing que sigue siendo literal por
  * palabra (el stagger de entrada). Todo lo demás sale de `index` +
  * `variance`, que sí es el schema Zod editable desde el Studio.
+ *
+ * `children` acepta cualquier `ReactNode`, no solo texto plano: permite
+ * marcar una porción de la palabra (ej. un tachado puntual) con un
+ * `<span>` interno sin tocar el sistema de animación, que se aplica
+ * entero al contenedor (ver "el caos." en `Beat5Pivot.tsx`).
  */
 export const StaggeredWord: React.FC<{
   readonly name: string;
-  readonly children: string;
+  readonly children: React.ReactNode;
   readonly color: string;
   readonly fontSize: number;
   readonly fontWeight: number;
