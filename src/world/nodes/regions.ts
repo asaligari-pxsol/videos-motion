@@ -111,7 +111,7 @@ export const NODE_REGIONS: Readonly<Record<string, readonly NodeRegion[]>> = {
 
   // ── Channel Manager ───────────────────────────────────────────────────
   "p4-channel": stack([
-    RAIL("Channel Manager", 20),
+    RAIL("Reservas · Canales de venta", 20),
     { id: "channels", label: "03.A · Canales de venta sincronizando en cascada", w: 420, h: 620, bodyFontSize: 16, travelFrames: 16, holdFrames: 91 },
     { id: "bulk", label: "03.C · Sincronizar masivamente · ÉNFASIS (la joya)", w: 420, h: 600, bodyFontSize: 16, travelFrames: 14, holdFrames: 122 },
   ]),
@@ -137,9 +137,12 @@ export const NODE_REGIONS: Readonly<Record<string, readonly NodeRegion[]>> = {
   ]),
 
   // ── ERP y POS ─────────────────────────────────────────────────────────
+  // ERP cruza dos módulos, y ese cruce ES el argumento: la venta se carga en
+  // Servicios y el dinero cae en Administración. Por eso tiene dos railes.
   "p7-erp": stack([
-    RAIL("Administración", 20),
+    RAIL("Servicios", 20),
     { id: "sale", label: "09.E · La venta del bar baja el stock por receta", w: 420, h: 640, bodyFontSize: 16, travelFrames: 16, holdFrames: 100 },
+    { ...RAIL("Administración", 14), id: "rail-2", label: "Rail del PMS · el cobro entra por Administración", holdFrames: 62 },
     { id: "cash", label: "09.A · Caja del día: cada cobro en su cuenta", w: 420, h: 610, bodyFontSize: 16, travelFrames: 14, holdFrames: 91 },
   ]),
 

@@ -399,7 +399,7 @@ export const CAMERA_PATH: readonly CameraStop[] = [
   {
     at: WORLD_CENTER,
     zoom: WIDE_SHOT_ZOOM,
-    travelFrames: 421,
+    travelFrames: 345,
     holdFrames: 0,
     note: "Convergencia → plano general · cierra el loop",
   },

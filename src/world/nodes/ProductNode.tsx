@@ -3,7 +3,7 @@ import { EASE_PXS } from "../../tokens";
 import { useDetail } from "../detail";
 import { NODE_REGIONS } from "./regions";
 import { regionArrivalFrame } from "../cameraPath";
-import { RAIL_TARGET, RailPlane } from "../../screens/shared/RailPlane";
+import { RailPlane, panelItemCount } from "../../screens/shared/RailPlane";
 import { RmsDecisionTile, RmsKpis, RmsPace, RmsRateChart } from "../../screens/rms/tiles";
 import {
   AgenteConversation,
@@ -135,13 +135,17 @@ const ProductRegion: React.FC<{
   // El cursor entra, hace clic, el ítem se enciende y el panel baja de a un
   // renglón. Tiempos del design system (§8): 6 frames el clic, 15 el
   // despliegue.
-  if (region === "rail") {
+  if (region === "rail" || region === "rail-2") {
+    // El gesto completo: el tooltip aparece, el cursor llega, hace clic, y el
+    // panel baja de a un renglón. Tiempos del design system (§8).
     return (
       <RailPlane
         node={node}
+        region={region}
+        hovered={t > 4 && t < 22}
         showCursor={t > 6}
-        clicked={t > 20}
-        submenuIn={rampCount(t, 26, RAIL_TARGET[node].items.length, 6)}
+        clicked={t > 18}
+        submenuIn={rampCount(t, 14, panelItemCount(node, region), 2)}
       />
     );
   }
