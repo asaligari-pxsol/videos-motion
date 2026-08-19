@@ -319,6 +319,12 @@ export const cameraAt = (frame: number, kf: CameraKeyframes): CameraState => {
 /**
  * El recorrido.
  *
+ * ⚠️ **Los holds de la intro se acortaron un 30 % el 18 ago 2026.** Se leía
+ * lenta: el texto se lee en menos tiempo del que se le estaba dando. Los
+ * vuelos entre beats subieron un 30 % para compensar — el plano dura menos,
+ * pero llegar a él cuesta un poco más, así que el ritmo no se siente apurado.
+ * La mecánica de revelado por color **no se tocó**.
+ *
  * Los `holdFrames` **no son todos iguales a propósito**. Los momentos de
  * énfasis son largos (pivot, reveal de marca, PMS que abre, Agentes de IA que
  * cierra); los planos de una palabra son cortísimos; "Contexto perdido." es
@@ -354,15 +360,15 @@ export const CAMERA_PATH: readonly CameraStop[] = [
   { at: WORLD_CENTER, zoom: WIDE_SHOT_ZOOM, travelFrames: 0, holdFrames: 60, note: "Plano general — abre el loop" },
 
   // ── Intro: los cuatro dolores ───────────────────────────────────────
-  { at: "b1-sistemas", zoom: 1.0, travelFrames: 20, holdFrames: 100, note: "Sistemas sueltos." },
-  { at: "b2-planillas", zoom: 1.0, travelFrames: 16, holdFrames: 110, note: "Planillas que no se hablan" },
-  { at: "b3-canales", zoom: 1.0, travelFrames: 16, holdFrames: 100, note: "Cada canal, un mundo aparte" },
-  { at: "b4-contexto", zoom: 1.1, travelFrames: 14, holdFrames: 45, note: "Contexto perdido. — corto y seco" },
+  { at: "b1-sistemas", zoom: 1.0, travelFrames: 26, holdFrames: 70, note: "Sistemas sueltos." },
+  { at: "b2-planillas", zoom: 1.0, travelFrames: 22, holdFrames: 77, note: "Planillas que no se hablan" },
+  { at: "b3-canales", zoom: 1.0, travelFrames: 22, holdFrames: 70, note: "Cada canal, un mundo aparte" },
+  { at: "b4-contexto", zoom: 1.1, travelFrames: 18, holdFrames: 32, note: "Contexto perdido. — corto y seco" },
 
   // ── Intro: pivot y reveal ───────────────────────────────────────────
-  { at: "b5-pivot", zoom: 0.95, travelFrames: 22, holdFrames: 150, note: "Es hora de terminar con el caos — ÉNFASIS" },
-  { at: "b6-puente", zoom: 1.2, travelFrames: 12, holdFrames: 30, note: "Conocé — una palabra, cortísimo" },
-  { at: "b7-reveal", zoom: 1.0, travelFrames: 12, holdFrames: 175, note: "Reveal de marca — ÉNFASIS" },
+  { at: "b5-pivot", zoom: 0.95, travelFrames: 28, holdFrames: 105, note: "Es hora de terminar con el caos — ÉNFASIS" },
+  { at: "b6-puente", zoom: 1.2, travelFrames: 16, holdFrames: 21, note: "Conocé — una palabra, cortísimo" },
+  { at: "b7-reveal", zoom: 1.0, travelFrames: 16, holdFrames: 122, note: "Reveal de marca — ÉNFASIS" },
 
   // ── Los 8 productos ────────────────────────────────────────────────
   // Cada uno: nombre (lejos) → tarjeta (lectura) → y los dos de énfasis
@@ -399,7 +405,7 @@ export const CAMERA_PATH: readonly CameraStop[] = [
   {
     at: WORLD_CENTER,
     zoom: WIDE_SHOT_ZOOM,
-    travelFrames: 345,
+    travelFrames: 522,
     holdFrames: 0,
     note: "Convergencia → plano general · cierra el loop",
   },

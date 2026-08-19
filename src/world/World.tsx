@@ -8,6 +8,8 @@ import { INTRO_NODE_CONTENT } from "./nodes/introNodes";
 import { ProductNode } from "./nodes/ProductNode";
 import { Grain } from "../components/Grain";
 import { MeshGradient } from "../components/MeshGradient";
+import { LivePaths } from "./LivePath";
+import { Watermark } from "./Watermark";
 
 /**
  * **El video.** Un lienzo, una cámara, todos los nodos coexistiendo
@@ -21,9 +23,20 @@ import { MeshGradient } from "../components/MeshGradient";
  *
  * 1. `MeshGradient` — el fondo del mundo, **fuera** de la cámara: es el
  *    telón, no un objeto del mapa. Si entrara en la cámara, escalaría con el
- *    zoom y a 4,4× sería una mancha
- * 2. La cámara, con todos los nodos adentro
- * 3. `Grain` — encima de todo, una sola vez para los 90 s
+ *    zoom y sería una mancha
+ * 2. La cámara: marca de agua → caminos → nodos
+ * 3. `Grain` — encima de todo, una sola vez para el video entero
+ *
+ * ## Por qué el plano general dejó de parecer un Figma abierto
+ *
+ * El frame 0 y el último son el mismo plano general, o sea **la imagen que más
+ * se ve en el loop**. Con solo los nodos, eran ocho tarjetas blancas sueltas
+ * sobre gris: un tablero, no un producto.
+ *
+ * Lo que lo cambia son dos capas que no existían: los **caminos vivos**
+ * (`LivePath.tsx`), que conectan los nodos y llevan pulsos rojos circulando, y
+ * la **X del isotipo** (`Watermark.tsx`) como marca de agua del mundo. Con
+ * ellas el mismo mapa se lee como un sistema conectado.
  *
  * ## Los nodos están siempre montados
  *
@@ -61,6 +74,19 @@ export const World: React.FC = () => {
     <AbsoluteFill style={{ overflow: "hidden" }}>
       <MeshGradient />
       <Camera state={cam}>
+        {/*
+          El orden acá adentro importa y es de atrás hacia adelante:
+
+          1. La X del isotipo, marca de agua del mundo (§2d)
+          2. Los caminos vivos, con sus pulsos rojos
+          3. Los nodos, que tapan a los dos anteriores
+
+          Los caminos van ANTES que los nodos a propósito: un trazo cruzando
+          por encima de una tarjeta se leería como un tachón.
+        */}
+        <Watermark />
+        <LivePaths />
+
         {INTRO_NODES.map((n) => {
           const Content = INTRO_NODE_CONTENT[n.id];
           return (

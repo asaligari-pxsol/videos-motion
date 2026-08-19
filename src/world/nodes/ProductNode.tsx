@@ -1,6 +1,9 @@
 import { interpolate, useCurrentFrame } from "remotion";
 import { EASE_PXS } from "../../tokens";
 import { useDetail } from "../detail";
+import { productById } from "./products";
+import { colors, productRamps } from "../../tokens";
+import { displayFontFamily } from "../../screens/fonts";
 import { NODE_REGIONS } from "./regions";
 import { regionArrivalFrame } from "../cameraPath";
 import { RailPlane, panelItemCount } from "../../screens/shared/RailPlane";
@@ -92,6 +95,16 @@ const Part: React.FC<{ readonly dy: number; readonly children: React.ReactNode }
  * parpadeaba.
  */
 const REGION_FADE_FRAMES = 3;
+
+/**
+ * Tamaño del afiche que representa al producto en el plano general.
+ *
+ * Del orden de un nodo de intro (1080×1920) para que el mapa se lea parejo: si
+ * los productos fueran más chicos, el ojo leería la intro como lo importante y
+ * los ocho módulos como notas al pie.
+ */
+const POSTER_W = 1080;
+const POSTER_H = 1560;
 
 const NODE_W = 2400;
 const NODE_H = 5200;
@@ -260,11 +273,67 @@ export const ProductNode: React.FC<{
     );
   }
 
+  // ── A lo lejos: el afiche del producto ──────────────────────────────
+  //
+  // Sin esto, en el plano general los ocho nodos **no se dibujan**: a zoom
+  // 0,06 una pieza de 420 px son 26 px de puré, así que `detail.ts` las
+  // apaga. El resultado era que la mitad de abajo del cuadro quedaba vacía y
+  // el mapa se leía como cuatro tarjetas de texto y un rectángulo de nada.
+  //
+  // Ese era el verdadero motivo de que el plano general pareciera "un Figma
+  // abierto", más que la falta de caminos: literalmente faltaban los ocho
+  // productos. Acá cada nodo se representa con un afiche del tamaño de un
+  // plano de intro, con su nombre y su acento — que a esa escala es lo único
+  // que se puede leer, y es lo único que hace falta.
+  if (detail === "far") {
+    const p = productById(id);
+    const ramp = productRamps[p.product];
+    return (
+      <div
+        data-anim="product-poster"
+        style={{
+          position: "relative",
+          width: POSTER_W,
+          height: POSTER_H,
+          borderRadius: 90,
+          background: colors.white,
+          display: "flex",
+          flexDirection: "column",
+          justifyContent: "flex-end",
+          gap: 40,
+          padding: 90,
+          boxSizing: "border-box",
+        }}
+      >
+        {/* La barra de acento: a 26 px de pantalla el color es lo que
+            distingue un producto de otro, no el nombre. */}
+        <span
+          style={{
+            width: 260,
+            height: 46,
+            borderRadius: 100,
+            background: ramp.base,
+          }}
+        />
+        <span
+          style={{
+            fontFamily: displayFontFamily,
+            fontSize: 150,
+            fontWeight: 600,
+            letterSpacing: "-0.04em",
+            lineHeight: 1.02,
+            color: colors.black,
+          }}
+        >
+          {p.nameLines.join(" ")}
+        </span>
+      </div>
+    );
+  }
+
   return (
     <div style={{ position: "relative", width: NODE_W, height: NODE_H }}>
-      {detail === "far"
-        ? null
-        : regions.map((r) => {
+      {regions.map((r) => {
             // ── Una región se dibuja SOLO mientras es el sujeto ────────
             //
             // No es una optimización: es la regla de cobertura. Con las

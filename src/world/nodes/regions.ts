@@ -41,7 +41,7 @@ export type NodeRegion = Region & {
  * no se pisen, y sobrar lo suficiente para que el vuelo entre ellas no muestre
  * la de al lado entrando en cuadro.
  */
-export const REGION_STEP_Y = 1150;
+export const REGION_STEP_Y = 1050;
 
 /** El nombre del producto: el plano de una sola palabra. */
 export const NAME_DY = -2600;

@@ -1,5 +1,6 @@
 import { interpolate } from "remotion";
 import { GRAIN_CYCLE_FRAMES } from "../components/Grain";
+import { PULSE_PERIOD_FRAMES } from "./LivePath";
 import { meshDrift, videoConfig } from "../tokens";
 
 /**
@@ -228,6 +229,13 @@ export const assertMeshLoopsCleanly = (durationInFrames: number): void => {
 export const assertLoopCloses = (durationInFrames: number): void => {
   assertIdleLoopsCleanly(durationInFrames);
   assertMeshLoopsCleanly(durationInFrames);
+  if (durationInFrames % PULSE_PERIOD_FRAMES !== 0) {
+    throw new Error(
+      `[world/idle] La duración del video (${durationInFrames} frames) no es múltiplo del ciclo ` +
+        `de los pulsos de los caminos (${PULSE_PERIOD_FRAMES}). En el empalme del loop los pulsos ` +
+        `saltarían de golpe a otra posición.`,
+    );
+  }
   if (durationInFrames % GRAIN_CYCLE_FRAMES !== 0) {
     throw new Error(
       `[world/idle] La duración del video (${durationInFrames} frames) no es múltiplo del ciclo del grano (${GRAIN_CYCLE_FRAMES}). ` +

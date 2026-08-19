@@ -106,11 +106,16 @@ export const INTRO_NODES = [
  * contenido de otro producto contaminando un plano de marca, y a 3-4 metros se
  * lee como que el video está mal armado.
  *
- * 9000 deja ~1800 px de aire entre el borde de abajo de una fila y el de
- * arriba de la siguiente, que a los zooms de nombre (0,55–1,3) alcanza para
- * que el vecino nunca entre.
+ * El nodo más alto es Agentes: 5 regiones × `REGION_STEP_Y` (1050) más media
+ * pieza, ≈ 5700 px. 7600 deja ~1900 px de aire entre filas.
+ *
+ * Bajó de 9000 el 18 ago 2026: con los afiches de producto ya visibles en el
+ * plano general, 9000 dejaba un vacío enorme entre las dos filas y el mapa se
+ * leía partido en dos. La protección contra que un vecino entre en cuadro ya
+ * no depende de la distancia — cada región se monta solo mientras es el sujeto
+ * de su plano (`ProductNode.tsx`).
  */
-const PRODUCT_ROW_GAP = 9000;
+const PRODUCT_ROW_GAP = 7600;
 
 /**
  * Separación horizontal entre productos — **más ancha que la de la intro**.
