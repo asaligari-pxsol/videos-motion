@@ -7,6 +7,7 @@ import { displayFontFamily } from "../../screens/fonts";
 import { NODE_REGIONS } from "./regions";
 import { regionArrivalFrame } from "../cameraPath";
 import { RailPlane, panelItemCount } from "../../screens/shared/RailPlane";
+import { Backdrop } from "./Backdrop";
 import { RmsDecisionTile, RmsKpis, RmsPace, RmsRateChart } from "../../screens/rms/tiles";
 import {
   AgenteConversation,
@@ -349,6 +350,10 @@ export const ProductNode: React.FC<{
 
             return (
               <Part key={r.id} dy={r.dy}>
+                {/* La pantalla completa detrás, desenfocada: el fondo dice
+                    "esto sale de acá" y la pieza dice "esto es lo que
+                    importa". Ver `Backdrop.tsx`. */}
+                <Backdrop node={id} region={r.id} />
                 <ProductRegion node={id} region={r.id} t={frame - arrival} />
               </Part>
             );
