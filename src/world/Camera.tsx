@@ -12,7 +12,13 @@ import type { CameraState } from "./cameraPath";
  * para que `<Node>` siga tomando solo un `id` — si cada nodo tuviera que
  * recibir la cámara a mano, sería quince lugares donde olvidarse.
  */
-const CameraContext = createContext<CameraState>({ x: 0, y: 0, zoom: 1, holding: false });
+const CameraContext = createContext<CameraState>({
+  x: 0,
+  y: 0,
+  zoom: 1,
+  rot: 0,
+  holding: false,
+});
 
 export const useCamera = (): CameraState => useContext(CameraContext);
 
@@ -31,12 +37,30 @@ export const useCamera = (): CameraState => useContext(CameraContext);
  * lado. El transform correcto tiene tres pasos, y se leen de derecha a
  * izquierda:
  *
- *     translate(W/2, H/2)   ← 3. y lo lleva al centro del cuadro
+ *     translate(W/2, H/2)   ← 4. y lo lleva al centro del cuadro
+ *     rotate(rot)           ← 3. gira el mundo alrededor de ese punto
  *     scale(zoom)           ← 2. aplica el zoom alrededor de ese punto
  *     translate(-x, -y)     ← 1. trae el punto del mundo al origen
  *
  * Con `transformOrigin: "0 0"` la cuenta queda exacta y no depende del tamaño
  * del contenedor — que es cero justamente por lo de abajo.
+ *
+ * ## La rotación va DESPUÉS del zoom, y por eso gira sobre el sujeto
+ *
+ * `rotate()` a la izquierda de `scale()` significa que se aplica *después* en el
+ * orden real de las operaciones, o sea sobre un mundo ya escalado y ya centrado
+ * en el punto que se está mirando. El eje del giro es entonces **el centro del
+ * cuadro**, que es donde está el contenido: la cámara alabea sobre el sujeto,
+ * no lo orbita.
+ *
+ * Si estuviera a la derecha de `scale()`, el giro pasaría a ser alrededor del
+ * origen del mundo y a zoom 2,0 el nodo saldría disparado fuera de cuadro.
+ *
+ * ⚠️ **`rot` vale 0 en toda parada** (`flight.ts` → `FlightSpec`), así que en un
+ * hold este `rotate(0deg)` es identidad y no cuesta nada. No hace falta sacarlo
+ * condicionalmente: a diferencia de `rotateX/rotateY`, un `rotate()` 2D no crea
+ * contexto 3D y por lo tanto no promueve el mundo a capa compositada — que es lo
+ * que hacía temblar el texto (ver `idle.ts` → `idleTransformCss`).
  *
  * ## Por qué el contenedor mide 0×0
  *
@@ -99,6 +123,7 @@ export const Camera: React.FC<PropsWithChildren<{ readonly state: CameraState }>
           WebkitFontSmoothing: "antialiased",
           transform: [
             `translate(${width / 2}px, ${height / 2}px)`,
+            `rotate(${state.rot.toFixed(4)}deg)`,
             `scale(${state.zoom})`,
             `translate(${-state.x}px, ${-state.y}px)`,
           ].join(" "),

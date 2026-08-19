@@ -1,7 +1,10 @@
 import { Easing, interpolate } from "remotion";
 import { WIDE_SHOT_ZOOM, WORLD_CENTER, nodeById } from "./coords";
+import type { WorldPoint } from "./coords";
+import { arcMidpoint, flightMidZoom, LOD_FLOOR_ZOOM } from "./flight";
+import type { FlightSpec } from "./flight";
 import { NODE_REGIONS } from "./nodes/regions";
-import { zoomToFrame } from "./framing";
+import { FRAME_H, zoomToFrame } from "./framing";
 import { productById } from "./nodes/products";
 import { VIDEO_DURATION_FRAMES } from "./idle";
 
@@ -116,6 +119,20 @@ const pushInFactor = (holdFrames: number): number => {
  */
 const EASE_TRAVEL = Easing.bezier(0.4, 0, 0.3, 1);
 
+/**
+ * Las dos mitades de un vuelo **con punto medio** (ver `FlightSpec`).
+ *
+ * Cuando el vuelo tiene un keyframe intermedio, `EASE_TRAVEL` ya no sirve:
+ * aplicado a los dos tramos daría una desaceleración en el medio del vuelo, o
+ * sea la cámara frenando justo donde tiene que estar más rápida. Se parte en
+ * las dos mitades que el spec describe por separado:
+ *
+ * - **Salida**: acelera desde el reposo y sigue acelerando al pasar por el medio
+ * - **Llegada**: entra rápido y aterriza con una desaceleración fuerte
+ */
+const EASE_OUT_OF_STOP = Easing.bezier(0.42, 0, 0.9, 0.62);
+const EASE_INTO_STOP = Easing.bezier(0.18, 0.44, 0.28, 1);
+
 /** El tramo del hold. Con `HOLD_PUSH_IN` apagado, une dos valores idénticos. */
 const EASE_PUSH_IN = Easing.linear;
 
@@ -152,6 +169,17 @@ export type CameraStop = {
   readonly travelFrames: number;
   /** Frames de **permanencia**. Es donde se lee el contenido. */
   readonly holdFrames: number;
+  /** Cómo se vuela HASTA esta parada. Ver `FlightSpec`. */
+  readonly flight?: FlightSpec;
+  /**
+   * Si el movimiento hacia esta parada **es** el evento narrativo y no un traslado.
+   *
+   * Solo lo usan las cinco paradas de la convergencia (F5). Existe para que
+   * `PATH_STATS.holdToTravelRatio` siga midiendo lo que quiere medir: el ritmo del
+   * recorrido por los quince nodos. Con los 380 frames de F5 contados como vuelo, el
+   * ratio bajaba de 4,2 a 2,96 sin que el recorrido hubiera cambiado en nada.
+   */
+  readonly narrative?: boolean;
   readonly note?: string;
 };
 
@@ -173,6 +201,8 @@ export type CameraKeyframes = {
   readonly xs: number[];
   readonly ys: number[];
   readonly zooms: number[];
+  /** Rotación en Z, en grados. Vale 0 en toda parada. Ver `FlightSpec`. */
+  readonly rots: number[];
   /** Un easing por tramo: `frames.length - 1` entradas. */
   readonly easings: ((t: number) => number)[];
 };
@@ -180,49 +210,93 @@ export type CameraKeyframes = {
 /**
  * Expande las paradas a keyframes, acumulando vuelo + hold.
  *
- * Cada parada aporta dos: la llegada y el final del push-in.
+ * Cada parada aporta dos keyframes —la llegada y el final del push-in— y un
+ * vuelo con `flight` aporta **un tercero en su medio**, que es donde vive toda
+ * la complejidad del movimiento (`FlightSpec`).
+ *
+ * El keyframe del medio **no agrega frames**: cae dentro de los `travelFrames`
+ * que la parada ya declaraba. Por eso ni `firstArrivalFrame`, ni
+ * `REGION_WINDOWS`, ni `getHoldRanges()` cambian al agregarle un `flight` a una
+ * parada — los tres cuentan paradas, no keyframes.
  */
 export const buildKeyframes = (stops: readonly CameraStop[]): CameraKeyframes => {
   const frames: number[] = [];
   const xs: number[] = [];
   const ys: number[] = [];
   const zooms: number[] = [];
+  const rots: number[] = [];
   const easings: ((t: number) => number)[] = [];
 
   let cursor = 0;
 
   stops.forEach((stop, i) => {
     const p = resolvePoint(stop.at);
+    const departFrame = cursor;
 
     cursor += stop.travelFrames;
 
     if (i > 0) {
-      easings.push(EASE_TRAVEL);
+      const prev = stops[i - 1];
+      const prevPoint = resolvePoint(prev.at);
+      const f = stop.flight;
+      // El punto medio solo existe si hay algo que poner en él y si el vuelo
+      // dura lo suficiente para que quede un frame a cada lado.
+      const midFrame = departFrame + Math.round(stop.travelFrames / 2);
+      const hasMid =
+        f != null && midFrame > departFrame && midFrame < cursor;
+
+      if (hasMid && f) {
+        const mid = arcMidpoint(prevPoint, p, f.arc ?? 0);
+        frames.push(midFrame);
+        xs.push(mid.x);
+        ys.push(mid.y);
+        // Media **geométrica** de los dos zooms, no aritmética: el zoom vive en
+        // espacio logarítmico (ver `cameraAt`), así que el punto medio
+        // perceptual de 0,07 y 2,0 es 0,37 y no 1,03.
+        zooms.push(flightMidZoom(prev.zoom, stop.zoom, f));
+        rots.push(f.rollDeg ?? 0);
+        easings.push(EASE_OUT_OF_STOP);
+        easings.push(EASE_INTO_STOP);
+      } else {
+        easings.push(EASE_TRAVEL);
+      }
     }
 
     frames.push(cursor);
     xs.push(p.x);
     ys.push(p.y);
     zooms.push(stop.zoom);
+    // ⚠️ Cero, siempre. Una parada nunca está rotada: ver `FlightSpec`.
+    rots.push(0);
 
     if (stop.holdFrames > 0) {
       easings.push(EASE_PUSH_IN);
       cursor += stop.holdFrames;
       frames.push(cursor);
-      // Mismo punto y mismo zoom: durante el hold la cámara está quieta.
+      // Mismo punto, mismo zoom y misma rotación: durante el hold la cámara
+      // está quieta.
       xs.push(p.x);
       ys.push(p.y);
       zooms.push(stop.zoom * pushInFactor(stop.holdFrames));
+      rots.push(0);
     }
   });
 
-  return { frames, xs, ys, zooms, easings };
+  return { frames, xs, ys, zooms, rots, easings };
 };
 
 export type CameraState = {
   readonly x: number;
   readonly y: number;
   readonly zoom: number;
+  /**
+   * Rotación en Z de la cámara, en grados.
+   *
+   * **Vale 0 en toda parada**, por construcción (`FlightSpec`). Solo tiene
+   * valor durante un vuelo, y es lo que le da el giro que se pidió sin
+   * tocar un solo frame de hold.
+   */
+  readonly rot: number;
   /**
    * Si la cámara está **parada sobre un plano** en este frame.
    *
@@ -290,6 +364,7 @@ export const cameraAt = (frame: number, kf: CameraKeyframes): CameraState => {
       easing: kf.easings,
       output: "perceptual-scale",
     }),
+    rot: interpolate(frame, kf.frames, kf.rots, { ...common, easing: kf.easings }),
     holding: isHolding(frame),
   };
 };
@@ -352,6 +427,7 @@ const regionStops = (node: string): readonly CameraStop[] =>
     zoom: zoomToFrame(r),
     travelFrames: r.travelFrames,
     holdFrames: r.holdFrames,
+    flight: r.flight,
     note: `${productById(node).name} — ${r.label}`,
   }));
 
@@ -397,17 +473,79 @@ export const CAMERA_PATH: readonly CameraStop[] = [
   // del sistema (el mejor plano del video) → 04.C rutina.
   ...regionStops("p8-agentes"),
 
-  // ── Convergencia y cierre ───────────────────────────────────────────
-  // Este NO es un vuelo entre nodos: es la convergencia (F5), donde el mundo
-  // se reorganiza a la vista. Por eso su travel es largo y no respeta la
-  // regla de 12-25 frames — el movimiento acá es el evento narrativo, no un
-  // traslado.
+  // ── Convergencia y cierre · F5 ──────────────────────────────────────
+  //
+  // Estas cinco paradas NO son vuelos entre nodos: son la convergencia, donde el
+  // mundo se reorganiza a la vista. Por eso no respetan la regla de 12-25 frames —
+  // el movimiento acá **es** el evento narrativo, no un traslado.
+  //
+  // Hasta el 19 ago 2026 esto era **una sola parada de 522 frames** reservada para
+  // una convergencia que no existía: 17,4 segundos de gris casi negro en un loop de
+  // stand. La coreografía y el reparto de frames están en `converge.ts`; acá va solo
+  // lo que hace la cámara, que es su otra mitad.
+  //
+  // ⚠️ Las duraciones tienen que coincidir con `PHASES` de `converge.ts`. No se
+  // importan de allá porque `converge.ts` importa `coords.ts` e `idle.ts` y meterlo
+  // en la cadena de `cameraPath.ts` cierra un ciclo; en cambio `assertConvergeMatches
+  // Camera()` verifica que los dos digan lo mismo.
+
+  // T1 · la cámara se abre y aparece la red entera.
+  //
+  // El zoom es **el del plano general**, no uno intermedio: el pedido es que *"los
+  // caminos se vean TODOS a la vez"*, y con 0,115 —que fue el primer valor— entraba
+  // el 60 % del mundo y los tramos de los bordes quedaban cortados. Que coincida con
+  // el encuadre de apertura y de cierre no es repetición: es lo que convierte a la
+  // convergencia en un paréntesis que abre y cierra sobre la misma imagen.
   {
     at: WORLD_CENTER,
     zoom: WIDE_SHOT_ZOOM,
-    travelFrames: 522,
+    travelFrames: 96,
     holdFrames: 0,
-    note: "Convergencia → plano general · cierra el loop",
+    flight: { zoomDip: 0.9, arc: -1400 },
+    narrative: true,
+    note: "F5·T1 — se abre y se revela la red: los 17 tramos con sus pulsos",
+  },
+
+  // T2 · el mazo se forma en el centro, y la cámara entra a verlo.
+  {
+    at: WORLD_CENTER,
+    zoom: 0.42,
+    travelFrames: 110,
+    holdFrames: 0,
+    narrative: true,
+    note: "F5·T2 — los ocho afiches convergen y se apilan en mazo",
+  },
+
+  // T3 · el mazo se abre en roseta. La cámara se afloja un poco para que los
+  // pétalos entren enteros.
+  {
+    at: WORLD_CENTER,
+    zoom: 0.3,
+    travelFrames: 78,
+    holdFrames: 0,
+    narrative: true,
+    note: "F5·T3 — el mazo se abre en pétalo",
+  },
+
+  // T4 · la roseta se contrae y entra el logotipo.
+  {
+    at: WORLD_CENTER,
+    zoom: 0.36,
+    travelFrames: 48,
+    holdFrames: 0,
+    narrative: true,
+    note: "F5·T4 — el pétalo se contrae y aparece el logo",
+  },
+
+  // T5 · el logo se va, los afiches vuelven, la cámara se abre al plano general.
+  // **El último keyframe del video**: tiene que ser idéntico al primero.
+  {
+    at: WORLD_CENTER,
+    zoom: WIDE_SHOT_ZOOM,
+    travelFrames: 48,
+    holdFrames: 0,
+    narrative: true,
+    note: "F5·T5 — vuelve el mapa · cierra el loop",
   },
 ];
 
@@ -436,6 +574,85 @@ export const firstArrivalFrame: Record<string, number> = (() => {
 })();
 
 /**
+ * **La ventana de una región en la línea de tiempo.**
+ *
+ * Todo lo que otra capa puede necesitar saber sobre una parada de contenido, en
+ * un solo lugar: cuándo llega la cámara, cuánto se queda, a qué punto del mundo
+ * apunta, con qué zoom, y si es la primera o la última región de su producto.
+ *
+ * Existe porque tres capas distintas lo necesitaban y cada una se lo estaba
+ * recalculando: el contenido de la región (su reloj propio), el **fondo
+ * desenfocado** (`Backdrop.tsx`, que tiene que saber qué pantalla poner y con
+ * qué paralaje) y el **pulso mensajero** (`LivePath.tsx`, que sale del nodo
+ * antes de que arranque el vuelo). Tres fuentes de verdad para la misma cuenta
+ * es exactamente cómo se desincronizaron antes el encuadre y el contenido.
+ *
+ * ## Las ventanas de un mismo producto son contiguas
+ *
+ * `[arrival - travelFrames, arrival + holdFrames]` de una región termina justo
+ * donde arranca la de la siguiente. Es lo que le permite al fondo quedarse
+ * puesto durante todo el producto en vez de parpadear entre regiones.
+ */
+export type RegionWindow = {
+  readonly node: string;
+  readonly region: string;
+  /** Frame en que la cámara aterriza. El reloj de la región cuenta desde acá. */
+  readonly arrival: number;
+  readonly travelFrames: number;
+  readonly holdFrames: number;
+  /** El punto del mundo al que apunta la cámara en esta parada. */
+  readonly point: WorldPoint;
+  /** El zoom del hold, que es el que calculó `framing.ts`. */
+  readonly zoom: number;
+  /** Índice de la región dentro de su producto, desde 0. */
+  readonly indexInNode: number;
+  /** Si es la primera región del producto (el plano del rail). */
+  readonly isFirstOfNode: boolean;
+  /** Si es la última: después de esta, la cámara se va a otro producto. */
+  readonly isLastOfNode: boolean;
+};
+
+export const REGION_WINDOWS: readonly RegionWindow[] = (() => {
+  const out: RegionWindow[] = [];
+  const seenPerNode: Record<string, number> = {};
+  let cursor = 0;
+
+  for (const stop of CAMERA_PATH) {
+    cursor += stop.travelFrames;
+    const node = nodeIdOf(stop.at);
+    const regions = node == null ? undefined : NODE_REGIONS[node];
+
+    if (node && regions) {
+      // Las paradas de un producto salen de `regionStops()`, así que llegan en
+      // el orden de la tabla. El chequeo de `dy` es el cinturón: si alguien
+      // agrega una parada suelta a mano sobre un nodo de producto, la desalinea
+      // y conviene que se note acá y no tres capas más abajo.
+      const i = seenPerNode[node] ?? 0;
+      const r = regions[i];
+      if (r && Math.abs(resolvePoint(stop.at).y - (nodeById(node).y + r.dy)) < 1) {
+        seenPerNode[node] = i + 1;
+        out.push({
+          node,
+          region: r.id,
+          arrival: cursor,
+          travelFrames: stop.travelFrames,
+          holdFrames: stop.holdFrames,
+          point: resolvePoint(stop.at),
+          zoom: stop.zoom,
+          indexInNode: i,
+          isFirstOfNode: i === 0,
+          isLastOfNode: i === regions.length - 1,
+        });
+      }
+    }
+
+    cursor += stop.holdFrames;
+  }
+
+  return out;
+})();
+
+/**
  * Frame en que la cámara llega a **cada región**, con clave `"nodo.region"`.
  *
  * Cada plano arranca su animación cuando se lo está mirando, no cuando la
@@ -443,28 +660,20 @@ export const firstArrivalFrame: Record<string, number> = (() => {
  * llegada al nodo, la última terminaría de animarse antes de que la cámara
  * llegue a verla.
  */
-export const regionArrivalFrame: Record<string, number> = (() => {
-  const out: Record<string, number> = {};
-  let cursor = 0;
-  for (const stop of CAMERA_PATH) {
-    cursor += stop.travelFrames;
-    const node = nodeIdOf(stop.at);
-    if (node) {
-      const regions = NODE_REGIONS[node];
-      if (regions) {
-        // El primer stop de un nodo con regiones es el nombre; los que siguen
-        // van en el orden de la tabla.
-        const seen = Object.keys(out).filter((k) => k.startsWith(`${node}.`)).length;
-        const r = regions[seen];
-        if (r && Math.abs(resolvePoint(stop.at).y - (nodeById(node).y + r.dy)) < 1) {
-          out[`${node}.${r.id}`] = cursor;
-        }
-      }
-    }
-    cursor += stop.holdFrames;
-  }
-  return out;
-})();
+export const regionArrivalFrame: Record<string, number> = Object.fromEntries(
+  REGION_WINDOWS.map((w) => [`${w.node}.${w.region}`, w.arrival]),
+);
+
+/**
+ * La región que la cámara está mirando (o volando hacia) en este frame.
+ *
+ * Devuelve `null` en la intro, en el plano general y en la convergencia — los
+ * tramos donde no hay una pieza de producto como sujeto.
+ */
+export const regionWindowAt = (frame: number): RegionWindow | null =>
+  REGION_WINDOWS.find(
+    (w) => frame >= w.arrival - w.travelFrames && frame <= w.arrival + w.holdFrames,
+  ) ?? null;
 
 // ─────────────────────────────────────────────────────────────────────────
 // Verificación del recorrido
@@ -473,8 +682,17 @@ export const regionArrivalFrame: Record<string, number> = (() => {
 const travelTotal = CAMERA_PATH.reduce((a, s) => a + s.travelFrames, 0);
 const holdTotal = CAMERA_PATH.reduce((a, s) => a + s.holdFrames, 0);
 
-/** Frames de vuelo entre nodos, sin contar la convergencia final. */
-const nodeTravelTotal = CAMERA_PATH.slice(0, -1).reduce((a, s) => a + s.travelFrames, 0);
+/**
+ * Frames de vuelo **entre nodos**, sin contar la convergencia.
+ *
+ * Se filtra por `narrative` y no por posición: la convergencia pasó de una parada a
+ * cinco el 19 ago 2026, y un `slice(0, -1)` habría seguido contando cuatro de ellas
+ * como si fueran traslados.
+ */
+const nodeTravelTotal = CAMERA_PATH.filter((s) => !s.narrative).reduce(
+  (a, s) => a + s.travelFrames,
+  0,
+);
 
 export const PATH_STATS = {
   stops: CAMERA_PATH.length,
@@ -500,5 +718,69 @@ if (PATH_STATS.totalFrames !== VIDEO_DURATION_FRAMES) {
   throw new Error(
     `[world/cameraPath] El recorrido dura ${PATH_STATS.totalFrames} frames y el video ${VIDEO_DURATION_FRAMES}. ` +
       `Sobran/faltan ${PATH_STATS.totalFrames - VIDEO_DURATION_FRAMES}. Ajustá travelFrames/holdFrames.`,
+  );
+}
+
+/**
+ * **Los vuelos complejos, verificados.** Tres reglas, las tres con síntoma
+ * conocido si se rompen:
+ *
+ * 1. **El medio del vuelo no baja del piso de detalle.** Si baja, `ProductNode`
+ *    cambia la región por el afiche del producto dos o tres frames y parpadea
+ * 2. **`rollDeg` no pasa de 90.** Más que eso el cuadro pasa por el "de cabeza"
+ * 3. **Un vuelo con `flight` dura al menos 10 frames.** Con menos, el keyframe
+ *    del medio queda pegado a una punta y el giro se convierte en un salto
+ * 4. **El arco no saca el contenido del cuadro.** Un `arc` está en unidades de
+ *    mundo, así que lo que se ve depende del zoom del medio del vuelo: 2600 px de
+ *    arco a zoom 0,32 son 832 px de pantalla, o sea que el desvío es más grande
+ *    que media pantalla y el cuadro queda vacío. Pasó exactamente eso en el primer
+ *    vuelo de entrada a Agentes de IA, y el still lo mostró: el mundo girado 90°,
+ *    correcto, y los afiches asomando cortados por el borde izquierdo. El tope es
+ *    35 % del alto del cuadro
+ */
+/** Cuánto puede desviar un arco en píxeles de cuadro. 35 % del alto. */
+const MAX_ARC_SCREEN_PX = FRAME_H * 0.35;
+
+const FLIGHT_PROBLEMS: readonly string[] = (() => {
+  const out: string[] = [];
+  CAMERA_PATH.forEach((stop, i) => {
+    const f = stop.flight;
+    if (!f || i === 0) return;
+    const prev = CAMERA_PATH[i - 1];
+    const midZoom = flightMidZoom(prev.zoom, stop.zoom, f);
+    const where = `parada ${i} (${stop.note ?? stop.at})`;
+
+    if (midZoom < LOD_FLOOR_ZOOM) {
+      out.push(
+        `${where}: el medio del vuelo cae a zoom ${midZoom.toFixed(3)}, por debajo del piso de ` +
+          `detalle (${LOD_FLOOR_ZOOM}). Subí zoomDip a ≥ ${(LOD_FLOOR_ZOOM / Math.sqrt(prev.zoom * stop.zoom)).toFixed(2)}.`,
+      );
+    }
+    if (Math.abs(f.rollDeg ?? 0) > 90) {
+      out.push(`${where}: rollDeg ${f.rollDeg}° pasa el tope de 90°.`);
+    }
+    if (stop.travelFrames < 10) {
+      out.push(
+        `${where}: ${stop.travelFrames} frames de vuelo son pocos para un vuelo con flight. ` +
+          `El keyframe del medio queda pegado a una punta y el giro se lee como un salto.`,
+      );
+    }
+    const arcPx = Math.abs(f.arc ?? 0) * midZoom;
+    if (arcPx > MAX_ARC_SCREEN_PX) {
+      out.push(
+        `${where}: el arco de ${f.arc} px de mundo son ${Math.round(arcPx)} px de pantalla a ` +
+          `zoom ${midZoom.toFixed(2)}, sobre un tope de ${Math.round(MAX_ARC_SCREEN_PX)}. ` +
+          `El contenido se va de cuadro a mitad de vuelo. Bajá arc a ` +
+          `≤ ${Math.round(MAX_ARC_SCREEN_PX / midZoom)}.`,
+      );
+    }
+  });
+  return out;
+})();
+
+if (FLIGHT_PROBLEMS.length > 0) {
+  throw new Error(
+    `[world/cameraPath] ${FLIGHT_PROBLEMS.length} vuelo(s) mal declarado(s):\n  ` +
+      FLIGHT_PROBLEMS.join("\n  "),
   );
 }

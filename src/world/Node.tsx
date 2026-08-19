@@ -62,8 +62,14 @@ export const Node: React.FC<
      * para que la deriva siga leyéndose dentro de la formación.
      */
     readonly formationTransform?: string;
+    /**
+     * Opacidad de la Capa 4. Los afiches se apagan mientras entra el logotipo en
+     * la convergencia, y vuelven a 1 antes del último frame — si no, el loop no
+     * empalmaría (`converge.ts`).
+     */
+    readonly formationOpacity?: number;
   }>
-> = ({ id, formationTransform, children }) => {
+> = ({ id, formationTransform, formationOpacity, children }) => {
   const frame = useCurrentFrame();
   const cam = useCamera();
   const { height } = useVideoConfig();
@@ -106,6 +112,10 @@ export const Node: React.FC<
           ...(needs3d
             ? ({ transformStyle: "preserve-3d", perspective: 1600 } as const)
             : {}),
+          // `undefined` y no 1 cuando no hay convergencia: una `opacity` explícita
+          // de 1 igual crea un contexto de apilamiento, y la idea es que fuera de
+          // F5 este componente no agregue ni una capa.
+          opacity: formationOpacity === 1 ? undefined : formationOpacity,
         }}
       >
         {children}

@@ -1,6 +1,6 @@
 import { interpolate } from "remotion";
 import { GRAIN_CYCLE_FRAMES } from "../components/Grain";
-import { PULSE_PERIOD_FRAMES } from "./LivePath";
+import { PULSE_PERIOD_FRAMES } from "./paths";
 import { meshDrift, videoConfig } from "../tokens";
 
 /**

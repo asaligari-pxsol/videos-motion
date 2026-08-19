@@ -70,15 +70,18 @@ Estos cuatro archivos son el **contrato entre las tres herramientas**. Claude De
 - [x] **El rail del PMS como hilo conductor** — cada beat abre con el clic en el módulo
 - [x] **Los 8 paneles del rail transcriptos del PMS real**
 - [x] **F4 · caminos vivos** — 17 tramos con pulsos rojos, siempre dibujados
+- [x] **El pulso guía a la cámara** — 14 pulsos mensajeros derivados de `CAMERA_PATH`: salen del nodo 10 frames antes del vuelo y la cámara los sigue (`courier.ts`)
+- [x] **F5 · convergencia** — mazo → pétalo → logo → vuelta al mapa, 380 frames (`converge.ts`). **Se terminó el gris**
+- [x] **Vuelos con carácter** — giro en Z, desvío de zoom y trayectoria curva declarados en el punto medio del vuelo (`flight.ts`). Aplicado a **Agentes de IA** como muestra; los otros siete llevan solo el tirón de zoom que necesita el pulso
 - [x] Marca de agua de la X del isotipo, y afiches de producto para el plano general
-- [x] Fondo desenfocado detrás de cada pieza
+- [x] Fondo desenfocado detrás de cada pieza — **capa a cuadro completo fuera de la cámara** (`Backdrop.tsx`): cubre los 1080×1920, `blur(7px)` exacto, fragmento a 2,7× y deriva con paralaje
 - [x] Encuadre derivado del contenido — `npm run encuadre` corta el build si una parada no cumple las tres reglas
-- [x] Loop verificado: idle 150 · mesh 450 · grano 90 · pulsos 90, todos divisores de 4500
+- [x] Loop verificado: idle 150 · mesh 450 · grano 90 · pulsos 150, todos divisores de 4500. `npm run recorrido` verifica además que la cámara esté quieta en las 38 paradas y que las cinco capas de F5 cierren el ciclo
 
 ### Abierto
 
-- [ ] **F5 · convergencia** — los 522 frames finales son hoy un vuelo largo al plano general. Es lo único que queda entre esto y un video presentable
-- [ ] **F6 · ritmo fino y motion blur** — `@remotion/motion-blur` no está instalado
+- [ ] **F6 · ritmo fino y motion blur** — `@remotion/motion-blur` no está instalado, y desde que los vuelos llevan giro de hasta 90° hace más falta que antes
+- [ ] **Replicar los vuelos complejos a los otros siete productos** — esperando el visto bueno de Diseño sobre Agentes de IA
 - [ ] El panel de **Pxsol IA** sigue inferido: en la cuenta capturada aparece con candado, así que su submenú no se pudo ver
 - [ ] Volver a bajar la duración — 4500 (2:30) es provisorio; el objetivo es 4050 o 3600
 - [ ] Armado final
@@ -125,8 +128,8 @@ era**. Lo que las destrabó fue medir sobre el render en vez de leer el código.
 ### Los 4 pendientes que se dejó
 
 1. **Caminos vivos** — ✅ hecho (`c60dcdc`). 17 tramos, pulsos rojos continuos, trazo neutro
-2. **Fondo con blur detrás de las piezas** — ✅ hecho (`30a7935`). ⚠️ Solo hay 3 capturas completas reales y las tres son de Agentes de IA; los otros siete usan un fondo compuesto con el mismo material
-3. **El gris del final** — ⏳ pendiente. Es el hueco de F5. Si F5 no llega, se recortan esos 522 frames: mejor un video más corto que segundos muertos en un loop de stand
+2. **Fondo con blur detrás de las piezas** — ✅ hecho (`30a7935`), y **rehecho el 19 ago** con las tres correcciones: cubre el cuadro, `blur(7px)` en vez de puré, y fragmento a 2,7× en vez de la pantalla entera. Las tres salían de que el fondo vivía dentro del nodo; ahora es una capa a cuadro completo fuera de la cámara
+3. **El gris del final** — ✅ hecho. Los 522 frames se repartieron: 380 a la convergencia real y 142 a alargar los vuelos de entrada, que el pulso mensajero necesita para verse
 4. **La intro va lenta** — ✅ hecho (`c60dcdc`). Holds −30 %, vuelos +30 %, mecánica de revelado intacta
 
 ### Los submenús
@@ -145,4 +148,11 @@ uno real hasta que lo mira alguien del rubro.
 
 ### Para mañana
 
-F5, con ojos frescos. Los 522 frames finales.
+Mirar el tramo de **Agentes de IA** (frames 3447–4120) y el **cierre** (4120–4500) y
+decidir dos cosas:
+
+1. Si los vuelos complejos de Agentes se replican a los otros siete productos
+2. Si la convergencia necesita más aire — hoy el mazo son 110 frames y el pétalo 78
+
+Y lo que sigue pendiente de verdad: **motion blur**. Con giros de 90° en 38 frames y
+sin él, un vuelo se lee más como un corte que como cámara.

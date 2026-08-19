@@ -7,7 +7,6 @@ import { displayFontFamily } from "../../screens/fonts";
 import { NODE_REGIONS } from "./regions";
 import { regionArrivalFrame } from "../cameraPath";
 import { RailPlane, panelItemCount } from "../../screens/shared/RailPlane";
-import { Backdrop } from "./Backdrop";
 import { RmsDecisionTile, RmsKpis, RmsPace, RmsRateChart } from "../../screens/rms/tiles";
 import {
   AgenteConversation,
@@ -257,11 +256,16 @@ const ProductRegion: React.FC<{
   }
 };
 
+/**
+ * ⚠️ **No toma `startFrame`.** Lo tomaba, y estaba muerto: desde que cada región
+ * arranca su animación en su propia parada (`regionArrivalFrame`), la llegada al nodo
+ * no le sirve a nadie acá. Un parámetro que parece ser el reloj del nodo y no lo es
+ * fue justamente el bug que documenta `ProductRegion`, así que se saca en vez de
+ * dejarlo silenciado.
+ */
 export const ProductNode: React.FC<{
   readonly id: string;
-  /** Frame en que la cámara llega al nodo. */
-  readonly startFrame: number;
-}> = ({ id, startFrame }) => {
+}> = ({ id }) => {
   const detail = useDetail();
   const frame = useCurrentFrame();
   const regions = NODE_REGIONS[id];
@@ -274,7 +278,23 @@ export const ProductNode: React.FC<{
     );
   }
 
-  // ── A lo lejos: el afiche del producto ──────────────────────────────
+  // ── Qué regiones están montadas en este frame ───────────────────────
+  //
+  // Una región se dibuja SOLO mientras es el sujeto. No es una optimización: es
+  // la regla de cobertura. Con las regiones a 1050 px una de otra, en el plano
+  // más abierto del beat la pieza siguiente asomaba por el borde de abajo, y un
+  // plano con media tarjeta entrando en cuadro es exactamente "encuadrar la
+  // nada".
+  const mounted = regions.filter((r) => {
+    const arrival = regionArrivalFrame[`${id}.${r.id}`];
+    if (arrival == null) return false;
+    return (
+      frame >= arrival - r.travelFrames - REGION_FADE_FRAMES &&
+      frame <= arrival + r.holdFrames + REGION_FADE_FRAMES
+    );
+  });
+
+  // ── A lo lejos, o sin región en cuadro: el afiche del producto ──────
   //
   // Sin esto, en el plano general los ocho nodos **no se dibujan**: a zoom
   // 0,06 una pieza de 420 px son 26 px de puré, así que `detail.ts` las
@@ -286,7 +306,22 @@ export const ProductNode: React.FC<{
   // productos. Acá cada nodo se representa con un afiche del tamaño de un
   // plano de intro, con su nombre y su acento — que a esa escala es lo único
   // que se puede leer, y es lo único que hace falta.
-  if (detail === "far") {
+  //
+  // ⚠️ **La segunda condición no es simetría, hace falta.** Hasta el 19 ago 2026
+  // el afiche solo salía con `detail === "far"`, y entonces cualquier zoom
+  // intermedio fuera de una ventana de región dejaba el nodo **vacío**: las
+  // regiones no se montan y el afiche tampoco. Invisible mientras el recorrido
+  // solo pasaba por zoom 2,0 y por el plano general — y fatal para la
+  // convergencia (F5), que mira los ocho nodos a zoom ~0,42 y necesita que haya
+  // algo que apilar en el mazo.
+  //
+  // Y el corte es `!== "near"`, no `=== "far"`: con los vuelos de entrada bajando
+  // el zoom a ~0,36 (`regions.ts` → `ENTRY_PULLBACK`), a mitad de vuelo una región
+  // de 420 px mide 150 px en pantalla. Un jirón de sidebar de 150 px al lado del
+  // afiche del producto anterior, que a ese zoom mide 390, se lee como que a un
+  // nodo le falta el contenido. Por debajo de `NEAR_ABOVE` el afiche es lo único
+  // legible, y es lo único que hace falta.
+  if (detail !== "near" || mounted.length === 0) {
     const p = productById(id);
     const ramp = productRamps[p.product];
     return (
@@ -334,30 +369,20 @@ export const ProductNode: React.FC<{
 
   return (
     <div style={{ position: "relative", width: NODE_W, height: NODE_H }}>
-      {regions.map((r) => {
-            // ── Una región se dibuja SOLO mientras es el sujeto ────────
-            //
-            // No es una optimización: es la regla de cobertura. Con las
-            // regiones a 1150 px una de otra, en el plano más abierto del
-            // beat la pieza siguiente asomaba por el borde de abajo, y un
-            // plano con media tarjeta entrando en cuadro es exactamente
-            // "encuadrar la nada".
-            const arrival = regionArrivalFrame[`${id}.${r.id}`];
-            if (arrival == null) return null;
-            const from = arrival - r.travelFrames - REGION_FADE_FRAMES;
-            const to = arrival + r.holdFrames + REGION_FADE_FRAMES;
-            if (frame < from || frame > to) return null;
-
-            return (
-              <Part key={r.id} dy={r.dy}>
-                {/* La pantalla completa detrás, desenfocada: el fondo dice
-                    "esto sale de acá" y la pieza dice "esto es lo que
-                    importa". Ver `Backdrop.tsx`. */}
-                <Backdrop node={id} region={r.id} />
-                <ProductRegion node={id} region={r.id} t={frame - arrival} />
-              </Part>
-            );
-          })}
+      {mounted.map((r) => (
+        <Part key={r.id} dy={r.dy}>
+          {/*
+            El fondo desenfocado ya NO va acá. Vive fuera de la cámara, como capa
+            a cuadro completo en `World.tsx` — ver `Backdrop.tsx` para por qué
+            dentro del nodo no podía cubrir el cuadro.
+          */}
+          <ProductRegion
+            node={id}
+            region={r.id}
+            t={frame - (regionArrivalFrame[`${id}.${r.id}`] ?? 0)}
+          />
+        </Part>
+      ))}
     </div>
   );
 };

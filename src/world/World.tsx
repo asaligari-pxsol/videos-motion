@@ -1,4 +1,5 @@
 import { AbsoluteFill, useCurrentFrame, useVideoConfig } from "remotion";
+import { Backdrop } from "./Backdrop";
 import { Camera } from "./Camera";
 import { Node } from "./Node";
 import { CAMERA_KEYFRAMES, cameraAt, firstArrivalFrame } from "./cameraPath";
@@ -6,6 +7,8 @@ import { INTRO_NODES, PRODUCT_NODES } from "./coords";
 import { assertLoopCloses } from "./idle";
 import { INTRO_NODE_CONTENT } from "./nodes/introNodes";
 import { ProductNode } from "./nodes/ProductNode";
+import { formationAt, introOpacityAt, logoAt } from "./converge";
+import { ConvergeLogo } from "./ConvergeLogo";
 import { Grain } from "../components/Grain";
 import { MeshGradient } from "../components/MeshGradient";
 import { LivePaths } from "./LivePath";
@@ -59,6 +62,9 @@ export const World: React.FC = () => {
   assertLoopCloses(durationInFrames);
 
   const cam = cameraAt(frame, CAMERA_KEYFRAMES);
+  // Los planos de la intro se apagan durante la convergencia: `b7-reveal` es otro
+  // reveal de marca y competiría con el logotipo del cierre. Ver `converge.ts`.
+  const introOpacity = introOpacityAt(frame);
 
   return (
     // `overflow: hidden` **no es opcional**: los nodos de producto miden
@@ -73,6 +79,14 @@ export const World: React.FC = () => {
     // corrido y el código "no cambió", revisá esto primero.
     <AbsoluteFill style={{ overflow: "hidden" }}>
       <MeshGradient />
+      {/*
+        La pantalla del producto, desenfocada, detrás de la pieza. Va ACÁ y no
+        dentro del nodo, y la diferencia no es de orden: afuera de la cámara el
+        "cover" se calcula contra los 1080×1920 reales y el blur se aplica en
+        píxeles finales. Dentro del nodo eran una caja de 860 px de alto sobre un
+        cuadro de 1920 y un blur multiplicado por el zoom. Ver `Backdrop.tsx`.
+      */}
+      <Backdrop />
       <Camera state={cam}>
         {/*
           El orden acá adentro importa y es de atrás hacia adelante:
@@ -90,18 +104,35 @@ export const World: React.FC = () => {
         {INTRO_NODES.map((n) => {
           const Content = INTRO_NODE_CONTENT[n.id];
           return (
-            <Node key={n.id} id={n.id}>
+            <Node key={n.id} id={n.id} formationOpacity={introOpacity}>
               <Content startFrame={firstArrivalFrame[n.id] ?? 0} />
             </Node>
           );
         })}
 
-        {PRODUCT_NODES.map((n) => (
-          <Node key={n.id} id={n.id}>
-            <ProductNode id={n.id} startFrame={firstArrivalFrame[n.id] ?? 0} />
-          </Node>
-        ))}
+        {PRODUCT_NODES.map((n, i) => {
+          // La Capa 4: fuera de la convergencia devuelve transform vacío, y el
+          // nodo no crea ni una capa compositada de más. Ver `converge.ts`.
+          const formation = formationAt(frame, i);
+          return (
+            <Node
+              key={n.id}
+              id={n.id}
+              formationTransform={formation.transform}
+              formationOpacity={formation.opacity}
+            >
+              <ProductNode id={n.id} />
+            </Node>
+          );
+        })}
       </Camera>
+      {/*
+        El logotipo de la convergencia va FUERA de la cámara, y no es un detalle de
+        orden: en T5 la cámara se abre 6× en 48 frames, y un logo dentro del mundo
+        se iría encogiendo mientras se desvanece. Es un momento de marca alineado al
+        cuadro, no un objeto que la cámara encuentre en el mapa.
+      */}
+      <ConvergeLogo state={logoAt(frame)} />
       <Grain />
     </AbsoluteFill>
   );
