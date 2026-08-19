@@ -180,6 +180,16 @@ export type CameraStop = {
    * ratio bajaba de 4,2 a 2,96 sin que el recorrido hubiera cambiado en nada.
    */
   readonly narrative?: boolean;
+  /**
+   * Rotación de cámara **durante el hold**, en grados. Solo 0 o ±90 exactos.
+   *
+   * Rompe la regla de "toda parada vale rot 0" que traía `FlightSpec`, y la reemplaza por
+   * una más precisa: **toda parada vale un múltiplo exacto de 90°**. El motivo de la
+   * regla original —que un ángulo intermedio remuestrea el texto y lo hace hervir— se
+   * cumple igual en 90° que en 0°, porque ahí cada píxel del contenido sigue cayendo
+   * sobre un píxel del cuadro. Ver `Region.holdRotDeg` en `framing.ts`.
+   */
+  readonly holdRotDeg?: 0 | 90 | -90;
   readonly note?: string;
 };
 
@@ -254,7 +264,13 @@ export const buildKeyframes = (stops: readonly CameraStop[]): CameraKeyframes =>
         // espacio logarítmico (ver `cameraAt`), así que el punto medio
         // perceptual de 0,07 y 2,0 es 0,37 y no 1,03.
         zooms.push(flightMidZoom(prev.zoom, stop.zoom, f));
-        rots.push(f.rollDeg ?? 0);
+        // El `rollDeg` es un desvío **sobre la recta** entre las dos rotaciones de hold,
+        // no un valor absoluto: si el vuelo va de −90° a 0°, el medio es −45° más el
+        // desvío. Con las dos puntas en 0 —el caso de casi todo el video— el medio es
+        // el `rollDeg` puro, como antes.
+        rots.push(
+          ((prev.holdRotDeg ?? 0) + (stop.holdRotDeg ?? 0)) / 2 + (f.rollDeg ?? 0),
+        );
         easings.push(EASE_OUT_OF_STOP);
         easings.push(EASE_INTO_STOP);
       } else {
@@ -266,8 +282,8 @@ export const buildKeyframes = (stops: readonly CameraStop[]): CameraKeyframes =>
     xs.push(p.x);
     ys.push(p.y);
     zooms.push(stop.zoom);
-    // ⚠️ Cero, siempre. Una parada nunca está rotada: ver `FlightSpec`.
-    rots.push(0);
+    // Un múltiplo exacto de 90°, siempre. Ver `holdRotDeg`.
+    rots.push(stop.holdRotDeg ?? 0);
 
     if (stop.holdFrames > 0) {
       easings.push(EASE_PUSH_IN);
@@ -278,7 +294,7 @@ export const buildKeyframes = (stops: readonly CameraStop[]): CameraKeyframes =>
       xs.push(p.x);
       ys.push(p.y);
       zooms.push(stop.zoom * pushInFactor(stop.holdFrames));
-      rots.push(0);
+      rots.push(stop.holdRotDeg ?? 0);
     }
   });
 
@@ -394,6 +410,15 @@ export const cameraAt = (frame: number, kf: CameraKeyframes): CameraState => {
 /**
  * El recorrido.
  *
+ * ⚠️ **Los holds de la intro se acortaron por segunda vez el 19 ago 2026**, para pagar
+ * las dos paradas de la 09.B de ERP (156 frames). El recorte se cargó sobre los holds
+ * largos —`b5` 105→67 y `b7` 122→82— y dejó casi intactos los planos de una o dos
+ * palabras, que son los que no toleran perder tiempo: `b6` "Conocé" bajó 1 frame y `b4`
+ * "Contexto perdido." bajó 2. El plano general de apertura puso 19.
+ *
+ * Instrucción explícita de *"Si necesitás frames, NO los saques de F5 (ya está en
+ * 279 y al límite). Sacalos de los holds de la intro."*
+ *
  * ⚠️ **Los holds de la intro se acortaron un 30 % el 18 ago 2026.** Se leía
  * lenta: el texto se lee en menos tiempo del que se le estaba dando. Los
  * vuelos entre beats subieron un 30 % para compensar — el plano dura menos,
@@ -428,23 +453,24 @@ const regionStops = (node: string): readonly CameraStop[] =>
     travelFrames: r.travelFrames,
     holdFrames: r.holdFrames,
     flight: r.flight,
+    holdRotDeg: r.holdRotDeg,
     note: `${productById(node).name} — ${r.label}`,
   }));
 
 export const CAMERA_PATH: readonly CameraStop[] = [
   // ── Apertura ────────────────────────────────────────────────────────
-  { at: WORLD_CENTER, zoom: WIDE_SHOT_ZOOM, travelFrames: 0, holdFrames: 60, note: "Plano general — abre el loop" },
+  { at: WORLD_CENTER, zoom: WIDE_SHOT_ZOOM, travelFrames: 0, holdFrames: 41, note: "Plano general — abre el loop" },
 
   // ── Intro: los cuatro dolores ───────────────────────────────────────
-  { at: "b1-sistemas", zoom: 1.0, travelFrames: 26, holdFrames: 70, note: "Sistemas sueltos." },
-  { at: "b2-planillas", zoom: 1.0, travelFrames: 22, holdFrames: 77, note: "Planillas que no se hablan" },
-  { at: "b3-canales", zoom: 1.0, travelFrames: 22, holdFrames: 70, note: "Cada canal, un mundo aparte" },
-  { at: "b4-contexto", zoom: 1.1, travelFrames: 18, holdFrames: 32, note: "Contexto perdido. — corto y seco" },
+  { at: "b1-sistemas", zoom: 1.0, travelFrames: 26, holdFrames: 52, note: "Sistemas sueltos." },
+  { at: "b2-planillas", zoom: 1.0, travelFrames: 22, holdFrames: 49, note: "Planillas que no se hablan" },
+  { at: "b3-canales", zoom: 1.0, travelFrames: 22, holdFrames: 52, note: "Cada canal, un mundo aparte" },
+  { at: "b4-contexto", zoom: 1.1, travelFrames: 18, holdFrames: 30, note: "Contexto perdido. — corto y seco" },
 
   // ── Intro: pivot y reveal ───────────────────────────────────────────
-  { at: "b5-pivot", zoom: 0.95, travelFrames: 28, holdFrames: 105, note: "Es hora de terminar con el caos — ÉNFASIS" },
-  { at: "b6-puente", zoom: 1.2, travelFrames: 16, holdFrames: 21, note: "Conocé — una palabra, cortísimo" },
-  { at: "b7-reveal", zoom: 1.0, travelFrames: 16, holdFrames: 122, note: "Reveal de marca — ÉNFASIS" },
+  { at: "b5-pivot", zoom: 0.95, travelFrames: 28, holdFrames: 57, note: "Es hora de terminar con el caos — ÉNFASIS" },
+  { at: "b6-puente", zoom: 1.2, travelFrames: 16, holdFrames: 20, note: "Conocé — una palabra, cortísimo" },
+  { at: "b7-reveal", zoom: 1.0, travelFrames: 16, holdFrames: 72, note: "Reveal de marca — ÉNFASIS" },
 
   // ── Los 8 productos ────────────────────────────────────────────────
   // Cada uno: nombre (lejos) → tarjeta (lectura) → y los dos de énfasis
@@ -499,7 +525,7 @@ export const CAMERA_PATH: readonly CameraStop[] = [
   {
     at: WORLD_CENTER,
     zoom: WIDE_SHOT_ZOOM,
-    travelFrames: 96,
+    travelFrames: 58,
     holdFrames: 0,
     flight: { zoomDip: 0.9, arc: -1400 },
     narrative: true,
@@ -510,42 +536,52 @@ export const CAMERA_PATH: readonly CameraStop[] = [
   {
     at: WORLD_CENTER,
     zoom: 0.42,
-    travelFrames: 110,
+    travelFrames: 72,
     holdFrames: 0,
     narrative: true,
     note: "F5·T2 — los ocho afiches convergen y se apilan en mazo",
   },
 
-  // T3 · el mazo se abre en roseta. La cámara se afloja un poco para que los
-  // pétalos entren enteros.
+  // T3 · el mazo se abre en roseta. La cámara se afloja para que entren enteros.
   {
     at: WORLD_CENTER,
     zoom: 0.3,
-    travelFrames: 78,
+    travelFrames: 46,
     holdFrames: 0,
     narrative: true,
     note: "F5·T3 — el mazo se abre en pétalo",
   },
 
-  // T4 · la roseta se contrae y entra el logotipo.
+  // T4 · los pétalos se contraen y se apagan, y el mundo se lava a blanco.
+  // Etapa propia: el logo NO comparte cuadro con la formación (`converge.ts`).
+  {
+    at: WORLD_CENTER,
+    zoom: 0.34,
+    travelFrames: 30,
+    holdFrames: 0,
+    narrative: true,
+    note: "F5·T4 — el pétalo se contrae a 0 y el mundo se lava a #F9F9F9",
+  },
+
+  // T5 · el logotipo solo, sobre blanco.
   {
     at: WORLD_CENTER,
     zoom: 0.36,
-    travelFrames: 48,
+    travelFrames: 42,
     holdFrames: 0,
     narrative: true,
-    note: "F5·T4 — el pétalo se contrae y aparece el logo",
+    note: "F5·T5 — el logotipo en negro grafito sobre #F9F9F9",
   },
 
-  // T5 · el logo se va, los afiches vuelven, la cámara se abre al plano general.
+  // T6 · el blanco se va, los afiches vuelven, la cámara se abre al plano general.
   // **El último keyframe del video**: tiene que ser idéntico al primero.
   {
     at: WORLD_CENTER,
     zoom: WIDE_SHOT_ZOOM,
-    travelFrames: 48,
+    travelFrames: 31,
     holdFrames: 0,
     narrative: true,
-    note: "F5·T5 — vuelve el mapa · cierra el loop",
+    note: "F5·T6 — vuelve el mapa · cierra el loop",
   },
 ];
 
@@ -777,6 +813,30 @@ const FLIGHT_PROBLEMS: readonly string[] = (() => {
   });
   return out;
 })();
+
+/**
+ * **Toda parada aterriza en 0° o ±90° exactos.**
+ *
+ * El tipo ya lo restringe, pero el tipo no cubre el caso de un `holdRotDeg` que llegue de
+ * datos —de la tabla de regiones, por ejemplo— así que se verifica igual. Un hold en 43°
+ * remuestrea cada glifo y el texto hierve durante los segundos que dura la parada.
+ */
+const ROT_PROBLEMS: readonly string[] = CAMERA_PATH.flatMap((stop, i) => {
+  const rot = stop.holdRotDeg ?? 0;
+  return rot === 0 || rot === 90 || rot === -90
+    ? []
+    : [`parada ${i} (${stop.note ?? ""}): holdRotDeg ${rot}° no es 0 ni ±90 exactos.`];
+});
+
+if (ROT_PROBLEMS.length > 0) {
+  throw new Error(
+    `[world/cameraPath] ${ROT_PROBLEMS.length} parada(s) con rotación de hold inválida:` +
+      `
+  ` +
+      ROT_PROBLEMS.join(`
+  `),
+  );
+}
 
 if (FLIGHT_PROBLEMS.length > 0) {
   throw new Error(

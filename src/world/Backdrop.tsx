@@ -4,6 +4,7 @@ import { REGION_WINDOWS, regionWindowAt } from "./cameraPath";
 import type { RegionWindow } from "./cameraPath";
 import { FRAME_H, FRAME_W } from "./framing";
 import { NATIVE_H, NATIVE_W, backdropScreenFor } from "./backdropScreens";
+import { colors } from "../tokens";
 
 /**
  * **La pantalla de Pxsol detrás de la pieza, desenfocada.**
@@ -383,11 +384,20 @@ export const Backdrop: React.FC = () => {
   // sujeto de esos planos no es una pieza que salga de ninguna pantalla.
   if (!win) return null;
 
-  // El plano del rail NO lleva fondo: ahí la pantalla **es** el sujeto, y ponerle
-  // detrás otra pantalla desenfocada sería una pantalla sobre una pantalla. El
-  // fondo entra fundiéndose en el vuelo del rail a la primera región de contenido,
-  // que es exactamente cuando el sujeto pasa a ser una pieza.
-  if (win.region === "rail" || win.region === "rail-2") return null;
+  // ⚠️ **El plano del rail SÍ lleva fondo desde el 19 ago 2026.**
+  //
+  // Hasta entonces se excluía, con el argumento de que "una pantalla detrás de una
+  // pantalla sería una pantalla sobre una pantalla". El argumento es cierto y la
+  // consecuencia era peor: el rail quedaba sobre el telón Negro Grafito, y medido sobre
+  // un still el fondo daba **28 de luminancia** contra los 88 de una parada de contenido.
+  //
+  // Donde se volvió indefendible fue en ERP, que es el único beat con **dos** planos de
+  // rail —uno abre Servicios y el otro Administración— y acumulaba 4,6 s de gris casi
+  // negro. Decisión: darle fondo también al rail.
+  //
+  // El costo es el que decía el argumento viejo: hay una pantalla desenfocada detrás de
+  // una pantalla. A `blur(7px)` y con el viñeteado encima se lee como profundidad y no
+  // como duplicado, que es para lo que está el fondo en todos los demás planos.
 
   const { Screen } = backdropScreenFor(win.node);
   const t = frame - win.arrival;
@@ -461,9 +471,10 @@ export const Backdrop: React.FC = () => {
   return (
     <AbsoluteFill
       data-anim="backdrop"
-      style={{ overflow: "hidden", pointerEvents: "none", opacity }}
+      style={{ overflow: "hidden", pointerEvents: "none" }}
     >
-      <div
+      <AbsoluteFill>
+        <div
         style={{
           position: "absolute",
           left: 0,
@@ -485,8 +496,40 @@ export const Backdrop: React.FC = () => {
         <Screen />
       </div>
 
-      {/* El viñeteado que le devuelve el contraste a la tarjeta blanca. */}
-      <div style={{ position: "absolute", inset: 0, background: VEIL }} />
+        {/* El viñeteado que le devuelve el contraste a la tarjeta blanca. */}
+        <div style={{ position: "absolute", inset: 0, background: VEIL }} />
+
+        {/*
+          ⚠️ **El fundido NO se hace con `opacity`.** Es un velo del color del telón que
+          sube encima del fondo, y la capa del fondo queda en opacidad 1 siempre.
+
+          El motivo está medido. Con `opacity` animada, el frame exacto en que baja de 1
+          hace que Chrome promueva esta capa a compositada, y al promoverla **re-rasteriza
+          el texto de la pieza enfocada, que es una hermana**. En el hold de la 09.D: 0
+          píxeles de cambio durante 81 frames y de golpe **1.144 con delta 81** en el frame
+          3538, que es justo cuando arrancaba el fundido de salida. La pieza no se movía ni
+          un píxel — cambiaba cómo se dibujaba.
+
+          Probado y descartado: mover la `opacity` a un envoltorio interno. Da exactamente
+          el mismo número, la promoción ocurre igual.
+
+          Es la misma familia que documentan `Camera.tsx` (nada de `will-change`) e
+          `idle.ts` (sin contexto 3D cuando el idle es cero): una capa compositada que
+          aparece cambia el rasterizado de lo que tiene al lado. Animar un **color** en vez
+          de una opacidad no promueve nada, y el resultado visual es idéntico porque lo que
+          hay detrás del fondo es justamente ese color.
+        */}
+        {opacity < 0.999 ? (
+          <div
+            style={{
+              position: "absolute",
+              inset: 0,
+              background: colors.black,
+              opacity: 1 - opacity,
+            }}
+          />
+        ) : null}
+      </AbsoluteFill>
     </AbsoluteFill>
   );
 };

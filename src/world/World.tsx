@@ -7,8 +7,9 @@ import { INTRO_NODES, PRODUCT_NODES } from "./coords";
 import { assertLoopCloses } from "./idle";
 import { INTRO_NODE_CONTENT } from "./nodes/introNodes";
 import { ProductNode } from "./nodes/ProductNode";
-import { formationAt, introOpacityAt, logoAt } from "./converge";
+import { formationAt, introOpacityAt, logoAt, whiteGroundAt } from "./converge";
 import { ConvergeLogo } from "./ConvergeLogo";
+import { Wash } from "./Wash";
 import { Grain } from "../components/Grain";
 import { MeshGradient } from "../components/MeshGradient";
 import { LivePaths } from "./LivePath";
@@ -132,7 +133,12 @@ export const World: React.FC = () => {
         se iría encogiendo mientras se desvanece. Es un momento de marca alineado al
         cuadro, no un objeto que la cámara encuentre en el mapa.
       */}
-      <ConvergeLogo state={logoAt(frame)} />
+      <ConvergeLogo state={logoAt(frame)} ground={whiteGroundAt(frame)} />
+      {/*
+        El lavado a blanco de la salida del beat de Channel Manager. Va encima de la
+        cámara y debajo del grano: lava el mundo, no la textura. Ver `Wash.tsx`.
+      */}
+      <Wash />
       <Grain />
     </AbsoluteFill>
   );

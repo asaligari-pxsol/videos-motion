@@ -1,4 +1,16 @@
 import {
+  // Los tres que trajo la 09.D · Cuentas Recaudadoras.
+  Link2,
+  Wallet,
+  ArrowLeftRight,
+  // Los siete que trajo la 09.B · Cuentas de Proveedores (19 ago 2026).
+  MoreHorizontal,
+  ExternalLink,
+  ListFilter,
+  RotateCcw,
+  Filter,
+  ChevronsLeft,
+  ChevronsRight,
   Database,
   Users,
   ThumbsUp,
@@ -103,6 +115,16 @@ import type { LucideIcon } from "lucide-react";
 export const icons = {
   activity: Activity,
   moreVertical: MoreVertical,
+  link: Link2,
+  wallet: Wallet,
+  arrowLeftRight: ArrowLeftRight,
+  moreHorizontal: MoreHorizontal,
+  externalLink: ExternalLink,
+  listFilter: ListFilter,
+  rotateCcw: RotateCcw,
+  filter: Filter,
+  chevronsLeft: ChevronsLeft,
+  chevronsRight: ChevronsRight,
   clock: Clock,
   plane: Plane,
   gift: Gift,

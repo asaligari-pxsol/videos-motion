@@ -7,6 +7,8 @@ import { displayFontFamily } from "../../screens/fonts";
 import { NODE_REGIONS } from "./regions";
 import { regionArrivalFrame } from "../cameraPath";
 import { RailPlane, panelItemCount } from "../../screens/shared/RailPlane";
+import { ChannelLogoPlane, ChannelScreenPlane } from "./channelPlanes";
+import { ErpAccountsPlane, ErpRowsPlane, ErpSuppliersPlane } from "./erpPlanes";
 import { RmsDecisionTile, RmsKpis, RmsPace, RmsRateChart } from "../../screens/rms/tiles";
 import {
   AgenteConversation,
@@ -17,10 +19,8 @@ import {
 } from "../../screens/agentes/tiles";
 import {
   ChannelBulkSyncTile,
-  ChannelListTile,
   CrmInboxTile,
   CrmTemplatesTile,
-  ErpCashTile,
   ErpPosSaleTile,
   MotorChatTile,
   MotorRatesTile,
@@ -107,7 +107,11 @@ const POSTER_W = 1080;
 const POSTER_H = 1560;
 
 const NODE_W = 2400;
-const NODE_H = 5200;
+// ⚠️ Subió de 5200 el 19 ago 2026: ERP pasó a tener 6 regiones y `stack()` las apila
+// cada `REGION_STEP_Y`, así que la última cae a 3700 del centro. El valor no afecta la
+// posición de nada —`Part` usa `NODE_H / 2` y el `translate(-50%, -50%)` lo cancela— pero
+// una caja que miente sobre su contenido es una trampa para el que venga después.
+const NODE_H = 7400;
 
 /**
  * Cuenta de 0 a `n` entre `from` y `from + n * step`, con el easing del video.
@@ -194,8 +198,16 @@ const ProductRegion: React.FC<{
       return <WebFunnelTile stepsIn={rampCount(t, 8, 4, 12)} grow={ease(8, 56)} />;
 
     // ── Channel Manager ───────────────────────────────────────────────
+    //
+    // Las dos paradas que muestran los logos reales de las OTAs. `ChannelListTile`
+    // —el que dibujaba un globo genérico— ya no se usa en ningún plano.
     case "p4-channel.channels":
-      return <ChannelListTile syncedRows={rampCount(t, 14, 5, 12)} />;
+      // Plano contenedor: la pantalla entera, con las ocho filas entrando en
+      // cascada. Es el único movimiento del beat antes del push-in.
+      return <ChannelScreenPlane rowsIn={rampCount(t, 6, 8, 4)} />;
+    case "p4-channel.logos":
+      // Push-in. Sin props de animación a propósito: el hold es estático (PASO 5).
+      return <ChannelLogoPlane />;
     case "p4-channel.bulk":
       return (
         <ChannelBulkSyncTile
@@ -229,8 +241,15 @@ const ProductRegion: React.FC<{
     // ── ERP y POS ─────────────────────────────────────────────────────
     case "p7-erp.sale":
       return <ErpPosSaleTile sold={t > 14} dropped={rampCount(t, 30, 3, 12)} />;
+    // Las dos paradas de la 09.B. El contenedor va estático: a 13,4 px de cuerpo una
+    // cascada de filas no se ve, y el hold dura 1 s.
+    case "p7-erp.suppliers":
+      return <ErpSuppliersPlane />;
+    case "p7-erp.suppliers-rows":
+      return <ErpRowsPlane />;
     case "p7-erp.cash":
-      return <ErpCashTile rowsIn={rampCount(t, 8, 4, 12)} />;
+      // La 09.D con los logos de medios de pago. Estático: ver `ErpAccountsPlane`.
+      return <ErpAccountsPlane />;
 
     // ── Agentes de IA ─────────────────────────────────────────────────
     case "p8-agentes.team":

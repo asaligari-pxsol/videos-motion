@@ -1,5 +1,24 @@
 import { checkFraming, type Region } from "../framing";
 import type { FlightSpec } from "../flight";
+import {
+  ERP_ACCOUNTS_BODY,
+  ERP_ACCOUNTS_H,
+  ERP_ACCOUNTS_W,
+  ERP_ROWS_BODY,
+  ERP_ROWS_H,
+  ERP_ROWS_W,
+  ERP_SCREEN_BODY,
+  ERP_SCREEN_H,
+  ERP_SCREEN_W,
+} from "./erpPlanes";
+import {
+  CHANNEL_SCREEN_BODY,
+  CHANNEL_SCREEN_H,
+  CHANNEL_SCREEN_W,
+  LOGO_PLANE_BODY,
+  LOGO_WINDOW_H,
+  LOGO_WINDOW_W,
+} from "./channelPlanes";
 
 /**
  * **Dónde está cada región dentro de un nodo, y cuánto mide.**
@@ -160,9 +179,45 @@ export const NODE_REGIONS: Readonly<Record<string, readonly NodeRegion[]>> = {
   ]),
 
   // ── Channel Manager ───────────────────────────────────────────────────
+  //
+  // ⚠️ **Es el único beat con un plano contenedor**, y el único que muestra los logos
+  // reales de las OTAs (19 ago 2026). Antes tenía una sola parada de contenido con
+  // `ChannelListTile`, que dibuja un **ícono de globo genérico** para las ocho filas:
+  // los cuatro PNG de `public/otas/` estaban validados, referenciados desde
+  // `screens/channel/data.ts` y no aparecían en un solo frame del video.
+  //
+  // Ahora son dos paradas, y cada una hace una cosa que la otra no puede
+  // (`channelPlanes.tsx` explica por qué son dos pantallas distintas):
+  //
+  //   channels → la pantalla de producto entera. Dice DÓNDE viven los logos
+  //   logos    → el push-in. Los hace RECONOCIBLES a tres metros
   "p4-channel": stack([
     RAIL("Reservas · Canales de venta", ENTRY_TRAVEL, ENTRY_PULLBACK),
-    { id: "channels", label: "03.A · Canales de venta sincronizando en cascada", w: 420, h: 620, bodyFontSize: 16, travelFrames: 16, holdFrames: 91 },
+    {
+      id: "channels",
+      label: "03.A · Canales de venta — la pantalla entera · CONTENEDOR",
+      w: CHANNEL_SCREEN_W,
+      h: CHANNEL_SCREEN_H,
+      // 10,4 y no 16: el cuerpo de la pantalla ya viene escalado por
+      // `SCREEN_SCALE`. Declarar el nativo mentiría en el reporte de encuadre.
+      bodyFontSize: CHANNEL_SCREEN_BODY,
+      establishing: true,
+      travelFrames: 16,
+      holdFrames: 40,
+    },
+    {
+      id: "logos",
+      label: "03.D · Los logos de las OTAs · ÉNFASIS (se reconocen a 3 m)",
+      w: LOGO_WINDOW_W,
+      h: LOGO_WINDOW_H,
+      // El nombre de canal a 19 px por la escala del recorte. Es el cuerpo que
+      // realmente entra en cuadro, aunque de él se vea solo el arranque.
+      bodyFontSize: LOGO_PLANE_BODY,
+      travelFrames: 14,
+      // 138 frames = 4,6 s. Es el hold más largo del video, y es deliberado:
+      // "el frame que tiene que frenar a alguien que pasa caminando".
+      holdFrames: 138,
+    },
     { id: "bulk", label: "03.C · Sincronizar masivamente · ÉNFASIS (la joya)", w: 420, h: 600, bodyFontSize: 16, travelFrames: 14, holdFrames: 122 },
   ]),
 
@@ -189,11 +244,61 @@ export const NODE_REGIONS: Readonly<Record<string, readonly NodeRegion[]>> = {
   // ── ERP y POS ─────────────────────────────────────────────────────────
   // ERP cruza dos módulos, y ese cruce ES el argumento: la venta se carga en
   // Servicios y el dinero cae en Administración. Por eso tiene dos railes.
+  //
+  // ⚠️ **Es el único beat con un hold rotado** (19 ago 2026). Una pantalla apaisada de
+  // 1920 px en un cuadro vertical de 1080 da un cuerpo de 7 px; con la cámara a −90° la
+  // zona segura intercambia sus ejes y sube a 13,4 px. Sigue ilegible, y está bien: es un
+  // plano contenedor. La legibilidad la resuelve el push-in, y no por acercarse sino
+  // porque la pantalla se renderiza más angosta — ver `erpPlanes.tsx`.
+  //
+  // Las dos paradas van DESPUÉS de `rail-2`, que es el que abre Administración: primero
+  // se abre el módulo, después se ve su pantalla, después se lee una fila.
   "p7-erp": stack([
     RAIL("Servicios", ENTRY_TRAVEL, ENTRY_PULLBACK),
     { id: "sale", label: "09.E · La venta del bar baja el stock por receta", w: 420, h: 640, bodyFontSize: 16, travelFrames: 16, holdFrames: 100 },
     { ...RAIL("Administración", 14), id: "rail-2", label: "Rail del PMS · el cobro entra por Administración", holdFrames: 62 },
-    { id: "cash", label: "09.A · Caja del día: cada cobro en su cuenta", w: 420, h: 610, bodyFontSize: 16, travelFrames: 14, holdFrames: 91 },
+    {
+      id: "suppliers",
+      label: "09.B · Cuentas de Proveedores — la pantalla entera · CONTENEDOR ROTADO",
+      w: ERP_SCREEN_W,
+      h: ERP_SCREEN_H,
+      bodyFontSize: ERP_SCREEN_BODY,
+      establishing: true,
+      // El hold aterriza a −90° exactos: el largo de la pantalla se acuesta sobre el alto
+      // del cuadro. Ver `Region.holdRotDeg` en `framing.ts`.
+      holdRotDeg: -90,
+      // **44 frames para girar 90°**, y el número salió de medir, no de estimar. Con 30
+      // el chequeo 4 de `npm run recorrido` dio **6,96°/frame** sobre el tope de 5: el
+      // easing de vuelo tiene un pico de ~2,3× su promedio, no de 1,5 como había
+      // supuesto. Con 44 el pico baja a 4,8.
+      travelFrames: 44,
+      holdFrames: 30,
+    },
+    {
+      id: "suppliers-rows",
+      label: "09.B · Tres filas, con el saldo en rojo · ÉNFASIS",
+      w: ERP_ROWS_W,
+      h: ERP_ROWS_H,
+      bodyFontSize: ERP_ROWS_BODY,
+      // Vuelve a 0° exactos. La contra-rotación de 90° va en estos 44 frames, por el
+      // mismo tope de velocidad angular que el vuelo de entrada.
+      holdRotDeg: 0,
+      travelFrames: 44,
+      holdFrames: 66,
+    },
+    {
+      // Era `09.A · Caja del día` con una tarjeta genérica del repo: cuatro filas
+      // simplificadas —Efectivo, Tarjeta, Mercado Pago, LINK— que no salían de ningún
+      // `.dc`. Pasa a la pantalla real, con sus doce cuentas y los tres logos oficiales.
+      // Ver `erpPlanes.tsx` para por qué es la 09.D y no la 09.A.
+      id: "cash",
+      label: "09.D · Cuentas Recaudadoras: los medios de pago · ÉNFASIS",
+      w: ERP_ACCOUNTS_W,
+      h: ERP_ACCOUNTS_H,
+      bodyFontSize: ERP_ACCOUNTS_BODY,
+      travelFrames: 14,
+      holdFrames: 91,
+    },
   ]),
 
   // ── Agentes de IA ─────────────────────────────────────────────────────
@@ -208,18 +313,30 @@ export const NODE_REGIONS: Readonly<Record<string, readonly NodeRegion[]>> = {
   // mensajero. Comparar el tramo de Agentes con cualquier otro es comparar las dos
   // versiones lado a lado.
   //
-  // El vuelo de ENTRADA es el que lleva el giro de 90°, y por tres razones que se
-  // apoyan entre sí: es el más largo (38 frames), es el que cruza más mundo
-  // (3000 px), y es el que baja más el zoom — así que el pico de velocidad angular
-  // cae donde hay **menos detalle fino en cuadro**, que es lo que importa mientras
-  // el repo no tenga motion blur.
+  // El vuelo de ENTRADA es el que lleva el giro más grande, y por tres razones que se
+  // apoyan entre sí: es el más largo (38 frames), es el que cruza más mundo (3000 px), y
+  // es el que baja más el zoom — así que el pico de velocidad angular cae donde hay
+  // **menos detalle fino en cuadro**.
+  //
+  // ⚠️ **Los cinco rolls bajaron el 19 ago 2026, y bastante.** El de entrada iba en 90° y
+  // los internos hasta 22°, y el chequeo 4 de `npm run recorrido` —nuevo— midió un pico de
+  // **13,3°/frame** contra el tope de 5 que fijó Diseño. El tope es físico: por encima de
+  // ~5°/frame un giro sin motion blur estroboscopia en un televisor.
+  //
+  // Y el tope y el pedido original de *"rotación en Z de hasta 90°"* no se pueden cumplir
+  // los dos: 90° de ida y vuelta en 38 frames son 180° de recorrido, o sea 13,3°/frame en
+  // el pico. Para 90° a 5°/frame haría falta un vuelo de **101 frames** (3,4 s), que es
+  // seis veces la doctrina de 12-25 frames del propio spec. Ganó el tope, porque el otro
+  // camino se ve mal en el destino que importa: la pantalla del stand.
+  //
+  // La regla que salió de medirlo: **rollDeg ≤ 0,89 × travelFrames**.
   "p8-agentes": stack([
-    RAIL("Pxsol IA", ENTRY_TRAVEL, { rollDeg: 90, zoomDip: 0.16, arc: 1100 }),
-    { id: "team", label: "04.A · Los 7 agentes, cada uno con su módulo", w: 420, h: 759, bodyFontSize: 16, travelFrames: 16, holdFrames: 87, flight: { rollDeg: -14, zoomDip: 0.55, arc: -320 } },
+    RAIL("Pxsol IA", ENTRY_TRAVEL, { rollDeg: 32, zoomDip: 0.16, arc: 1100 }),
+    { id: "team", label: "04.A · Los 7 agentes, cada uno con su módulo", w: 420, h: 759, bodyFontSize: 16, travelFrames: 16, holdFrames: 87, flight: { rollDeg: -12, zoomDip: 0.55, arc: -320 } },
     { id: "chat", label: "04.B · La conversación del Agente de Reservas", w: 420, h: 674, bodyFontSize: 16.5, travelFrames: 14, holdFrames: 118, flight: { rollDeg: 10, zoomDip: 0.7, arc: 240 } },
-    { id: "log", label: "04.B · Lo que hizo en el sistema · ÉNFASIS (cierra)", w: 420, h: 630, bodyFontSize: 16, travelFrames: 16, holdFrames: 131, flight: { rollDeg: -22, zoomDip: 0.45, arc: -420 } },
-    { id: "routine-a", label: "04.C · Rutina — el disparador y la condición", w: 420, h: 430, bodyFontSize: 16, travelFrames: 14, holdFrames: 70, flight: { rollDeg: 16, zoomDip: 0.62, arc: 300 } },
-    { id: "routine-b", label: "04.C · Rutina — las tres acciones", w: 420, h: 560, bodyFontSize: 16, travelFrames: 12, holdFrames: 83, flight: { rollDeg: -12, zoomDip: 0.72, arc: -240 } },
+    { id: "log", label: "04.B · Lo que hizo en el sistema · ÉNFASIS (cierra)", w: 420, h: 630, bodyFontSize: 16, travelFrames: 16, holdFrames: 131, flight: { rollDeg: -13, zoomDip: 0.45, arc: -420 } },
+    { id: "routine-a", label: "04.C · Rutina — el disparador y la condición", w: 420, h: 430, bodyFontSize: 16, travelFrames: 14, holdFrames: 70, flight: { rollDeg: 11, zoomDip: 0.62, arc: 300 } },
+    { id: "routine-b", label: "04.C · Rutina — las tres acciones", w: 420, h: 560, bodyFontSize: 16, travelFrames: 12, holdFrames: 83, flight: { rollDeg: -9, zoomDip: 0.72, arc: -240 } },
   ]),
 };
 

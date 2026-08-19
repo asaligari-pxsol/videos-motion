@@ -35,6 +35,8 @@ import {
 } from "./scenes/products/products";
 import { PmsScreenFull, PmsOccupancyPlan, PmsModuleCard } from "./screens/pms";
 import { AgentesRoster, RutinasList } from "./screens/agentes";
+import { ErpSuppliersScreen } from "./screens/erp/ErpSuppliersScreen";
+import { ErpCollectAccountsScreen } from "./screens/erp/ErpCollectAccountsScreen";
 import { AgentesWizardScreen } from "./screens/agentes/AgentesWizardScreen";
 import { CameraRigPreview } from "./world/CameraRigPreview";
 import { World } from "./world/World";
@@ -193,6 +195,37 @@ export const RemotionRoot: React.FC = () => {
           fps={30}
           width={720}
           height={1000}
+        />
+        {/*
+          09.B a los DOS anchos que usa el beat. Ver `erpPlanes.tsx`: la tabla tiene
+          columnas proporcionales y texto de tamaño fijo, así que renderizarla más angosta
+          es lo que la vuelve legible.
+        */}
+        <Composition
+          id="Screen-ERP-09B-Proveedores-1920"
+          component={ErpSuppliersScreen}
+          durationInFrames={1}
+          fps={30}
+          width={1920}
+          height={1000}
+        />
+        <Composition
+          id="Screen-ERP-09B-Proveedores-1240"
+          component={ErpSuppliersScreen}
+          durationInFrames={1}
+          fps={30}
+          width={1240}
+          height={1000}
+          defaultProps={{ width: 1240 }}
+        />
+        <Composition
+          id="Screen-ERP-09D-Recaudadoras-1440"
+          component={ErpCollectAccountsScreen}
+          durationInFrames={1}
+          fps={30}
+          width={1440}
+          height={1000}
+          defaultProps={{ width: 1440 }}
         />
         <Composition
           id="Screen-IA-04A-Agentes"

@@ -18,18 +18,36 @@ import { VIDEO_DURATION_FRAMES } from "./idle";
  * > un video más corto que un hueco gris en un loop de stand."*
  *
  * De esos 522 frames, 142 se fueron a alargar los vuelos de entrada a cada producto
- * (`regions.ts` → `ENTRY_TRAVEL`, que los necesita el pulso mensajero) y **380
- * quedan acá**. Nada de gris.
+ * (`regions.ts` → `ENTRY_TRAVEL`, que los necesita el pulso mensajero) y 380 quedaron
+ * acá. Nada de gris.
+ *
+ * ⚠️ **Bajaron a 279 el 19 ago 2026** (−27 %). El beat de Channel Manager necesitaba
+ * 101 frames para su plano contenedor y su hold de 4,6 s sobre los logos de las OTAs,
+ * y la instrucción era no tocar los otros productos. La convergencia es lo único del
+ * recorrido que no es un producto, así que el costo salió de acá. Es una decisión de
+ * Diseño, tomada con los números a la vista: el cierre se siente más apurado, y a
+ * cambio los logos de las OTAs existen en el video.
  *
  * ## La coreografía
  *
  * | Tramo | Frames | Qué pasa |
  * |---|---|---|
- * | **T1 · revelación** | 96 | La cámara se abre desde Agentes hasta ver la grilla entera. Los 17 tramos encendidos con sus pulsos: es el momento en que se revela que los ocho siempre estuvieron conectados |
- * | **T2 · mazo** | 110 | Los ocho afiches convergen al centro del mundo y se apilan, con desfase y giro por índice |
- * | **T3 · pétalo** | 78 | El mazo se abre en roseta: ocho pétalos a 45°, cada uno mirando hacia afuera |
- * | **T4 · logo** | 48 | El pétalo se contrae al centro y aparece el logotipo |
- * | **T5 · vuelta** | 48 | El logo se va, los afiches vuelven a su lugar, la cámara se abre al plano general |
+ * | **T1 · revelación** | 58 | La cámara se abre desde Agentes hasta ver la grilla entera. Los 17 tramos encendidos con sus pulsos: es el momento en que se revela que los ocho siempre estuvieron conectados |
+ * | **T2 · mazo** | 72 | Los ocho afiches convergen al centro del mundo y se apilan, con desfase y giro por índice |
+ * | **T3 · pétalo** | 46 | El mazo se abre en roseta: ocho pétalos, cada uno inclinado según su posición |
+ * | **T4 · colapso** | 30 | Los pétalos se contraen al centro y se apagan **hasta 0**, y el mundo se lava a blanco |
+ * | **T5 · logo** | 42 | El logotipo, negro grafito con la X roja, sobre `#F9F9F9`. Nada más en cuadro |
+ * | **T6 · vuelta** | 31 | El blanco se va, los afiches vuelven a su lugar, la cámara se abre al plano general |
+ *
+ * ## T4 existe porque el logo no puede compartir cuadro con los pétalos
+ *
+ * Hasta el 19 ago 2026 el colapso y el logo eran **la misma etapa**, y los pétalos
+ * tenían un piso de opacidad de 0,1: quedaban visibles detrás del logotipo todo el
+ * tramo. Se veía en el still del frame 4440 — ocho manchas grises detrás de la marca.
+ *
+ * Separarlos en dos etapas hace que la regla se cumpla por construcción: la opacidad
+ * de la formación llega a **0 exacto** al final de T4, y T5 arranca recién ahí. No hay
+ * solapamiento posible, ni un piso que alguien pueda subir sin darse cuenta.
  *
  * ## Por qué T5 existe, y no se cierra con el logo
  *
@@ -45,22 +63,23 @@ import { VIDEO_DURATION_FRAMES } from "./idle";
  */
 
 /** Dónde arranca la convergencia: el fin del último hold de Agentes de IA. */
-export const CONVERGE_FROM = 4120;
+export const CONVERGE_FROM = 4221;
 
 /** Duración de cada tramo, en frames. Suman `VIDEO_DURATION_FRAMES - CONVERGE_FROM`. */
 export const PHASES = {
-  reveal: 96,
-  deck: 110,
-  petal: 78,
-  logo: 48,
-  home: 48,
+  reveal: 58,
+  deck: 72,
+  petal: 46,
+  collapse: 30,
+  logo: 42,
+  home: 31,
 } as const;
 
 /** Salto de línea para los mensajes multilinea. */
 const NEWLINE = `
 `;
 
-const PHASE_ORDER = ["reveal", "deck", "petal", "logo", "home"] as const;
+const PHASE_ORDER = ["reveal", "deck", "petal", "collapse", "logo", "home"] as const;
 
 /** Frame absoluto en que arranca cada tramo. */
 export const PHASE_START: Record<(typeof PHASE_ORDER)[number], number> = (() => {
@@ -235,10 +254,10 @@ export const formationAt = (frame: number, index: number): Formation => {
   // ── T3 · el pétalo ────────────────────────────────────────────────────
   const petal = frame < PHASE_START.petal ? 0 : phaseProgress(frame, "petal");
 
-  // ── T4 · el logo: la roseta se contrae y se apaga ─────────────────────
-  const collapse = frame < PHASE_START.logo ? 0 : phaseProgress(frame, "logo");
+  // ── T4 · el colapso: la roseta se contrae y se apaga hasta 0 ──────────
+  const collapse = frame < PHASE_START.collapse ? 0 : phaseProgress(frame, "collapse");
 
-  // ── T5 · la vuelta a casa ─────────────────────────────────────────────
+  // ── T6 · la vuelta a casa ─────────────────────────────────────────────
   const home = frame < PHASE_START.home ? 0 : phaseProgress(frame, "home");
 
   // El desplazamiento al centro se hace en T2 y se deshace en T5. `1 - home` es lo
@@ -268,10 +287,42 @@ export const formationAt = (frame: number, index: number): Formation => {
       `rotate(${rotation.toFixed(2)}deg)`,
       `scale(${scale.toFixed(4)})`,
     ].join(" "),
-    // Los afiches se apagan mientras el logo entra, y vuelven en T5. Nunca quedan
-    // en 0 en el último frame: ahí `home` ya es 1.
-    opacity: 1 - collapse * (1 - home) * 0.9,
+    // **Llega a 0 exacto** al final de T4, que es cuando arranca T5. Sin piso: el
+    // 0,9 que había acá era justamente lo que dejaba los pétalos visibles detrás del
+    // logotipo. Y vuelve a 1 con `home`, así que el frame 4500 cierra el loop.
+    opacity: 1 - collapse * (1 - home),
   };
+};
+
+/**
+ * **El suelo blanco del logotipo.** De 0 a 1.
+ *
+ * ## El bug de marca que arregla
+ *
+ * El manual (CLAUDE.md §2) es explícito sobre cuál pilar hace qué: `#F9F9F9` es
+ * **fondo y estructura**, `#1A1A1A` es **texto y contraste**. En la primera versión de
+ * este cierre estaba al revés: el logotipo salía en su variante *blanco* sobre el suelo
+ * Negro Grafito del mundo.
+ *
+ * Y el razonamiento que lo produjo era localmente correcto —"el suelo es oscuro, el
+ * manual pide la variante que contraste"—, pero cambiaba lo que no debía. El logotipo
+ * de Pxsol es `PXSOL` en Negro Grafito con la X roja: esa es la versión primaria, y la
+ * blanca existe solo para cuando no hay otra opción. Con lo cual lo que había que
+ * cambiar era **el suelo**, no el logo.
+ *
+ * ## Por qué es una capa y no un cambio en `MeshGradient`
+ *
+ * `MeshGradient` es el telón de los 4500 frames y su base es Negro Grafito, uno de los
+ * dos pilares: no se toca por un tramo de 72 frames. El blanco entra como velo encima
+ * de la cámara, sube mientras los pétalos se contraen —así el lavado y el colapso son
+ * el mismo gesto— y se va en T6 para que el frame 4500 vuelva a ser el plano general
+ * oscuro y el loop empalme.
+ */
+export const whiteGroundAt = (frame: number): number => {
+  if (frame < PHASE_START.collapse) return 0;
+  if (frame < PHASE_START.logo) return phaseProgress(frame, "collapse");
+  if (frame < PHASE_START.home) return 1;
+  return 1 - phaseProgress(frame, "home");
 };
 
 /**
@@ -358,6 +409,9 @@ export const pathBoostAt = (frame: number): number => {
   if (frame < CONVERGE_FROM) return 0;
   if (frame < PHASE_START.deck) return phaseProgress(frame, "reveal");
   if (frame < PHASE_START.petal) return 1 - phaseProgress(frame, "deck") * 0.65;
-  if (frame < PHASE_START.home) return 0.35;
-  return 0.35 * (1 - phaseProgress(frame, "home"));
+  // Desde el colapso los caminos ya no unen nada —los ocho nodos están en el centro—
+  // y además el blanco los taparía. Se apagan con el colapso.
+  if (frame < PHASE_START.collapse) return 0.35;
+  if (frame < PHASE_START.home) return 0.35 * (1 - phaseProgress(frame, "collapse"));
+  return 0;
 };

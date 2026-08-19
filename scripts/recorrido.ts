@@ -21,6 +21,10 @@ import { VIDEO_DURATION_FRAMES } from "../src/world/idle";
 
 const fmt = (n: number) => n.toFixed(4);
 
+/** Salto de línea para los mensajes multilinea. */
+const NEWLINE = `
+`;
+
 // ─────────────────────────────────────────────────────────────────────────
 // El recorrido
 // ─────────────────────────────────────────────────────────────────────────
@@ -74,12 +78,22 @@ console.log("\n── 1 · La cámara está quieta en cada hold ──");
           `Δzoom ${fmt(deltas.zoom)} · Δrot ${fmt(deltas.rot)}`,
       );
     }
-    if (Math.abs(a.rot) > 1e-6 || Math.abs(b.rot) > 1e-6) {
-      fails.push(`  hold ${r.from}–${r.to}: rot no es 0 (${fmt(a.rot)} → ${fmt(b.rot)})`);
+    // La regla no es "rot 0" sino "un múltiplo exacto de 90". Un hold a −90° es válido
+    // —la pantalla apaisada acostada sobre el alto del cuadro— y no remuestrea nada,
+    // porque cada píxel del contenido sigue cayendo sobre un píxel del cuadro. Un hold a
+    // 43° sí, y eso hace hervir el texto durante los segundos que dura la parada.
+    const rot = Math.round(a.rot);
+    if (Math.abs(a.rot - rot) > 1e-6 || (rot !== 0 && rot !== 90 && rot !== -90)) {
+      fails.push(
+        `  hold ${r.from}–${r.to}: rot ${fmt(a.rot)}° no es 0 ni ±90 exactos`,
+      );
     }
   }
   if (fails.length === 0) {
-    console.log(`✓ Las ${getHoldRanges().length} paradas dan delta exactamente 0 en x, y, zoom y rot.`);
+    console.log(
+      `✓ Las ${getHoldRanges().length} paradas dan delta exactamente 0 en x, y, zoom y rot, ` +
+        `y todas aterrizan en 0° o ±90° exactos.`,
+    );
   } else {
     console.log(`✗ ${fails.length} parada(s) con movimiento:\n${fails.join("\n")}`);
     process.exitCode = 1;
@@ -180,6 +194,45 @@ console.log("\n── 3 · El mensajero sale antes y llega antes ──");
     console.log(`✓ Los ${COURIERS.length} mensajeros salen antes que su vuelo y llegan antes que la cámara.`);
   } else {
     console.log(`✗ ${fails.length} problema(s):\n${fails.join("\n")}`);
+    process.exitCode = 1;
+  }
+}
+
+// ─────────────────────────────────────────────────────────────────────────
+// 4 · La cámara no gira tan rápido que estroboscopie
+// ─────────────────────────────────────────────────────────────────────────
+
+/**
+ * Tope (19 ago 2026): *"Si el pico pasa de 5°/frame va a estroboscopiar en el
+ * televisor — alargá el vuelo antes que meter motion blur"*, porque hoy no se instala
+ * `@remotion/motion-blur`.
+ *
+ * Se mide **frame a frame sobre la interpolación real**, no sobre el promedio: un vuelo
+ * con easing tiene un pico bastante más alto que su promedio, y el pico es el que se ve.
+ */
+console.log(NEWLINE + "── 4 · Velocidad angular de la cámara ──");
+{
+  const CAP = 5;
+  let peak = 0;
+  let peakAt = 0;
+  for (let f = 0; f < VIDEO_DURATION_FRAMES; f++) {
+    const d = Math.abs(
+      cameraAt(f + 1, CAMERA_KEYFRAMES).rot - cameraAt(f, CAMERA_KEYFRAMES).rot,
+    );
+    if (d > peak) {
+      peak = d;
+      peakAt = f;
+    }
+  }
+  if (peak <= CAP) {
+    console.log(
+      `✓ Pico de ${peak.toFixed(2)}°/frame en el frame ${peakAt}, bajo el tope de ${CAP}.`,
+    );
+  } else {
+    console.log(
+      `✗ Pico de ${peak.toFixed(2)}°/frame en el frame ${peakAt}, sobre el tope de ${CAP}. ` +
+        `Alargá ese vuelo — no metas motion blur.`,
+    );
     process.exitCode = 1;
   }
 }

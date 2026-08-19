@@ -86,7 +86,71 @@ export type Region = {
   readonly focusH?: number;
   /** Dónde está el centro de esa parte, respecto del centro del elemento. */
   readonly focusDy?: number;
+  /**
+   * **Plano contenedor**: encuadra una pantalla entera para decir *dónde vive*
+   * algo, no para leerla.
+   *
+   * Exime de la regla 2 (legibilidad) y **solo de esa**. Cobertura y tope de zoom
+   * siguen valiendo.
+   *
+   * ## Por qué hacía falta una categoría nueva
+   *
+   * Las tres reglas de arriba asumen que toda parada es un plano de **lectura**, y
+   * hasta el 19 ago 2026 eso era cierto. La parada 03.A del Channel Manager rompe
+   * el supuesto: su trabajo es mostrar la pantalla de "Canales de venta" completa
+   * para que se entienda que los logos de las OTAs están **dentro del producto**,
+   * y recién después el push-in los agranda hasta que se reconocen.
+   *
+   * Una pantalla de 1920 px de ancho metida en 840 px de zona segura queda a 0,44
+   * de escala: su cuerpo de 16 px da 7 px en cuadro. Es ilegible, y está bien que
+   * lo sea — nadie tiene que leer esa tabla. Lo que se lee es la **forma**: un rail
+   * oscuro, una tabla, una columna de logos de colores.
+   *
+   * ⚠️ **No es una válvula de escape para bajar el zoom.** Si un plano tiene texto
+   * que el espectador debería poder leer, no es un contenedor: es una parada mal
+   * encuadrada, y hay que partirla en regiones como hizo el resto del video. El
+   * reporte de `npm run encuadre` marca estos planos con `CONT` justamente para que
+   * se vea de un vistazo cuántos hay — si son más de dos o tres, algo se está
+   * usando mal.
+   */
+  readonly establishing?: boolean;
+  /**
+   * **Con qué rotación de cámara se sostiene esta parada.** Solo 0 o ±90 exactos.
+   *
+   * Un cuadro vertical y una pantalla apaisada no se llevan: 1920 px de pantalla en 840
+   * de zona segura son 0,44 de escala y un cuerpo de 7 px. Girar la cámara 90° cambia
+   * cuál lado del cuadro recibe cuál lado del contenido, y **la zona segura se
+   * intercambia con él**: el largo del elemento pasa a medirse contra los 1720 px de
+   * alto en vez de contra los 840 de ancho.
+   *
+   * Eso es lo que `usableFor()` resuelve, y es la única razón por la que este campo vive
+   * en `framing.ts` y no solo en la cámara: sin intercambiar los ejes, `zoomToFrame()`
+   * calcularía el zoom de un encuadre que no es el que se va a ver.
+   *
+   * ## Por qué solo 0 y ±90, y por qué exactos
+   *
+   * Regla dura (19 ago 2026): *"los holds solo aterrizan en 0° o ±90° EXACTOS.
+   * Ningún hold en ángulo intermedio (produce resampleo y temblor de texto)."*
+   *
+   * Y tiene la misma causa que el push-in que se descartó en `cameraPath.ts`: en un
+   * múltiplo de 90° cada píxel del contenido cae sobre un píxel del cuadro, así que no
+   * hay interpolación. En 43° cada glifo se remuestrea, y sobre texto chico eso se lee
+   * como que hierve — con el agravante de que en un hold hay segundos para notarlo.
+   */
+  readonly holdRotDeg?: 0 | 90 | -90;
 };
+
+/**
+ * **La zona segura de una región, según cómo se la mira.**
+ *
+ * Con la cámara a ±90° el ancho del elemento se mide contra el **alto** del cuadro. No es
+ * un detalle de conveniencia: es la diferencia entre una pantalla de 1920 px a 0,44 de
+ * escala (cuerpo 7 px, ilegible) y a 0,90 (cuerpo 14 px, el doble).
+ */
+export const usableFor = (r: Region): { readonly w: number; readonly h: number } =>
+  Math.abs(r.holdRotDeg ?? 0) === 90
+    ? { w: USABLE_H, h: USABLE_W }
+    : { w: USABLE_W, h: USABLE_H };
 
 /** El alto que tiene que entrar: el declarado, o el elemento entero. */
 export const framedHeight = (r: Region): number => r.focusH ?? r.h;
@@ -98,8 +162,10 @@ export const framedHeight = (r: Region): number => r.focusH ?? r.h;
  * ajusta después — si el número que sale no sirve, lo que hay que cambiar es
  * el elemento, no el número.
  */
-export const zoomToFrame = (r: Region): number =>
-  Math.min(USABLE_W / r.w, USABLE_H / framedHeight(r));
+export const zoomToFrame = (r: Region): number => {
+  const u = usableFor(r);
+  return Math.min(u.w / r.w, u.h / framedHeight(r));
+};
 
 /** Ancho máximo de un elemento que quiere leerse con cuerpo `bodyFontSize`. */
 export const maxWidthForLegibility = (bodyFontSize: number): number =>
@@ -127,21 +193,25 @@ export const checkFraming = (r: Region): FramingCheck => {
   // El elemento entra por construcción en el eje que manda; el otro sobra.
   // Se verifican los dos igual, porque el día que alguien fije el zoom a mano
   // este chequeo es lo único que lo agarra.
-  const fitsWidth = r.w * zoom <= USABLE_W + 0.5;
-  const fitsHeight = framedHeight(r) * zoom <= USABLE_H + 0.5;
-  const legible = bodyPx >= MIN_BODY_PX && (displayPx == null || displayPx >= MIN_DISPLAY_PX);
+  const u = usableFor(r);
+  const fitsWidth = r.w * zoom <= u.w + 0.5;
+  const fitsHeight = framedHeight(r) * zoom <= u.h + 0.5;
+  // Un plano contenedor no se lee: ver `Region.establishing`.
+  const legible =
+    r.establishing === true ||
+    (bodyPx >= MIN_BODY_PX && (displayPx == null || displayPx >= MIN_DISPLAY_PX));
   const underZoomCap = zoom <= MAX_HOLD_ZOOM;
 
   const problems: string[] = [];
-  if (!fitsWidth) problems.push(`no entra a lo ancho (${Math.round(r.w * zoom)}px sobre ${USABLE_W})`);
+  if (!fitsWidth) problems.push(`no entra a lo ancho (${Math.round(r.w * zoom)}px sobre ${u.w})`);
   if (!fitsHeight)
-    problems.push(`no entra a lo alto (${Math.round(framedHeight(r) * zoom)}px sobre ${USABLE_H})`);
-  if (bodyPx < MIN_BODY_PX)
+    problems.push(`no entra a lo alto (${Math.round(framedHeight(r) * zoom)}px sobre ${u.h})`);
+  if (r.establishing !== true && bodyPx < MIN_BODY_PX)
     problems.push(
       `cuerpo ilegible: ${bodyPx.toFixed(1)}px en cuadro, mínimo ${MIN_BODY_PX}. ` +
         `El elemento no puede pasar de ${Math.round(maxWidthForLegibility(r.bodyFontSize))}px de ancho`,
     );
-  if (displayPx != null && displayPx < MIN_DISPLAY_PX)
+  if (r.establishing !== true && displayPx != null && displayPx < MIN_DISPLAY_PX)
     problems.push(`cifra chica: ${displayPx.toFixed(1)}px en cuadro, mínimo ${MIN_DISPLAY_PX}`);
   if (!underZoomCap)
     problems.push(`zoom ${zoom.toFixed(2)} sobre el tope de ${MAX_HOLD_ZOOM} — encuadrá otro elemento`);
