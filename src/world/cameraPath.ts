@@ -1,10 +1,9 @@
 import { Easing, interpolate } from "remotion";
 import { WIDE_SHOT_ZOOM, WORLD_CENTER, nodeById } from "./coords";
-import { NAME_DY, NAME_FONT_SIZE, NODE_REGIONS } from "./nodes/regions";
-import { USABLE_H, USABLE_W, zoomToFrame } from "./framing";
+import { NODE_REGIONS } from "./nodes/regions";
+import { zoomToFrame } from "./framing";
 import { productById } from "./nodes/products";
 import { VIDEO_DURATION_FRAMES } from "./idle";
-import { PRODUCT_LAYOUT } from "./nodes/ProductNode";
 
 /**
  * **Capa 1 · Cámara** (`docs/11-motion-spec.md`).
@@ -300,33 +299,22 @@ export const cameraAt = (frame: number, kf: CameraKeyframes): CameraState => {
 // ─────────────────────────────────────────────────────────────────────────
 
 /**
- * Zoom de los planos de **una sola palabra** — el nombre del producto, enorme
- * (`docs/11-motion-spec.md`). La cámara lo ve de lejos y de refilón: son los
- * holds más cortos del video.
- */
-const Z_NAME = 0.35;
-
-/** Zoom de lectura: la tarjeta del producto entera, legible. */
-const Z_CARD = 1.1;
-
-/**
- * Zoom de **detalle**: una fila, un número. Es el extremo alto del rango.
+ * **Ya no hay zooms constantes.**
  *
- * Con el plano general en ~0,107, esto da un rango de ~41× — el de la
- * referencia es 53×. El extremo bajo no se elige: sale de cuánto mide el
- * mundo (`WIDE_SHOT_ZOOM` en `coords.ts`).
- */
-const Z_DETAIL = 4.4;
-
-/**
- * Zoom de **escena**: las regiones intermedias del `.dc` — calendarios,
- * modales, gráficos, flujos.
+ * Hasta el 18 ago 2026 acá vivían cuatro: `Z_NAME 0.35`, `Z_CARD 1.1`,
+ * `Z_SCENE 0.66` y `Z_DETAIL 4.4`. Los cuatro elegidos a ojo, y los cuatro
+ * mal — medidos contra el contenido que encuadraban:
  *
- * Más abierto que la tarjeta porque son piezas anchas: el selector de rango de
- * Channel mide 1200 px con sus dos calendarios y el panel de propagación al
- * lado. A 0,82 entra completo dentro de la zona segura.
+ * | | Cuerpo en cuadro | Veredicto |
+ * |---|---|---|
+ * | `Z_CARD 1.1` × 16px | 17,6px | ilegible a 3-4 m |
+ * | `Z_SCENE 0.66` × 16px | 10,6px | ilegible en un monitor |
+ * | `Z_DETAIL 4.4` sobre 720px | — | mostraba 1/3,8 del ancho |
+ *
+ * Ahora cada parada sale de `regionStops()`, y su zoom lo calcula
+ * `framing.ts` a partir del ancho y el alto de la región. El número no se
+ * elige: se deduce, y se verifica.
  */
-const Z_SCENE = 0.66;
 
 /**
  * El recorrido.
@@ -361,45 +349,6 @@ const regionStops = (node: string): readonly CameraStop[] =>
     note: `${productById(node).name} — ${r.label}`,
   }));
 
-/**
- * **El plano de una sola palabra.**
- *
- * Se calcula para que la línea más larga entre **completa** con los márgenes
- * del manual. Las que mandan son "Motor de Reservas" y "Channel Manager"; si
- * el zoom se calibra con una corta, esas dos se salen de cuadro y se ven dos
- * letras, que es exactamente lo que pasaba.
- *
- * El ancho de una línea se estima con el factor de avance de Work Sans en
- * SemiBold. La estimación es **deliberadamente generosa**: sobrar margen en un
- * plano de una palabra no se nota, faltar se nota siempre.
- *
- * ⚠️ El primer valor fue 0,54 em y **estaba mal**. Es el avance de la minúscula
- * media; los nombres de producto van en mayúsculas, y una mayúscula de Work
- * Sans SemiBold mide ~0,72 em. Con 0,54, "RMS" salía a zoom 1,30 y se comía la
- * S contra el borde derecho — el mismo síntoma de "solo se ven dos letras" que
- * se reportó de "Reservas". Medido sobre el still: el ancho real daba ≥0,67 em
- * por carácter. 0,80 deja margen por encima de eso.
- */
-const CHAR_ADVANCE = 0.8;
-
-export const nameZoom = (nameLines: readonly string[]): number => {
-  const longest = Math.max(...nameLines.map((l) => l.length));
-  const widthWorld = longest * CHAR_ADVANCE * NAME_FONT_SIZE;
-  const heightWorld = nameLines.length * NAME_FONT_SIZE * 1.02;
-  return Math.min(USABLE_W / widthWorld, USABLE_H / heightWorld);
-};
-
-const nameStop = (node: string, travelFrames: number, holdFrames: number): CameraStop => {
-  const p = productById(node);
-  return {
-    at: { node, dy: NAME_DY },
-    zoom: nameZoom(p.nameLines),
-    travelFrames,
-    holdFrames,
-    note: `${p.name} — nombre`,
-  };
-};
-
 export const CAMERA_PATH: readonly CameraStop[] = [
   // ── Apertura ────────────────────────────────────────────────────────
   { at: WORLD_CENTER, zoom: WIDE_SHOT_ZOOM, travelFrames: 0, holdFrames: 60, note: "Plano general — abre el loop" },
@@ -418,22 +367,13 @@ export const CAMERA_PATH: readonly CameraStop[] = [
   // ── Los 8 productos ────────────────────────────────────────────────
   // Cada uno: nombre (lejos) → tarjeta (lectura) → y los dos de énfasis
   // suman un plano de detalle. Los offsets apuntan a partes del nodo, no
-  // a su centro: ver PRODUCT_LAYOUT en nodes/ProductNode.tsx.
-  { at: { node: "p1-pms", dy: PRODUCT_LAYOUT.nameDy }, zoom: Z_NAME, travelFrames: 25, holdFrames: 45, note: "PMS — nombre" },
-  { at: { node: "p1-pms", dy: PRODUCT_LAYOUT.cardDy }, zoom: Z_CARD, travelFrames: 12, holdFrames: 85, note: "PMS — tarjeta" },
-  { at: { node: "p1-pms", dy: PRODUCT_LAYOUT.detailDy }, zoom: Z_DETAIL, travelFrames: 14, holdFrames: 110, note: "PMS — detalle · ÉNFASIS (abre)" },
+  ...regionStops("p1-pms"),
 
-  { at: { node: "p2-motor", dy: PRODUCT_LAYOUT.nameDy }, zoom: Z_NAME, travelFrames: 20, holdFrames: 35, note: "Motor de Reservas — nombre" },
-  { at: { node: "p2-motor", dy: PRODUCT_LAYOUT.cardDy }, zoom: Z_CARD, travelFrames: 12, holdFrames: 82, note: "Motor de Reservas — tarjeta" },
-  { at: { node: "p2-motor", dy: PRODUCT_LAYOUT.sceneDy }, zoom: Z_SCENE, travelFrames: 14, holdFrames: 173, note: "Motor — escenarios, el agente cotizando y el flujo · ÉNFASIS" },
+  ...regionStops("p2-motor"),
 
-  { at: { node: "p3-web", dy: PRODUCT_LAYOUT.nameDy }, zoom: Z_NAME, travelFrames: 22, holdFrames: 30, note: "Página Web — nombre" },
-  { at: { node: "p3-web", dy: PRODUCT_LAYOUT.cardDy }, zoom: Z_CARD, travelFrames: 12, holdFrames: 95, note: "Página Web — tarjeta" },
-  { at: { node: "p3-web", dy: PRODUCT_LAYOUT.sceneDy }, zoom: Z_SCENE, travelFrames: 14, holdFrames: 180, note: "Página Web — el sitio por módulos, el embudo y el flujo" },
+  ...regionStops("p3-web"),
 
-  { at: { node: "p4-channel", dy: PRODUCT_LAYOUT.nameDy }, zoom: Z_NAME, travelFrames: 20, holdFrames: 30, note: "Channel Manager — nombre" },
-  { at: { node: "p4-channel", dy: PRODUCT_LAYOUT.cardDy }, zoom: Z_CARD, travelFrames: 12, holdFrames: 72, note: "Channel Manager — tarjeta" },
-  { at: { node: "p4-channel", dy: PRODUCT_LAYOUT.sceneDy }, zoom: Z_SCENE, travelFrames: 14, holdFrames: 201, note: "Channel Manager — sincronizar masivamente y el flujo · ÉNFASIS" },
+  ...regionStops("p4-channel"),
 
   // RMS · abre en el rail del PMS y sigue por sus 4 regiones del `.dc`.
   //
@@ -443,17 +383,12 @@ export const CAMERA_PATH: readonly CameraStop[] = [
   // hacer un all-in-one.
   ...regionStops("p5-rms"),
 
-  { at: { node: "p6-crm", dy: PRODUCT_LAYOUT.nameDy }, zoom: Z_NAME, travelFrames: 20, holdFrames: 30, note: "CRM Hotelero — nombre" },
-  { at: { node: "p6-crm", dy: PRODUCT_LAYOUT.cardDy }, zoom: Z_CARD, travelFrames: 12, holdFrames: 95, note: "CRM Hotelero — tarjeta" },
-  { at: { node: "p6-crm", dy: PRODUCT_LAYOUT.sceneDy }, zoom: Z_SCENE, travelFrames: 14, holdFrames: 145, note: "CRM — se abre el hilo, se asigna, se elige plantilla" },
+  ...regionStops("p6-crm"),
 
-  { at: { node: "p7-erp", dy: PRODUCT_LAYOUT.nameDy }, zoom: Z_NAME, travelFrames: 22, holdFrames: 30, note: "ERP — nombre" },
-  { at: { node: "p7-erp", dy: PRODUCT_LAYOUT.cardDy }, zoom: Z_CARD, travelFrames: 12, holdFrames: 90, note: "ERP y POS — las dos tarjetas: saldos e inventario del bar" },
-  { at: { node: "p7-erp", dy: PRODUCT_LAYOUT.sceneDy }, zoom: Z_SCENE, travelFrames: 14, holdFrames: 175, note: "ERP y POS — la venta baja el stock y cae en la caja" },
+  ...regionStops("p7-erp"),
 
   // Agentes de IA · el cierre. 04.A equipo → 04.B conversación → 04.B log
   // del sistema (el mejor plano del video) → 04.C rutina.
-  nameStop("p8-agentes", 20, 40),
   ...regionStops("p8-agentes"),
 
   // ── Convergencia y cierre ───────────────────────────────────────────
@@ -464,7 +399,7 @@ export const CAMERA_PATH: readonly CameraStop[] = [
   {
     at: WORLD_CENTER,
     zoom: WIDE_SHOT_ZOOM,
-    travelFrames: 344,
+    travelFrames: 421,
     holdFrames: 0,
     note: "Convergencia → plano general · cierra el loop",
   },

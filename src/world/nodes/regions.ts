@@ -61,38 +61,99 @@ export const NAME_FONT_SIZE = 400;
  * El `dy` sale de `NAME_DY + REGION_STEP_Y * (n + 1)`, así que agregar una
  * región es agregar una fila — no hay que recalcular las de abajo.
  */
+/**
+ * **El plano del rail**, idéntico en los ocho productos.
+ *
+ * `focusH` corta el sidebar por el borde de abajo: entra el rail con su ítem
+ * encendido y el panel abierto, y el resto sigue fuera de cuadro. Un sidebar
+ * que entra completo y flotando se lee como una tarjeta a medio llenar; uno
+ * cortado por el borde se lee como una interfaz que sigue. Ver `framing.ts`.
+ */
+const RAIL = (item: string, travelFrames: number): Omit<NodeRegion, "dy"> => ({
+  id: "rail",
+  label: `Rail del PMS · clic en ${item} y se abre su panel`,
+  w: 420,
+  h: 1020,
+  focusH: 700,
+  focusDy: -160,
+  bodyFontSize: 16,
+  travelFrames,
+  holdFrames: 74,
+});
+
 const stack = (
   rows: readonly Omit<NodeRegion, "dy">[],
 ): readonly NodeRegion[] =>
   rows.map((r, i) => ({ ...r, dy: NAME_DY + REGION_STEP_Y * (i + 1) }));
 
 export const NODE_REGIONS: Readonly<Record<string, readonly NodeRegion[]>> = {
+  // ── PMS ───────────────────────────────────────────────────────────────
+  "p1-pms": stack([
+    RAIL("Operaciones", 22),
+    { id: "today", label: "01.A · El día de hoy: ocupación, llegadas, salidas", w: 420, h: 700, bodyFontSize: 16, displayFontSize: 34, travelFrames: 16, holdFrames: 87 },
+    { id: "plan", label: "01.B · Plano de ocupación · ÉNFASIS (abre el bloque)", w: 420, h: 610, bodyFontSize: 16, travelFrames: 14, holdFrames: 105 },
+  ]),
+
+  // ── Motor de Reservas ─────────────────────────────────────────────────
+  "p2-motor": stack([
+    RAIL("Reservas", 20),
+    { id: "rates", label: "02.D · Tarifas y Disponibilidad: se elige el rango", w: 420, h: 620, bodyFontSize: 16, travelFrames: 16, holdFrames: 91 },
+    { id: "scenarios", label: "02.F · Escenarios: la regla del intervalo", w: 420, h: 540, bodyFontSize: 16, travelFrames: 14, holdFrames: 83 },
+    { id: "chat", label: "02.G · El agente cotiza y cierra reserva directa", w: 420, h: 660, bodyFontSize: 16, travelFrames: 14, holdFrames: 113 },
+  ]),
+
+  // ── Página Web y Publicidad ───────────────────────────────────────────
+  "p3-web": stack([
+    RAIL("Marketing", 20),
+    { id: "pages", label: "08.A · Gestor de sitios: las páginas publicadas", w: 420, h: 620, bodyFontSize: 16, travelFrames: 16, holdFrames: 87 },
+    { id: "funnel", label: "08.D · Del buscador al pago, con eventos GA4", w: 420, h: 560, bodyFontSize: 16, travelFrames: 14, holdFrames: 96 },
+  ]),
+
+  // ── Channel Manager ───────────────────────────────────────────────────
+  "p4-channel": stack([
+    RAIL("Channel Manager", 20),
+    { id: "channels", label: "03.A · Canales de venta sincronizando en cascada", w: 420, h: 620, bodyFontSize: 16, travelFrames: 16, holdFrames: 91 },
+    { id: "bulk", label: "03.C · Sincronizar masivamente · ÉNFASIS (la joya)", w: 420, h: 600, bodyFontSize: 16, travelFrames: 14, holdFrames: 122 },
+  ]),
+
   // ── RMS ───────────────────────────────────────────────────────────────
   //
   // Las cuatro regiones del `.dc`, en el orden del argumento: de dónde saca
   // los datos → cómo va contra el año pasado → cuánto deja sobre la mesa →
   // quién decide. La última es la que importa: el modelo no publica solo.
   "p5-rms": stack([
-    // El beat abre en el rail: se ve que esto es un módulo DENTRO del PMS de
-    // Pxsol, no una pantalla suelta. El cursor hace clic, el ítem se enciende
-    // en rojo y baja el submenú. Recién después se entra al contenido.
-    { id: "rail", label: "Rail del PMS · clic en RMS y se despliega el submenú", w: 420, h: 620, bodyFontSize: 16, travelFrames: 20, holdFrames: 85 },
-    { id: "kpis", label: "05.A · Ocupación, ADR, RevPAR y Revenue contando", w: 420, h: 713, bodyFontSize: 16, displayFontSize: 34, travelFrames: 16, holdFrames: 95 },
-    { id: "pace", label: "05.B · Pace contra el año pasado — el +25,2 %", w: 420, h: 522, bodyFontSize: 16, travelFrames: 14, holdFrames: 90 },
-    { id: "chart", label: "05.C · Tu tarifa contra la sugerida — el gap", w: 420, h: 443, bodyFontSize: 17, travelFrames: 14, holdFrames: 110 },
-    { id: "decision", label: "05.D · Se aceptan las sugerencias · ÉNFASIS", w: 420, h: 609, bodyFontSize: 16, travelFrames: 16, holdFrames: 130 },
+    RAIL("RMS", 20),
+    { id: "kpis", label: "05.A · Ocupación, ADR, RevPAR y Revenue contando", w: 420, h: 713, bodyFontSize: 16, displayFontSize: 34, travelFrames: 16, holdFrames: 83 },
+    { id: "pace", label: "05.B · Pace contra el año pasado — el +25,2 %", w: 420, h: 522, bodyFontSize: 16, travelFrames: 14, holdFrames: 78 },
+    { id: "chart", label: "05.C · Tu tarifa contra la sugerida — el gap", w: 420, h: 443, bodyFontSize: 17, travelFrames: 14, holdFrames: 96 },
+    { id: "decision", label: "05.D · Se aceptan las sugerencias · ÉNFASIS", w: 420, h: 609, bodyFontSize: 16, travelFrames: 16, holdFrames: 113 },
+  ]),
+
+  // ── CRM ───────────────────────────────────────────────────────────────
+  "p6-crm": stack([
+    RAIL("CRM", 20),
+    { id: "inbox", label: "06.A · Bandeja: correo, WhatsApp y OTA en una sola", w: 420, h: 620, bodyFontSize: 16, travelFrames: 16, holdFrames: 96 },
+    { id: "templates", label: "06.B · Se asigna y se responde con plantilla", w: 420, h: 590, bodyFontSize: 16, travelFrames: 14, holdFrames: 96 },
+  ]),
+
+  // ── ERP y POS ─────────────────────────────────────────────────────────
+  "p7-erp": stack([
+    RAIL("Administración", 20),
+    { id: "sale", label: "09.E · La venta del bar baja el stock por receta", w: 420, h: 640, bodyFontSize: 16, travelFrames: 16, holdFrames: 100 },
+    { id: "cash", label: "09.A · Caja del día: cada cobro en su cuenta", w: 420, h: 610, bodyFontSize: 16, travelFrames: 14, holdFrames: 91 },
   ]),
 
   // ── Agentes de IA ─────────────────────────────────────────────────────
   //
-  // El cierre del video. El log del sistema es el mejor plano que tenemos:
-  // un agente solo cruzando PMS, Motor, Promociones y Channel Manager.
+  // El cierre. El log del sistema es el mejor plano que tenemos: un agente
+  // solo cruzando PMS, Motor, Promociones y Channel Manager.
   "p8-agentes": stack([
-    { id: "team", label: "04.A · Los 7 agentes, cada uno con su módulo", w: 420, h: 759, bodyFontSize: 16, travelFrames: 20, holdFrames: 100 },
-    { id: "chat", label: "04.B · La conversación del Agente de Reservas", w: 420, h: 674, bodyFontSize: 16.5, travelFrames: 14, holdFrames: 135 },
-    { id: "log", label: "04.B · Lo que hizo en el sistema · ÉNFASIS (cierra)", w: 420, h: 630, bodyFontSize: 16, travelFrames: 16, holdFrames: 150 },
-    { id: "routine-a", label: "04.C · Rutina — el disparador y la condición", w: 420, h: 430, bodyFontSize: 16, travelFrames: 14, holdFrames: 80 },
-    { id: "routine-b", label: "04.C · Rutina — las tres acciones", w: 420, h: 560, bodyFontSize: 16, travelFrames: 12, holdFrames: 95 },
+    RAIL("Pxsol IA", 20),
+    { id: "team", label: "04.A · Los 7 agentes, cada uno con su módulo", w: 420, h: 759, bodyFontSize: 16, travelFrames: 16, holdFrames: 87 },
+    { id: "chat", label: "04.B · La conversación del Agente de Reservas", w: 420, h: 674, bodyFontSize: 16.5, travelFrames: 14, holdFrames: 118 },
+    { id: "log", label: "04.B · Lo que hizo en el sistema · ÉNFASIS (cierra)", w: 420, h: 630, bodyFontSize: 16, travelFrames: 16, holdFrames: 131 },
+    { id: "routine-a", label: "04.C · Rutina — el disparador y la condición", w: 420, h: 430, bodyFontSize: 16, travelFrames: 14, holdFrames: 70 },
+    { id: "routine-b", label: "04.C · Rutina — las tres acciones", w: 420, h: 560, bodyFontSize: 16, travelFrames: 12, holdFrames: 83 },
   ]),
 };
 

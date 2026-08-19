@@ -65,7 +65,31 @@ export type Region = {
   readonly bodyFontSize: number;
   /** La cifra o titular más chico que tiene que leerse. Opcional. */
   readonly displayFontSize?: number;
+  /**
+   * **Cuánto alto tiene que entrar en cuadro**, si no es el elemento entero.
+   *
+   * Existe para una sola figura, y es una figura deliberada: el sidebar
+   * **cortado por el borde**. Un sidebar que entra completo, flotando, con la
+   * mitad de abajo en blanco, no se lee como sidebar — se lee como una tarjeta
+   * a medio llenar. Cortado por el borde del cuadro, se lee como lo que es:
+   * una interfaz que sigue más allá.
+   *
+   * Recortar la tarjeta para que no sobre blanco sería la otra salida, y es
+   * peor: el manual define el espacio en blanco como recurso gráfico esencial,
+   * no como espacio a eliminar.
+   *
+   * ⚠️ Es la única forma legítima de que un elemento no entre entero. La regla
+   * de cobertura sigue en pie: lo que se ve tiene que ser una unidad con
+   * sentido. Acá lo es —el rail con su ítem encendido y el submenú abierto—, y
+   * lo que queda afuera no aporta.
+   */
+  readonly focusH?: number;
+  /** Dónde está el centro de esa parte, respecto del centro del elemento. */
+  readonly focusDy?: number;
 };
+
+/** El alto que tiene que entrar: el declarado, o el elemento entero. */
+export const framedHeight = (r: Region): number => r.focusH ?? r.h;
 
 /**
  * **El zoom que deja el elemento entero dentro de la zona segura.**
@@ -75,7 +99,7 @@ export type Region = {
  * el elemento, no el número.
  */
 export const zoomToFrame = (r: Region): number =>
-  Math.min(USABLE_W / r.w, USABLE_H / r.h);
+  Math.min(USABLE_W / r.w, USABLE_H / framedHeight(r));
 
 /** Ancho máximo de un elemento que quiere leerse con cuerpo `bodyFontSize`. */
 export const maxWidthForLegibility = (bodyFontSize: number): number =>
@@ -104,13 +128,14 @@ export const checkFraming = (r: Region): FramingCheck => {
   // Se verifican los dos igual, porque el día que alguien fije el zoom a mano
   // este chequeo es lo único que lo agarra.
   const fitsWidth = r.w * zoom <= USABLE_W + 0.5;
-  const fitsHeight = r.h * zoom <= USABLE_H + 0.5;
+  const fitsHeight = framedHeight(r) * zoom <= USABLE_H + 0.5;
   const legible = bodyPx >= MIN_BODY_PX && (displayPx == null || displayPx >= MIN_DISPLAY_PX);
   const underZoomCap = zoom <= MAX_HOLD_ZOOM;
 
   const problems: string[] = [];
   if (!fitsWidth) problems.push(`no entra a lo ancho (${Math.round(r.w * zoom)}px sobre ${USABLE_W})`);
-  if (!fitsHeight) problems.push(`no entra a lo alto (${Math.round(r.h * zoom)}px sobre ${USABLE_H})`);
+  if (!fitsHeight)
+    problems.push(`no entra a lo alto (${Math.round(framedHeight(r) * zoom)}px sobre ${USABLE_H})`);
   if (bodyPx < MIN_BODY_PX)
     problems.push(
       `cuerpo ilegible: ${bodyPx.toFixed(1)}px en cuadro, mínimo ${MIN_BODY_PX}. ` +

@@ -1,5 +1,6 @@
 import { Img, staticFile } from "remotion";
 import { Icon } from "../pms/icons";
+import type { IconName } from "../pms/icons";
 import { uiFontFamily } from "../fonts";
 import { dcCardSurface } from "./dcSurface";
 import { SIDEBAR_ITEMS } from "./sidebar";
@@ -11,26 +12,31 @@ import { colors } from "../../tokens";
  *
  * Cada beat de producto abre acá: la cámara llega al rail de Pxsol, el cursor
  * hace clic en el ítem del módulo, el ítem se ilumina en rojo y se despliega su
- * submenú. Recién después la cámara entra al área de contenido.
+ * panel. Recién después la cámara entra al área de contenido.
  *
  * ## Por qué esto arregla dos problemas a la vez
  *
  * **El narrativo.** Ocho pantallas sueltas se leen como ocho productos; el
  * mismo rail antes de cada una se lee como **un sistema con ocho módulos**. Es
  * la tagline "Software Hotelero all-in-one" hecha imagen en vez de dicha, y no
- * cuesta un plano extra por producto: cuesta el plano que antes se gastaba en
- * el nombre gigante.
+ * cuesta un plano extra: cuesta el que antes se gastaba en el nombre gigante.
  *
- * **El de legibilidad.** No hace falta que entre la pantalla completa de
- * 1920×1000. Entra el rail con su ítem activo —que es lo que da el contexto— y
- * después la región de contenido a escala legible, cada una en su plano.
+ * **El de legibilidad.** No hace falta que entre la pantalla de 1920×1000.
+ * Entra el rail con su ítem activo —que es lo que da el contexto— y después la
+ * región de contenido, cada una en su plano y a escala legible.
+ *
+ * ## El encuadre corta el sidebar por el borde
+ *
+ * A propósito, y está en `framing.ts` como `focusH`. Un sidebar que entra
+ * completo, flotando, con la mitad de abajo en blanco, no se lee como sidebar:
+ * se lee como una tarjeta a medio llenar. Cortado por el borde del cuadro se
+ * lee como lo que es, una interfaz que sigue más allá.
  *
  * ## El ancho no es una preferencia
  *
- * Rail 92 + submenú 328 = **420**, que es `TILE_W`. A ese ancho el zoom que
+ * Rail 92 + panel 328 = **420**, que es `TILE_W`. A ese ancho el zoom que
  * calcula `framing.ts` da 2,0 y el cuerpo de 16px sale a 32px en cuadro. Si el
- * submenú fuera más ancho, el zoom bajaría y el texto dejaría de leerse: el
- * ancho está atado al mínimo de legibilidad, no al gusto.
+ * panel fuera más ancho, el zoom bajaría y el texto dejaría de leerse.
  *
  * Ganchos: `rail-item`, `rail-active`, `rail-click`, `submenu`, `submenu-item`.
  */
@@ -38,68 +44,181 @@ import { colors } from "../../tokens";
 /** Ancho del rail, tal como viene de la captura real. */
 const RAIL_W = 92;
 
-/** Lo que queda para el submenú. */
-const SUBMENU_W = TILE_W - RAIL_W;
+/** Lo que queda para el panel. */
+const PANEL_W = TILE_W - RAIL_W;
 
 const LOGO_ISOTIPO_WHITE = staticFile("ds/pxsol-isotipo-white.svg");
+
+export type RailTarget = {
+  /** Label del ítem del rail que se enciende. */
+  readonly item: string;
+  /** Título del panel. */
+  readonly title: string;
+  /** Bajada del panel. */
+  readonly subtitle: string;
+  /** Encabezado de sección, en versalitas. */
+  readonly section: string;
+  readonly items: readonly { readonly label: string; readonly icon: IconName }[];
+  /**
+   * `true` solo si el panel salió de una **captura del PMS real**.
+   *
+   * Los que están en `false` son inferidos de los nombres de región del `.dc`
+   * y **no son transcripción**. La diferencia importa: cuando llegó la captura
+   * real de RMS, de los cuatro ítems que yo había inferido solo uno existía —
+   * los otros tres eran nombres de región, no de menú. Un panel inventado se
+   * ve exactamente igual de bien que uno real hasta que alguien del rubro lo
+   * mira.
+   */
+  readonly verified: boolean;
+};
 
 /**
  * Qué ítem del rail enciende cada producto, y qué cuelga de él.
  *
- * Los submenús salen de las capturas reales del sidebar expandido. El de
- * Reservas es el que trae los 11 ítems; los demás son más cortos, y eso
- * también es fiel: no todos los módulos tienen la misma profundidad.
+ * ⚠️ Solo **RMS está verificado** contra el PMS real (18 ago 2026). Los otros
+ * siete están marcados `verified: false` y se reemplazan cuando lleguen sus
+ * capturas.
  */
-export const RAIL_TARGET: Readonly<
-  Record<string, { readonly item: string; readonly submenu: readonly string[] }>
-> = {
+export const RAIL_TARGET: Readonly<Record<string, RailTarget>> = {
+  // ⚠️ INFERIDO — nombres de región del `.dc`, no ítems de menú capturados.
   "p1-pms": {
     item: "Operaciones",
-    submenu: ["Plano de ocupación", "Check-in del día", "Check-out del día", "Limpieza", "Mantenimiento"],
+    title: "Operaciones",
+    subtitle: "Gestión diaria del hotel",
+    section: "OPERACIÓN",
+    items: [
+      { label: "Plano de ocupación", icon: "grid3x3" },
+      { label: "Check-in del día", icon: "logIn" },
+      { label: "Check-out del día", icon: "logOut" },
+      { label: "Limpieza", icon: "shirt" },
+      { label: "Mantenimiento", icon: "settings" },
+    ],
+    verified: false,
   },
+  // ⚠️ INFERIDO
   "p2-motor": {
     item: "Reservas",
-    submenu: [
-      "Tarifas y Disponibilidad",
-      "Escenarios",
-      "Promociones y Vouchers",
-      "Motor de Reservas",
-      "Reservas del día",
-      "Nueva reserva",
+    title: "Reservas",
+    subtitle: "Tarifas, cupos y motor directo",
+    section: "VENTA DIRECTA",
+    items: [
+      { label: "Tarifas y Disponibilidad", icon: "calendarRange" },
+      { label: "Escenarios", icon: "shuffle" },
+      { label: "Promociones y Vouchers", icon: "gift" },
+      { label: "Motor de Reservas", icon: "monitor" },
+      { label: "Reservas del día", icon: "calendarDays" },
+      { label: "Nueva reserva", icon: "calendarPlus" },
     ],
+    verified: false,
   },
+  // ⚠️ INFERIDO
   "p3-web": {
     item: "Marketing",
-    submenu: ["Gestor de sitios", "Editor de blogs", "PX Ads", "Analytics"],
+    title: "Marketing",
+    subtitle: "Sitio, contenido y campañas",
+    section: "PRESENCIA",
+    items: [
+      { label: "Gestor de sitios", icon: "layoutGrid" },
+      { label: "Editor de blogs", icon: "bookOpen" },
+      { label: "PX Ads", icon: "megaphone" },
+      { label: "Analytics", icon: "barChart3" },
+    ],
+    verified: false,
   },
+  // ⚠️ INFERIDO
   "p4-channel": {
     item: "Reservas",
-    submenu: ["Canales de venta", "Sincronizar masivamente", "Tarifas y Disponibilidad", "Mapeo de habitaciones"],
+    title: "Channel Manager",
+    subtitle: "Un cambio, todos los canales",
+    section: "DISTRIBUCIÓN",
+    items: [
+      { label: "Canales de venta", icon: "globe" },
+      { label: "Sincronizar masivamente", icon: "calendarSync" },
+      { label: "Tarifas y Disponibilidad", icon: "calendarRange" },
+      { label: "Mapeo de habitaciones", icon: "shuffle" },
+    ],
+    verified: false,
   },
+
+  // ── RMS · VERIFICADO contra el PMS real (18 ago 2026) ─────────────────
+  //
+  // Dos ajustes deliberados a la captura, los dos por el contexto del video:
+  //
+  // - **"Admin (interno)" no va.** Es un ítem interno de Pxsol y esto se
+  //   proyecta en público en el stand
+  // - **El banner "Bienvenido a la beta de PXSOL" no va.** Un cartel de beta
+  //   en el plano que vende el módulo dice lo contrario de lo que se quiere
+  //
+  // Lo que yo había inferido antes —"Pace de revenue", "Tarifa sugerida",
+  // "Grilla de decisión"— eran nombres de **región del `.dc`**, no ítems del
+  // menú. Solo "Diario" coincidía.
   "p5-rms": {
     item: "RMS",
-    submenu: ["Diario", "Pace de revenue", "Tarifa sugerida", "Grilla de decisión"],
+    title: "RMS",
+    subtitle: "Revenue Management System",
+    section: "RMS PROFESIONAL",
+    items: [
+      { label: "Diario", icon: "calendarDays" },
+      { label: "Escenarios", icon: "shuffle" },
+      { label: "Reglas", icon: "list" },
+      { label: "Set competitivo", icon: "users" },
+      { label: "Configuración", icon: "settings" },
+      { label: "Planes", icon: "tags" },
+    ],
+    verified: true,
   },
+
+  // ⚠️ INFERIDO
   "p6-crm": {
     item: "CRM",
-    submenu: ["Bandeja de entrada", "Plantillas", "Contactos", "Casos cerrados"],
+    title: "CRM",
+    subtitle: "Todas las consultas, una bandeja",
+    section: "RELACIÓN CON EL HUÉSPED",
+    items: [
+      { label: "Bandeja de entrada", icon: "inbox" },
+      { label: "Plantillas", icon: "fileText" },
+      { label: "Contactos", icon: "user" },
+      { label: "Casos cerrados", icon: "checkCircle2" },
+    ],
+    verified: false,
   },
+  // ⚠️ INFERIDO
   "p7-erp": {
     item: "Administra…",
-    submenu: ["Caja Diaria", "Proveedores", "Facturación", "Punto de venta", "Inventario"],
+    title: "Administración",
+    subtitle: "Caja, stock y facturación",
+    section: "ADMINISTRACIÓN",
+    items: [
+      { label: "Caja Diaria", icon: "landmark" },
+      { label: "Proveedores", icon: "truck" },
+      { label: "Facturación", icon: "receipt" },
+      { label: "Punto de venta", icon: "store" },
+      { label: "Inventario", icon: "packageMinus" },
+    ],
+    verified: false,
   },
+  // ⚠️ INFERIDO
   "p8-agentes": {
     item: "Pxsol IA",
-    submenu: ["El equipo", "Conversaciones", "Rutinas", "Métricas"],
+    title: "Pxsol IA",
+    subtitle: "Tu equipo de agentes",
+    section: "AGENTES",
+    items: [
+      { label: "El equipo", icon: "bot" },
+      { label: "Conversaciones", icon: "messageCircle" },
+      { label: "Rutinas", icon: "shuffle" },
+      { label: "Métricas", icon: "barChart3" },
+    ],
+    verified: false,
   },
 };
 
 /**
- * El rail con su ítem encendido y el submenú desplegándose.
+ * El rail con su ítem encendido y el panel desplegándose.
  *
- * - `clicked` — el ítem pasa a rojo. Es el gesto: alguien entró al módulo
- * - `submenuIn` — cuántos ítems del submenú ya bajaron
- * - `cursor` — dónde está el puntero, 0..1 sobre la altura del rail
+ * - `clicked` — el ítem del rail pasa a rojo. Es el gesto: alguien entró
+ * - `submenuIn` — cuántos ítems del panel ya bajaron
+ * - `showCursor` — el puntero, apoyado sobre el ítem activo
  */
 export const RailPlane: React.FC<{
   readonly node: string;
@@ -134,7 +253,11 @@ export const RailPlane: React.FC<{
           position: "relative",
         }}
       >
-        <Img src={LOGO_ISOTIPO_WHITE} alt="Pxsol" style={{ height: 26, width: "auto", marginBottom: 14 }} />
+        <Img
+          src={LOGO_ISOTIPO_WHITE}
+          alt="Pxsol"
+          style={{ height: 26, width: "auto", marginBottom: 14 }}
+        />
 
         {SIDEBAR_ITEMS.map((it, i) => {
           const active = i === activeIndex;
@@ -195,8 +318,8 @@ export const RailPlane: React.FC<{
           //
           // La primera versión lo armaba con `border` en triángulo y rotado
           // 35°, y sobre el ítem encendido se leía como un caret "▲" del
-          // propio menú, no como un cursor. Un elemento decorativo que se
-          // confunde con la interfaz es peor que no ponerlo.
+          // propio menú. Un elemento decorativo que se confunde con la
+          // interfaz es peor que no ponerlo.
           <svg
             data-anim="rail-click"
             width={26}
@@ -204,8 +327,6 @@ export const RailPlane: React.FC<{
             viewBox="0 0 26 30"
             style={{
               position: "absolute",
-              // Apoyado sobre el borde derecho del rail, mordiendo el ítem:
-              // así se lee que el clic fue ahí y no al lado.
               left: RAIL_W - 34,
               top: 40 + 26 + activeIndex * 48 + 20,
               filter: "drop-shadow(0 2px 3px rgba(0,0,23,.55))",
@@ -222,44 +343,65 @@ export const RailPlane: React.FC<{
         ) : null}
       </div>
 
-      {/* ── El submenú ───────────────────────────────────────────────── */}
+      {/* ── El panel del módulo ──────────────────────────────────────── */}
+      {/*
+        Título, bajada y encabezado de sección: es la jerarquía real del panel
+        del PMS, y de paso es lo que hace que el plano no se lea vacío. La
+        primera versión tenía solo el título y una lista suelta.
+      */}
       <div
         data-anim="submenu"
         style={{
-          width: SUBMENU_W,
-          padding: "20px 18px",
+          width: PANEL_W,
+          padding: "20px 18px 24px",
           display: "flex",
           flexDirection: "column",
-          gap: 4,
         }}
       >
-        <span
-          style={{
-            fontSize: 17,
-            fontWeight: 700,
-            color: "#0A0A0A",
-            padding: "0 10px 10px",
-          }}
-        >
-          {target.item}
+        <span style={{ fontSize: 21, fontWeight: 700, color: "#0A0A0A", padding: "0 8px" }}>
+          {target.title}
+        </span>
+        <span style={{ fontSize: 15, color: "#555555", padding: "3px 8px 0" }}>
+          {target.subtitle}
         </span>
 
-        {target.submenu.slice(0, submenuIn).map((s, i) => (
-          <span
-            key={s}
-            data-anim="submenu-item"
-            style={{
-              fontSize: 16,
-              color: i === 0 ? "#0A0A0A" : "#555555",
-              fontWeight: i === 0 ? 600 : 400,
-              background: i === 0 ? "#F2F2F4" : "transparent",
-              borderRadius: 9,
-              padding: "11px 10px",
-            }}
-          >
-            {s}
-          </span>
-        ))}
+        <span
+          style={{
+            fontSize: 12.5,
+            fontWeight: 700,
+            letterSpacing: ".09em",
+            color: "#999999",
+            padding: "22px 8px 8px",
+          }}
+        >
+          {target.section}
+        </span>
+
+        {target.items.slice(0, submenuIn).map((s, i) => {
+          const active = i === 0;
+          return (
+            <span
+              key={s.label}
+              data-anim="submenu-item"
+              style={{
+                display: "flex",
+                alignItems: "center",
+                gap: 11,
+                fontSize: 16,
+                color: active ? "#FFFFFF" : "#2B2B33",
+                fontWeight: active ? 600 : 400,
+                // El activo va en rojo y a ancho completo del panel, como en
+                // la captura.
+                background: active ? colors.red : "transparent",
+                borderRadius: 9,
+                padding: "11px 10px",
+              }}
+            >
+              <Icon name={s.icon} size={18} color={active ? "#FFFFFF" : "#555555"} />
+              {s.label}
+            </span>
+          );
+        })}
       </div>
     </div>
   );

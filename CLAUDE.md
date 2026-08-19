@@ -63,6 +63,23 @@ Lo que **sigue prohibido**, y es lo que la regla vieja quería decir:
 
 Las 14 rampas (Oscuro / Base / Claro / gradiente) están en `docs/02-tokens.md` y en `src/tokens.ts` como `productRamps`.
 
+#### Color semántico contra color decorativo
+
+> **Precisión de Diseño (18 ago 2026).** Es más fina que la regla de superficie
+> y la refina, no la contradice.
+
+Varios acentos de producto **pueden convivir en un mismo cuadro si el color
+está identificando al módulo que el elemento nombra.** Lo que no se puede es
+usarlos como paleta decorativa.
+
+| Caso | Veredicto | Por qué |
+|---|---|---|
+| `04.A El equipo` — 7 agentes, cada uno con el chip de su módulo: rojo Motor, verde PMS, violeta RMS, amarillo CRM | **Permitido** | El chip **dice** "PMS", "RMS", "CRM". El color identifica lo que el texto nombra. Es el código de color del video funcionando |
+| `08.C` — barras de canal de tráfico, cada una con un color del `.dc` | **Prohibido** | "Organic Search" no es el PMS. El azul era arbitrario: cinco acentos de otros productos usados como paleta |
+
+**El test:** si el elemento nombra un módulo, su acento es información. Si no
+lo nombra, es decoración, y ahí manda la regla de superficie de §2a.
+
 ### 2b · Tipografía: Work Sans para titulares, Inter para UI
 
 **Dos familias, con roles separados** (decisión, 18 ago 2026 — antes decía "familia única"):
