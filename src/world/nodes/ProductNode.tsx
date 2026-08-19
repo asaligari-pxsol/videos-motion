@@ -5,10 +5,11 @@ import { productById } from "./products";
 import { colors, productRamps } from "../../tokens";
 import { displayFontFamily } from "../../screens/fonts";
 import { NODE_REGIONS } from "./regions";
-import { regionArrivalFrame } from "../cameraPath";
+import { REGION_WINDOWS, regionArrivalFrame } from "../cameraPath";
 import { RailPlane, panelItemCount } from "../../screens/shared/RailPlane";
 import { ChannelLogoPlane, ChannelScreenPlane } from "./channelPlanes";
-import { ErpAccountsPlane, ErpRowsPlane, ErpSuppliersPlane } from "./erpPlanes";
+import { ErpAccountsPlane, ErpRowsPlane } from "./erpPlanes";
+import { WebMosaicPlane } from "./webPlanes";
 import { RmsDecisionTile, RmsKpis, RmsPace, RmsRateChart } from "../../screens/rms/tiles";
 import {
   AgenteConversation,
@@ -29,7 +30,6 @@ import {
   PmsTodayTile,
   RANGE_MONTHS_TILE,
   WebFunnelTile,
-  WebPagesTile,
 } from "../../screens/shared/productTiles";
 
 /**
@@ -192,8 +192,9 @@ const ProductRegion: React.FC<{
       );
 
     // ── Página Web ────────────────────────────────────────────────────
-    case "p3-web.pages":
-      return <WebPagesTile rowsIn={rampCount(t, 8, 5, 10)} />;
+    case "p3-web.mosaico":
+      // Estático: es un plano contenedor y el hold aterriza en 0°.
+      return <WebMosaicPlane />;
     case "p3-web.funnel":
       return <WebFunnelTile stepsIn={rampCount(t, 8, 4, 12)} grow={ease(8, 56)} />;
 
@@ -243,8 +244,6 @@ const ProductRegion: React.FC<{
       return <ErpPosSaleTile sold={t > 14} dropped={rampCount(t, 30, 3, 12)} />;
     // Las dos paradas de la 09.B. El contenedor va estático: a 13,4 px de cuerpo una
     // cascada de filas no se ve, y el hold dura 1 s.
-    case "p7-erp.suppliers":
-      return <ErpSuppliersPlane />;
     case "p7-erp.suppliers-rows":
       return <ErpRowsPlane />;
     case "p7-erp.cash":
@@ -299,17 +298,45 @@ export const ProductNode: React.FC<{
 
   // ── Qué regiones están montadas en este frame ───────────────────────
   //
-  // Una región se dibuja SOLO mientras es el sujeto. No es una optimización: es
-  // la regla de cobertura. Con las regiones a 1050 px una de otra, en el plano
-  // más abierto del beat la pieza siguiente asomaba por el borde de abajo, y un
-  // plano con media tarjeta entrando en cuadro es exactamente "encuadrar la
-  // nada".
+  // Una región se dibuja mientras es el sujeto **y mientras la cámara viaja hacia
+  // ella o desde ella**. Que cubra los dos vuelos no es generosidad: es lo único
+  // que evita que el cuadro quede vacío en el medio de un traslado.
+  //
+  // ## El bug de la ventana asimétrica
+  //
+  // Hasta el 19 ago 2026 esta ventana extendía `- travelFrames` del lado de
+  // entrada —así el destino está montado durante todo su vuelo— pero solo
+  // `+ REGION_FADE_FRAMES` del lado de salida. Con las regiones a
+  // `REGION_STEP_Y` (1050) una de otra y el zoom en 2,0, eso son **2100 px de
+  // cuadro** de distancia: la región que se va se desmontaba 3 frames después de
+  // su hold y la que viene todavía estaba muy afuera del cuadro.
+  //
+  // Resultado: frames con **cero contenido nítido**, solo el fondo desenfocado.
+  // Medido con la sonda de nitidez en dos vuelos de ERP (3365 y 3447) y
+  // documentado en `docs/09-bugs.md` → bug 5. Se veía como "la pantalla flotando
+  // chica con mucho aire", y en el peor caso como nada.
+  //
+  // El arreglo es hacer la ventana **simétrica**: una región vive desde que
+  // arranca el vuelo que la trae hasta que termina el vuelo que se la lleva. Así
+  // durante cualquier vuelo hay dos piezas montadas —la que se va y la que
+  // viene— que es exactamente lo que hace que un traslado se lea como cámara y
+  // no como un corte a la nada.
+  //
+  // Y la protección original se conserva donde importaba: durante un **hold**
+  // sigue habiendo una sola región montada, salvo los 3 frames de colchón, en los
+  // que la anterior ya está a 2100 px fuera de cuadro.
   const mounted = regions.filter((r) => {
-    const arrival = regionArrivalFrame[`${id}.${r.id}`];
-    if (arrival == null) return false;
+    const i = REGION_WINDOWS.findIndex((w) => w.node === id && w.region === r.id);
+    if (i < 0) return false;
+    const w = REGION_WINDOWS[i];
+    // Cuánto dura el vuelo que se lleva a la cámara de esta región. Sale de la
+    // ventana siguiente, así que cubre igual el salto a otro producto (38 frames)
+    // que el salto a la región de al lado (12-16). La última región del recorrido
+    // no tiene siguiente: ahí entra la convergencia, que dibuja el afiche.
+    const exitTravel = REGION_WINDOWS[i + 1]?.travelFrames ?? 0;
     return (
-      frame >= arrival - r.travelFrames - REGION_FADE_FRAMES &&
-      frame <= arrival + r.holdFrames + REGION_FADE_FRAMES
+      frame >= w.arrival - w.travelFrames - REGION_FADE_FRAMES &&
+      frame <= w.arrival + w.holdFrames + exitTravel + REGION_FADE_FRAMES
     );
   });
 

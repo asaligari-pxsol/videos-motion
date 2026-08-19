@@ -1,6 +1,6 @@
 # Bugs
 
-**No hay bugs abiertos.** Los tres que había (1, 2 y 3) están resueltos en `ea8ed97`.
+**No hay bugs abiertos.** Los tres de la intro (1, 2 y 3) están resueltos en `ea8ed97`; el del lienzo (5) el 19 ago 2026.
 
 Documento vivo. Cada bug tiene: qué se ve, dónde está en el código, y la causa raíz confirmada contra el render — no una hipótesis sin chequear.
 
@@ -59,3 +59,93 @@ Verificado con `npx remotion still Intro --frame=N` sobre la composición `Intro
 - Layout centrado sin `flex` con `gap` en la línea — cada línea es un `<div>` simple.
 
 Sigue siendo el punto de partida recomendado para cualquier beat nuevo que use scale transition o tipografía grande.
+
+---
+
+## 5 · El vuelo triple deja frames sin nada en foco — RESUELTO (19 ago 2026)
+
+**Qué se veía.** En el beat de ERP, entre dos paradas, un frame donde el cuadro es
+**solo fondo desenfocado**: ninguna pantalla, ninguna tarjeta. Duraba ~13 frames, medio
+segundo. Diseño lo reportó como *"por momentos se ve raro, como si no hubiera nada"*.
+
+**Dónde estaba.** `src/world/nodes/ProductNode.tsx`, en la ventana de montaje de regiones.
+
+### La hipótesis que parecía obvia y era falsa
+
+El vuelo sospechoso hacía **tres cosas a la vez en 44 frames**: traslación entre dos
+regiones, giro de 90° (la contra-rotación que salía del plano contenedor apaisado) y un
+`zoomDip`. El giro tira la pieza de destino fuera del cuadro justo mientras el zoom está
+en su mínimo, así que el hueco caía en el medio del vuelo. Encajaba.
+
+**Se sacó el contenedor rotado y el hueco no se cerró: se movió.** Los frames vacíos
+pasaron de 3303–3333 a 3365 y 3447. Eso descartó la rotación como causa.
+
+### La causa raíz real: la ventana de montaje era asimétrica
+
+```ts
+// Antes
+frame >= w.arrival - w.travelFrames - REGION_FADE_FRAMES &&
+frame <= w.arrival + w.holdFrames + 3
+```
+
+La región se montaba **con toda la anticipación del vuelo de entrada** y se desmontaba
+**3 frames después de terminar su hold**. O sea: en el vuelo que va de la región A a la
+región B, A ya se desmontó y B todavía no se montó. Con las regiones de ERP a 1050
+unidades de mundo de distancia —2100 px de cuadro a zoom 2,0— ninguna de las dos cae
+dentro del cuadro en el medio del tramo. Cuadro vacío.
+
+El `+ 3` alcanzaba cuando los vuelos internos eran de 12 frames y las regiones estaban
+pegadas. Dejó de alcanzar cuando los push-in se separaron.
+
+**El arreglo** es hacer la ventana simétrica, tomando la duración del vuelo de salida de
+la ventana siguiente:
+
+```ts
+const exitTravel = REGION_WINDOWS[i + 1]?.travelFrames ?? 0;
+frame <= w.arrival + w.holdFrames + exitTravel + REGION_FADE_FRAMES
+```
+
+⚠️ **Era un bug global, no de ERP.** La asimetría afectaba a los ocho productos; ERP solo
+fue el primero en tener regiones lo bastante separadas para que se viera. Arreglarlo en
+`ProductNode` lo cierra en todos.
+
+### La sonda por nitidez
+
+Lo que hizo medible el bug, y sirve para cualquier plano de ahora en adelante. Vive en el
+scratchpad como `extension.mjs`; el criterio se puede reimplementar en diez líneas:
+
+> **El fondo lleva `blur(7px)`, así que dos píxeles verticales contiguos nunca difieren
+> mucho. La pieza enfocada tiene bordes de 1px y texto, o sea que cualquier columna que la
+> cruce tiene al menos un salto grande de luminancia. Umbral 45.**
+
+Para cada columna del PNG se guarda el salto vertical máximo; el `bbox` de las columnas
+que pasan el umbral es la **extensión de la pieza en foco**. Devuelve qué porcentaje del
+ancho y del alto del cuadro ocupa lo que está nítido.
+
+Es mucho más robusto que medir por brillo: el fondo desenfocado también tiene zonas
+claras, y un umbral de luminancia las confunde con una tarjeta blanca.
+
+**El barrido de ERP después del arreglo** — ningún frame por debajo del 50 % del ancho en
+foco en el tramo, que era el criterio de aceptación:
+
+| Frame | En foco | Dónde |
+|---|---|---|
+| 3365 / 3368 | 74,6 % / 77,8 % | El hueco de la primera vuelta, cerrado |
+| 3447 / 3450 | 86,1 % / 72,6 % | El segundo hueco, cerrado |
+| 3173 → 3297 | 74,2 – 77,5 % | Vuelos internos, piso 74,2 % |
+| 3372 / 3454 | 77,8 % / 77,1 % | Entradas a los dos push-in |
+
+### Lo que queda abierto, y es por diseño
+
+Los **vuelos entre productos** (3057→3095 de entrada, 3548→3586 de salida) sí tienen
+frames por debajo del 50 %: la sonda da 11,2 % en 3082 y nada medible en 3070 y 3562.
+
+Eso **no es este bug**. Esos vuelos bajan a zoom ~0,36 a propósito, porque es el zoom al
+que se ve el camino entero y el pulso mensajero viajando por él (`docs/11-motion-spec.md`).
+A ese zoom el afiche de producto ocupa ~36 % del ancho, y con el `arc` del vuelo los dos
+afiches quedan momentáneamente fuera del cuadro. El plano es de **red**, no de pieza.
+
+Es idéntico en los ocho beats y es una decisión de puesta en escena, no un defecto de
+montaje. Si Diseño lo quiere cerrado, se cierra bajando el `arc` o subiendo el piso de
+`zoomDip` de los siete vuelos `rail` — pero se paga con el pulso mensajero, que es lo que
+le da causa al movimiento de cámara.

@@ -3,69 +3,42 @@ import { ErpSuppliersScreen } from "../../screens/erp/ErpSuppliersScreen";
 import { equalAreaBox, payLogos } from "../../screens/shared/logoArea";
 
 /**
- * **Los dos planos de la 09.B · Cuentas de Proveedores.**
+ * **Los push-in de las pantallas de ERP.**
  *
- * Pedido (19 ago 2026): un plano contenedor rotado y un push-in con
- * contra-rotación, *"como en Channel"*, porque una pantalla apaisada de 1920 px en un
- * cuadro vertical de 1080 es ilegible.
+ * Dos recortes de pantalla transpilada, cada uno encuadrando lo que su `.dc` dice que
+ * importa: tres filas de proveedores con un saldo en rojo (09.B) y las cuentas
+ * recaudadoras con los logos de medios de pago (09.D).
  *
- * ## La rotación resuelve el encaje. La legibilidad la resuelve otra cosa
+ * ## Acá había un plano contenedor rotado, y se sacó
  *
- * Eso lo anticipó bien el diagnóstico, y el número lo confirma: con la cámara a −90° el
- * ancho de la pantalla se mide contra los **1720 px de alto** del cuadro en vez de contra
- * los 840 de ancho, así que el zoom sube de 0,44 a **0,84** — casi el doble. El cuerpo
- * pasa de 7 px a 13,4 px. Mejor, y **sigue ilegible**.
+ * La idea era buena y el número la respaldaba a medias: con la cámara a −90° la zona
+ * segura intercambia sus ejes (`framing.ts` → `usableFor`) y una pantalla apaisada de
+ * 1920 px sube de zoom 0,44 a **0,84**, con el cuerpo pasando de 7 a 13,4 px. El doble.
  *
- * Lo que sí la resuelve es contraintuitivo, y es el hallazgo de este beat:
+ * Pero seguía ilegible y se veía de costado —lo que se reportó— y sobre todo **creaba
+ * un agujero de 13 frames sin nada en foco**. Está documentado en `docs/09-bugs.md` como
+ * bug 5, con la medición: el vuelo de salida hacía traslación + giro + zoom a la vez, y el
+ * giro tiraba la pieza de destino fuera del cuadro mientras el contenedor ya se había
+ * desmontado.
  *
- * > **Las columnas de la tabla son proporcionales y su texto es de tamaño fijo. Entonces
+ * Lo que queda de esa exploración y **sí** vale conservar es el hallazgo del ancho:
+ *
+ * > **Las columnas de una tabla son proporcionales y su texto es de tamaño fijo. Entonces
  * > renderizar la pantalla MÁS ANGOSTA la vuelve MÁS legible.**
  *
- * A 1920 de ancho, `Nombre` + `Saldo` miden 688 px y hay que meterlos en 840 de zona
- * segura: zoom 1,22, cuerpo 19,5 px. A **1240** de ancho las mismas dos columnas miden
- * **403 px** —el texto sigue en 16 px— y entran en 420 a zoom 2,0: cuerpo **32 px**.
- *
- * Por eso los dos planos usan la misma pantalla a anchos distintos: 1920 para el
- * contenedor, que necesita ser ancho para llenar el cuadro rotado, y 1240 para el
- * push-in, que necesita columnas angostas para ser legible. El reflow entre los dos pasa
- * durante un vuelo de 30 frames con la cámara girando 90°: no hay forma de verlo.
+ * A 1920 de ancho, `Nombre` + `Saldo` de la 09.B miden 688 px y hay que meterlos en 840 de
+ * zona segura: zoom 1,22, cuerpo 19,5 px. A **1240** las mismas dos columnas miden 403 y
+ * entran en 420 a zoom 2,0: cuerpo **32 px**. Eso es lo que hace legibles los dos push-in,
+ * y no tiene nada que ver con rotar la cámara.
  */
-
-// ─────────────────────────────────────────────────────────────────────────
-// Parada A · plano contenedor, la pantalla entera rotada
-// ─────────────────────────────────────────────────────────────────────────
 
 /**
- * El contenedor usa la pantalla a su ancho nativo.
+ * Alto del lienzo nativo de las pantallas transpiladas del `.dc`.
  *
- * Con `holdRotDeg: -90` en la región, `zoomToFrame()` intercambia los ejes de la zona
- * segura (`framing.ts` → `usableFor`) y el zoom sale de `min(1720/1920, 840/1000)` =
- * **0,84**. En cuadro: 1613 px de largo por 840 de ancho, o sea la pantalla entera
- * ocupando casi todo el alto del cuadro.
- *
- * Nadie lee esta tabla — el cuerpo queda en 13,4 px — y por eso la región va declarada
- * `establishing`. Lo que se lee es que hay **un sistema entero** ahí, con su rail, su
- * header, su total por pagar y una tabla de seis columnas.
+ * Lo que queda del **plano contenedor rotado**, que vivía acá y se sacó el 19 ago 2026:
+ * los dos push-in siguen necesitando el alto de la pantalla para recortarla.
  */
-export const ERP_SCREEN_W = 1920;
 export const ERP_SCREEN_H = 1000;
-
-/** El cuerpo de la pantalla, sin escalar: se renderiza a 1:1. */
-export const ERP_SCREEN_BODY = 16;
-
-export const ErpSuppliersPlane: React.FC<{
-  readonly rowsIn?: number;
-  readonly litRows?: number;
-}> = ({ rowsIn, litRows }) => (
-  <div style={{ width: ERP_SCREEN_W, height: ERP_SCREEN_H, overflow: "hidden" }}>
-    <ErpSuppliersScreen
-      rowsIn={rowsIn}
-      litRows={litRows}
-      width={ERP_SCREEN_W}
-      height={ERP_SCREEN_H}
-    />
-  </div>
-);
 
 // ─────────────────────────────────────────────────────────────────────────
 // Parada B · push-in, tres filas de la tabla

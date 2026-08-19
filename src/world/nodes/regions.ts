@@ -7,10 +7,8 @@ import {
   ERP_ROWS_BODY,
   ERP_ROWS_H,
   ERP_ROWS_W,
-  ERP_SCREEN_BODY,
-  ERP_SCREEN_H,
-  ERP_SCREEN_W,
 } from "./erpPlanes";
+import { MOSAIC_BODY, MOSAIC_H, MOSAIC_W } from "./webPlanes";
 import {
   CHANNEL_SCREEN_BODY,
   CHANNEL_SCREEN_H,
@@ -172,10 +170,29 @@ export const NODE_REGIONS: Readonly<Record<string, readonly NodeRegion[]>> = {
   ]),
 
   // ── Página Web y Publicidad ───────────────────────────────────────────
+  //
+  // La parada del medio era la tabla `08.A · Gestor de sitios`, con filas y un chip
+  // "Publicada". Pasa a ser el **mosaico de tres sitios reales** (`webPlanes.tsx`): el
+  // pedido era mostrar que Pxsol hace las webs de los hoteles e integra el motor,
+  // y una tabla que lo afirma no es lo mismo que tres portadas con su buscador.
+  //
+  // El beat sigue en 325 frames: el mosaico se lleva los 103 de la tabla más 13 del hold
+  // del funnel, que baja de 96 a 83. Ningún otro beat se toca.
   "p3-web": stack([
     RAIL("Marketing", ENTRY_TRAVEL, ENTRY_PULLBACK),
-    { id: "pages", label: "08.A · Gestor de sitios: las páginas publicadas", w: 420, h: 620, bodyFontSize: 16, travelFrames: 16, holdFrames: 87 },
-    { id: "funnel", label: "08.D · Del buscador al pago, con eventos GA4", w: 420, h: 560, bodyFontSize: 16, travelFrames: 14, holdFrames: 96 },
+    {
+      id: "mosaico",
+      label: "08.A · Tres sitios hechos con Pxsol, con su buscador · CONTENEDOR",
+      w: MOSAIC_W,
+      h: MOSAIC_H,
+      bodyFontSize: MOSAIC_BODY,
+      // Plano de **reconocimiento**, no de lectura: el texto de las webs queda en ~5,9 px
+      // y es correcto que quede así. Ver `framing.ts` → `Region.establishing`.
+      establishing: true,
+      travelFrames: 16,
+      holdFrames: 100,
+    },
+    { id: "funnel", label: "08.D · Del buscador al pago, con eventos GA4", w: 420, h: 560, bodyFontSize: 16, travelFrames: 14, holdFrames: 83 },
   ]),
 
   // ── Channel Manager ───────────────────────────────────────────────────
@@ -245,45 +262,37 @@ export const NODE_REGIONS: Readonly<Record<string, readonly NodeRegion[]>> = {
   // ERP cruza dos módulos, y ese cruce ES el argumento: la venta se carga en
   // Servicios y el dinero cae en Administración. Por eso tiene dos railes.
   //
-  // ⚠️ **Es el único beat con un hold rotado** (19 ago 2026). Una pantalla apaisada de
-  // 1920 px en un cuadro vertical de 1080 da un cuerpo de 7 px; con la cámara a −90° la
-  // zona segura intercambia sus ejes y sube a 13,4 px. Sigue ilegible, y está bien: es un
-  // plano contenedor. La legibilidad la resuelve el push-in, y no por acercarse sino
-  // porque la pantalla se renderiza más angosta — ver `erpPlanes.tsx`.
+  // ⚠️ **Tuvo un hold rotado a −90°, y se sacó** (19 ago 2026). La idea era un plano
+  // contenedor: la pantalla apaisada de 1920 px acostada sobre el alto del cuadro, que
+  // sube el zoom de 0,44 a 0,84 y el cuerpo de 7 a 13,4 px. Dos problemas, y el segundo
+  // es el que lo mató:
   //
-  // Las dos paradas van DESPUÉS de `rail-2`, que es el que abre Administración: primero
-  // se abre el módulo, después se ve su pantalla, después se lee una fila.
+  // 1. Seguía ilegible y se veía de costado, que es lo que se reportó
+  // 2. **Creaba un agujero de 13 frames sin nada en foco.** El vuelo de salida hacía tres
+  //    cosas a la vez —1050 unidades de traslación, 90° de giro y zoom de 0,84 a 2,0— y el
+  //    giro tiraba la pieza de destino fuera del cuadro mientras el contenedor ya se había
+  //    desmontado. Medido: frames 3336–3348 con cero contenido nítido
+  //
+  // Sacarlo cierra el agujero **por construcción**: sin contenedor, el vuelo a
+  // `suppliers-rows` sale de `rail-2`, no recorre 1050 unidades y no gira. Ver
+  // `docs/09-bugs.md` → bug 5.
+  //
+  // La parada va DESPUÉS de `rail-2`, que es el que abre Administración: primero se abre
+  // el módulo, después se lee una fila de su pantalla.
   "p7-erp": stack([
     RAIL("Servicios", ENTRY_TRAVEL, ENTRY_PULLBACK),
     { id: "sale", label: "09.E · La venta del bar baja el stock por receta", w: 420, h: 640, bodyFontSize: 16, travelFrames: 16, holdFrames: 100 },
     { ...RAIL("Administración", 14), id: "rail-2", label: "Rail del PMS · el cobro entra por Administración", holdFrames: 62 },
-    {
-      id: "suppliers",
-      label: "09.B · Cuentas de Proveedores — la pantalla entera · CONTENEDOR ROTADO",
-      w: ERP_SCREEN_W,
-      h: ERP_SCREEN_H,
-      bodyFontSize: ERP_SCREEN_BODY,
-      establishing: true,
-      // El hold aterriza a −90° exactos: el largo de la pantalla se acuesta sobre el alto
-      // del cuadro. Ver `Region.holdRotDeg` en `framing.ts`.
-      holdRotDeg: -90,
-      // **44 frames para girar 90°**, y el número salió de medir, no de estimar. Con 30
-      // el chequeo 4 de `npm run recorrido` dio **6,96°/frame** sobre el tope de 5: el
-      // easing de vuelo tiene un pico de ~2,3× su promedio, no de 1,5 como había
-      // supuesto. Con 44 el pico baja a 4,8.
-      travelFrames: 44,
-      holdFrames: 30,
-    },
     {
       id: "suppliers-rows",
       label: "09.B · Tres filas, con el saldo en rojo · ÉNFASIS",
       w: ERP_ROWS_W,
       h: ERP_ROWS_H,
       bodyFontSize: ERP_ROWS_BODY,
-      // Vuelve a 0° exactos. La contra-rotación de 90° va en estos 44 frames, por el
-      // mismo tope de velocidad angular que el vuelo de entrada.
-      holdRotDeg: 0,
-      travelFrames: 44,
+      // Vuelo **normal**, sin rotación, como el resto del video. Antes eran 44 frames de
+      // contra-rotación desde el contenedor rotado, y ahí estaba el agujero: ver
+      // `docs/09-bugs.md` → bug 5.
+      travelFrames: 16,
       holdFrames: 66,
     },
     {

@@ -20,10 +20,10 @@ import { colors } from "../tokens";
  * manual (CLAUDE.md §2), el mismo que pinta las tarjetas. Lavar hacia el pilar es una
  * transición de marca, no una cortina.
  *
- * ⚠️ **Es del beat de Channel y de ningún otro.** La instrucción fue explícita —*"No
- * toques Página Web, Motor, ERP ni los otros productos"*— y este componente lo cumple
- * por construcción: la ventana la deriva de `REGION_WINDOWS` buscando `p4-channel`, así
- * que no hay forma de que se filtre a otro beat.
+ * ⚠️ **Las ventanas se derivan, no se declaran.** Salen de `REGION_WINDOWS` buscando la
+ * última región de cada beat de la lista, así que si mañana cambia un `holdFrames` o se
+ * reordena una parada, los lavados se recalculan solos y no hay forma de que se filtren a
+ * un beat que no está en la lista.
  *
  * Lo que sí conviene tener presente: el vuelo de salida de Channel **es** el vuelo de
  * entrada a RMS. Son el mismo tramo. Así que el lavado, que es de Channel, se ve
@@ -31,8 +31,23 @@ import { colors } from "../tokens";
  * dos, y no hace falta: entrar a un producto desde blanco funciona.
  */
 
-/** El beat que se lava. Un solo nodo, a propósito. */
-const WASHED_NODE = "p4-channel";
+/**
+ * **Los beats que se lavan.**
+ *
+ * Dos, y por el mismo motivo: los dos terminan en un plano que es **casi todo blanco** —la
+ * columna de logos de OTAs en Channel, el mosaico de tres webs en Página Web— y cortar de
+ * ahí a un vuelo sobre el mundo oscuro es el contraste más duro del video.
+ *
+ * En Página Web el lavado hace además un trabajo de marca que no hace en Channel: las
+ * paletas de los hoteles —el dorado del Diplomatic, el marrón del Internacional— son
+ * **contenido de cliente**, válidas dentro del beat porque son las webs reales, pero no
+ * pueden filtrarse al resto del video. Lavar hacia `#F9F9F9` al salir las cierra en su
+ * beat y devuelve el cuadro a un pilar del manual.
+ *
+ * ⚠️ No es una lista para ir creciendo. Un lavado por beat sería una cortinilla, y el
+ * manual no tiene cortinillas: son dos porque hay dos planos que terminan en blanco.
+ */
+const WASHED_NODES = ["p3-web", "p4-channel"] as const;
 
 /**
  * Opacidad máxima del velo.
@@ -60,32 +75,32 @@ const PEAK_AT = 0.45;
  * si mañana cambian los `holdFrames` o los `travelFrames` del beat, el lavado se
  * recalcula solo.
  */
-const WASH = (() => {
-  const i = REGION_WINDOWS.findIndex(
-    (w) => w.node === WASHED_NODE && w.isLastOfNode,
-  );
-  const last = REGION_WINDOWS[i];
-  const next = REGION_WINDOWS[i + 1];
+const WASHES: readonly { readonly from: number; readonly to: number }[] =
+  WASHED_NODES.map((node) => {
+    const i = REGION_WINDOWS.findIndex((w) => w.node === node && w.isLastOfNode);
+    const last = REGION_WINDOWS[i];
+    const next = REGION_WINDOWS[i + 1];
 
-  if (!last || !next) {
-    throw new Error(
-      `[world/Wash] No encontré la salida del beat "${WASHED_NODE}" en REGION_WINDOWS. ` +
-        `Si el beat se reordenó o se le sacó la última región, hay que revisar acá.`,
-    );
-  }
+    if (!last || !next) {
+      throw new Error(
+        `[world/Wash] No encontré la salida del beat "${node}" en REGION_WINDOWS. ` +
+          `Si el beat se reordenó o se le sacó la última región, hay que revisar acá.`,
+      );
+    }
 
-  const from = last.arrival + last.holdFrames;
-  return { from, to: from + next.travelFrames };
-})();
+    const from = last.arrival + last.holdFrames;
+    return { from, to: from + next.travelFrames };
+  });
 
 export const Wash: React.FC = () => {
   const frame = useCurrentFrame();
-  if (frame < WASH.from || frame > WASH.to) return null;
+  const wash = WASHES.find((w) => frame >= w.from && frame <= w.to);
+  if (!wash) return null;
 
-  const peakFrame = WASH.from + (WASH.to - WASH.from) * PEAK_AT;
+  const peakFrame = wash.from + (wash.to - wash.from) * PEAK_AT;
   const opacity = interpolate(
     frame,
-    [WASH.from, peakFrame, WASH.to],
+    [wash.from, peakFrame, wash.to],
     [0, PEAK, 0],
     { extrapolateLeft: "clamp", extrapolateRight: "clamp" },
   );
