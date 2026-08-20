@@ -38,6 +38,30 @@ import { meshDrift, videoConfig } from "../tokens";
  */
 export const IDLE_PERIOD_FRAMES = 150;
 
+/**
+ * **La fase de un elemento, derivada de su índice.** El mecanismo de la sección de
+ * arriba, en una función, para que lo comparta todo lo que lo necesite.
+ *
+ * Vivía suelto dentro de `idleMotion`. Se extrajo el 20 ago 2026, sin cambiarle una
+ * coma, cuando la gráfica del beat 1 (`nodes/sistemasField.tsx`) necesitó exactamente
+ * esto: fases desplazadas y deterministas, derivadas del índice y nunca sorteadas.
+ */
+export const phaseByIndex = (index: number, total: number): number =>
+  (index / Math.max(total, 1)) * Math.PI * 2;
+
+/**
+ * **Período del titileo de la gráfica del beat 1**, en frames. 3 s a 30 fps.
+ *
+ * ⚠️ **Vive acá y no en `nodes/sistemasField.tsx` a propósito.** Es la cuarta capa
+ * periódica del video, y la nota de `assertLoopCloses()` pide que cada capa nueva se
+ * sume a esa auditoría. Si la constante viviera en el componente, `idle.ts` tendría que
+ * importarla de ahí y el componente importa `phaseByIndex` de acá — un ciclo.
+ *
+ * 90 divide a 450 (el mínimo común múltiplo de idle 150 · fondo 450 · grano 90), así que
+ * en el frame 4500 cada círculo está en la misma fase que en el frame 0.
+ */
+export const TWINKLE_PERIOD_FRAMES = 90;
+
 /** Amplitud de la flotación en px. El spec pide 8–15. */
 const IDLE_AMPLITUDE_PX = 12;
 
@@ -59,7 +83,7 @@ export type IdleMotion = {
  * vaivén recto.
  */
 export const idleMotion = (index: number, frame: number, total: number): IdleMotion => {
-  const phase = (index / Math.max(total, 1)) * Math.PI * 2;
+  const phase = phaseByIndex(index, total);
   const t = (frame / IDLE_PERIOD_FRAMES) * Math.PI * 2;
 
   return {
@@ -240,6 +264,13 @@ export const assertLoopCloses = (durationInFrames: number): void => {
     throw new Error(
       `[world/idle] La duración del video (${durationInFrames} frames) no es múltiplo del ciclo del grano (${GRAIN_CYCLE_FRAMES}). ` +
         `El loop va a saltar. Ajustá GRAIN_CYCLE_FRAMES en src/components/Grain.tsx.`,
+    );
+  }
+  if (durationInFrames % TWINKLE_PERIOD_FRAMES !== 0) {
+    throw new Error(
+      `[world/idle] La duración del video (${durationInFrames} frames) no es múltiplo del ciclo del ` +
+        `titileo de la gráfica del beat 1 (${TWINKLE_PERIOD_FRAMES}). Los círculos arrancarían el loop ` +
+        `en otra fase. Ajustá TWINKLE_PERIOD_FRAMES acá arriba: tiene que dividir a 450.`,
     );
   }
 };

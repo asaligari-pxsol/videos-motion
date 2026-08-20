@@ -1,6 +1,6 @@
 import { ErpCollectAccountsScreen } from "../../screens/erp/ErpCollectAccountsScreen";
 import { ErpSuppliersScreen } from "../../screens/erp/ErpSuppliersScreen";
-import { equalAreaBox, payLogos } from "../../screens/shared/logoArea";
+import { opticalBox, payLogos } from "../../screens/shared/logoArea";
 
 /**
  * **Los push-in de las pantallas de ERP.**
@@ -180,7 +180,7 @@ const ACCOUNTS_ZOOM = Math.min(840 / ERP_ACCOUNTS_W, 1720 / ERP_ACCOUNTS_H);
 export const payLogoSizes = (
   Object.entries(payLogos) as readonly (readonly [string, (typeof payLogos)["visa"]])[]
 ).map(([key, logo]) => {
-  const box = equalAreaBox(logo, MARK_SIDE);
+  const box = opticalBox(logo, MARK_SIDE);
   return {
     key,
     src: logo.src,

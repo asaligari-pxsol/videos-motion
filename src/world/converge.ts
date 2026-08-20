@@ -191,7 +191,16 @@ const PETAL_RADIUS = 1250;
 /** Cuánto se desfasa cada carta del mazo, en unidades de mundo. */
 const DECK_OFFSET = 46;
 
-/** Giro de cada carta del mazo, en grados. */
+/**
+ * **Giro máximo de una carta del mazo, en grados.**
+ *
+ * Es un tope, no un paso. Hasta el 20 ago 2026 el giro se calculaba
+ * `DECK_TILT * (index + 1) / 2`, o sea **proporcional al índice**, y con ocho productos
+ * eso dejaba a la última carta —`p8-agentes`, índice 7— en **−13,6°** contra los +1,7°
+ * de la primera. Ocho veces más. Diseño lo reportó como *"la tarjeta de Agentes de IA
+ * aparece rotada mientras las otras siete están derechas"*, y era exactamente eso: no
+ * era Agentes, era la última.
+ */
 const DECK_TILT = 3.4;
 
 /**
@@ -275,7 +284,12 @@ export const formationAt = (frame: number, index: number): Formation => {
   // En el mazo las cartas están casi alineadas, con un desfase que se lee como
   // "esto es una pila". En el pétalo cada una se inclina según su posición en la
   // roseta.
-  const deckTilt = ((index % 2 === 0 ? 1 : -1) * DECK_TILT * (index + 1)) / 2;
+  // El desfase de giro **no crece con el índice**: la magnitud recorre tres pasos que se
+  // repiten y el signo alterna, así que la pila se lee despareja —que es el punto— sin que
+  // ninguna posición quede como la excepción. Es determinista porque el render tiene que
+  // ser idéntico en cualquier worker de Remotion y el loop tiene que cerrar.
+  const deckTilt =
+    (index % 2 === 0 ? 1 : -1) * DECK_TILT * [1, 0.45, 0.75][index % 3];
   const rotation = deckTilt * gather * (1 - spread) + petalTilt(angle) * spread;
 
   const scale = 1 + (DECK_SCALE - 1) * gather;

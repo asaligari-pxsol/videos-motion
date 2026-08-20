@@ -93,13 +93,18 @@ const SATURATION = 0.55;
 const BG_SCALE = 2.7;
 
 /**
- * Piso de escala. Existe por la cobertura, no por gusto: ver `assertCovers()`.
+ * **Piso de escala ARTÍSTICO.** El piso real es `BG_MIN_SCALE`, que se **deriva** de la
+ * cobertura y toma el mayor de los dos — ver `assertCovers()`.
  *
- * Sin él, un vuelo con `zoomDip` bajo arrastraría el fondo por debajo del tamaño
- * que hace falta para tapar el cuadro, y volverían los huecos grises justo en el
- * medio de un vuelo.
+ * Este número existe porque un fondo demasiado chico deja de leerse como una interfaz y
+ * pasa a ser dos losas de gris (el razonamiento de `BG_SCALE`). El otro piso, el de
+ * cobertura, existe porque un fondo que no tapa el cuadro deja huecos.
+ *
+ * ⚠️ **Estaban fundidos en un solo 2,4 y eso era el bug latente.** Un número que sirve a
+ * dos restricciones distintas no avisa cuál de las dos se rompió cuando alguien lo baja, ni
+ * sube solo cuando la otra restricción crece.
  */
-const BG_MIN_SCALE = 2.4;
+const BG_MIN_SCALE_ART = 2.4;
 
 /**
  * **En vertical el foco no se elige.**
@@ -281,15 +286,65 @@ const clamp = (v: number, cap: number) => Math.max(-cap, Math.min(cap, v));
  * inválido dejó de ser posible, así que no hay nada que verificar en cada valor —
  * solo que el rango exista.
  */
+/**
+ * **El margen que se come el blur, por lado.**
+ *
+ * Un `blur(Npx)` gaussiano toma muestras hasta ~3σ del píxel que está calculando. En el
+ * borde de la capa no hay muestras que tomar, así que los últimos ~3N píxeles salen
+ * mezclados con la nada y se leen como una franja más clara. Taparlos no alcanza: **hay que
+ * taparlos con 3N de sobra.**
+ *
+ * ⚠️ Esto es lo que `coverageNeeds()` **no** contemplaba hasta el 20 ago 2026. Verificaba
+ * que el fondo llegara al borde del cuadro y se daba por satisfecho, o sea que validaba
+ * exactamente la condición insuficiente. El fondo pasaba igual —le sobran cientos de px—
+ * pero la garantía no estaba escrita, así que nadie iba a enterarse el día que dejara de
+ * sobrar.
+ */
+const BLUR_MARGIN = 3 * BLUR_PX;
+
+/**
+ * Cuánto tiene que medir el fondo para tapar el cuadro **en el peor caso combinado**.
+ *
+ * El peor caso no es el nominal: es giro al tope, paralaje al tope, deriva al tope y el
+ * margen del blur, todo a la vez. Sumarlos en vez de tomar el mayor es deliberado — se
+ * pueden dar juntos y no hay nada que lo impida.
+ */
 const coverageNeeds = () => {
   const r = (ROLL_CAP_DEG * Math.PI) / 180;
-  const slackY = PARALLAX_CAP_Y + DRIFT_PX_Y;
-  const slackX = PARALLAX_CAP_X + DRIFT_PX_X;
+  const slackY = PARALLAX_CAP_Y + DRIFT_PX_Y + BLUR_MARGIN;
+  const slackX = PARALLAX_CAP_X + DRIFT_PX_X + BLUR_MARGIN;
   return {
     h: FRAME_W * Math.abs(Math.sin(r)) + FRAME_H * Math.abs(Math.cos(r)) + 2 * slackY,
     w: FRAME_W * Math.abs(Math.cos(r)) + FRAME_H * Math.abs(Math.sin(r)) + 2 * slackX,
   };
 };
+
+/**
+ * **El piso de escala que exige la cobertura. Derivado, no elegido.**
+ *
+ * Es el punto 1 del pedido: la escala mínima no se declara, se **calcula** como
+ * la que hace que el fondo siga excediendo el cuadro por `BLUR_MARGIN` en los cuatro lados
+ * cuando el giro, el paralaje y la deriva están todos en su tope.
+ *
+ * En vertical el foco está clavado en el centro (`FOCUS_Y`), así que la cuenta es directa:
+ * el alto disponible es `2 · min(FOCUS_Y, 1−FOCUS_Y) · NATIVE_H · escala`, y se despeja la
+ * escala. En horizontal no hace falta piso porque sobra ancho: lo que se recorta ahí es el
+ * rango del foco (`FOCUS_X_MIN`).
+ *
+ * Que sea derivado es lo que lo vuelve a prueba de futuro: si mañana alguien sube
+ * `ROLL_CAP_DEG` o `PARALLAX_CAP_Y`, el piso **sube solo** en vez de que el fondo empiece
+ * a destapar bordes.
+ */
+const SCALE_FLOOR_FOR_COVERAGE =
+  coverageNeeds().h / (2 * Math.min(FOCUS_Y, 1 - FOCUS_Y) * NATIVE_H);
+
+/**
+ * **El piso de escala real: el mayor de los dos.** El artístico y el de cobertura.
+ *
+ * Hoy manda el artístico (2,4 contra 2,38), o sea que la cobertura entra con margen. Si la
+ * relación se invierte, manda la cobertura y el fondo se agranda — nunca al revés.
+ */
+const BG_MIN_SCALE = Math.max(BG_MIN_SCALE_ART, SCALE_FLOOR_FOR_COVERAGE);
 
 /**
  * Hasta dónde puede acercarse el foco al borde de la fuente, en fracción del ancho
@@ -305,12 +360,15 @@ const assertCovers = (): void => {
 
   // En vertical no hay grados de libertad: el foco está clavado en el centro
   // (`FOCUS_Y`), así que esto se cumple o no se cumple.
+  // El eje vertical es el escaso: la fuente es apaisada (1920x1000) y el cuadro es
+  // vertical. Es donde la cobertura se decide, y donde `BLUR_MARGIN` pesa de verdad.
   const haveH = 2 * Math.min(FOCUS_Y, 1 - FOCUS_Y) * NATIVE_H * BG_MIN_SCALE;
   if (haveH < need.h) {
-    const minScale = need.h / (2 * Math.min(FOCUS_Y, 1 - FOCUS_Y) * NATIVE_H);
     fallas.push(
-      `alto: hacen falta ${Math.round(need.h)}px y hay ${Math.round(haveH)}px. ` +
-        `Subí BG_MIN_SCALE a ≥ ${minScale.toFixed(2)}, o bajá ROLL_CAP_DEG / PARALLAX_CAP_Y.`,
+      `alto: hacen falta ${Math.round(need.h)}px —incluidos ${BLUR_MARGIN}px por lado de ` +
+        `margen de blur— y hay ${Math.round(haveH)}px, o sea ${Math.round(need.h - haveH)}px ` +
+        `de menos. Subí BG_MIN_SCALE_ART a >= ${SCALE_FLOOR_FOR_COVERAGE.toFixed(3)}, o baja ` +
+        `ROLL_CAP_DEG / PARALLAX_CAP_Y.`,
     );
   }
 

@@ -9,14 +9,7 @@ import {
   ERP_ROWS_W,
 } from "./erpPlanes";
 import { MOSAIC_BODY, MOSAIC_H, MOSAIC_W } from "./webPlanes";
-import {
-  CHANNEL_SCREEN_BODY,
-  CHANNEL_SCREEN_H,
-  CHANNEL_SCREEN_W,
-  LOGO_PLANE_BODY,
-  LOGO_WINDOW_H,
-  LOGO_WINDOW_W,
-} from "./channelPlanes";
+import { LOGO_PLANE_BODY, LOGO_WINDOW_H, LOGO_WINDOW_W } from "./channelPlanes";
 
 /**
  * **Dónde está cada región dentro de un nodo, y cuánto mide.**
@@ -197,31 +190,23 @@ export const NODE_REGIONS: Readonly<Record<string, readonly NodeRegion[]>> = {
 
   // ── Channel Manager ───────────────────────────────────────────────────
   //
-  // ⚠️ **Es el único beat con un plano contenedor**, y el único que muestra los logos
-  // reales de las OTAs (19 ago 2026). Antes tenía una sola parada de contenido con
-  // `ChannelListTile`, que dibuja un **ícono de globo genérico** para las ocho filas:
-  // los cuatro PNG de `public/otas/` estaban validados, referenciados desde
-  // `screens/channel/data.ts` y no aparecían en un solo frame del video.
+  // ⚠️ **Tenía un plano contenedor y se sacó el 20 ago 2026.** `channels` encuadraba la
+  // 03.A entera al 65 % para decir DÓNDE viven los logos, y la cámara se quedaba 1,3 s
+  // sobre una pantalla cuyo cuerpo daba 7 px en cuadro. Regla nueva de Diseño:
+  // **ninguna parada puede quedarse sobre una pantalla que no se lee. O se lee, o no es
+  // parada.** Es el mismo caso que el contenedor rotado de la 09.B.
   //
-  // Ahora son dos paradas, y cada una hace una cosa que la otra no puede
-  // (`channelPlanes.tsx` explica por qué son dos pantallas distintas):
+  // Los 56 frames que liberó (40 de hold + 16 de su vuelo) se fueron al reveal de marca
+  // de la intro, menos los 2 que le costó al push-in pasar su vuelo de entrada de 14 a 16
+  // —el valor que usan las otras siete primeras regiones después del rail—.
   //
-  //   channels → la pantalla de producto entera. Dice DÓNDE viven los logos
-  //   logos    → el push-in. Los hace RECONOCIBLES a tres metros
+  // Queda una sola parada de contenido antes del bulk, y es la que hacía el trabajo:
+  //
+  //   logos → el push-in. Hace los cuatro logos RECONOCIBLES a tres metros
+  //
+  // El "dónde" lo dice ahora el rail, que abre el beat con Canales de venta encendido.
   "p4-channel": stack([
     RAIL("Reservas · Canales de venta", ENTRY_TRAVEL, ENTRY_PULLBACK),
-    {
-      id: "channels",
-      label: "03.A · Canales de venta — la pantalla entera · CONTENEDOR",
-      w: CHANNEL_SCREEN_W,
-      h: CHANNEL_SCREEN_H,
-      // 10,4 y no 16: el cuerpo de la pantalla ya viene escalado por
-      // `SCREEN_SCALE`. Declarar el nativo mentiría en el reporte de encuadre.
-      bodyFontSize: CHANNEL_SCREEN_BODY,
-      establishing: true,
-      travelFrames: 16,
-      holdFrames: 40,
-    },
     {
       id: "logos",
       label: "03.D · Los logos de las OTAs · ÉNFASIS (se reconocen a 3 m)",
@@ -230,10 +215,12 @@ export const NODE_REGIONS: Readonly<Record<string, readonly NodeRegion[]>> = {
       // El nombre de canal a 19 px por la escala del recorte. Es el cuerpo que
       // realmente entra en cuadro, aunque de él se vea solo el arranque.
       bodyFontSize: LOGO_PLANE_BODY,
-      travelFrames: 14,
-      // 138 frames = 4,6 s. Es el hold más largo del video, y es deliberado:
-      // "el frame que tiene que frenar a alguien que pasa caminando".
-      holdFrames: 138,
+      travelFrames: 16,
+      // 168 frames = 5,6 s. Es el hold más largo del video, y es deliberado:
+      // "el frame que tiene que frenar a alguien que pasa caminando". Subió de 138 el
+      // 20 ago 2026: con el contenedor afuera, este es el plano protagonista del beat, así
+      // que se lleva 30 de los 54 frames que liberó. Los otros 24 fueron a la intro.
+      holdFrames: 168,
     },
     { id: "bulk", label: "03.C · Sincronizar masivamente · ÉNFASIS (la joya)", w: 420, h: 600, bodyFontSize: 16, travelFrames: 14, holdFrames: 122 },
   ]),

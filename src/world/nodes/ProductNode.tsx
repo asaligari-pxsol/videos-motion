@@ -7,7 +7,7 @@ import { displayFontFamily } from "../../screens/fonts";
 import { NODE_REGIONS } from "./regions";
 import { REGION_WINDOWS, regionArrivalFrame } from "../cameraPath";
 import { RailPlane, panelItemCount } from "../../screens/shared/RailPlane";
-import { ChannelLogoPlane, ChannelScreenPlane } from "./channelPlanes";
+import { ChannelLogoPlane } from "./channelPlanes";
 import { ErpAccountsPlane, ErpRowsPlane } from "./erpPlanes";
 import { WebMosaicPlane } from "./webPlanes";
 import { RmsDecisionTile, RmsKpis, RmsPace, RmsRateChart } from "../../screens/rms/tiles";
@@ -200,12 +200,9 @@ const ProductRegion: React.FC<{
 
     // ── Channel Manager ───────────────────────────────────────────────
     //
-    // Las dos paradas que muestran los logos reales de las OTAs. `ChannelListTile`
-    // —el que dibujaba un globo genérico— ya no se usa en ningún plano.
-    case "p4-channel.channels":
-      // Plano contenedor: la pantalla entera, con las ocho filas entrando en
-      // cascada. Es el único movimiento del beat antes del push-in.
-      return <ChannelScreenPlane rowsIn={rampCount(t, 6, 8, 4)} />;
+    // El push-in de los logos reales de las OTAs. `ChannelListTile` —el que dibujaba
+    // un globo genérico— ya no se usa en ningún plano, y el plano contenedor de la 03.A
+    // se sacó el 20 ago 2026 (ver `regions.ts`).
     case "p4-channel.logos":
       // Push-in. Sin props de animación a propósito: el hold es estático (PASO 5).
       return <ChannelLogoPlane />;

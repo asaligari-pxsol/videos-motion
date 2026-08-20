@@ -39,7 +39,7 @@ import { createContext, useContext } from "react";
 export type DetailLevel = "far" | "mid" | "near";
 
 /** Por debajo de esto, un nodo es una silueta. */
-const FAR_BELOW = 0.25;
+export const FAR_BELOW = 0.25;
 
 /**
  * A partir de acá se dibuja todo el detalle fino.
@@ -49,7 +49,7 @@ const FAR_BELOW = 0.25;
  * lo que hace entrar una pieza de 1208 px de ancho en los 840 px de zona
  * segura. Con el umbral en 0,9 esas escenas caían en `mid` y no se dibujaban.
  */
-const NEAR_ABOVE = 0.6;
+export const NEAR_ABOVE = 0.6;
 
 /**
  * El contenido de un nodo vive en coordenadas del mundo, así que su escala en
@@ -59,6 +59,25 @@ export const detailForZoom = (camZoom: number): DetailLevel => {
   if (camZoom < FAR_BELOW) return "far";
   if (camZoom < NEAR_ABOVE) return "mid";
   return "near";
+};
+
+/**
+ * **La versión continua de `detailForZoom`**, de 0 a 1, para lo que no puede aparecer de
+ * golpe.
+ *
+ * `detailForZoom` devuelve un escalón y alcanza para decidir *qué dibujar*. Pero una capa
+ * gráfica que se prende de un frame al otro se lee como un parpadeo, así que necesita
+ * desvanecerse. Los umbrales son los mismos —y eso es el punto: están elegidos para caer
+ * siempre dentro de un vuelo y nunca dentro de un hold, así que el fundido pasa mientras
+ * la cámara viaja y durante la parada ya está en 1 y no cambia más.
+ *
+ * La usan las dos gráficas de intro (`nodes/sistemasField.tsx`, `nodes/caosField.tsx`):
+ * en el plano general un nodo mide 115 px y un trazo de 2 px es sub-píxel, o sea el "puré
+ * que hierve" que documenta este archivo.
+ */
+export const detailFade = (camZoom: number): number => {
+  const t = (camZoom - FAR_BELOW) / (NEAR_ABOVE - FAR_BELOW);
+  return t < 0 ? 0 : t > 1 ? 1 : t;
 };
 
 export const DetailContext = createContext<DetailLevel>("near");

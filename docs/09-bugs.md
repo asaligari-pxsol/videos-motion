@@ -1,6 +1,6 @@
 # Bugs
 
-**No hay bugs abiertos.** Los tres de la intro (1, 2 y 3) están resueltos en `ea8ed97`; el del lienzo (5) el 19 ago 2026.
+**Hay un bug abierto: el 6** (el beat 5 nunca muestra su revelado por color). Los tres de la intro (1, 2 y 3) están resueltos en `ea8ed97`; el del lienzo (5) el 19 ago 2026.
 
 Documento vivo. Cada bug tiene: qué se ve, dónde está en el código, y la causa raíz confirmada contra el render — no una hipótesis sin chequear.
 
@@ -149,3 +149,54 @@ Es idéntico en los ocho beats y es una decisión de puesta en escena, no un def
 montaje. Si Diseño lo quiere cerrado, se cierra bajando el `arc` o subiendo el piso de
 `zoomDip` de los siete vuelos `rail` — pero se paga con el pulso mensajero, que es lo que
 le da causa al movimiento de cámara.
+
+---
+
+## 6 · El beat 5 nunca muestra su revelado por color — ABIERTO (20 ago 2026)
+
+**Qué se ve.** Nada, y ése es el problema. `Es hora de terminar con el caos.` es el plano
+de **ÉNFASIS** de la intro —3,0 s, el hold más largo de los siete— y su texto aparece ya
+terminado. La mecánica 1 del spec (`docs/11-motion-spec.md`), que es la mecánica de
+revelado de todo el video, en este plano **no se ve nunca**.
+
+**Dónde está.** `src/world/nodes/introNodes.tsx`, en `NodePivot`. Es el único de los siete
+planos de intro que monta su `TextBlock` **sin pasarle `startFrame`**:
+
+```tsx
+// NodePivot — el único sin startFrame
+<TextBlock on="dark" color={colors.white} fontSize={92} lines={[…]} />
+
+// Los otros seis, incluido el vecino NodeContexto
+<TextBlock … startFrame={startFrame} />
+```
+
+Contado sobre el archivo: 6 de los 7 `TextBlock` reciben `startFrame={startFrame}`.
+
+**Causa raíz confirmada.** `TextBlock` declara `startFrame = 0` como default. Sin la prop,
+el revelado por color de este beat se agenda desde el **frame 0 del video**, no desde la
+llegada de la cámara: `wordStart(0, i)` con 6 palabras termina de asentarse en el frame 26
+(`blockSettled`), y la cámara llega en el **391**. O sea que las seis palabras llevan 365
+frames en su color final antes de que alguien las mire.
+
+No es una hipótesis: es la misma razón por la que existe el párrafo *"`startFrame`: cuándo
+se revela el texto"* en el encabezado de `introNodes.tsx`, que explica exactamente este
+riesgo — *"sin eso, el texto se oscurecería en el frame 0 del video, cuando la cámara
+todavía está en el plano general y nadie lo está mirando"*.
+
+**Por qué no se arregló hoy.** Decisión: se anota y se atiende aparte. El
+arreglo es una línea, pero **no es gratis**, porque hay algo colgado de este bug:
+
+> ⚠️ `CAOS_STRIKE_START` se bajó de 40 a **10** el 20 ago 2026, y la justificación fue
+> justamente este bug: como el texto ya está revelado al llegar, esos 40 frames eran tiempo
+> muerto. La gráfica del caos (`nodes/caosField.tsx`) cuelga su caída del frame en que el
+> tachado completa el trazo, que hoy es el **415**.
+>
+> El día que se pase `startFrame`, el bloque va a tardar 26 frames en asentarse y el
+> tachado en 10 se va a dibujar sobre palabras todavía grises — los "dos cosas a la vez"
+> que el comentario original quería evitar. **Hay que subir `CAOS_STRIKE_START` a 30 como
+> mínimo en el mismo commit**, y volver a chequear que la caída más los 30 frames de cuadro
+> limpio sigan entrando en los 90 del beat. Con el tachado en 30 completa en el 435 y
+> quedan 46: entran, con el cuadro limpio bajando de 30 a 10 frames.
+
+**Cómo verificarlo.** Un still del frame 395 (cuatro frames después de la llegada) tendría
+que mostrar las palabras a medio revelar y hoy las muestra en su color final.

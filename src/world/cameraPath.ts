@@ -412,16 +412,16 @@ export const cameraAt = (frame: number, kf: CameraKeyframes): CameraState => {
  *
  * ⚠️ **Los holds de la intro se acortaron dos veces y se devolvieron en parte.**
  *
- * | | Original | Tras pagar ERP | **Ahora** |
- * |---|---|---|---|
- * | Plano general | 60 | 41 | **50** |
- * | Sistemas sueltos | 70 | 52 | **58** |
- * | Planillas | 77 | 49 | **55** |
- * | Cada canal | 70 | 52 | **58** |
- * | Contexto perdido | 32 | 30 | **34** |
- * | **Es hora de terminar con el caos** | 105 | 57 | **90** |
- * | Conocé | 21 | 20 | **22** |
- * | **Reveal de marca** | 122 | 72 | **108** |
+ * | | Original | Tras pagar ERP | Tras la 09.B | **Ahora** |
+ * |---|---|---|---|---|
+ * | Plano general | 60 | 41 | 50 | **50** |
+ * | Sistemas sueltos | 70 | 52 | 58 | **63** |
+ * | Planillas | 77 | 49 | 55 | **60** |
+ * | Cada canal | 70 | 52 | 58 | **63** |
+ * | Contexto perdido | 32 | 30 | 34 | **39** |
+ * | **Es hora de terminar con el caos** | 105 | 57 | 90 | **90** |
+ * | Conocé | 21 | 20 | 22 | **26** |
+ * | **Reveal de marca** | 122 | 72 | 108 | **108** |
  *
  * El recorte pagó las tres paradas nuevas de ERP. La devolución de 102 frames vino de
  * **sacar el plano contenedor rotado de la 09.B** (`docs/09-bugs.md` → bug 5): 30 de su
@@ -433,6 +433,23 @@ export const cameraAt = (frame: number, kf: CameraKeyframes): CameraState => {
  * los otros seis, que es de donde habían salido. `b4` y `b6` quedaron **por encima** de su
  * duración original: son los planos de una o dos palabras, los que menos toleraban el
  * recorte, así que se los compensó primero.
+ *
+ * ⚠️ **Segunda devolución, 20 ago 2026: 54 frames, y NINGUNO al reveal de marca.**
+ * Salieron de sacar el **plano contenedor de Channel** (`nodes/regions.ts` → p4-channel):
+ * 40 de su hold y 16 de su vuelo, menos 2 que le costó al push-in de logos pasar su
+ * vuelo de entrada de 14 a 16. Motivo del recorte: la regla del 20 ago 2026 —*ninguna
+ * parada puede quedarse sobre una pantalla que no se lee*—, y ese contenedor dejaba la
+ * cámara 1,3 s sobre la 03.A con el cuerpo en 7 px.
+ *
+ * El reparto se decidió, y el criterio es que **los dos planos de énfasis ya están
+ * en su tope y no se tocan**: el pivot en 90 frames (3,0 s) y el reveal en 108 (3,6 s).
+ * Una primera versión les metía los 54 al reveal y lo dejaba en 5,4 s — se descartó por
+ * eso. Los 54 fueron:
+ *
+ * - **30 al hold de los logos de OTAs** (138 → 168). Con el contenedor afuera ese es el
+ *   plano protagonista del beat, el que tiene que frenar a alguien que pasa caminando
+ * - **24 a los cinco holds cortos de la intro**, parejo: `b1` +5, `b2` +5, `b3` +5,
+ *   `b4` +5, `b6` +4. Ninguno queda por encima del hold de énfasis (90)
  *
  * ⚠️ **Los holds de la intro se acortaron un 30 % el 18 ago 2026.** Se leía
  * lenta: el texto se lee en menos tiempo del que se le estaba dando. Los
@@ -477,14 +494,14 @@ export const CAMERA_PATH: readonly CameraStop[] = [
   { at: WORLD_CENTER, zoom: WIDE_SHOT_ZOOM, travelFrames: 0, holdFrames: 50, note: "Plano general — abre el loop" },
 
   // ── Intro: los cuatro dolores ───────────────────────────────────────
-  { at: "b1-sistemas", zoom: 1.0, travelFrames: 26, holdFrames: 58, note: "Sistemas sueltos." },
-  { at: "b2-planillas", zoom: 1.0, travelFrames: 22, holdFrames: 55, note: "Planillas que no se hablan" },
-  { at: "b3-canales", zoom: 1.0, travelFrames: 22, holdFrames: 58, note: "Cada canal, un mundo aparte" },
-  { at: "b4-contexto", zoom: 1.1, travelFrames: 18, holdFrames: 34, note: "Contexto perdido. — corto y seco" },
+  { at: "b1-sistemas", zoom: 1.0, travelFrames: 26, holdFrames: 63, note: "Sistemas sueltos." },
+  { at: "b2-planillas", zoom: 1.0, travelFrames: 22, holdFrames: 60, note: "Planillas que no se hablan" },
+  { at: "b3-canales", zoom: 1.0, travelFrames: 22, holdFrames: 63, note: "Cada canal, un mundo aparte" },
+  { at: "b4-contexto", zoom: 1.1, travelFrames: 18, holdFrames: 39, note: "Contexto perdido. — corto y seco" },
 
   // ── Intro: pivot y reveal ───────────────────────────────────────────
   { at: "b5-pivot", zoom: 0.95, travelFrames: 28, holdFrames: 90, note: "Es hora de terminar con el caos — ÉNFASIS" },
-  { at: "b6-puente", zoom: 1.2, travelFrames: 16, holdFrames: 22, note: "Conocé — una palabra, cortísimo" },
+  { at: "b6-puente", zoom: 1.2, travelFrames: 16, holdFrames: 26, note: "Conocé — una palabra, cortísimo" },
   { at: "b7-reveal", zoom: 1.0, travelFrames: 16, holdFrames: 108, note: "Reveal de marca — ÉNFASIS" },
 
   // ── Los 8 productos ────────────────────────────────────────────────

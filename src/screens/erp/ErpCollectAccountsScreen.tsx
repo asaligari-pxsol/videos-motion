@@ -4,7 +4,7 @@ import type { IconName } from "../pms/icons";
 import { uiFontFamily } from "../fonts";
 import { AppShell } from "../shared/AppShell";
 import { demoCollectAccounts } from "../shared/demo";
-import { equalAreaBox, payLogoFor } from "../shared/logoArea";
+import { opticalBox, payLogoFor } from "../shared/logoArea";
 
 /**
  * **09.D · `ErpCollectAccountsScreen`** — "Cuentas Recaudadoras", pantalla completa.
@@ -49,8 +49,8 @@ const RED = "#D20A11";
  * que se reconozca a tres metros de un televisor. La fila crece de 50 a 64 px y nada más
  * se mueve — la ranura es la misma, el contenido es más grande.
  *
- * Los tres logos se dimensionan a **área equivalente** a un cuadrado de este lado, no al
- * mismo ancho ni al mismo alto: ver `equalAreaBox()`. Cada uno conserva su proporción
+ * Los tres logos se dimensionan a **peso visual equivalente** a un cuadrado de este lado, a la
+ * misma **tinta**, no a la misma caja: ver `opticalBox()`. Cada uno conserva su proporción
  * original, así que ninguno se deforma ni se recorta.
  */
 const MARK_SIDE = 34;
@@ -66,7 +66,7 @@ const AccountMark: React.FC<{ readonly name: string; readonly icon: string }> = 
     // en la tabla pero no archivo de logo en `assets/Logos externos/`.
     return <Icon name={icon as IconName} size={16} color="#777" />;
   }
-  const box = equalAreaBox(logo, MARK_SIDE);
+  const box = opticalBox(logo, MARK_SIDE);
   return (
     <Img
       src={logo.src}

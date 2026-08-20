@@ -3,6 +3,8 @@ import type { PropsWithChildren } from "react";
 import { TextBlock } from "../text/TextBlock";
 import { TITLE_TO_SUBTITLE_HOLD } from "../text/ColorRevealWord";
 import { PxsolLogo } from "../../scenes/intro/PxsolLogo";
+import { SistemasField } from "./sistemasField";
+import { CaosField } from "./caosField";
 
 import { EASE_PXS, colors, safeZone } from "../../tokens";
 import { useDetail } from "../detail";
@@ -52,10 +54,23 @@ const SAFE_W = W - safeZone.marginHorizontalPx * 2;
  * A diferencia de los beats viejos, **el fondo lo pinta el nodo**: no hay
  * `MeshGradient` por beat. El fondo del mundo es una capa global, y estos
  * planos son cartas opacas apoyadas encima.
+ *
+ * `behind` es una capa a cuadro completo **detrás** del contenido, y hermana suya —no
+ * ancestro—, así que no puede afectar ni el layout ni el revelado del texto. Hoy la usa
+ * un solo plano: la gráfica del beat 1 (`sistemasField.tsx`). Por eso el `div` lleva
+ * `position: relative`, que es lo que lo vuelve el bloque contenedor de esa capa.
+ *
+ * Los otros seis planos no pasan `behind` y renderizan **idéntico**: el único
+ * `position: absolute` del contenido de intro es el tachado del beat 5, y su bloque
+ * contenedor es el `span` relativo que lo envuelve, no la tarjeta. Verificado además con
+ * un diff de píxeles sobre un still del beat 2.
  */
 const IntroCard: React.FC<
-  PropsWithChildren<{ readonly background: string }>
-> = ({ background, children }) => (
+  PropsWithChildren<{
+    readonly background: string;
+    readonly behind?: React.ReactNode;
+  }>
+> = ({ background, behind, children }) => (
   // ⚠️ Un `<div>` con tamaño explícito, **no** `AbsoluteFill`. Un
   // `AbsoluteFill` es `position:absolute; inset:0`, así que no le da tamaño a
   // su padre: el `<Node>` colapsaría a 0×0, su `translate(-50%,-50%)` no
@@ -63,6 +78,7 @@ const IntroCard: React.FC<
   // el punto del mundo. Se ve como que la cámara apunta al lugar equivocado.
   <div
     style={{
+      position: "relative",
       width: W,
       height: H,
       background,
@@ -74,7 +90,24 @@ const IntroCard: React.FC<
       padding: `${safeZone.marginVerticalPx}px ${safeZone.marginHorizontalPx}px`,
     }}
   >
-    <div style={{ width: SAFE_W, display: "flex", justifyContent: "center" }}>
+    {behind}
+    {/*
+      ⚠️ `position: relative` + `zIndex: 1` no son decorativos: **son lo que pone el texto
+      encima de la capa `behind`.** Sin ellos gana la capa, porque en el orden de pintado
+      de CSS un elemento posicionado con `z-index: auto` se dibuja **arriba** del contenido
+      en flujo. Mientras las gráficas no se solapaban con el texto no se notaba; desde que
+      el caos del beat 5 le pasa por detrás (20 ago 2026), el z-index es la garantía de que
+      el titular nunca queda tapado.
+    */}
+    <div
+      style={{
+        position: "relative",
+        zIndex: 1,
+        width: SAFE_W,
+        display: "flex",
+        justifyContent: "center",
+      }}
+    >
       {children}
     </div>
   </div>
@@ -84,8 +117,16 @@ const IntroCard: React.FC<
 // 1 · Sistemas sueltos.
 // ─────────────────────────────────────────────────────────────────────────
 
+/**
+ * **1 · "Sistemas sueltos."** — el único plano de intro con gráfica.
+ *
+ * El campo de circulitos va por `behind`, o sea **detrás y aparte**: el `TextBlock` es
+ * exactamente el que era, con el mismo copy, el mismo `fontSize` y el mismo revelado por
+ * color. Ver `sistemasField.tsx` para el titileo, la paleta y la garantía de que ningún
+ * círculo toca el texto.
+ */
 export const NodeSistemas: React.FC<IntroNodeProps> = ({ startFrame }) => (
-  <IntroCard background={colors.white}>
+  <IntroCard background={colors.white} behind={<SistemasField />}>
     <TextBlock
       on="light"
       color={colors.black}
@@ -172,10 +213,23 @@ export const NodeContexto: React.FC<IntroNodeProps> = ({ startFrame }) => (
  * **es motion deliberado, no una entrada** — un gesto que significa algo, que
  * es justo lo que el spec sí quiere.
  *
- * Arranca cuando la palabra ya terminó de oscurecerse, no antes: si se dibuja
- * mientras la palabra todavía está gris, se leen dos cosas a la vez.
+ * ## Por qué arranca en 10 y no en 40 (20 ago 2026)
+ *
+ * El 40 estaba pensado para que el tachado entrara **después** de que la palabra
+ * terminara de oscurecerse. Pero este plano es el único de los siete que **no le pasa
+ * `startFrame` a su `TextBlock`** (ver `docs/09-bugs.md` → bug 6), así que su revelado por
+ * color corre en el frame 0 del video: cuando la cámara llega, las seis palabras están
+ * hace rato en su color final y esos 40 frames son **tiempo muerto**, sin nada moviéndose.
+ *
+ * Con 10, el trazo completa en el frame 415 y quedan 66 de los 90 del beat para la caída
+ * del caos (`nodes/caosField.tsx`) más 30 de cuadro limpio. El beat no cambia de duración
+ * y ningún otro plano paga frames.
+ *
+ * ⚠️ Cuando se arregle el bug 6, el revelado va a tardar 26 frames en asentarse
+ * (`blockSettled` con 6 palabras) y **este número hay que volver a subirlo** — a 30 como
+ * mínimo— o el tachado va a dibujarse sobre palabras todavía grises.
  */
-const CAOS_STRIKE_START = 40;
+const CAOS_STRIKE_START = 10;
 const CAOS_STRIKE_FRAMES = 14;
 
 const Tachado: React.FC<{ readonly word: string; readonly startFrame: number }> = ({
@@ -210,8 +264,20 @@ const Tachado: React.FC<{ readonly word: string; readonly startFrame: number }> 
   );
 };
 
+/**
+ * **5 · "Es hora de terminar con el caos."** — el plano de ÉNFASIS de la intro.
+ *
+ * El campo de caos va por `behind`, o sea detrás y aparte, y recibe **el frame exacto en
+ * que la tachadura completa su trazo**. No lo declara: se lo deriva de las mismas dos
+ * constantes que usa `Tachado`, así que si alguien mueve el tachado la caída lo sigue y no
+ * hay forma de que se desincronicen. Eso es lo que hace que se lea como que el tachado
+ * **causó** la caída y no como dos animaciones que coinciden.
+ */
 export const NodePivot: React.FC<IntroNodeProps> = ({ startFrame }) => (
-  <IntroCard background={colors.black}>
+  <IntroCard
+    background={colors.black}
+    behind={<CaosField strikeDone={startFrame + CAOS_STRIKE_START + CAOS_STRIKE_FRAMES} />}
+  >
     <TextBlock
       on="dark"
       color={colors.white}

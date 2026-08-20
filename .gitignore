@@ -14,3 +14,7 @@ out
 # con `npx skills add remotion-dev/skills`, no van versionadas.
 .agents/skills/
 .claude/skills/
+
+# Basura de macOS de los packs de marca descomprimidos (assets/Logos externos/)
+__MACOSX/
+._*

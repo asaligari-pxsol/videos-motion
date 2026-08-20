@@ -1,10 +1,9 @@
 import { Img } from "remotion";
-import { ChannelListScreen } from "../../screens/channel/ChannelListScreen";
 import { cardChannels } from "../../screens/channel/data";
 import { uiFontFamily } from "../../screens/fonts";
 
 /**
- * **Los dos planos de Channel Manager que muestran los logos reales de las OTAs.**
+ * **El plano de Channel Manager que muestra los logos reales de las OTAs.**
  *
  * Pedido (19 ago 2026): *"hacer que el beat de Channel muestre los logos
  * reales de OTAs. ChannelListScreen.tsx ya dibuja los logos, pero nadie lo importa. El
@@ -15,17 +14,16 @@ import { uiFontFamily } from "../../screens/fonts";
  * referenciados desde `screens/channel/data.ts`, y **no aparecían en un solo frame** del
  * video. El beat mostraba `ChannelListTile`, que dibuja un globo para las ocho filas.
  *
- * ## Los dos planos
+ * ## Un solo plano, desde el 20 ago 2026
  *
- * | | Qué es | Qué dice |
- * |---|---|---|
- * | **contenedor** | `ChannelListScreen` (03.A) al 65 % | Que los logos están **dentro del producto** |
- * | **push-in** | La columna de logos, dibujada acá | Que son **estas** marcas, reconocibles a tres metros |
+ * Hasta esa fecha eran dos: un **contenedor** con `ChannelListScreen` (03.A) al 65 % y
+ * después el push-in. El contenedor se sacó — misma razón que el contenedor rotado de la
+ * 09.B: la cámara se quedaba 1,3 s sobre una pantalla cuyo cuerpo daba **7 px en cuadro**.
+ * *"si ni se ve qué hay en esa pantalla, no tiene ningún sentido"*.
  *
- * El contenedor envuelve la pantalla transpilada sin tocarla (regla dura #1): la escala
- * desde afuera, que es como el repo anima todo lo que viene del `.dc`. El push-in **se
- * dibuja acá** y no recorta la tarjeta transpilada — el motivo está en `logoBox()`, y es
- * una sola línea de CSS que no se puede alcanzar desde afuera.
+ * Queda el push-in, que es el que hacía el trabajo: los cuatro logos reales a tamaño
+ * reconocible. **Se dibuja acá** y no recorta la tarjeta transpilada — el motivo está en
+ * `logoBox()`, y es una sola línea de CSS que no se puede alcanzar desde afuera.
  *
  * ## Por qué el push-in no usa `ChannelListScreen`
  *
@@ -36,57 +34,21 @@ import { uiFontFamily } from "../../screens/fonts";
  */
 
 // ─────────────────────────────────────────────────────────────────────────
-// Plano contenedor · 03.A
+// Acá vivía el plano contenedor · 03.A
 // ─────────────────────────────────────────────────────────────────────────
-
-/** El lienzo nativo de la pantalla transpilada. */
-const SCREEN_W = 1920;
-const SCREEN_H = 1000;
-
-/**
- * **Cuánto se encoge la pantalla para el plano contenedor.**
- *
- * No es una preferencia: sale de un techo. `ProductNode` reemplaza la región por el
- * afiche del producto cuando el zoom baja de `NEAR_ABOVE` (0,6), y el zoom de una región
- * sale de `zoomToFrame`, o sea `840 / ancho`. Para que no baje de 0,6 el ancho no puede
- * pasar de 1400 unidades de mundo — y la pantalla mide 1920.
- *
- * 0,65 la deja en 1248 de ancho, o sea zoom 0,673: con margen sobre el 0,6 y con la
- * pantalla entera en cuadro.
- *
- * ⚠️ El cuerpo queda en 7 px en cuadro. **Es correcto y es el punto**: nadie lee esta
- * tabla, se lee su forma. Por eso la región se declara `establishing` (ver `framing.ts`),
- * que exime de la regla de legibilidad y solo de esa.
- */
-export const SCREEN_SCALE = 0.65;
-
-export const CHANNEL_SCREEN_W = SCREEN_W * SCREEN_SCALE; // 1248
-export const CHANNEL_SCREEN_H = SCREEN_H * SCREEN_SCALE; // 650
-
-/** El cuerpo de la 03.A, ya escalado: es lo que tiene que declarar la región. */
-export const CHANNEL_SCREEN_BODY = 16 * SCREEN_SCALE; // 10,4
-
-export const ChannelScreenPlane: React.FC<{ readonly rowsIn?: number }> = ({ rowsIn }) => (
-  <div
-    style={{
-      width: CHANNEL_SCREEN_W,
-      height: CHANNEL_SCREEN_H,
-      overflow: "hidden",
-      borderRadius: 20 * SCREEN_SCALE,
-    }}
-  >
-    <div
-      style={{
-        width: SCREEN_W,
-        height: SCREEN_H,
-        transformOrigin: "0 0",
-        transform: `scale(${SCREEN_SCALE})`,
-      }}
-    >
-      <ChannelListScreen rowsIn={rowsIn} />
-    </div>
-  </div>
-);
+//
+// `ChannelScreenPlane` escalaba la pantalla transpilada al 65 % para decir *dónde* viven
+// los logos. Se sacó el 20 ago 2026 por la regla nueva de **ninguna parada puede
+// quedarse sobre una pantalla que no se lee.** A 0,65 de escala el cuerpo de 16 px daba
+// 7 px en cuadro, y `establishing` lo eximía de la regla de legibilidad de `framing.ts` —
+// que es justamente la exención que la regla nueva deroga.
+//
+// Lo que decía el contenedor ("los logos están dentro del producto") ahora lo dice el
+// rail, que abre el beat con `Reservas · Canales de venta` encendido.
+//
+// ⚠️ Con esto `ChannelListScreen` (la 03.A transpilada) queda **sin ningún consumidor** en
+// el video. Sigue exportada desde `screens/channel/index.ts` para el día que se la
+// encuadre por regiones, como hicieron el resto de los productos.
 
 // ─────────────────────────────────────────────────────────────────────────
 // Push-in · la columna de logos
