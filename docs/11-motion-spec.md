@@ -6,6 +6,27 @@ Extraída frame por frame del MP4 de ClickUp 4.0 (30 fps), no deducida ni descri
 
 ---
 
+> ## ⚠️ LEER ESTO ANTES DEL RESTO — actualizado el 20 ago 2026
+>
+> **Buena parte de este documento describe la cámara ANTES de que existiera.** Se escribió
+> midiendo la referencia, no midiendo nuestro video, y desde entonces la implementación real
+> aprendió cosas que lo contradicen. Si tomás una decisión leyendo solo lo de abajo, podés
+> hacer regresar trabajo que ya está resuelto.
+>
+> **Lo que sigue vigente, sin asterisco:** el hallazgo principal (la energía viene del
+> contraste, no de la velocidad), las tres mecánicas, los dos regímenes de duración, la
+> jerarquía de color en el texto, y la advertencia sobre los holds.
+>
+> **Lo que quedó viejo o incompleto:** todo lo que hable de zooms elegidos a mano
+> (`Z_CARD`, `Z_SCENE`, `Z_DETAIL` ya no existen — el zoom **se calcula** en `framing.ts`), el
+> pico del easing, y cualquier cosa sobre rotación de cámara, que en su momento no existía.
+>
+> **La sección [Reglas que salieron de implementar esto](#reglas-que-salieron-de-implementar-esto),
+> al final, manda sobre cualquier cosa de acá para abajo que la contradiga.** Son seis reglas y
+> las seis están medidas contra nuestro render, no contra la referencia.
+
+---
+
 ## El hallazgo principal
 
 **La referencia tiene MENOS movimiento que lo que construimos, no más.**
@@ -584,3 +605,96 @@ zoom 0.3  →  se aleja y sigue el camino
 ```
 
 Eso resuelve de una la tensión de legibilidad en vertical: el nombre se lee siempre, y el detalle lo muestra la cámara acercándose.
+
+---
+
+# Reglas que salieron de implementar esto
+
+Seis cosas que la especificación de arriba no podía saber, porque salieron de medir **nuestro**
+video y no la referencia. **Mandan sobre cualquier cosa de arriba que las contradiga.**
+
+## 1 · Rotación de cámara: los holds solo aterrizan en 0° o ±90° EXACTOS
+
+Regla dura (19 ago 2026). Ningún hold en un ángulo intermedio.
+
+Tiene la misma causa que el push-in que se descartó: **en un múltiplo de 90° cada píxel del
+contenido cae sobre un píxel del cuadro**, así que no hay interpolación. En 43° cada glifo se
+remuestrea, y sobre texto chico eso se lee como que hierve — con el agravante de que en un hold
+hay segundos para notarlo.
+
+Vive como `Region.holdRotDeg` en `framing.ts`, tipado `0 | 90 | -90` para que un valor
+intermedio no compile. Lo verifica el chequeo 1 de `npm run recorrido`.
+
+## 2 · `rollDeg ≤ 0,89 × travelFrames`
+
+El tope de velocidad angular de la cámara es **5°/frame**. Un vuelo que gira `rollDeg` en
+`travelFrames` no puede pasarlo, y como el giro sube y vuelve a cero dentro del vuelo, el pico
+está en el medio: de ahí sale la cota práctica.
+
+Es lo que hace que un giro grande **obligue a un vuelo más largo**, no al revés. El
+contra-giro de 90° de la 09.B tuvo que alargar su vuelo 28 frames por esto, y esos 28 frames
+volvieron a la intro cuando ese plano se sacó.
+
+Lo verifica el chequeo 4 de `npm run recorrido`, que hoy reporta un pico de **4,73°/frame en el
+frame 3566**.
+
+## 3 · El pico del easing es ~2,3× el promedio, no 1,5×
+
+Con `EASE_PXS` —el `cubic-bezier(0.22, 0.61, 0.36, 1)` del design system— la velocidad
+instantánea en el punto más rápido del tramo es **algo más del doble** de la velocidad media,
+no una vez y media.
+
+Importa para dimensionar cualquier tope: si se calcula un vuelo dividiendo distancia por
+frames y se compara contra el tope, **el resultado miente por un factor de 2,3**. Es la cuenta
+que hay que hacer antes de declarar `rollDeg` o `arc`.
+
+## 4 · Renderizar MÁS ANGOSTO aumenta la legibilidad
+
+Contraintuitivo y es el hallazgo más reutilizable de todos:
+
+> **Las columnas de una tabla son proporcionales y su texto es de tamaño fijo. Entonces
+> renderizar la pantalla más angosta la vuelve más legible.**
+
+Medido sobre la 09.B. A 1920 px de ancho, `Nombre` + `Saldo` miden 688 px y hay que meterlos en
+los 840 de zona segura: zoom 1,22 y cuerpo de **19,5 px**. A **1240** las mismas dos columnas
+miden 403, entran en 420 a zoom 2,0, y el cuerpo sube a **32 px**.
+
+| Ancho de render | Las dos columnas | Zoom que permite | Cuerpo en cuadro |
+|---|---|---|---|
+| 1920 px | 688 px | 1,22 | 19,5 px |
+| **1240 px** | **403 px** | **2,00** | **32 px** |
+
+No tiene nada que ver con rotar la cámara — es lo único que vale la pena conservar de aquella
+exploración. Las pantallas se registran a los dos anchos en `Root.tsx` cuando hace falta.
+
+## 5 · La categoría `establishing`
+
+Un **plano contenedor** encuadra una pantalla entera para decir *dónde vive* algo, no para
+leerla. Exime de la regla de legibilidad (cuerpo ≥ 30 px) y **solo de esa**: cobertura y tope de
+zoom siguen valiendo.
+
+Hizo falta porque las tres reglas de encuadre asumen que toda parada es un plano de **lectura**,
+y eso dejó de ser cierto.
+
+⚠️ **No es una válvula de escape para bajar el zoom.** Si un plano tiene texto que el
+espectador debería poder leer, no es un contenedor: es una parada mal encuadrada, y hay que
+partirla en regiones. `npm run encuadre` los marca para que se vea de un vistazo cuántos hay —
+si son más de dos o tres, algo se está usando mal.
+
+**Hoy queda uno solo:** `p3-web.mosaico`, con el cuerpo en 5,9 px.
+
+## 6 · Legible ≠ reconocible, y no son la misma decisión
+
+La distinción que decidió sacar un plano y conservar otro, con el mismo número de cuerpo:
+
+| Plano | Cuerpo en cuadro | Veredicto | Por qué |
+|---|---|---|---|
+| `08.A` mosaico de tres webs | 5,9 px | **Se queda** | No se lee y **comunica igual**: tres portadas de hotel con su buscador arriba. Lo que se transmite es forma y color, y el argumento —*Pxsol hace las webs e integra el motor*— llega sin leer una palabra |
+| `03.A` contenedor de Channel | 7,0 px | **Se sacó** | No se leía **y no comunicaba nada**: una tabla de canales al 65 % es una mancha gris. La cámara se quedaba 1,3 s sobre ella. *"si ni se ve qué hay en esa pantalla, no tiene ningún sentido"* |
+
+**El test:** un plano ilegible se justifica si lo que transmite es su **forma**, y solo si eso
+que transmite es algo que el video necesita decir. Si hay que explicar qué se está mirando, no
+es un contenedor: es una parada de más.
+
+De ahí sale la regla operativa: **ninguna parada puede quedarse sobre una pantalla que no se
+lee.** O se lee, o comunica por su forma, o no es parada.

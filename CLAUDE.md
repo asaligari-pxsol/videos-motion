@@ -155,6 +155,66 @@ Si un plano se siente vacío, la solución es **tipografía más grande o mejor 
 - Los ganchos de animación son los atributos `data-anim` definidos en Claude Design. Listado en `docs/08-ganchos.md`
 - Pedir siempre elementos editables desde el Studio (`/remotion-interactivity`) para que Edición pueda ajustar sin código
 
+## Cómo se trabaja acá — cuatro reglas de método
+
+Salieron de meter la pata, no de la teoría. Son cortas a propósito: cambian **cómo** se
+trabaja, no qué se construye.
+
+### 1 · Si la medición no reproduce el defecto, se reporta y se espera
+
+**No se cambia la imagen para tapar algo que no aparece en ninguna medición.** Se dice con los
+números, se propone cómo distinguir entre el render y el camino de visualización (preview del
+Studio, encode del MP4, escalado del visor), y se espera.
+
+El caso que la fijó: una franja clara reportada en los bordes. El barrido de 32 holds midiendo
+15 filas y columnas por borde dio el borde inferior como **el más plano de los cuatro** (+0,61
+sobre 255, contra +5,65 arriba), y el peor caso geométrico del telón deja 98–414 px de margen
+contra los 21 que pide el `blur(7px)`. Subir la escala del telón habría cambiado la imagen de
+los 32 holds para tapar algo inexistente.
+
+Endurecer el *assert* que documenta la garantía sí corresponde, porque no cambia un píxel.
+
+### 2 · Para separar la pieza del fondo, usar NITIDEZ, no brillo
+
+El fondo lleva `blur(7px)`, así que dos píxeles verticales contiguos nunca difieren mucho. La
+pieza enfocada tiene bordes de 1 px y texto, o sea que cualquier columna que la cruce tiene al
+menos un salto grande de luminancia. **Umbral 45.**
+
+Es mucho más robusto que medir por brillo: el fondo desenfocado también tiene zonas claras, y un
+umbral de luminancia las confunde con una tarjeta blanca.
+
+### 3 · Los logos de terceros se igualan por TINTA, no por área de caja
+
+Cada SVG oficial trae **distinta cantidad de aire adentro de su `viewBox`**, y `objectFit:
+contain` lo respeta. Con las tres cajas al mismo tamaño, las manchas reales daban 181, 492 y
+123 px²: Mastercard tenía cuatro veces la tinta de Visa.
+
+El `inkRatio` de cada marca **se mide sobre el render** —píxeles que se apartan del fondo dentro
+de la ranura, sobre el área de la caja declarada— y no se deduce del `viewBox`. Ver
+`screens/shared/logoArea.ts` → `opticalBox()`. Si se cambia un archivo de logo, hay que volver a
+medirlo.
+
+⚠️ No sirve contar solo píxeles cromáticos: hay wordmarks casi acromáticos y así se subestima su
+tinta en un 20 %.
+
+### 4 · Verificar que un proceso murió de verdad
+
+**"Stop Task" puede reportar detenido con el proceso vivo.** Mata el envoltorio, no
+necesariamente al hijo.
+
+Pasó con un render: dos procesos de Remotion compitieron por CPU y RAM durante 40 minutos, y la
+lentitud se interpretó como *"PNG es más lento que JPEG"* en vez de buscar la causa. Después de
+matar un trabajo en background, **listar los procesos hijos reales** y confirmar que no queda
+ninguno.
+
+Dos corolarios de la misma familia:
+
+- **Antes de un render largo, verificar que el formato de salida sirva para la herramienta que
+  va a medirlo.** `remotion render --sequence` sale en **JPEG por defecto**, y los artefactos
+  del formato contaminan la sonda de nitidez: hay que pedir `--image-format=png`.
+- **El Studio escribe al código fuente.** Cerrarlo antes de commitear y revisar `git status`
+  buscando archivos que nadie tocó (ver `docs/09-bugs.md` → bug 9).
+
 ## Zona segura
 
 El manual define zona segura para vertical: el contenido ocupa ~80% del ancho.

@@ -1,6 +1,6 @@
 # Bugs
 
-**Hay un bug abierto: el 6** (el beat 5 nunca muestra su revelado por color). Los tres de la intro (1, 2 y 3) están resueltos en `ea8ed97`; el del lienzo (5) el 19 ago 2026.
+**Hay dos bugs abiertos: el 6 y el 10.** Resueltos: los tres de la intro (1, 2 y 3) en `ea8ed97`; el del lienzo (5), el del re-rasterizado (7) y el del Preflight (8) el 19 ago 2026; el del Studio (9) el 20 ago.
 
 Documento vivo. Cada bug tiene: qué se ve, dónde está en el código, y la causa raíz confirmada contra el render — no una hipótesis sin chequear.
 
@@ -200,3 +200,127 @@ arreglo es una línea, pero **no es gratis**, porque hay algo colgado de este bu
 
 **Cómo verificarlo.** Un still del frame 395 (cuatro frames después de la llegada) tendría
 que mostrar las palabras a medio revelar y hoy las muestra en su color final.
+
+---
+
+## 7 · Animar la `opacity` del fondo re-rasterizaba la pieza enfocada — RESUELTO (19 ago 2026)
+
+**Qué se veía.** En el hold de la 09.D, la tarjeta enfocada quedaba quieta 81 frames y de
+golpe cambiaba **1.144 píxeles con delta 81** en el frame 3538. La pieza no se movía: cambiaba
+cómo se dibujaba. El texto chico y los filetes de 1 px se veían distintos de un frame al otro.
+
+**Dónde estaba.** `src/world/Backdrop.tsx`, en el fundido de salida del fondo desenfocado.
+
+**Causa raíz confirmada.** El frame 3538 es exactamente donde arrancaba el fadeout. Al bajar la
+`opacity` de 1, Chrome promueve esa capa a **compositada**, y al promoverla re-rasteriza el
+texto de la pieza enfocada, **que es una hermana en el mismo contexto de apilado**. No es que
+la pieza se moviera: es que pasó a dibujarse por otro camino.
+
+**Probado y descartado:** mover la `opacity` a un envoltorio interno. Da exactamente el mismo
+número — la promoción ocurre igual.
+
+**El arreglo.** El fundido **no se hace con `opacity`**. Es un velo del color del telón que
+sube encima del fondo, y la capa del fondo queda en opacidad 1 siempre. Animar un **color** no
+promueve nada, y el resultado visual es idéntico porque lo que hay detrás del fondo es
+justamente ese color.
+
+Es la misma familia que ya documentan `Camera.tsx` (nada de `will-change`) e `idle.ts` (sin
+contexto 3D cuando el idle es cero): **una capa compositada que aparece cambia el rasterizado
+de lo que tiene al lado.** Si aparece un cuarto caso, va en esta lista.
+
+---
+
+## 8 · El Preflight de Tailwind no deja que un `<Img>` desborde su contenedor — RESUELTO (19 ago 2026)
+
+**Qué se veía.** Un sliver claro de altura completa en el borde derecho de las tres capturas
+del mosaico de webs (`08.A`). Se identificó midiendo columnas sobre el still: x 909 con desvío
+**0,1 en 90 filas muestreadas**, o sea una franja uniforme — la firma de un riel de barra de
+scroll, no de contenido.
+
+**Dónde estaba.** `src/world/nodes/webPlanes.tsx`, en el `<Img>` de cada captura.
+
+**Causa raíz confirmada.** `src/index.css` importa Tailwind, y su **Preflight trae
+`img { max-width: 100% }`**. Un `width` inline **no vence** a un `max-width` de hoja de
+estilos: en vez de medir 767,6 px y ser recortada por la caja de 758, la imagen se comprimía a
+758 y entraba **el ancho completo del archivo**, barra de scroll del navegador incluida, solo
+más chica.
+
+**El arreglo.** `maxWidth: "none"` explícito en el estilo del `<Img>`. No es decorativo y no se
+saca.
+
+⚠️ **Vale para cualquier `<Img>` del repo que tenga que desbordar su contenedor**, que es el
+patrón de todos los push-in. Si aparece un recorte que “no toma”, esto es lo primero que hay
+que mirar.
+
+---
+
+## 9 · El Studio escribe al código fuente — RESUELTO (20 ago 2026)
+
+**Qué se veía.** `src/components/Grain.tsx` aparecía modificado en `git status` sin que nadie lo
+hubiera editado, con una línea agregada:
+
+```diff
+     <Interactive.Svg
+       name="Grano de película"
+       ...
++      from={-139}
+```
+
+**Causa raíz confirmada.** Es un `Interactive.Svg`, o sea uno de los elementos editables desde
+el Studio (el patrón que pide `/remotion-interactivity` para que Edición pueda ajustar sin
+código). **Un arrastre en el timeline del Studio escribe la prop de vuelta al archivo.** No fue
+una decisión: fue un arrastre accidental con el Studio abierto.
+
+**Por qué importaba más que otros archivos.** El grano es la capa que cubre todo el cuadro al
+5 % de opacidad y es **una de las cuatro capas periódicas** que `assertLoopCloses()` audita
+(`GRAIN_CYCLE_FRAMES = 90`). Un offset de −139 le corre la fase, y eso no se ve mirando el
+video de corrido: se ve como un salto de textura cada vez que el loop reinicia, en un stand,
+durante ocho horas. `tsc` y `eslint` pasan igual.
+
+**El arreglo.** `git checkout --` del archivo. Y la lección operativa: **el Studio es una
+herramienta de escritura, no de solo lectura.** Auditados los 19 `Interactive.*` del repo — los
+otros 18 solo llevan `name` y `style`, o props que llegan por variable, así que no tienen dónde
+recibir un arrastre sin que se note.
+
+> **Regla:** cerrar el Studio antes de commitear, y revisar `git status` buscando archivos que
+> nadie tocó.
+
+---
+
+## 10 · `p7-erp.sale` muestra una tarjeta del repo, no una pantalla del `.dc` — ABIERTO (20 ago 2026)
+
+**Qué se ve.** La parada rotulada `09.E · La venta del bar baja el stock por receta`
+(frames 3185–3285) muestra un ticket de bar: *Bar · Mesa 4*, *Gin tonic*, *$ 8.400*, y una
+receta descontando stock.
+
+**Causa raíz confirmada.** La `09.E` del `.dc` es **`PosInventory`**: una tabla de inventario
+con 12 insumos, con código, categoría, stock y último movimiento. Verificado extrayendo la
+sección del export: las cadenas `"Gin tonic"`, `"Mesa 4"` y `"Agua tónica"` **no existen en
+ninguno de los 11 `.dc`**. La tarjeta la compuso este repo, que es exactamente lo que prohíbe
+la regla dura #1.
+
+**No es la única.** El mismo chequeo, cruzando lo que renderiza cada parada contra el
+`renderVals()` de su `.dc`, encontró cuatro más del mismo tipo:
+
+| Parada | Rótulo | Qué dice el `.dc` de verdad |
+|---|---|---|
+| `p1-pms.today` | 01.A | La 01.A es el panel de bienvenida (saludo, arribos, novedades). **No tiene tira de KPIs**: `82 %`, `38 de 46` y `OCUPACIÓN DE HOY` no están en ningún `.dc` |
+| `p1-pms.plan` | 01.B | La 01.B es la grilla de 30 días con las reservas como barras. La lista de 6 habitaciones con chips de estado no existe, y `productTiles.planRooms` **sombrea** al `planRooms` real de `pms/data.ts` |
+| `p2-motor.scenarios` | 02.F | El `.dc` trae `RACK - BAJA (-10%)`, `RACK - BAJA (-20%)`, `FIN DE SEMANA (+15%)` por fecha. Ni un nombre coincide, y la columna Activo/Pausado no existe |
+| `p2-motor.chat` | 02.G | El `.dc` trae 5 burbujas con texto propio y un bloque `outcome`. Acá hay 4 reescritas |
+
+Y tres parciales, donde la estructura sale del `.dc` pero se le agregó o reescribió contenido:
+`p6-crm.inbox` (la columna de canal Correo/WhatsApp/Booking se agrega acá; en el `.dc` las
+cinco filas son mails), `p6-crm.templates` (nombres recaseados y la columna de uso
+reemplazada), y `p5-rms.chart` (las dos líneas no son las series de la 05.C sino 7 puntos
+armados desde el `decisionRows` de la 05.D, más un punto extrapolado).
+
+**Agravante.** Las transpilaciones fieles **existen y no las usa nadie**:
+`MotorScenarios.tsx`, `MotorAgentChat.tsx`, `AgentesRoster.tsx` y `ChannelBulkSync.tsx` tienen
+**cero referencias** desde `src/world` o `src/scenes`. `PmsOccupancyPlan` y `RutinasList` solo
+se usan desde `src/world/nodes/ProductScreen.tsx`, que es **código huérfano** (cero referencias
+desde todo `src/`). `PmsScreenFull` aparece únicamente como fondo desenfocado.
+
+**Por qué está abierto y no arreglado.** Decisión: se reporta y se atiende aparte.
+El arreglo no es cosmético — es reemplazar cinco paradas por sus regiones reales del `.dc`, y
+eso cambia altos, y con los altos cambia el zoom que calcula `framing.ts`.

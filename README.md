@@ -52,6 +52,9 @@ npx skills add remotion-dev/skills
 | `docs/07-prompt-claude-design.md` | Brief + prompt listo para pegar en Claude Design. **Este es el que se comparte con Edición.** |
 | `docs/08-remotion-setup.md` | Setup de Claude Code + Remotion: comandos, skills oficiales, convenciones. |
 | `docs/08-ganchos.md` | Listado de `data-anim` por pantalla. El contrato Claude Design → Remotion. |
+| `docs/09-bugs.md` | Bugs con causa raíz confirmada contra el render. **Dos abiertos: el 6 y el 10.** |
+| `docs/10-onboarding-edicion.md` | Puesta al día para Edición. |
+| `docs/11-motion-spec.md` | Especificación de movimiento. **Leer primero la advertencia del encabezado**: la mitad describe la cámara vieja, y las seis reglas del final mandan. |
 | `CLAUDE.md` | Instrucciones para Claude Code en el repo de Remotion. |
 
 Estos cuatro archivos son el **contrato entre las tres herramientas**. Claude Design, Remotion y CapCut leen los mismos números. Si un hex vive en dos lados, en algún momento van a diferir y se va a ver en el video.
@@ -76,7 +79,11 @@ Estos cuatro archivos son el **contrato entre las tres herramientas**. Claude De
 - [x] Marca de agua de la X del isotipo, y afiches de producto para el plano general
 - [x] Fondo desenfocado detrás de cada pieza — **capa a cuadro completo fuera de la cámara** (`Backdrop.tsx`): cubre los 1080×1920, `blur(7px)` exacto, fragmento a 2,7× y deriva con paralaje
 - [x] Encuadre derivado del contenido — `npm run encuadre` corta el build si una parada no cumple las tres reglas
-- [x] Loop verificado: idle 150 · mesh 450 · grano 90 · pulsos 150, todos divisores de 4500. `npm run recorrido` verifica además que la cámara esté quieta en las 38 paradas y que las cinco capas de F5 cierren el ciclo
+- [x] Loop verificado: idle 150 · mesh 450 · grano 90 · pulsos 150 · **titileo del beat 1 en 90**, todos divisores de 4500. `npm run recorrido` verifica además que la cámara esté quieta en las 39 paradas y que las seis etapas de F5 cierren el ciclo
+- [x] **Los tres pedidos** — logos reales de OTAs en el push-in del Channel, mosaico de tres webs de hotel con su buscador, y Mercado Pago / Visa / Mastercard en la 09.D
+- [x] **Gráficas de intro** — beat 1 con 14 discos que titilan por fase (`sistemasField.tsx`); beat 5 con 9 píldoras de texto unidas por cables ortogonales que **caen cuando el tachado completa su trazo**, y 30 frames de cuadro limpio (`caosField.tsx`)
+- [x] **Paridad óptica de logos de terceros** — `opticalBox()` iguala por tinta medida, no por área de caja. Dispersión de 3,08× a 1,13×
+- [x] **Ninguna parada se queda sobre una pantalla que no se lee** — se sacó el contenedor de la 03.A y sus frames se repartieron sin mover la duración
 
 ### Abierto
 
@@ -84,6 +91,9 @@ Estos cuatro archivos son el **contrato entre las tres herramientas**. Claude De
 - [ ] **Replicar los vuelos complejos a los otros siete productos** — esperando el visto bueno de Diseño sobre Agentes de IA
 - [ ] El panel de **Pxsol IA** sigue inferido: en la cuenta capturada aparece con candado, así que su submenú no se pudo ver
 - [ ] Volver a bajar la duración — 4500 (2:30) es provisorio; el objetivo es 4050 o 3600
+- [ ] **Bug 6** — `NodePivot` no le pasa `startFrame` a su `TextBlock`, así que el revelado por color del plano de énfasis de la intro no se ve nunca. Al arreglarlo hay que subir `CAOS_STRIKE_START` en el mismo commit
+- [ ] **Bug 10** — cinco paradas muestran una composición del repo y no una región del `.dc`: `pms.today`, `pms.plan`, `motor.scenarios`, `motor.chat` y `erp.sale`. Otras tres son parciales. Viola la regla dura #1
+- [ ] Leer los tres readme de uso obligatorio de los packs de logos (`assets/Logos externos/`). Importa: esto se proyecta en público
 - [ ] Armado final
 
 ## Nota sobre el orden de trabajo
@@ -92,7 +102,51 @@ La idea original era recrear las 8 pantallas y recién después animar. **Propon
 
 Si recreamos las ocho primero y en la novena hora descubrimos que hacen falta separadas en capas de otra manera, o que en vertical no entra el sidebar completo, hay que rehacer las ocho.
 
-## Última sesión · 18 de agosto
+## Última sesión · 20 de agosto
+
+Sesión de auditoría y cierre. Render entregado: `out/hotelga.mp4`, 4500 frames, 150,06 s.
+Commit `32cd82d`.
+
+### Qué se hizo
+
+- **Auditoría de los seis puntos que se pidió**: los tres pedidos (están, con still
+  de cada uno), barrido de nitidez, `npm run encuadre` completo, pantallas inventadas, duración
+  de los 7 beats de la intro, y los stills de la convergencia.
+- **Se sacó el plano contenedor de la 03.A** y sus 54 frames se repartieron: 30 al hold de los
+  logos de OTAs —que con el contenedor afuera es el plano protagonista del beat— y 24 a los
+  holds cortos de la intro. Los dos planos de énfasis no se tocaron: ya estaban en su tope.
+- **Dos gráficas de intro nuevas**, beats 1 y 5. Ver `sistemasField.tsx` y `caosField.tsx`.
+- **Paridad óptica** de los logos de pago, y **giro del mazo** de F5 acotado (Agentes de IA
+  estaba en −13,6° contra +1,7° de la primera carta: el giro era proporcional al índice).
+- **`assertCovers()` endurecido** con el margen que consume el blur, y el piso de escala del
+  telón derivado en vez de declarado. Cambio visualmente inerte: 0 píxeles.
+
+### Lo que dejó documentado, y es lo que más conviene leer
+
+- `docs/11-motion-spec.md` → **advertencia nueva en el encabezado** y las seis reglas del final.
+  Ese archivo describía la cámara vieja y era un riesgo de regresión.
+- `docs/09-bugs.md` → bugs 7, 8 y 9 resueltos; 6 y 10 abiertos.
+- `CLAUDE.md` → cuatro reglas de método, en "Cómo se trabaja acá".
+
+### Las tres correcciones de rumbo de Diseño
+
+Las tres acertadas, y las tres cambiaron el resultado:
+
+1. **Los 54 frames no van al reveal de marca** — 5,40 s rompía el tope de 3,6 s que ella misma
+   había fijado.
+2. **Fuera el logo de los elementos de caos** — el logo es la solución del video, no el
+   problema; si se cae con el desorden, el plano dice lo contrario del argumento.
+3. **El caos es semántico, no decorativo** — formas sueltas flotando no son caos. La referencia
+   usa cajas con frases cortas conectadas entre sí.
+
+### Lo que queda para la próxima
+
+Los bugs 6 y 10, la franja de bordes pendiente de que Diseño mire el MP4 en un reproductor
+normal (el barrido de 32 holds no la reproduce), y el feedback de Marketing.
+
+---
+
+## Sesión anterior · 18 de agosto
 
 Sesión larga y con tres correcciones de rumbo de Diseño, las tres acertadas.
 
