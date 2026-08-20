@@ -45,7 +45,7 @@ npx skills add remotion-dev/skills
 | Archivo | Rol |
 |---|---|
 | `docs/02-tokens.md` | Hex, tipografías, radios, sombras. **Fuente: Figma.** Lo llena Claude. |
-| `docs/03-beats.md` | Mapa de beats plano por plano. **El documento central.** Lo aprueba Diseño. |
+| `docs/03-beats.md` | Mapa de beats plano por plano. Lo aprueba Diseño. **Leer primero la advertencia del encabezado**: la Parte B es el Storyboard v4 y describe un video de 1:30 que ya no existe. La fuente de verdad de las duraciones es `cameraPath.ts`. |
 | `docs/04-capturas.md` | Inventario de capturas: qué falta, qué está listo. Lo llena Edición. |
 | `docs/05-productos.md` | Lista cerrada de productos y color asignado a cada uno. |
 | `docs/06-fuentes.md` | De dónde sale el material de producto. Incluye el mapa del centro de ayuda y los riesgos detectados. |

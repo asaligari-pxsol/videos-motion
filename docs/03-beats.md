@@ -1,5 +1,85 @@
 # Mapa de beats
 
+> ## ⚠️ LEER ESTO ANTES DEL RESTO — actualizado el 20 ago 2026
+>
+> **La Parte B de este documento describe un video que ya no existe.** Es el Storyboard v4: un
+> video de **1:30 con ocho productos de 6,5 s cada uno** y una convergencia de cuatro etapas.
+> El video real dura **2:30 (4500 frames)**, los productos van de **9,9 a 21,2 s**, y la
+> convergencia tiene **seis** etapas en 9,3 s.
+>
+> Si tomás una decisión de duración leyendo la línea de tiempo de abajo, vas a hacer regresar
+> trabajo que ya está resuelto.
+>
+> ### La fuente de verdad de las duraciones es `src/world/cameraPath.ts`, no este documento
+>
+> Ahí vive `CAMERA_PATH`, y los holds y vuelos de cada parada se declaran en
+> `src/world/nodes/regions.ts`. Para verlo en una tabla, sin leer código:
+>
+> ```
+> npx tsx scripts/recorrido.ts
+> ```
+>
+> Eso imprime las 46 paradas con sus frames, duración, zoom, giro y qué encuadra, más los
+> cuatro chequeos. **Cualquier número de duración que quieras citar, sacalo de ahí.**
+>
+> ### La línea de tiempo real
+>
+> | Bloque | Frames | Duración |
+> |---|---|---|
+> | Intro — plano general + 7 beats | 0 – 647 | 21,6 s |
+> | Los 8 productos | 647 – 4221 | 119,1 s |
+> | F5 · convergencia y cierre | 4221 – 4500 | 9,3 s |
+> | **Total** | **4500** | **150 s = 2:30** |
+>
+> Y los productos no son parejos, que es el punto: cada uno dura lo que necesitan sus regiones.
+>
+> | Producto | Frames | Duración |
+> |---|---|---|
+> | PMS | 685 – 981 | 9,9 s |
+> | Motor de Reservas | 1019 – 1424 | 13,5 s |
+> | Página Web | 1462 – 1749 | 9,6 s |
+> | Channel Manager | 1787 – 2181 | 13,1 s |
+> | RMS | 2219 – 2723 | 16,8 s |
+> | CRM Hotelero | 2761 – 3057 | 9,9 s |
+> | ERP y POS | 3095 – 3548 | 15,1 s |
+> | Agentes de IA | 3586 – 4221 | 21,2 s |
+>
+> ### Qué sigue vigente
+>
+> - **Toda la Parte A.** Es el análisis medido de la referencia y no describe nuestro video, así
+>   que no puede quedar viejo — con **una excepción**, marcada más abajo en su lugar: la técnica
+>   firma 1 propone vidrio esmerilado, y el glassmorphism quedó **prohibido** (CLAUDE.md §7).
+> - **El copy de la intro.** Las siete frases están aprobadas y son las que corren en
+>   el código. Lo que cambió son los tiempos, no las palabras.
+> - **El orden de los ocho productos.**
+> - **El requisito de stand**: quien pase y vea cinco segundos sueltos tiene que saber qué está
+>   mirando. Es el que justifica el rail del PMS al abrir cada beat.
+>
+> ### Qué quedó viejo, en concreto
+>
+> | Lo que dice el doc | Lo que hay hoy |
+> |---|---|
+> | Duración total 1:30 | **2:30**, y sigue siendo provisoria: el objetivo es volver a 4050 o 3600 |
+> | 8 productos × 6,5 s | 9,9 a 21,2 s cada uno. Cada producto son 3 a 6 paradas, no una |
+> | Intro de 24 s, siete beats de ~3 s | 21,6 s, y los beats van de **0,87 s** (Conocé) a **3,60 s** (reveal de marca). Los dos de énfasis están en su tope: 3,0 s el pivot y 3,6 s el reveal |
+> | Cada beat de producto es un plano | Cada producto abre con el **rail del PMS** y sigue por sus regiones del `.dc`, una por plano. Van de **3 paradas** (PMS, Página Web, Channel, CRM) a **6** (Agentes de IA) |
+> | Convergencia de 14 s en 4 etapas: mosaico → mazo → vórtice radial → cierre | **279 frames (9,3 s) en 6 etapas**: revelación de la red → mazo → pétalo → colapso → logotipo → vuelta al mapa. Ver `src/world/converge.ts` → `PHASES` |
+> | El vórtice radial | **No está implementado.** La etapa equivalente es el **pétalo** (una roseta), y el vórtice sigue en la lista de técnicas firma sin usar |
+> | Cierre con placa "HOTELGA 2026" | **No hay placa final.** Contradice la regla dura #4: el último frame empalma con el primero. F5·T6 devuelve el plano general |
+> | `08.A · Gestor de sitios` como parada de Página Web | Reemplazada por el **mosaico de tres webs de hotel** con su buscador (pedido). Ver `nodes/webPlanes.tsx` |
+> | Channel con un plano contenedor antes del push-in | El contenedor **se sacó** el 20 ago 2026: la cámara se quedaba 1,3 s sobre una pantalla con el cuerpo en 7 px |
+> | ERP con una parada | **Cinco**: rail, 09.E, un segundo rail (el cobro entra por Administración), 09.B y 09.D. Fue uno de los productos que forzó subir la duración |
+>
+> ### Por qué pasó, para que no vuelva a pasar
+>
+> El Storyboard v4 se escribió antes de que existieran los `.dc`. Cuando llegaron, cada producto
+> pasó de *"nombre + tarjeta"* a usar **una región por plano**, y eso subió la duración tres
+> veces en un día (1:30 → 2:00 → 2:15 → 2:30). El documento no siguió al código.
+>
+> La lección quedó en el diseño del repo, no en un párrafo: hoy las duraciones **se declaran una
+> sola vez** (`regions.ts`), la cámara **se genera** desde ahí, y `npm run recorrido` las imprime.
+> Un doc que las repita va a volver a quedar viejo, así que este no las repite: remite.
+
 ## Parte A — Análisis de la referencia (ClickUp 4.0)
 
 59,4 s · 1920×1080 · 29,97 fps · 28 cortes detectados.
@@ -27,16 +107,25 @@ La captura completa de app aparece únicamente en dos planos de perspectiva 3D e
 
 ### Las cuatro técnicas firma
 
-**1 · Tarjeta de vidrio esmerilado**
+**1 · Tarjeta de vidrio esmerilado** — ⛔ **NO SE REPLICA**
 Blanco semitransparente con blur fuerte, el gradiente del fondo filtrándose. Bisel claro tipo dispositivo físico. Radio ~28 px. Sombra suave en capas.
 → `backdrop-filter: blur()` + `rgba(255,255,255,.7)` + borde con gradiente + `box-shadow` múltiple.
+
+> **Esto es lo que hace la referencia, y es la única de las cuatro técnicas que descartamos.**
+> Decisión (18 ago 2026): el vidrio esmerilado venía de ClickUp, no de Pxsol, y el
+> README del design system es textual — *"Pxsol intentionally avoids tech-bro gradients,
+> **glassmorphism panels**, and cool blue/violet palettes."*
+>
+> Las tarjetas del video son **sólidas**: `#FFFFFF` o `#F9F9F9` sin alpha, radio 26, sombra en
+> capas tintada con ink `#000017`. Ver CLAUDE.md §7, que además define el único lugar donde
+> `backdrop-filter` sigue permitido: el marco alrededor de una captura de pantalla.
 
 **2 · Código de color por producto**
 Cada tarjeta lleva un acento propio en el header: verde, rojo, azul, violeta, naranja, teal. Se repite consistentemente en todo el video. Es lo que hace legible el mosaico.
 → Se define en `02-tokens.md`, un color por producto Pxsol.
 
 **3 · Mosaico → colapso en mazo → logo**
-Diez tarjetas en grilla suelta, cada una rotada 2-4°, con deriva lenta. Se apilan en un mazo 3D y el mazo se convierte en el logo. Es el mejor momento del video y la metáfora de convergencia.
+Diez tarjetas en grilla suelta *(en nuestro video son **ocho**: la lista de productos se cerró en 8 paraguas)*, cada una rotada 2-4°, con deriva lenta. Se apilan en un mazo 3D y el mazo se convierte en el logo. Es el mejor momento del video y la metáfora de convergencia.
 → `perspective` + `rotate3d` + `translateZ`.
 
 **4 · Vórtice radial**
