@@ -480,7 +480,12 @@ export const cameraAt = (frame: number, kf: CameraKeyframes): CameraState => {
  */
 const regionStops = (node: string): readonly CameraStop[] =>
   (NODE_REGIONS[node] ?? []).map((r) => ({
-    at: { node, dy: r.dy },
+    // `focusDy` corre el punto al que apunta la cámara dentro de la pieza. Sin esta
+    // suma el campo era inerte: `focusH` cambiaba el zoom pero el encuadre quedaba
+    // centrado en la pieza, así que toda pieza recortada perdía su título por arriba
+    // y su última fila por abajo a la vez. El mundo tiene y positiva hacia abajo
+    // (`Node.tsx` → `top: node.y`), así que un `focusDy` negativo sube el encuadre.
+    at: { node, dy: r.dy + (r.focusDy ?? 0) },
     zoom: zoomToFrame(r),
     travelFrames: r.travelFrames,
     holdFrames: r.holdFrames,
@@ -559,7 +564,7 @@ export const CAMERA_PATH: readonly CameraStop[] = [
     zoom: WIDE_SHOT_ZOOM,
     travelFrames: 58,
     holdFrames: 0,
-    flight: { zoomDip: 0.9, arc: -1400 },
+    flight: { zoomDip: 0.92, arc: -1400 },
     narrative: true,
     note: "F5·T1 — se abre y se revela la red: los 17 tramos con sus pulsos",
   },

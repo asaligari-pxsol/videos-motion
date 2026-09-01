@@ -57,9 +57,18 @@ const PUSHIN_SCREEN_W = 1240;
  * La ventana del push-in y de dónde la recorta, todo en px de la pantalla.
  *
  * **Medido sobre el still de `Screen-ERP-09B-Proveedores-1240`**, no estimado del CSS:
- * `Nombre` va de 137 a 365 y `Saldo` de 365 a 540, así que 420 de ancho desde 130 entra
- * las dos columnas y corta antes de que empiece el texto de `Moneda`, en 558. La fila
- * mide 53 px.
+ * `Nombre` va de 137 a 365 y `Saldo` de 365 a 540. La fila mide 53 px.
+ *
+ * ## Por qué la ventana pasó de 420 a 840 (cuadro horizontal)
+ *
+ * Con el cuadro en 1920×1080 la zona útil es 1680×880, y una ventana de 420×187 pide
+ * `min(1680/420, 880/187)` = **zoom 4,00**, sobre el tope de 3,0 de `framing.ts`. Es la
+ * única región que falla por ser **demasiado chica**, así que se ensancha en vez de
+ * recortarse: a 840 el zoom cae a 2,00 y el cuerpo queda en 32 px.
+ *
+ * ⚠️ La ventana ahora va de 130 a 970 y **entra `Moneda`** (empieza en 558). Qué columnas
+ * caen exactamente adentro no se volvió a medir sobre un still: el número 840 sale del
+ * tope de zoom, no de una medición de columnas. Verificar en el primer render.
  *
  * ## Qué tres filas, y por qué esas
  *
@@ -74,7 +83,7 @@ const PUSHIN_SCREEN_W = 1240;
  */
 const CROP_X = 130;
 const CROP_Y = 628;
-export const ERP_ROWS_W = 420;
+export const ERP_ROWS_W = 840;
 export const ERP_ROWS_H = 187;
 
 /** El cuerpo del push-in, sin escalar: la pantalla va a 1:1 y el zoom de cámara es 2,0. */
