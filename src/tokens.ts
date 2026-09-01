@@ -331,5 +331,10 @@ export const videoConfig = {
   width: 1920,
   height: 1080,
   fps: 30,
-  durationInSeconds: 55,
+  /**
+   * 2:30. Es `VIDEO_DURATION_FRAMES / fps` (4500 / 30), y `idle.ts` es la fuente:
+   * este campo está acá por simetría y **no lo consume nadie**. Decía 55 desde una
+   * estimación que quedó vieja cuando el video creció a 4500 frames.
+   */
+  durationInSeconds: 150,
 } as const;

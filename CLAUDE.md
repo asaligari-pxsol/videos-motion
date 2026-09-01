@@ -1,13 +1,24 @@
 # CLAUDE.md — VIDEO TELEVISOR TV HOTELGA
 
-Proyecto de Remotion para el video vertical del televisor del stand de Pxsol en Hotelga.
+Proyecto de Remotion para el video del televisor del stand de Pxsol en Hotelga.
+
+> **Rama `horizontal-1920x1080`.** El cuadro es **apaisado**: 1920×1080. La rama
+> `arquitectura-lienzo-camara` queda como la versión vertical y no se toca. Todo lo que
+> este archivo dice sobre el formato vale para el cuadro de esta rama.
 
 **Usá siempre la skill `/remotion-best-practices` al trabajar en este repo.**
 
 ## Qué es esto
 
-Video en loop, 1080×1920, 30 fps, ~55 segundos, que se proyecta en un televisor vertical del stand.
-Referencia de estilo: el video de lanzamiento de ClickUp 4.0 (59 s).
+Video en loop, **1920×1080**, 30 fps, **2:30 (4500 frames)**, que se proyecta en un televisor
+del stand. Referencia de estilo: el video de lanzamiento de ClickUp 4.0 (59 s).
+
+⚠️ **La duración real son 4500 frames, no 55 segundos.** Los ~55 s son de una estimación
+vieja que quedó en dos lugares: el `durationInFrames={55 * 30}` de la composición
+`PxsolHotelgaTV` —que es un cascarón, su componente devuelve `null`— y hasta ahora en
+`videoConfig.durationInSeconds`. El número que manda es **`VIDEO_DURATION_FRAMES` en
+`src/world/idle.ts`**, y la composición que se renderiza es **`World`**, no
+`PxsolHotelgaTV`.
 
 Tomamos el 100% del **estilo de animación** de la referencia — ritmo, transiciones, tratamiento de tarjetas, grano, perspectiva 3D — y **nada de su paleta**.
 
@@ -155,7 +166,7 @@ Si un plano se siente vacío, la solución es **tipografía más grande o mejor 
 - Los ganchos de animación son los atributos `data-anim` definidos en Claude Design. Listado en `docs/08-ganchos.md`
 - Pedir siempre elementos editables desde el Studio (`/remotion-interactivity`) para que Edición pueda ajustar sin código
 
-## Cómo se trabaja acá — cuatro reglas de método
+## Cómo se trabaja acá — cinco reglas de método
 
 Salieron de meter la pata, no de la teoría. Son cortas a propósito: cambian **cómo** se
 trabaja, no qué se construye.
@@ -215,13 +226,72 @@ Dos corolarios de la misma familia:
 - **El Studio escribe al código fuente.** Cerrarlo antes de commitear y revisar `git status`
   buscando archivos que nadie tocó (ver `docs/09-bugs.md` → bug 9).
 
+### 5 · `npx remotion compositions` antes de todo render
+
+**`npm run encuadre` y `npm run recorrido` en verde NO alcanzan para renderizar.** Los dos
+importan `regions.ts` y `cameraPath.ts`, pero **ninguno evalúa `REGION_WINDOWS` ni los módulos
+que la consumen** (`Wash.tsx`, `Backdrop.tsx`, `ProductNode.tsx`). `npx remotion compositions`
+sí: bundlea y evalúa el árbol entero, tarda ~10 s y lista las 22 composiciones.
+
+El caso que la fijó: al cablear el `focusDy`, el cinturón de `REGION_WINDOWS` quedó comparando
+el punto de la parada contra el centro de la pieza en vez de contra el punto con `focusDy`, y
+**descartaba las 26 regiones recortadas sin tirar error**. `encuadre` y `recorrido` daban verde.
+El síntoma apareció tres capas más abajo, en `Wash.tsx`, y **recién a los 7 minutos de render**.
+
+Dos corolarios:
+
+- **Un descarte silencioso es peor que un throw.** El cierre de `REGION_WINDOWS` ahora cuenta
+  que quede una ventana por región y tira si no cierra
+- **Cuidado con enmascarar el exit code.** `remotion render … | grep -v "npm notice"` devuelve
+  el status del `grep`, no el de Remotion: un render que abortó reporta **éxito**. Usar
+  `set -o pipefail`, o no piped
+
 ## Zona segura
 
-El manual define zona segura para vertical: el contenido ocupa ~80% del ancho.
+El manual define zona segura: el contenido ocupa ~80% del cuadro.
 
 - **Margen horizontal mínimo: 120px** (no 50px, como se indicó en versiones previas de este archivo)
 - Margen vertical: ≥100px por overscan del televisor
 - Tipografía grande: se mira caminando, de reojo, a 3-4 metros
+
+En 1920×1080 eso deja **1680×880 de zona útil**. Los márgenes viven en un solo lugar,
+`tokens.ts` → `safeZone`, y `framing.ts` los lee de ahí.
+
+### El recorte de encuadre: `focusH` + `focusDy` al borde superior
+
+**Las piezas de producto son retrato y el cuadro es apaisado.** Un tile de 420×700 contra
+880 px de alto útil da zoom 1,26 y un cuerpo de 20px, por debajo del mínimo de 30 que se lee
+a 3-4 metros. En el cuadro vertical no pasaba: ahí el eje que apretaba era el ancho
+(840/420 = zoom 2,0) y los 1720 px de alto sobraban.
+
+El arreglo **no toca ningún componente de tile, ni `bodyFontSize`, ni `MIN_BODY_PX`** — el
+televisor es el mismo panel físico, así que 30px siguen siendo 30px reales. Lo que cambia es
+**cuánto de la pieza se encuadra**:
+
+- **`focusH: 455`** en las 26 regiones recortadas. `zoomToFrame()` usa `focusH` en vez de `h`,
+  así que el zoom sube a 1,93 y el cuerpo a 30,9px. 455 es el máximo que se puede encuadrar
+  sin bajar de 30 (el límite exacto es 469)
+- **`focusDy = -(h - focusH)/2`**, que alinea el recorte al **borde superior** de la pieza
+
+⚠️ **El signo importa y está verificado, no deducido.** El mundo tiene y positiva hacia abajo
+(`Node.tsx` → `top: node.y`, nodo anclado por su centro), así que un `focusDy` **negativo sube
+el encuadre**. Alinear arriba es lo que garantiza que **el título de la tarjeta entre siempre**;
+el corte cae abajo, que es la figura de *"la interfaz sigue más allá"* que el plano del rail ya
+usaba.
+
+Sin el `focusDy` el recorte queda **centrado** en la pieza, y ahí una tarjeta recortada pierde
+el título por arriba **y** su última fila por abajo a la vez. Eso se lee como error de render,
+no como encuadre.
+
+Dos cosas que la medición **no** cubre y hay que mirar en un still:
+
+- **Dónde cae el corte de abajo.** El borde de arriba está garantizado por construcción; el de
+  abajo cae donde caiga, y no hay medidor de bordes de fila en el repo. Derivarlo del CSS no
+  sirve: el modelo da 533px para `PmsOccupancyTile` contra los **610 medidos**, 13% de error,
+  más que una fila entera
+- **`suppliers-rows`** es la única región que fallaba por **chica** (zoom 4,00 sobre el tope de
+  3,0), así que se ensancha en vez de recortarse: la ventana pasa de 420 a 840 px. Qué columnas
+  entran ahora no está medido sobre un still
 
 ## Las cuatro técnicas firma a replicar
 
