@@ -150,7 +150,16 @@ export const NODE_REGIONS: Readonly<Record<string, readonly NodeRegion[]>> = {
   // ── PMS ───────────────────────────────────────────────────────────────
   "p1-pms": stack([
     RAIL("Operaciones", ENTRY_TRAVEL, { zoomDip: 0.22 }),
-    { id: "today", label: "01.A · El día de hoy: ocupación, llegadas, salidas", w: 420, h: 700, focusH: 501, focusDy: -99.5, bodyFontSize: 16, displayFontSize: 34, travelFrames: 16, holdFrames: 87 },
+    // ⚠️ **focusH medido, no calculado.** Las otras 25 regiones llevan el máximo que
+    // permite el piso de 30px (501); esta lleva 485 porque a 501 el borde de abajo del
+    // cuadro caía **sobre el label `EN LIMPIEZA`** del cuarto KPI y lo partía al medio.
+    //
+    // Los separadores de la tarjeta están a 212,7 · 351,8 · **490,9** px de mundo del
+    // borde superior (medidos sobre `docs/still-pms-01A.png`). Lo visible por abajo cae
+    // en `1,0745 × focusH` desde ese borde —el cuadro muestra 1080px, no los 940 de zona
+    // segura—, así que 485 lo pone en 521,1: **6,7px después del tercer separador y 8px
+    // antes del cuarto label**. El cuarto KPI queda afuera entero en vez de cortado.
+    { id: "today", label: "01.A · El día de hoy: ocupación, llegadas, salidas", w: 420, h: 700, focusH: 485, focusDy: -107.5, bodyFontSize: 16, displayFontSize: 34, travelFrames: 16, holdFrames: 87 },
     { id: "plan", label: "01.B · Plano de ocupación · ÉNFASIS (abre el bloque)", w: 420, h: 610, focusH: 501, focusDy: -54.5, bodyFontSize: 16, travelFrames: 14, holdFrames: 105 },
   ]),
 
