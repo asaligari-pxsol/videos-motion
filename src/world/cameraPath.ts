@@ -564,7 +564,7 @@ export const CAMERA_PATH: readonly CameraStop[] = [
     zoom: WIDE_SHOT_ZOOM,
     travelFrames: 58,
     holdFrames: 0,
-    flight: { zoomDip: 0.92, arc: -1400 },
+    flight: { zoomDip: 0.92, arc: -1250 },
     narrative: true,
     note: "F5·T1 — se abre y se revela la red: los 17 tramos con sus pulsos",
   },

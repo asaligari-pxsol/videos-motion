@@ -323,7 +323,7 @@ export const grain = {
  */
 export const safeZone = {
   marginHorizontalPx: 120,
-  marginVerticalPx: 100,
+  marginVerticalPx: 70,
 } as const;
 
 /** Video principal — CLAUDE.md. */

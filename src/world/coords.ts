@@ -86,45 +86,44 @@ export const INTRO_NODES = [
 // ─────────────────────────────────────────────────────────────────────────
 
 /**
- * Dos filas de cuatro, en **serpentina**: la primera de izquierda a derecha,
- * la segunda de derecha a izquierda. Así el recorrido de la cámara es una S
- * continua y no tiene que volver en diagonal de una punta a la otra.
+ * **Una sola fila de ocho**, de izquierda a derecha.
  *
  * El orden es el narrativo de Edición (`docs/03-beats.md` §2), intacto:
  * PMS → Motor → Web → Channel → RMS → CRM → ERP → Agentes de IA.
+ *
+ * ## Por qué dejó de ser dos filas en serpentina (cuadro horizontal)
+ *
+ * La serpentina —dos filas de cuatro, la segunda de derecha a izquierda— existía
+ * para que el recorrido fuera una S continua en un cuadro **vertical**. En 1920×1080
+ * ese layout es justo el problema: apilaba `PRODUCT_ROW_GAP` (7600 px) de alto sobre
+ * un mundo que ya era más del doble de alto que ancho, y el plano general —que abre y
+ * cierra el loop— quedaba con el contenido en el 21,3 % del ancho y 39 % de cuadro
+ * vacío **de cada lado**. Medido sobre el frame 0 del primer render horizontal.
+ *
+ * Con una fila el mundo pasa de 11.760×24.740 a 30.480×17.140, o sea de relación
+ * 0,475 a **1,778 — la del cuadro**, y el plano general usa 87,7 % de los dos ejes.
+ * `WIDE_SHOT_ZOOM` sube de 0,0383 a 0,0553: los nodos se ven **44 % más grandes**.
+ *
+ * El orden de las paradas de `CAMERA_PATH` no cambia. Lo que cambia es que la cámara
+ * ya no vuelve: va a la derecha los ocho productos, y el regreso al centro pasa a ser
+ * parte del vuelo de convergencia (F5·T1), que ya era el movimiento más grande del
+ * video.
  */
-/**
- * Separación vertical entre las dos filas de productos.
- *
- * Los nodos de producto son **mucho más altos** que los de intro. Desde que
- * cada uno apila el nombre y sus 4 regiones (`nodes/regions.ts`), un nodo mide
- * ~5340 px de punta a punta contra los 1920 de un plano de intro.
- *
- * ⚠️ El valor anterior era 5800, y **se veía**: en el plano del nombre de RMS
- * (zoom 0,88) el flujo del Channel Manager —que está en la fila de arriba—
- * asomaba en el tercio superior del cuadro. No es un detalle estético: es
- * contenido de otro producto contaminando un plano de marca, y a 3-4 metros se
- * lee como que el video está mal armado.
- *
- * El nodo más alto es Agentes: 5 regiones × `REGION_STEP_Y` (1050) más media
- * pieza, ≈ 5700 px. 7600 deja ~1900 px de aire entre filas.
- *
- * Bajó de 9000 el 18 ago 2026: con los afiches de producto ya visibles en el
- * plano general, 9000 dejaba un vacío enorme entre las dos filas y el mapa se
- * leía partido en dos. La protección contra que un vecino entre en cuadro ya
- * no depende de la distancia — cada región se monta solo mientras es el sujeto
- * de su plano (`ProductNode.tsx`).
- */
-const PRODUCT_ROW_GAP = 7600;
-
 /**
  * Separación horizontal entre productos — **más ancha que la de la intro**.
  *
  * Los nombres son enormes (400 px de mundo), así que a zoom 0,35 el nombre del
  * producto vecino asomaba por el borde del cuadro y se leía como una letra
- * suelta cortada. Con 3000 queda fuera con margen.
+ * suelta cortada. Con 3000 quedaba fuera con margen, y 3960 más todavía.
+ *
+ * ## Por qué 3960 y no un número redondo (cuadro horizontal)
+ *
+ * Sale de resolver, no de elegir. Con los ocho productos en **una fila** el mundo
+ * mide `2760 + 7 × PRODUCT_STEP_X` de ancho por 17.140 de alto, y el valor que
+ * iguala esa relación con la del cuadro (1920/1080 = 1,778) es 3960. A ese número
+ * el plano general usa **87,7 % de los dos ejes**.
  */
-const PRODUCT_STEP_X = 3000;
+const PRODUCT_STEP_X = 3960;
 /**
  * La primera fila de productos arranca **bien lejos del bloque de intro**.
  *
@@ -134,7 +133,6 @@ const PRODUCT_STEP_X = 3000;
  * no como "se ve el mapa".
  */
 const PRODUCT_ROW_1_Y = STEP_Y * 5 + 3000;
-const PRODUCT_ROW_2_Y = PRODUCT_ROW_1_Y + PRODUCT_ROW_GAP;
 const PRODUCT_X0 = 600;
 
 export type ProductNode = WorldNode & {
@@ -146,10 +144,10 @@ export const PRODUCT_NODES = [
   { id: "p2-motor", product: "motor", label: "Motor de Reservas", x: PRODUCT_X0 + PRODUCT_STEP_X, y: PRODUCT_ROW_1_Y },
   { id: "p3-web", product: "web", label: "Página Web", x: PRODUCT_X0 + PRODUCT_STEP_X * 2, y: PRODUCT_ROW_1_Y },
   { id: "p4-channel", product: "channel", label: "Channel Manager", x: PRODUCT_X0 + PRODUCT_STEP_X * 3, y: PRODUCT_ROW_1_Y },
-  { id: "p5-rms", product: "rms", label: "RMS", x: PRODUCT_X0 + PRODUCT_STEP_X * 3, y: PRODUCT_ROW_2_Y },
-  { id: "p6-crm", product: "crm", label: "CRM Hotelero", x: PRODUCT_X0 + PRODUCT_STEP_X * 2, y: PRODUCT_ROW_2_Y },
-  { id: "p7-erp", product: "erp", label: "ERP", x: PRODUCT_X0 + PRODUCT_STEP_X, y: PRODUCT_ROW_2_Y },
-  { id: "p8-agentes", product: "agentes", label: "Agentes de IA", x: PRODUCT_X0, y: PRODUCT_ROW_2_Y },
+  { id: "p5-rms", product: "rms", label: "RMS", x: PRODUCT_X0 + PRODUCT_STEP_X * 4, y: PRODUCT_ROW_1_Y },
+  { id: "p6-crm", product: "crm", label: "CRM Hotelero", x: PRODUCT_X0 + PRODUCT_STEP_X * 5, y: PRODUCT_ROW_1_Y },
+  { id: "p7-erp", product: "erp", label: "ERP", x: PRODUCT_X0 + PRODUCT_STEP_X * 6, y: PRODUCT_ROW_1_Y },
+  { id: "p8-agentes", product: "agentes", label: "Agentes de IA", x: PRODUCT_X0 + PRODUCT_STEP_X * 7, y: PRODUCT_ROW_1_Y },
 ].map((n) => ({ ...n, previewColor: productRamps[n.product as ProductKey].base })) as readonly ProductNode[];
 
 /** Todos los nodos del mundo, en orden de recorrido. */
