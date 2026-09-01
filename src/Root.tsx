@@ -41,6 +41,7 @@ import { AgentesWizardScreen } from "./screens/agentes/AgentesWizardScreen";
 import { CameraRigPreview } from "./world/CameraRigPreview";
 import { World } from "./world/World";
 import { VIDEO_DURATION_FRAMES } from "./world/idle";
+import { FRAME_H, FRAME_W } from "./world/framing";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -58,32 +59,32 @@ export const RemotionRoot: React.FC = () => {
           component={GrainPreview}
           durationInFrames={600}
           fps={30}
-          width={1080}
-          height={1920}
+          width={FRAME_W}
+          height={FRAME_H}
         />
         <Composition
           id="Base-MeshGradient"
           component={MeshGradientPreview}
           durationInFrames={600}
           fps={30}
-          width={1080}
-          height={1920}
+          width={FRAME_W}
+          height={FRAME_H}
         />
         <Composition
           id="Base-SolidCard"
           component={SolidCardPreview}
           durationInFrames={150}
           fps={30}
-          width={1080}
-          height={1920}
+          width={FRAME_W}
+          height={FRAME_H}
         />
         <Composition
           id="Base-Perspective3D"
           component={Perspective3DPreview}
           durationInFrames={300}
           fps={30}
-          width={1080}
-          height={1920}
+          width={FRAME_W}
+          height={FRAME_H}
         />
       </Folder>
       {/*
@@ -101,8 +102,8 @@ export const RemotionRoot: React.FC = () => {
           component={ProductCursorPreview}
           durationInFrames={150}
           fps={30}
-          width={1080}
-          height={1920}
+          width={FRAME_W}
+          height={FRAME_H}
           schema={ProductCursorPreviewSchema}
           defaultProps={{ motion: DEFAULT_CURSOR_MOTION }}
         />
@@ -111,8 +112,8 @@ export const RemotionRoot: React.FC = () => {
           component={ProductClickRevealPreview}
           durationInFrames={150}
           fps={30}
-          width={1080}
-          height={1920}
+          width={FRAME_W}
+          height={FRAME_H}
           schema={ProductClickRevealPreviewSchema}
           defaultProps={{ revealDurationFrames: 20, motion: DEFAULT_CURSOR_MOTION }}
         />
@@ -121,8 +122,8 @@ export const RemotionRoot: React.FC = () => {
           component={ProductTypedSearchPreview}
           durationInFrames={150}
           fps={30}
-          width={1080}
-          height={1920}
+          width={FRAME_W}
+          height={FRAME_H}
           schema={ProductTypedSearchPreviewSchema}
           defaultProps={{ framesPerChar: 2 }}
         />
@@ -131,8 +132,8 @@ export const RemotionRoot: React.FC = () => {
           component={ProductCountUpPreview}
           durationInFrames={150}
           fps={30}
-          width={1080}
-          height={1920}
+          width={FRAME_W}
+          height={FRAME_H}
           schema={ProductCountUpPreviewSchema}
           defaultProps={{ motion: DEFAULT_COUNT_UP_MOTION }}
         />
@@ -141,8 +142,8 @@ export const RemotionRoot: React.FC = () => {
           component={ProductChartDrawPreview}
           durationInFrames={150}
           fps={30}
-          width={1080}
-          height={1920}
+          width={FRAME_W}
+          height={FRAME_H}
           schema={ProductChartDrawPreviewSchema}
           defaultProps={{ chartDraw: DEFAULT_CHART_DRAW }}
         />
@@ -159,8 +160,8 @@ export const RemotionRoot: React.FC = () => {
           component={ProductBeat}
           durationInFrames={150}
           fps={30}
-          width={1080}
-          height={1920}
+          width={FRAME_W}
+          height={FRAME_H}
           schema={ProductBeatSchema}
           defaultProps={DEFAULT_PRODUCT_BEAT}
         />
@@ -268,16 +269,16 @@ export const RemotionRoot: React.FC = () => {
           component={World}
           durationInFrames={VIDEO_DURATION_FRAMES}
           fps={30}
-          width={1080}
-          height={1920}
+          width={FRAME_W}
+          height={FRAME_H}
         />
         <Composition
           id="World-CameraRig"
           component={CameraRigPreview}
           durationInFrames={VIDEO_DURATION_FRAMES}
           fps={30}
-          width={1080}
-          height={1920}
+          width={FRAME_W}
+          height={FRAME_H}
         />
       </Folder>
     </>
