@@ -700,9 +700,16 @@ export const REGION_WINDOWS: readonly RegionWindow[] = (() => {
       // el orden de la tabla. El chequeo de `dy` es el cinturón: si alguien
       // agrega una parada suelta a mano sobre un nodo de producto, la desalinea
       // y conviene que se note acá y no tres capas más abajo.
+      //
+      // ⚠️ El punto tiene que reconstruirse **igual que en `regionStops()`**, con el
+      // `focusDy` incluido. Al cablear el focusDy esta línea quedó comparando contra el
+      // centro de la pieza, y las 26 regiones recortadas se caían del array **sin ruido**:
+      // el render moría recién en `Wash.tsx`, tres capas más abajo, que es justo lo que
+      // el cinturón quería evitar.
       const i = seenPerNode[node] ?? 0;
       const r = regions[i];
-      if (r && Math.abs(resolvePoint(stop.at).y - (nodeById(node).y + r.dy)) < 1) {
+      const expectedY = nodeById(node).y + (r?.dy ?? 0) + (r?.focusDy ?? 0);
+      if (r && Math.abs(resolvePoint(stop.at).y - expectedY) < 1) {
         seenPerNode[node] = i + 1;
         out.push({
           node,
@@ -720,6 +727,19 @@ export const REGION_WINDOWS: readonly RegionWindow[] = (() => {
     }
 
     cursor += stop.holdFrames;
+  }
+
+  // **Ninguna región puede caerse del array en silencio.** El `if` de arriba descarta la
+  // parada cuando el punto no coincide, y ese descarte no tenía voz: el síntoma aparecía
+  // como un beat sin fondo, sin animación o sin lavado, según quién la buscara primero.
+  // Si esta cuenta no cierra, el problema está en el `if`, no en el consumidor.
+  const totalRegions = Object.values(NODE_REGIONS).reduce((n, rs) => n + rs.length, 0);
+  if (out.length !== totalRegions) {
+    throw new Error(
+      `[world/cameraPath] REGION_WINDOWS quedó con ${out.length} de ${totalRegions} ` +
+        `regiones. Alguna parada de producto no coincide con su fila de NODE_REGIONS y ` +
+        `se descartó.`,
+    );
   }
 
   return out;
