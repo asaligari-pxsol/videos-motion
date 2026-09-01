@@ -315,8 +315,11 @@ export const grain = {
 } as const;
 
 /**
- * Zona segura para formato vertical (docs/02-tokens.md, manual pág. 24).
+ * Zona segura del cuadro (docs/02-tokens.md, manual pág. 24).
  * Corrige el valor anterior de 50px, que era muy poco.
+ *
+ * **Fuente única de los márgenes.** `framing.ts` los lee de acá; antes los
+ * duplicaba con sus propios `SAFE_MARGIN_X`/`SAFE_MARGIN_Y`.
  */
 export const safeZone = {
   marginHorizontalPx: 120,
@@ -325,8 +328,8 @@ export const safeZone = {
 
 /** Video principal — CLAUDE.md. */
 export const videoConfig = {
-  width: 1080,
-  height: 1920,
+  width: 1920,
+  height: 1080,
   fps: 30,
   durationInSeconds: 55,
 } as const;

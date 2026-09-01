@@ -26,17 +26,23 @@
  *    parada — en un hold no existe.
  */
 
-/** El cuadro. */
-export const FRAME_W = 1080;
-export const FRAME_H = 1920;
+import { safeZone, videoConfig } from "../tokens";
 
-/** Zona segura del manual de marca (CLAUDE.md → "Zona segura"). */
-export const SAFE_MARGIN_X = 120;
-export const SAFE_MARGIN_Y = 100;
+/**
+ * El cuadro. **El número no se escribe acá**: sale de `videoConfig`
+ * (`src/tokens.ts`), que es lo mismo que declaran las composiciones. Tenerlo
+ * duplicado es lo que permitía que las dos fuentes se desincronizaran.
+ */
+export const FRAME_W = videoConfig.width;
+export const FRAME_H = videoConfig.height;
+
+/** Zona segura del manual de marca (CLAUDE.md → "Zona segura"), vía `tokens.safeZone`. */
+export const SAFE_MARGIN_X = safeZone.marginHorizontalPx;
+export const SAFE_MARGIN_Y = safeZone.marginVerticalPx;
 
 /** Lo que queda para el contenido, en píxeles de cuadro. */
-export const USABLE_W = FRAME_W - 2 * SAFE_MARGIN_X; // 840
-export const USABLE_H = FRAME_H - 2 * SAFE_MARGIN_Y; // 1720
+export const USABLE_W = FRAME_W - 2 * SAFE_MARGIN_X; // 1680
+export const USABLE_H = FRAME_H - 2 * SAFE_MARGIN_Y; // 880
 
 /**
  * Tope duro de zoom en una parada.
