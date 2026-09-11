@@ -4,7 +4,6 @@ import type { IconName } from "../pms/icons";
 import { uiFontFamily } from "../fonts";
 import { dcCardSurface } from "./dcSurface";
 import { SIDEBAR_ITEMS } from "./sidebar";
-import { TILE_W } from "../../world/framing";
 import { colors } from "../../tokens";
 
 /**
@@ -51,9 +50,6 @@ import { colors } from "../../tokens";
 
 /** Ancho del rail, tal como viene de la captura real. */
 const RAIL_W = 92;
-
-/** Lo que queda para el panel. */
-const PANEL_W = TILE_W - RAIL_W;
 
 const LOGO_ISOTIPO_WHITE = staticFile("ds/pxsol-isotipo-white.svg");
 
@@ -341,13 +337,229 @@ const Badge: React.FC<{ readonly text: string }> = ({ text }) => (
     {text}
   </span>
 );
+// ═════════════════════════════════════════════════════════════════════════
+// La geometría de la tarjeta apaisada
+// ═════════════════════════════════════════════════════════════════════════
 
 /**
- * El rail con su ítem activo y el panel desplegándose.
+ * **El ancho de la tarjeta.** Lo lee `regions.ts`, que es la única otra fuente
+ * que necesita saberlo.
+ *
+ * 840 sale de `framing.ts`, no de una preferencia: a cuerpo 16 el piso de
+ * legibilidad pide zoom ≥ 1,875, y a 840 de ancho el zoom queda en **2,00**
+ * exactos con el cuerpo en 32 px. El máximo posible son 896; 840 deja aire.
+ */
+export const RAIL_CARD_W = 840;
+
+/**
+ * **El alto de la tarjeta.**
+ *
+ * A 840 de ancho el zoom es 2,00, así que el alto no puede pasar de
+ * `940 / 2,00 = 470` sin que el eje vertical empiece a mandar y baje la
+ * legibilidad. Es el techo, no una elección.
+ *
+ * ⚠️ **Derivado del CSS, confirmado sobre un still.** El repo ya se quemó con
+ * esto: el modelo daba 533 px para `PmsOccupancyTile` contra los 610 medidos,
+ * 13 % de error. Si el alto real se pasa de 470, lo que se corrige es el
+ * contenido —bajar el paso del panel, mover un grupo de columna—, nunca este
+ * número, porque subirlo devuelve el recorte.
+ */
+export const RAIL_CARD_H = 470;
+
+/** Lo que queda para el panel, a la derecha del rail. */
+const PANEL_W = RAIL_CARD_W - RAIL_W;
+
+// ── Geometría del ítem del rail ──────────────────────────────────────────
+//
+// Los cinco números de abajo son los MISMOS que usa el JSX del ítem. Viven
+// acá como constantes y no inline porque el desplazamiento del rail se
+// calcula con ellos: si alguien cambia el padding en el JSX y el cálculo
+// sigue con el número viejo, el ítem activo se va de la ventana sin que
+// ningún chequeo lo note.
+
+const RAIL_ITEM_PAD_V = 8;
+const RAIL_ICON = 19;
+const RAIL_ITEM_GAP_IN = 3;
+const RAIL_LABEL_SIZE = 9.5;
+const RAIL_LABEL_LH = 1.1;
+
+/** Alto de un ítem del rail. */
+const RAIL_ITEM_H =
+  RAIL_ITEM_PAD_V * 2 + RAIL_ICON + RAIL_ITEM_GAP_IN + RAIL_LABEL_SIZE * RAIL_LABEL_LH;
+
+/** Separación entre ítems (el `gap` de la columna). */
+const RAIL_ITEM_GAP = 2;
+
+const RAIL_PITCH = RAIL_ITEM_H + RAIL_ITEM_GAP;
+
+const RAIL_PAD_TOP = 16;
+const RAIL_PAD_BOTTOM = 20;
+/** El isotipo y su margen inferior. */
+const RAIL_LOGO_BLOCK = 26 + 14;
+
+/** El alto visible para los ítems, una vez descontado el cromo del rail. */
+const RAIL_VIEWPORT = RAIL_CARD_H - RAIL_PAD_TOP - RAIL_PAD_BOTTOM - RAIL_LOGO_BLOCK;
+
+/** Aire mínimo entre el ítem activo y el borde de abajo, cuando hay que desplazar. */
+const RAIL_BREATH = 12;
+
+/**
+ * **Cuánto se desplaza la lista del rail para que el ítem activo se vea.**
+ *
+ * El rail mide ~578 px con sus diez ítems y la tarjeta deja 394: sobran ~108,
+ * o sea que el sidebar **se corta contra el borde de la tarjeta**. Es la misma
+ * figura que `framing.ts` defendía con el `focusH` —*"cortado por el borde se
+ * lee como una interfaz que sigue más allá"*— pero ahora el corte lo hace la
+ * tarjeta y no la cámara, así que el panel entra entero.
+ *
+ * ## Por qué casi siempre devuelve 0
+ *
+ * Medido sobre los nueve planos: **ocho tienen su ítem activo entre los
+ * índices 0 y 6**, y esos entran enteros sin mover nada. El noveno es
+ * `p8-agentes`, cuyo ítem es **Pxsol IA (índice 8)** y cae completo por debajo
+ * del corte.
+ *
+ * Decisión: desplazar sólo ese. Nueve planos con el rail en la misma
+ * posición se leen como el mismo producto, así que el desplazamiento se reserva
+ * para el único caso donde no desplazar significaría abrir el beat de Agentes
+ * de IA con un rail **sin Pxsol IA a la vista** — el módulo que ese beat existe
+ * para vender. Es la misma razón por la que `sidebar.ts` le sacó el candado.
+ *
+ * Y no hay una constante que sirva para los nueve: la ventana muestra 7,8
+ * ítems y los activos van del 0 al 8, o sea nueve posiciones. Cualquier valor
+ * distinto de 0 dejaría afuera a CRM o a Reservas.
+ */
+export const railScrollFor = (activeIndex: number): number => {
+  const n = SIDEBAR_ITEMS.length;
+  const total = n * RAIL_ITEM_H + (n - 1) * RAIL_ITEM_GAP;
+  const maxScroll = Math.max(0, total - RAIL_VIEWPORT);
+  const activeBottom = activeIndex * RAIL_PITCH + RAIL_ITEM_H;
+  const need = activeBottom + RAIL_BREATH - RAIL_VIEWPORT;
+  return Math.min(Math.max(0, need), maxScroll);
+};
+
+/**
+ * **Dónde parte el panel en dos columnas.** Devuelve cuántos grupos van a la
+ * izquierda.
+ *
+ * El corte es **contiguo** —grupos 0..k−1 a la izquierda, k..n a la derecha—
+ * para que el orden de lectura siga siendo arriba-abajo, izquierda-derecha. Y
+ * **nunca parte un grupo**: los separadores del panel son la jerarquía real del
+ * producto, no adorno, así que un grupo cortado a la mitad inventaría una
+ * agrupación que el producto no tiene.
+ *
+ * Balancea por **cantidad de ítems** y no por píxeles a propósito: todos los
+ * ítems del panel miden lo mismo, así que el reparto por conteo es exacto y no
+ * se desincroniza si cambia el CSS. Verificado contra los nueve paneles: el
+ * corte contiguo coincide con el óptimo global en los nueve.
+ */
+export const panelSplitAt = (groups: readonly (readonly PanelItem[])[]): number => {
+  if (groups.length < 2) return groups.length;
+  let best = 1;
+  let bestMax = Infinity;
+  for (let k = 1; k < groups.length; k++) {
+    const left = groups.slice(0, k).reduce((a, g) => a + g.length, 0);
+    const right = groups.slice(k).reduce((a, g) => a + g.length, 0);
+    const max = Math.max(left, right);
+    if (max < bestMax) {
+      bestMax = max;
+      best = k;
+    }
+  }
+  return best;
+};
+
+/** Un grupo del panel con el índice original de cada ítem, para la cascada. */
+type OrdGroup = readonly { readonly it: PanelItem; readonly ord: number }[];
+
+/**
+ * Una columna del panel.
+ *
+ * El `ord` de cada ítem es su posición en el **orden original** del panel, no
+ * en el orden de renderizado. Así la cascada de `submenuIn` entra exactamente
+ * con los mismos tiempos que antes del reflow, y `cameraPath.ts` no se toca.
+ */
+const PanelColumn: React.FC<{
+  readonly groups: readonly OrdGroup[];
+  readonly submenuIn: number;
+  readonly activeLabel: string;
+}> = ({ groups, submenuIn, activeLabel }) => (
+  <div style={{ display: "flex", flexDirection: "column", flex: 1, minWidth: 0 }}>
+    {groups.map((group, gi) => (
+      <div
+        key={gi}
+        data-anim="submenu-group"
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          // Los separadores son jerarquía, no adorno: agrupan las funciones
+          // como las agrupa el producto.
+          borderTop: gi === 0 ? "none" : "1px solid rgba(0,0,23,.09)",
+          marginTop: gi === 0 ? 0 : 8,
+          paddingTop: gi === 0 ? 0 : 8,
+        }}
+      >
+        {group.map(({ it, ord }) => {
+          if (ord >= submenuIn) return null;
+          const active = it.label === activeLabel;
+          return (
+            <span
+              key={it.label}
+              data-anim="submenu-item"
+              style={{
+                display: "flex",
+                alignItems: "center",
+                gap: 10,
+                fontSize: 15.5,
+                color: active ? "#FFFFFF" : "#2B2B33",
+                fontWeight: active ? 600 : 400,
+                // El rojo, a ancho completo de la columna, solo acá.
+                background: active ? colors.red : "transparent",
+                borderRadius: 9,
+                padding: "10px 9px",
+              }}
+            >
+              <Icon name={it.icon} size={17} color={active ? "#FFFFFF" : "#555555"} />
+              <span style={{ flex: 1, minWidth: 0 }}>{it.label}</span>
+              {it.badge ? <Badge text={it.badge} /> : null}
+              {it.isNew ? <Badge text="NUEVO" /> : null}
+            </span>
+          );
+        })}
+      </div>
+    ))}
+  </div>
+);
+
+/**
+ * El rail con su ítem activo y el panel desplegándose, **en apaisado**.
  *
  * - `hovered` — el tooltip oscuro sobre el ítem del rail, antes del clic
  * - `clicked` — el ítem del rail queda activo **en gris**
  * - `submenuIn` — cuántos ítems del panel ya bajaron
+ *
+ * ## La forma: 840 × 470, rail a la izquierda y panel al lado
+ *
+ * Un sidebar es alto y angosto por naturaleza, así que en un cuadro apaisado no
+ * hay recorte de cámara que lo salve: la versión vertical medía 420×1020 y la
+ * cámara encuadraba los primeros 501 px, o sea que **nunca se veía la mitad de
+ * abajo del panel**. Era el peor recorte del video —50,9 %— repetido en nueve
+ * de las treinta y dos regiones.
+ *
+ * Acá la tarjeta tiene la proporción del cuadro y entra entera. Lo único que se
+ * corta es el rail, contra el borde de su propia tarjeta, que es lo que le pasa
+ * a un sidebar en un viewport bajo. Ver `railScrollFor()`.
+ *
+ * ## El panel va en dos columnas, y las columnas son sus grupos
+ *
+ * No es un layout inventado: los separadores del panel **ya son** la jerarquía
+ * del producto, y en vertical se dibujaban como filetes horizontales. En
+ * apaisado pasan a ser la calle entre columnas. La misma información, el mismo
+ * agrupamiento, girado. Ver `panelSplitAt()`.
+ *
+ * Cada columna mide 350 px contra los 328 de la versión vertical, así que las
+ * etiquetas largas —"Tarifas y Disponibilidad", "Plano de Mesas (Legacy)"—
+ * quedan más holgadas que antes, no más apretadas.
  *
  * ⚠️ **El rojo no va en el rail.** El ítem activo del rail va en gris; el rojo
  * es solo para el ítem seleccionado **dentro** del panel. La primera versión
@@ -364,13 +576,22 @@ export const RailPlane: React.FC<{
 }> = ({ node, region = "rail", clicked = true, submenuIn = 0, showCursor = false, hovered = false }) => {
   const target = railTargetFor(node, region);
   const activeIndex = SIDEBAR_ITEMS.findIndex((i) => i.label === target.item);
-  let rendered = 0;
+  const scroll = railScrollFor(activeIndex);
+
+  // Cada ítem con su posición en el orden original del panel. Es lo que hace
+  // que la cascada de `submenuIn` sobreviva al reparto en columnas.
+  let ord = 0;
+  const ordered: readonly OrdGroup[] = target.groups.map((g) =>
+    g.map((it) => ({ it, ord: ord++ })),
+  );
+  const splitAt = panelSplitAt(target.groups);
 
   return (
     <div
       style={{
         ...dcCardSurface,
-        width: TILE_W,
+        width: RAIL_CARD_W,
+        height: RAIL_CARD_H,
         display: "flex",
         overflow: "hidden",
         fontFamily: uiFontFamily,
@@ -384,79 +605,116 @@ export const RailPlane: React.FC<{
           display: "flex",
           flexDirection: "column",
           alignItems: "center",
-          padding: "16px 0 20px",
-          gap: 2,
+          // Sin padding arriba: lo lleva la banda del isotipo. Si el rail lo
+          // llevara acá quedaría una franja de 16px por encima de la máscara, y
+          // ahí asomaba el badge rojo del primer ítem al desplazar.
+          padding: `0 0 ${RAIL_PAD_BOTTOM}px`,
           flex: "none",
           position: "relative",
+          overflow: "hidden",
         }}
       >
-        <Img
-          src={LOGO_ISOTIPO_WHITE}
-          alt="Pxsol"
-          style={{ height: 26, width: "auto", marginBottom: 14 }}
-        />
+        {/* El isotipo queda fijo y los ítems se deslizan POR DEBAJO.
+            ⚠️ **La banda opaca no es decorativa: es la máscara.** Un `<Img>`
+            suelto no tapa nada, así que el primer ítem del rail se veía por
+            detrás y alrededor del logo en cuanto había desplazamiento — pasaba
+            en `p8-agentes`, con el badge de CRM asomando sobre el isotipo. La
+            banda lleva el negro del rail y se estira a todo su ancho, así que
+            un ítem que sube desaparece detrás como en una lista scrolleada de
+            verdad. */}
+        <div
+          style={{
+            alignSelf: "stretch",
+            display: "flex",
+            justifyContent: "center",
+            background: colors.black,
+            paddingTop: RAIL_PAD_TOP,
+            paddingBottom: 14,
+            flex: "none",
+            position: "relative",
+            zIndex: 1,
+          }}
+        >
+          <Img src={LOGO_ISOTIPO_WHITE} alt="Pxsol" style={{ height: 26, width: "auto" }} />
+        </div>
 
-        {SIDEBAR_ITEMS.map((it, i) => {
-          const active = i === activeIndex && clicked;
-          return (
-            <span
-              key={it.label}
-              data-anim={active ? "rail-active" : "rail-item"}
-              style={{
-                width: RAIL_W - 12,
-                display: "flex",
-                flexDirection: "column",
-                alignItems: "center",
-                gap: 3,
-                padding: "8px 0",
-                borderRadius: 9,
-                // Gris, no rojo. Ver la nota del componente.
-                background: active ? "rgba(255,255,255,.14)" : "transparent",
-                position: "relative",
-              }}
-            >
-              <Icon name={it.icon} size={19} color="#FFFFFF" />
+        <div
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "center",
+            gap: RAIL_ITEM_GAP,
+            flex: 1,
+            minHeight: 0,
+            alignSelf: "stretch",
+            transform: `translateY(${-scroll}px)`,
+          }}
+        >
+          {SIDEBAR_ITEMS.map((it, i) => {
+            const active = i === activeIndex && clicked;
+            return (
               <span
+                key={it.label}
+                data-anim={active ? "rail-active" : "rail-item"}
                 style={{
-                  fontSize: 9.5,
-                  lineHeight: 1.1,
-                  color: active ? "#FFFFFF" : "rgba(255,255,255,.72)",
-                  fontWeight: active ? 600 : 400,
-                  textAlign: "center",
+                  width: RAIL_W - 12,
+                  flex: "none",
+                  alignSelf: "center",
+                  display: "flex",
+                  flexDirection: "column",
+                  alignItems: "center",
+                  gap: RAIL_ITEM_GAP_IN,
+                  padding: `${RAIL_ITEM_PAD_V}px 0`,
+                  borderRadius: 9,
+                  // Gris, no rojo. Ver la nota del componente.
+                  background: active ? "rgba(255,255,255,.14)" : "transparent",
+                  position: "relative",
                 }}
               >
-                {it.label}
-              </span>
-              {it.badge ? (
+                <Icon name={it.icon} size={RAIL_ICON} color="#FFFFFF" />
                 <span
                   style={{
-                    position: "absolute",
-                    top: 4,
-                    right: 8,
-                    fontSize: 8.5,
-                    fontWeight: 700,
-                    color: "#FFFFFF",
-                    background: colors.red,
-                    borderRadius: 100,
-                    padding: "1px 5px",
+                    fontSize: RAIL_LABEL_SIZE,
+                    lineHeight: RAIL_LABEL_LH,
+                    color: active ? "#FFFFFF" : "rgba(255,255,255,.72)",
+                    fontWeight: active ? 600 : 400,
+                    textAlign: "center",
                   }}
                 >
-                  {it.badge}
+                  {it.label}
                 </span>
-              ) : null}
-            </span>
-          );
-        })}
+                {it.badge ? (
+                  <span
+                    style={{
+                      position: "absolute",
+                      top: 4,
+                      right: 8,
+                      fontSize: 8.5,
+                      fontWeight: 700,
+                      color: "#FFFFFF",
+                      background: colors.red,
+                      borderRadius: 100,
+                      padding: "1px 5px",
+                    }}
+                  >
+                    {it.badge}
+                  </span>
+                ) : null}
+              </span>
+            );
+          })}
+        </div>
 
         {/* El tooltip del producto, antes del clic. Es el gesto de alguien
-            recorriendo el rail y encontrando el módulo. */}
+            recorriendo el rail y encontrando el módulo. Sigue al
+            desplazamiento, porque señala a un ítem concreto. */}
         {hovered ? (
           <span
             data-anim="rail-tooltip"
             style={{
               position: "absolute",
               left: RAIL_W - 4,
-              top: 40 + 26 + activeIndex * 48 + 12,
+              top: RAIL_PAD_TOP + RAIL_LOGO_BLOCK + activeIndex * RAIL_PITCH + 12 - scroll,
               fontSize: 14,
               fontWeight: 500,
               color: "#FFFFFF",
@@ -487,7 +745,7 @@ export const RailPlane: React.FC<{
             style={{
               position: "absolute",
               left: RAIL_W - 34,
-              top: 40 + 26 + activeIndex * 48 + 20,
+              top: RAIL_PAD_TOP + RAIL_LOGO_BLOCK + activeIndex * RAIL_PITCH + 20 - scroll,
               filter: "drop-shadow(0 2px 3px rgba(0,0,23,.55))",
               zIndex: 3,
             }}
@@ -511,8 +769,10 @@ export const RailPlane: React.FC<{
           padding: "18px 16px 22px",
           display: "flex",
           flexDirection: "column",
+          minWidth: 0,
         }}
       >
+        {/* La cabecera ocupa las dos columnas. */}
         <div style={{ display: "flex", alignItems: "flex-start", gap: 8, padding: "0 8px" }}>
           <span style={{ fontSize: 21, fontWeight: 700, color: "#0A0A0A", flex: 1 }}>
             {target.title}
@@ -548,51 +808,25 @@ export const RailPlane: React.FC<{
           </span>
         ) : null}
 
-        {target.groups.map((group, gi) => (
-          <div
-            key={gi}
-            data-anim="submenu-group"
-            style={{
-              display: "flex",
-              flexDirection: "column",
-              // Los separadores son jerarquía, no adorno: agrupan las
-              // funciones como las agrupa el producto.
-              borderTop: gi === 0 ? "none" : "1px solid rgba(0,0,23,.09)",
-              marginTop: gi === 0 ? (target.section ? 0 : 12) : 8,
-              paddingTop: gi === 0 ? 0 : 8,
-            }}
-          >
-            {group.map((it) => {
-              const shown = rendered < submenuIn;
-              rendered++;
-              if (!shown) return null;
-              const active = it.label === target.activeLabel;
-              return (
-                <span
-                  key={it.label}
-                  data-anim="submenu-item"
-                  style={{
-                    display: "flex",
-                    alignItems: "center",
-                    gap: 10,
-                    fontSize: 15.5,
-                    color: active ? "#FFFFFF" : "#2B2B33",
-                    fontWeight: active ? 600 : 400,
-                    // El rojo, a ancho completo del panel, solo acá.
-                    background: active ? colors.red : "transparent",
-                    borderRadius: 9,
-                    padding: "10px 9px",
-                  }}
-                >
-                  <Icon name={it.icon} size={17} color={active ? "#FFFFFF" : "#555555"} />
-                  <span style={{ flex: 1, minWidth: 0 }}>{it.label}</span>
-                  {it.badge ? <Badge text={it.badge} /> : null}
-                  {it.isNew ? <Badge text="NUEVO" /> : null}
-                </span>
-              );
-            })}
-          </div>
-        ))}
+        <div
+          style={{
+            display: "flex",
+            gap: 16,
+            alignItems: "flex-start",
+            marginTop: target.section ? 0 : 12,
+          }}
+        >
+          <PanelColumn
+            groups={ordered.slice(0, splitAt)}
+            submenuIn={submenuIn}
+            activeLabel={target.activeLabel}
+          />
+          <PanelColumn
+            groups={ordered.slice(splitAt)}
+            submenuIn={submenuIn}
+            activeLabel={target.activeLabel}
+          />
+        </div>
       </div>
     </div>
   );

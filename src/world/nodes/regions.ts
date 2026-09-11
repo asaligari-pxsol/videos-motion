@@ -10,6 +10,7 @@ import {
 } from "./erpPlanes";
 import { MOSAIC_BODY, MOSAIC_H, MOSAIC_W } from "./webPlanes";
 import { LOGO_PLANE_BODY, LOGO_WINDOW_H, LOGO_WINDOW_W } from "./channelPlanes";
+import { RAIL_CARD_H, RAIL_CARD_W } from "../../screens/shared/RailPlane";
 
 /**
  * **Dónde está cada región dentro de un nodo, y cuánto mide.**
@@ -87,10 +88,28 @@ export const NAME_FONT_SIZE = 400;
 /**
  * **El plano del rail**, idéntico en los ocho productos.
  *
- * `focusH` corta el sidebar por el borde de abajo: entra el rail con su ítem
- * encendido y el panel abierto, y el resto sigue fuera de cuadro. Un sidebar
- * que entra completo y flotando se lee como una tarjeta a medio llenar; uno
- * cortado por el borde se lee como una interfaz que sigue. Ver `framing.ts`.
+ * ## Sin `focusH`: la tarjeta entra entera
+ *
+ * Hasta el reflow a apaisado esta región medía **420×1020 con `focusH: 501`**,
+ * o sea que la cámara encuadraba la mitad de arriba y **nunca se veía la mitad
+ * de abajo del panel**. Era el peor recorte del video —50,9 %— y se repetía en
+ * las nueve paradas de rail.
+ *
+ * Ahora la tarjeta es apaisada (`RAIL_CARD_W`×`RAIL_CARD_H`, 840×470) y entra
+ * completa: el zoom da 2,00 exactos y el cuerpo 32 px.
+ *
+ * ⚠️ **Los dos parches se sacan acá y no en el barrido final**, a diferencia de
+ * las otras 17 regiones recortadas. No es adelantarse: con `h: 470` un
+ * `focusH: 501` es **más alto que la propia tarjeta**, así que `framedHeight()`
+ * devolvería 501, el zoom caería a 1,876 y el `focusDy: -259,5` correría el
+ * encuadre 487 px de cuadro hacia arriba. Y los tres chequeos **pasarían
+ * igual** — sería un mal encuadre silencioso, que es exactamente lo que la
+ * regla de método 5 de `CLAUDE.md` pide evitar.
+ *
+ * Lo que se corta ahora es sólo el **rail**, contra el borde de su propia
+ * tarjeta, que es lo que le pasa a un sidebar en un viewport bajo. La figura de
+ * *"una interfaz que sigue más allá"* que defendía el `focusH` se conserva; lo
+ * que cambia es que ya no se lleva puesto el panel. Ver `railScrollFor()`.
  */
 const RAIL = (
   item: string,
@@ -99,10 +118,8 @@ const RAIL = (
 ): Omit<NodeRegion, "dy"> => ({
   id: "rail",
   label: `Rail del PMS · clic en ${item} y se abre su panel`,
-  w: 420,
-  h: 1020,
-  focusH: 501,
-  focusDy: -259.5,
+  w: RAIL_CARD_W,
+  h: RAIL_CARD_H,
   bodyFontSize: 16,
   travelFrames,
   holdFrames: 74,
@@ -336,7 +353,20 @@ export const NODE_REGIONS: Readonly<Record<string, readonly NodeRegion[]>> = {
   //
   // La regla que salió de medirlo: **rollDeg ≤ 0,89 × travelFrames**.
   "p8-agentes": stack([
-    RAIL("Pxsol IA", ENTRY_TRAVEL, { rollDeg: 32, zoomDip: 0.16, arc: 1020 }),
+    // ⚠️ El arco bajó de 1020 a 988 con el reflow a apaisado, y **no es un
+    // cambio de vuelo**: es la compensación exacta del cambio de zoom.
+    //
+    // El tope de `cameraPath.ts` mide el arco en píxeles de PANTALLA, o sea
+    // `arc × midZoom`, y `midZoom` depende del zoom de la parada de destino.
+    // Al entrar la tarjeta entera el zoom del rail subió de 1,876 a 2,00, así
+    // que el mismo arco de mundo pasó de 374,3 a 386,4 px de pantalla y cruzó
+    // el tope de 378. Con 988 el arco vuelve a medir **374,3 px**, idéntico al
+    // de antes del reflow: la trayectoria que se ve es la misma.
+    //
+    // Este vuelo viene al 99 % del tope desde que existe, así que cualquier
+    // cambio de zoom en esta parada lo vuelve a disparar. Es el chequeo
+    // haciendo su trabajo, no un número frágil de más.
+    RAIL("Pxsol IA", ENTRY_TRAVEL, { rollDeg: 32, zoomDip: 0.16, arc: 988 }),
     { id: "team", label: "04.A · Los 7 agentes, cada uno con su módulo", w: 420, h: 759, focusH: 501, focusDy: -129, bodyFontSize: 16, travelFrames: 16, holdFrames: 87, flight: { rollDeg: -12, zoomDip: 0.55, arc: -320 } },
     { id: "chat", label: "04.B · La conversación del Agente de Reservas", w: 420, h: 674, focusH: 516, focusDy: -79, bodyFontSize: 16.5, travelFrames: 14, holdFrames: 118, flight: { rollDeg: 10, zoomDip: 0.7, arc: 240 } },
     { id: "log", label: "04.B · Lo que hizo en el sistema · ÉNFASIS (cierra)", w: 420, h: 630, focusH: 501, focusDy: -64.5, bodyFontSize: 16, travelFrames: 16, holdFrames: 131, flight: { rollDeg: -13, zoomDip: 0.45, arc: -420 } },
