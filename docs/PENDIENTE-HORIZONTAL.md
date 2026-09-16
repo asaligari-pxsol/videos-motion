@@ -170,6 +170,41 @@ Se arregló pasando los ocho productos de dos filas en serpentina a **una sola f
 cuadro. Mundo nuevo: 30.480×17.140 (1,778), **87,7 % de uso en los dos ejes**, y
 `WIDE_SHOT_ZOOM` de 0,0383 a 0,0553.
 
+### Segunda vuelta: la intro estaba apretada en el cuarto superior izquierdo (16 sep 2026)
+
+Arreglada la **caja** del mundo, quedaba mal el **reparto adentro**. Medido sobre el
+frame 0, en una grilla de 8×4 sobre el cuadro:
+
+```
+           col0  col1  col2  col3  col4  col5  col6  col7
+fila 0     9.86  9.50  1.23  0.00  0.00  0.00  0.00  0.00   ← la intro entera
+fila 1     0.00  0.76  0.01  0.00  0.00  0.00  0.00  0.00
+fila 2     0.00  0.31  0.00  0.00  0.00  0.00  0.00  0.00
+fila 3     7.32  8.85  8.37  8.74  8.54  8.56  8.19  8.18   ← los 8 productos
+```
+
+Los siete nodos de intro caían entre **x 171 y 569** del cuadro —el 21 % izquierdo—,
+cinco de las ocho columnas daban 0,00 exacto, y la banda del medio (media pantalla de
+alto) daba 0,07 %, que era sólo la línea del camino pasando.
+
+**Qué se cambió.** El paso de la diagonal de `STEP_X` (2400) a **7000**, el bloque
+arrancando en `INTRO_X0` **3000** en vez de pegado al borde, y el eje del pivot de 4800 a
+**6000**. La intro pasa a abarcar de x 327 a 1487, y la distancia media de un punto
+cualquiera del cuadro al contenido más cercano baja de **163 a 96 px**.
+
+**Lo que costó, y dónde se paga.** Abrir la diagonal alarga los vuelos. El quiebre
+`b4` → `b5` pasa de 3.764 a 18.080 px de mundo, y a zoom ~1,0 eso barre **1566 px de
+pantalla por frame** — el cuadro entero, casi dos veces. Se paga con un `zoomDip` de 0,30
+en esa parada, que devuelve el pico a 986: exactamente el que el video ya tenía en su
+clavado de apertura.
+
+Se probó también dejar la columna del pivot a la derecha, siguiendo a la diagonal. El
+reparto daba casi igual (98 contra 96) pero el tirón se mudaba al vuelo de cierre
+`b7` → `p1-pms`, que llegaba a **1906 px/frame** — y ése ya entra con `zoomDip 0,22`, o
+sea que no hay margen para abrirlo más: el piso de detalle está en 0,24. Por eso la
+columna vuelve a la izquierda: **el único vuelo que puede pagar el tirón es el del pivot**,
+que además es el beat de ÉNFASIS y usa la apertura para mostrar la maraña entera justo
+antes de la línea que dice basta.
 
 ## Estado de los chequeos
 

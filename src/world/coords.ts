@@ -46,9 +46,6 @@ export type WorldNode = WorldPoint & {
 // Separaciones base
 // ─────────────────────────────────────────────────────────────────────────
 
-/** Separación horizontal típica entre nodos vecinos. */
-const STEP_X = 2400;
-
 /**
  * Separación vertical entre filas.
  *
@@ -68,17 +65,54 @@ const STEP_Y = 2200;
  * siente como que se va enredando, que es exactamente lo que dice el copy
  * ("sistemas sueltos", "no se hablan entre sí"). El pivot rompe la diagonal
  * y baja en vertical hacia el logo: el relato se endereza.
+ *
+ * ## La diagonal se abrió al ancho del mundo (16 sep 2026)
+ *
+ * Los pasos eran `STEP_X` (2400) y el eje vertical caía en `STEP_X * 2`, o sea
+ * que los siete nodos vivían entre x 0 y 7200 de un mundo de 30.480 de ancho.
+ * **Medido sobre el frame 0:** los siete caían entre x 171 y 569 del cuadro
+ * —el 21 % izquierdo—, cinco de las ocho columnas de una grilla 8×4 daban
+ * cobertura 0,00 exacto, y la banda del medio (media pantalla de alto) daba
+ * 0,07 %, que era sólo la línea del camino pasando.
+ *
+ * Ahora el bloque arranca en `INTRO_X0` 3000, el paso de la diagonal es **7000**
+ * y el eje del pivot cae en **6000**: la intro abarca del x 327 al 1487 del
+ * cuadro —1160 px en vez de 398— y la distancia media de un punto cualquiera del
+ * cuadro al contenido más cercano baja de **163 a 96 px**.
+ *
+ * El `INTRO_X0` no es cosmético. Con el bloque pegado al borde (x0 = 0) el mismo
+ * reparto daba 103 px de media en vez de 96, porque la intro quedaba encimada
+ * sobre el arranque de la fila de productos y desperdiciaba la franja derecha.
+ * Correrlo 3000 no cuesta velocidad de vuelo —los pasos no cambian— y deja el
+ * vuelo de cierre en 6720 px, prácticamente el de antes de todo esto (6700).
+ *
+ * ⚠️ **El eje del pivot vuelve a la izquierda, y eso es deliberado.** Con la
+ * columna a la derecha (o sea siguiendo a la diagonal) el reparto daba casi
+ * igual, pero el vuelo que cierra la intro —`b7` → `p1-pms`— pasaba a barrer
+ * **1906 px de pantalla por frame**. Acá el tirón cae en el vuelo del pivot,
+ * que es el beat de ÉNFASIS y el único que puede permitírselo: se paga con un
+ * `zoomDip` en su parada de `cameraPath.ts`, que abre la cámara mientras cruza
+ * y de paso muestra la maraña entera justo antes de la línea que dice basta.
+ *
+ * ⚠️ **El techo real es `y = 10860`**, no `STEP_Y`: los productos ocupan
+ * y 11400–16600 a lo ancho de todo el mundo, así que un nodo de intro más abajo
+ * se le monta a uno de producto. `b7` queda en 10000, con 860 px de aire.
  */
-const AXIS_X = STEP_X * 2;
+const INTRO_X0 = 3000;
+const INTRO_STEP_X = 7000;
+const INTRO_STEP_Y = 1500;
+const PIVOT_AXIS_X = 6000;
 
 export const INTRO_NODES = [
-  { id: "b1-sistemas", label: "Sistemas sueltos.", x: 0, y: 0, previewColor: "#1A1A1A" },
-  { id: "b2-planillas", label: "Planillas que no se hablan.", x: STEP_X, y: 300, previewColor: "#1A1A1A" },
-  { id: "b3-canales", label: "Cada canal, un mundo aparte.", x: STEP_X * 2, y: 900, previewColor: "#1A1A1A" },
-  { id: "b4-contexto", label: "Contexto perdido.", x: STEP_X * 3, y: 1500, previewColor: "#000000" },
-  { id: "b5-pivot", label: "Es hora de terminar con el caos.", x: AXIS_X, y: STEP_Y * 2, previewColor: "#D20A11" },
-  { id: "b6-puente", label: "Conocé", x: AXIS_X, y: STEP_Y * 3, previewColor: "#1A1A1A" },
-  { id: "b7-reveal", label: "PXSOL", x: AXIS_X, y: STEP_Y * 4, previewColor: "#F9F9F9" },
+  // Los cuatro dolores: diagonal de paso constante hacia la derecha y hacia abajo.
+  { id: "b1-sistemas", label: "Sistemas sueltos.", x: INTRO_X0, y: 0, previewColor: "#1A1A1A" },
+  { id: "b2-planillas", label: "Planillas que no se hablan.", x: INTRO_X0 + INTRO_STEP_X, y: INTRO_STEP_Y, previewColor: "#1A1A1A" },
+  { id: "b3-canales", label: "Cada canal, un mundo aparte.", x: INTRO_X0 + INTRO_STEP_X * 2, y: INTRO_STEP_Y * 2, previewColor: "#1A1A1A" },
+  { id: "b4-contexto", label: "Contexto perdido.", x: INTRO_X0 + INTRO_STEP_X * 3, y: INTRO_STEP_Y * 3, previewColor: "#000000" },
+  // El pivot rompe la diagonal: vuelve al eje y de ahí baja recto hasta el logo.
+  { id: "b5-pivot", label: "Es hora de terminar con el caos.", x: PIVOT_AXIS_X, y: 6200, previewColor: "#D20A11" },
+  { id: "b6-puente", label: "Conocé", x: PIVOT_AXIS_X, y: 8100, previewColor: "#1A1A1A" },
+  { id: "b7-reveal", label: "PXSOL", x: PIVOT_AXIS_X, y: 10000, previewColor: "#F9F9F9" },
 ] as const satisfies readonly WorldNode[];
 
 // ─────────────────────────────────────────────────────────────────────────
@@ -122,6 +156,15 @@ export const INTRO_NODES = [
  * mide `2760 + 7 × PRODUCT_STEP_X` de ancho por 17.140 de alto, y el valor que
  * iguala esa relación con la del cuadro (1920/1080 = 1,778) es 3960. A ese número
  * el plano general usa **87,7 % de los dos ejes**.
+ *
+ * ⚠️ **Desde el 16 sep 2026 el mundo mide 30.120, no 30.480, y la relación es
+ * 1,757.** Al correr el bloque de intro a `INTRO_X0` 3000, el borde izquierdo
+ * dejó de fijarlo `b1` (que estaba en x 0, o sea −960 con su media caja) y pasó a
+ * fijarlo `p1-pms` (−600). **No se tocó `PRODUCT_STEP_X` y no hace falta:**
+ * `WIDE_SHOT_ZOOM` es un `min()` de los dos ejes y lo manda el alto en las dos
+ * versiones, así que pasó de 0,05526 a 0,05527 — un cambio de 20 px de mundo en
+ * el encuadre, invisible. Lo único que cambia es que el aire horizontal del plano
+ * general es un pelo mayor al 14 % de `WIDE_SHOT_PADDING`.
  */
 const PRODUCT_STEP_X = 3960;
 /**

@@ -505,7 +505,24 @@ export const CAMERA_PATH: readonly CameraStop[] = [
   { at: "b4-contexto", zoom: 1.1, travelFrames: 18, holdFrames: 39, note: "Contexto perdido. — corto y seco" },
 
   // ── Intro: pivot y reveal ───────────────────────────────────────────
-  { at: "b5-pivot", zoom: 0.95, travelFrames: 28, holdFrames: 90, note: "Es hora de terminar con el caos — ÉNFASIS" },
+  // ⚠️ El `zoomDip` **no es decoración: es lo que hace posible el mapa nuevo.**
+  //
+  // Desde el 16 sep 2026 el eje del pivot está en x 3000 y `b4` en x 21000
+  // (`coords.ts` → INTRO_NODES), así que este vuelo cruza 18.080 px de mundo en
+  // 28 frames. A zoom ~1,0 eso barre **1566 px de pantalla por frame** —el cuadro
+  // entero, casi dos veces— y se ve como un borrón, no como un movimiento.
+  //
+  // Con la cámara abierta a 0,30 en el medio del vuelo el pico baja a 986, que es
+  // exactamente el que ya tenía el video en su clavado de apertura: el vuelo más
+  // rápido sigue siendo aquél y éste no agrega un techo nuevo. Medido con
+  // `scripts/paneo.ts`.
+  //
+  // El piso es **0,24**: por debajo el medio del vuelo cae bajo `LOD_FLOOR_ZOOM`
+  // y el cierre de este archivo tira error con el número exacto. 0,22 lo rechaza.
+  //
+  // Y narrativamente paga: la cámara se abre, se ve la maraña entera de nodos, y
+  // recién ahí aterriza en la línea que dice basta.
+  { at: "b5-pivot", zoom: 0.95, travelFrames: 28, holdFrames: 90, flight: { zoomDip: 0.3 }, note: "Es hora de terminar con el caos — ÉNFASIS" },
   { at: "b6-puente", zoom: 1.2, travelFrames: 16, holdFrames: 26, note: "Conocé — una palabra, cortísimo" },
   { at: "b7-reveal", zoom: 1.0, travelFrames: 16, holdFrames: 108, note: "Reveal de marca — ÉNFASIS" },
 
