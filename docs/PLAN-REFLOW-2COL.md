@@ -21,8 +21,8 @@ Es el mismo movimiento que ya se hizo una vez y funcionó: ver B1.
 | | Qué es | Estado |
 |---|---|---|
 | **B1** | `RailPlane` apaisado: 840×470, panel en dos columnas por grupos | ✅ **hecho** — commit `1efb77e` |
-| **B2** | Consolidación: migrar `rms/tiles.tsx` y `agentes/tiles.tsx` a `kit.tsx` | ⬜ no empezado |
-| **B3** | Mecanismo de 2 columnas en `kit` + `spanAll` del `Tile` | ⬜ no empezado |
+| **B2** | Consolidación: migrar `rms/tiles.tsx` y `agentes/tiles.tsx` a `kit.tsx` | ✅ **hecho, parcial** — commit `7c285e8`. Ver abajo qué quedó afuera |
+| **B3** | Mecanismo de 2 columnas en `kit` + `spanAll` del `Tile` | ⬜ no empezado — es el siguiente |
 | **B4** | Aplicar a los 9 del Grupo 1 y los 4 del Grupo 2 | ⬜ bloqueado por B3 |
 | **B5** | Los 5 del Grupo 3 — chats, funnel, bulk, chart | ⬜ bloqueado por B3 |
 
@@ -106,6 +106,54 @@ npx remotion still World antes.png --frame=<llegada de la región>
 # … migrar …
 node scripts/pixeles.mjs diff antes.png despues.png
 ```
+
+⚠️ Son **nueve regiones, no siete**. Las tablas de B4 y B5 listan sólo las recortadas, y
+esos dos archivos también dibujan `p5.chart` y `p8.routine-a`, que entran enteras. Verificar
+siete deja dos sin comparar.
+
+### Resultado (16 sep 2026, commit `7c285e8`)
+
+**0 píxeles de 2.073.600 en cada una de las nueve regiones**, y los nueve pares dan md5
+idéntico — o sea byte a byte, no "por debajo del umbral".
+
+### ⚠️ Lo que B2 NO hizo, y por qué
+
+**Sólo se eliminó la copia de `tileBase`.** Los dos archivos ahora lo importan de `kit`,
+pero **siguen sin usar las primitivas de fila** (`StatRow`, `PairRow`, `ListRow`, `Tile`).
+
+No es pereza: adoptarlas **habría movido píxeles**, porque las dos familias driftearon del
+kit. Medido:
+
+| | `kit.tsx` | `rms/tiles.tsx` | `agentes/tiles.tsx` |
+|---|---|---|---|
+| hairline | `rgba(0,0,23,.08)` | **`.09`** | `.08` ✅ |
+| caja | `28px 26px` | **`30px 28px`** | `28px 26px` ✅ ¹ |
+| fila | 15 / 14 / 13 `px 0` | **16** y 15 | 13 y 14 ✅ |
+| primera fila | sin `borderTop` (`first`) | **`borderTop` en todas** | sin `borderTop` ✅ |
+
+¹ salvo `AgenteConversation`, que usa `26px 24px` — pero es Grupo 3, o sea rediseño propio.
+
+**`rms/tiles.tsx` driftea en las cuatro dimensiones. `agentes/tiles.tsx` coincide en las
+cuatro.** Eso decide por dónde empieza B3: agentes es el candidato real a adoptar `Tile`.
+
+### La trampa que queda servida para B3
+
+`kit.Tile` **siempre** le pone `marginBottom: 10` al encabezado cuando recibe `title`.
+Verificado en los dos componentes de agentes que están en B4:
+
+- `AgentesTeam` → su título lleva `marginBottom: 10`. **Adoptaría `Tile` sin mover un
+  píxel.**
+- `AgenteSystemLog` → su título **no** lo lleva. Adoptar `Tile` le agrega 10 px y mueve
+  todo lo de abajo.
+
+O sea que "migrar agentes a `Tile`" no es una decisión única: dos de sus cuatro componentes
+entran gratis y dos no. Resolverlo es trabajo de B3, y la salida barata —hacer el
+`marginBottom` un prop del `Tile`— hay que pensarla contra el hecho de que hoy es una
+constante justamente para que todas las tarjetas respiren igual.
+
+**Dato de regalo para el `spanAll` del Grupo 2:** en `AgenteSystemLog` el encabezado ya es
+un `<span>` suelto seguido de un badge, hermanos directos de la pila. Ya está
+estructuralmente separado, así que no hay que desarmar nada para que haga `spanAll`.
 
 ---
 
