@@ -1,9 +1,8 @@
 import { Img, staticFile } from "remotion";
 import { Icon } from "../pms/icons";
 import type { IconName } from "../pms/icons";
-import { displayFontFamily, uiFontFamily } from "../fonts";
-import { dcCardSurface } from "../shared/dcSurface";
-import { TILE_W } from "../../world/framing";
+import { displayFontFamily } from "../fonts";
+import { tileBase } from "../shared/kit";
 import { productRamps } from "../../tokens";
 
 /**
@@ -42,13 +41,13 @@ import { productRamps } from "../../tokens";
 
 const ramp = productRamps.agentes;
 
-const tile: React.CSSProperties = {
-  ...dcCardSurface,
-  width: TILE_W,
-  fontFamily: uiFontFamily,
-  display: "flex",
-  flexDirection: "column",
-};
+/**
+ * La caja de una región. **Es `tileBase` del kit, no una copia.** Ver la nota
+ * gemela en `rms/tiles.tsx`: los dos archivos repetían a mano las cinco
+ * declaraciones de `tileBase`, y el mecanismo de dos columnas de B3 se agrega
+ * ahí. El alias local se conserva para no tocar los cuatro componentes.
+ */
+const tile = tileBase;
 
 /**
  * **Los siete chibis originales de Diseño**, uno por agente.

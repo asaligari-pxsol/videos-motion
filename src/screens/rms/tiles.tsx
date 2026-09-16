@@ -1,7 +1,6 @@
 import { Icon } from "../pms/icons";
-import { displayFontFamily, uiFontFamily } from "../fonts";
-import { dcCardSurface } from "../shared/dcSurface";
-import { TILE_W } from "../../world/framing";
+import { displayFontFamily } from "../fonts";
+import { tileBase } from "../shared/kit";
 import { productRamps } from "../../tokens";
 
 /**
@@ -35,13 +34,20 @@ import { productRamps } from "../../tokens";
 
 const ramp = productRamps.rms;
 
-const tile: React.CSSProperties = {
-  ...dcCardSurface,
-  width: TILE_W,
-  fontFamily: uiFontFamily,
-  display: "flex",
-  flexDirection: "column",
-};
+/**
+ * La caja de una región. **Es `tileBase` del kit, no una copia.**
+ *
+ * Hasta el 16 sep 2026 este archivo repetía a mano las cinco declaraciones de
+ * `tileBase` —`dcCardSurface`, `TILE_W`, `uiFontFamily`, `flex`, `column`—, y
+ * `agentes/tiles.tsx` las repetía otra vez. El alias local se conserva para
+ * que los cuatro componentes no cambien: `{...tile, padding, gap}` sigue
+ * diciendo lo mismo y el render no se mueve un píxel.
+ *
+ * ⚠️ **Esto es el prerrequisito de B3.** El mecanismo de dos columnas se
+ * agrega a `tileBase`; mientras hubiera una copia local, estas cuatro piezas
+ * —y las cuatro de agentes— quedaban afuera del arreglo sin que nada avisara.
+ */
+const tile = tileBase;
 
 /** 05.A · los cuatro KPI del diario. Las cifras cuentan hacia arriba. */
 export const kpis = [
