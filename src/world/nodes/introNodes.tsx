@@ -164,10 +164,10 @@ export const NodeSistemas: React.FC<IntroNodeProps> = ({ startFrame }) => (
  * `ProductTypedSearchPreview`, donde tipear **sí** es la operación real.
  */
 export const NodePlanillas: React.FC<IntroNodeProps> = ({ startFrame }) => (
-  <IntroCard background={colors.black}>
+  <IntroCard background={colors.white}>
     <TextBlock
-      on="dark"
-      color={colors.white}
+      on="light"
+      color={colors.black}
       fontSize={92}
       lines={[
         [{ text: "Planillas" }, { text: "que" }],
@@ -291,12 +291,12 @@ const Tachado: React.FC<{ readonly word: string; readonly startFrame: number }> 
  */
 export const NodePivot: React.FC<IntroNodeProps> = ({ startFrame }) => (
   <IntroCard
-    background={colors.black}
+    background={colors.white}
     behind={<CaosField strikeDone={startFrame + CAOS_STRIKE_START + CAOS_STRIKE_FRAMES} />}
   >
     <TextBlock
-      on="dark"
-      color={colors.white}
+      on="light"
+      color={colors.black}
       fontSize={92}
       lines={[
         [{ text: "Es" }, { text: "hora" }, { text: "de" }],
@@ -324,10 +324,10 @@ export const NodePivot: React.FC<IntroNodeProps> = ({ startFrame }) => (
  * sola se puede poner enorme y se lee de un vistazo.
  */
 export const NodePuente: React.FC<IntroNodeProps> = ({ startFrame }) => (
-  <IntroCard background={colors.black}>
+  <IntroCard background={colors.white}>
     <TextBlock
-      on="dark"
-      color={colors.white}
+      on="light"
+      color={colors.black}
       fontSize={168}
       startFrame={startFrame}
       lines={[[{ text: "Conocé" }]]}
@@ -367,7 +367,7 @@ export const NodeReveal: React.FC<IntroNodeProps> = ({ startFrame }) => {
   const taglineStart = drawStart + LOGO_DRAW_FRAMES + TITLE_TO_SUBTITLE_HOLD;
 
   return (
-    <IntroCard background={colors.black}>
+    <IntroCard background={colors.white}>
       <div
         style={{
           display: "flex",
@@ -375,14 +375,19 @@ export const NodeReveal: React.FC<IntroNodeProps> = ({ startFrame }) => {
           alignItems: "center",
         }}
       >
-        <PxsolLogo variant="blanco" widthPx={640} xRevealProgress={xRevealProgress} />
+        {/*
+          ⚠️ La variante del logo **va atada al fondo de la tarjeta.** Con la
+          tarjeta en `colors.white`, `variant="blanco"` pinta las letras en
+          #F9F9F9 sobre #F9F9F9 y el reveal de marca desaparece entero.
+        */}
+        <PxsolLogo variant="color" widthPx={640} xRevealProgress={xRevealProgress} />
 
         {/* A lo lejos la tagline es ilegible: el logo solo alcanza. */}
         {detail === "far" ? null : (
           <div style={{ marginTop: 96 }}>
             <TextBlock
-              on="dark"
-              color={colors.white}
+              on="light"
+              color={colors.black}
               fontSize={60}
               startFrame={taglineStart}
               lineHeight={1.2}

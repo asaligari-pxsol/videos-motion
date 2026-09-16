@@ -15,17 +15,35 @@ import type { ProductKey } from "../tokens";
  * ancla por su **centro**: la cámara que apunta a `(x, y)` deja ese punto en
  * el centro del cuadro.
  *
- * A zoom 1 un nodo ocupa el cuadro completo (1080×1920), así que la
- * separación entre nodos vecinos (~2400 px) es un poco más que el ancho de
- * dos cuadros: se ven separados en el plano general y no se pisan.
+ * A zoom 1 un nodo ocupa el cuadro completo (1920×1080). Las separaciones no
+ * son una sola: la diagonal de la intro va de a `INTRO_STEP_X` 7000 (3,6
+ * cuadros), la columna del pivot baja de a 1900 (1,8 altos de cuadro) y los
+ * productos se reparten de a `PRODUCT_STEP_X` 3960 (2,1 cuadros). En los tres
+ * casos alcanza para que se vean separados en el plano general y no se pisen.
  *
- * ## Por qué el mundo mide ~9800 × ~8300 y no 20000 × 20000
+ * ## Cuánto mide el mundo, y por qué no se elige el número
  *
- * El spec tiraba 20000 como orden de magnitud. Con 15 nodos y 2400 de
- * separación no hace falta tanto, y conviene que sea chico: Chrome tilea o
- * descarta capas compositadas de más de ~16384 px. Mientras el contenedor de
- * la cámara no pinte nada (tamaño cero, hijos en absoluto — ver `Camera.tsx`)
- * el límite no aplica, pero no tiene sentido acercarse al borde sin motivo.
+ * **30.120 × 17.140** — relación 1,757, casi la del cuadro (1,778). No está
+ * escrito en ningún lado: sale de `worldBounds`, o sea de dónde quedaron los
+ * nodos, y por eso conviene leerlo de ahí y no de este comentario. Los dos
+ * bordes los fijan nodos de producto: `p1-pms` por izquierda (600 − 1200 =
+ * −600) y `p8-agentes` por derecha (28.320 + 1200 = 29.520).
+ *
+ * ⚠️ **Este párrafo decía "~9800 × ~8300" y quedó viejo en el reflow a
+ * apaisado del 16 sep 2026**, cuando los productos pasaron a una sola fila de
+ * ocho y la diagonal de la intro se abrió a 7000. La cifra vieja no era
+ * inofensiva: sugiere que el centro del mundo está cerca de x 4900 cuando en
+ * realidad está en **x 14.460**, y con ese número a la vista "correr la
+ * columna del pivot al centro-derecha" se traduce a valores que la corren a la
+ * izquierda. Si se vuelve a mover un nodo, este bloque se actualiza o se borra.
+ *
+ * El spec tiraba 20000 como orden de magnitud y la primera versión de este mapa
+ * se quedaba corta a propósito, porque Chrome tilea o descarta capas
+ * compositadas de más de ~16384 px. **El ancho de hoy pasa ese límite**, así
+ * que la excepción dejó de ser un margen y pasó a ser la razón por la que esto
+ * funciona: mientras el contenedor de la cámara no pinte nada (tamaño cero,
+ * hijos en absoluto — ver `Camera.tsx`), el límite no aplica. Si alguna vez ese
+ * contenedor pinta algo, el síntoma va a aparecer acá primero.
  */
 
 /** Un punto del mundo. */

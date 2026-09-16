@@ -341,7 +341,7 @@ const Mark: React.FC<{ readonly e: CaosElement }> = ({ e }) => {
         <path
           d={elbowPath(e.w, e.h, e.flip === true)}
           fill="none"
-          stroke={colors.white}
+          stroke={colors.black}
           strokeWidth={STROKE}
           strokeLinecap="round"
         />
@@ -349,7 +349,10 @@ const Mark: React.FC<{ readonly e: CaosElement }> = ({ e }) => {
     );
   }
 
-  const tint = e.red === true ? colors.red : colors.white;
+  // ⚠️ El tono del campo **va atado al fondo de la tarjeta del beat 5**, que pasó
+  // a `colors.white` el 16 sep 2026. En blanco sobre tarjeta clara el campo entero
+  // desaparecía, y con él la caída que el tachado causa.
+  const tint = e.red === true ? colors.red : colors.black;
   return (
     <div
       style={{
@@ -407,7 +410,18 @@ export const CaosField: React.FC<{
               top: e.cy - h / 2,
               width: e.w,
               height: h,
-              opacity: CHAOS_OPACITY * visibility,
+              // ⚠️ **Las marcas rojas van a opacidad plena; las neutras no.**
+              // `CHAOS_OPACITY` compone contra la tarjeta, y desde que la tarjeta
+              // del beat 5 es `colors.white` (16 sep 2026) el rojo a 0,55 daba
+              // rgb(228,118,121) — un rosa lavado, a ΔE 47 del Rojo Tráfico. El
+              // manual admite el rojo sólo como acento, y un rosa no es ese acento.
+              // Medido sobre papel: hace falta opacidad ≥ 0,98 para bajar de ΔE 2
+              // (imperceptible), así que se va a 1,00 y da el #D20A11 exacto.
+              // Las neutras se quedan en 0,55: ese número tiene medida propia
+              // —la jerarquía contra el titular— y no lo toca este arreglo.
+              // (`red` sólo existe en las píldoras: un cable es siempre neutro,
+              // así que hay que estrechar la unión antes de preguntar por él.)
+              opacity: (e.kind !== "wire" && e.red === true ? 1 : CHAOS_OPACITY) * visibility,
               transform: `translateY(${fallOffset(frame, i, e, from).toFixed(1)}px)`,
             }}
           >
