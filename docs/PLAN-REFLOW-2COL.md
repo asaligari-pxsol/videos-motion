@@ -3,6 +3,20 @@
 **El plan vivía sólo en la conversación.** Se escribe acá el 16 sep 2026 a pedido de
 Diseño, porque el estado real sólo se podía reconstruir leyendo `src/` a mano.
 
+> ## ⚠️ B3, B4 y B5 quedaron SUPERADOS el 16 sep 2026
+>
+> **No se van a reflowear los tiles a dos columnas.** La estrategia cambió a partir de un
+> inventario, y el dato que la decidió es que **las pantallas reales ya están en el repo y
+> el video no las usa**. Ver «El inventario que cambió la estrategia», abajo.
+>
+> Lo que sigue vigente de este documento: **el problema** (17 regiones recortadas), **B1**
+> como referencia de método, **B2** como hecho, y las tres tablas de grupos, que siguen
+> describiendo qué forma tiene cada pieza. Lo que cambia es **con qué se reemplaza** cada
+> una: no un tile reflowéado, sino la pantalla real encuadrada por módulos.
+>
+> Las secciones B3/B4/B5 se conservan tal como estaban —con sus mediciones de drift, que
+> costaron trabajo y siguen siendo ciertas— por si el camino nuevo se cae. **No se ejecutan.**
+
 ## El problema, en una línea
 
 **17 de las 32 regiones están recortadas, y las 17 miden 420 px de ancho.** Son piezas
@@ -11,10 +25,16 @@ retrato encajadas a la fuerza en un cuadro apaisado: la cámara encuadra `focusH
 final de la lista.
 
 Subir `focusH` no es salida: 501 ya es el máximo que permite el piso de 30 px de cuerpo
-(`MIN_BODY_PX`). **La salida de fondo es que las piezas dejen de ser retrato** — dos
-columnas en vez de una— y eso es lo que hacen B2 a B5.
+(`MIN_BODY_PX`). **La salida de fondo es que las piezas dejen de ser retrato.**
 
-Es el mismo movimiento que ya se hizo una vez y funcionó: ver B1.
+Hay dos formas de lograrlo, y el plan cambió de una a la otra el 16 sep 2026:
+
+1. **Reflowear el tile a dos columnas** — lo que hizo B1 con el rail, y lo que iban a hacer
+   B3/B4/B5 con los demás. **Descartado**, ver el recuadro de arriba.
+2. **Reemplazar el tile por la pantalla real, encuadrada por módulos** — lo que ERP ya hace
+   con `ErpRowsPlane`. Es el camino vigente.
+
+En los dos casos la referencia de método es B1.
 
 ## Estado al 16 sep 2026
 
@@ -22,23 +42,82 @@ Es el mismo movimiento que ya se hizo una vez y funcionó: ver B1.
 |---|---|---|
 | **B1** | `RailPlane` apaisado: 840×470, panel en dos columnas por grupos | ✅ **hecho** — commit `1efb77e` |
 | **B2** | Consolidación: migrar `rms/tiles.tsx` y `agentes/tiles.tsx` a `kit.tsx` | ✅ **hecho, parcial** — commit `7c285e8`. Ver abajo qué quedó afuera |
-| **B3** | Mecanismo de 2 columnas en `kit` + `spanAll` del `Tile` | ⬜ no empezado — es el siguiente |
-| **B4** | Aplicar a los 9 del Grupo 1 y los 4 del Grupo 2 | ⬜ bloqueado por B3 |
-| **B5** | Los 5 del Grupo 3 — chats, funnel, bulk, chart | ⬜ bloqueado por B3 |
+| **B3** | Mecanismo de 2 columnas en `kit` + `spanAll` del `Tile` | ⛔ **superado** — no se hace |
+| **B4** | Aplicar a los 9 del Grupo 1 y los 4 del Grupo 2 | ⛔ **superado** — las piezas se reemplazan por pantallas reales |
+| **B5** | Los 5 del Grupo 3 — chats, funnel, bulk, chart | ⛔ **superado** — ídem |
 
 **La métrica de progreso es cuántas regiones quedan con `focusH` puesto: hoy 17, objetivo
 0.** No sirve que `encuadre` dé verde — ya lo da (ver el cierre de este documento).
 
-**Cómo se verificó que B3–B5 no están empezados** (16 sep 2026): `grep -rn spanAll src/`
+**Cómo se verificó que B3–B5 nunca se empezaron** (16 sep 2026): `grep -rn spanAll src/`
 da cero y `kit.tsx` no tiene ningún mecanismo de columnas — su `tileBase` es
-`flexDirection: "column"` y nada más.
+`flexDirection: "column"` y nada más. Quedaron superados antes de arrancar.
+
+**El piloto del camino nuevo es `p2-motor`**, y sólo ése hasta que se mida.
+
+---
+
+## El inventario que cambió la estrategia (16 sep 2026)
+
+El reflow a dos columnas parte de que **hay que rehacer el layout de cada tile**. El
+inventario mostró que eso es rehacer algo que ya existe.
+
+### Las pantallas reales están, y el video no las usa
+
+**Verificado sobre el grafo de imports, no de lectura.** La composición `World` —la que se
+renderiza, la del video— monta `ProductNode`, que monta **tiles**. Ninguna pantalla real
+entra por ahí:
+
+| Pantalla | Dónde vive | Quién la usa hoy |
+|---|---|---|
+| `WebFunnel` | `screens/web/index.tsx` | **nadie** |
+| `RmsDecisionGrid` | `screens/rms/index.tsx` | **nadie** |
+| `CrmInbox` | `screens/crm/index.tsx` | **nadie** |
+| `ErpPosSale` | `screens/erp/index.tsx` | **nadie** |
+| `MotorScenarios` | `screens/motor/MotorScenarios.tsx` | sólo su `index.ts` (re-export) |
+| `MotorAgentChat` | `screens/motor/MotorAgentChat.tsx` | sólo su `index.ts` (re-export) |
+| `ChannelBulkSync` | `screens/channel/ChannelBulkSync.tsx` | sólo su `index.ts` (re-export) |
+| `PmsOccupancyPlan` | `screens/pms/PmsOccupancyPlan.tsx` | `Root.tsx` (still de inspección) y código muerto |
+| `AgentesRoster` | `screens/agentes/AgentesRoster.tsx` | `Root.tsx` (still) y otras pantallas de agentes |
+| `RutinasList` | `screens/agentes/RutinasList.tsx` | `Root.tsx` (still) y código muerto |
+
+⚠️ **Ojo con la formulación.** "Nadie las instancia" es impreciso: varias **sí** se
+instancian, en las composiciones `Screen-*` de `Root.tsx`, que son stills de inspección. Lo
+exacto —y lo que decide— es que **ninguna llega a la composición `World`**. Un re-export en
+un `index.ts` tampoco es uso.
+
+### `src/world/nodes/ProductScreen.tsx` es código muerto
+
+Se llama *"La pantalla real de un producto, usándose"*, importa tres pantallas reales, y
+**no lo importa nadie**. Es el único lugar del repo donde las pantallas se animan en uso, y
+está desconectado. Verificado: `grep -rn "from .*ProductScreen"` en `src/` da cero.
+
+### El patrón de reemplazo ya está probado: ERP
+
+No hay que inventarlo. `ErpRowsPlane` / `ErpAccountsPlane` ya hacen exactamente esto: un
+plano contenedor con la pantalla completa como establishing, y regiones que encuadran
+módulos adentro. Las dos regiones de ERP que salen de ahí —`suppliers-rows` y `cash`—
+**están entre las 15 que entran enteras**, no entre las 17 recortadas.
+
+### El costo conocido: los siete chibis
+
+`p8.team` es la excepción que se dejó **explícitamente afuera**. Verificado:
+
+- Los siete PNG de `public/agentes/` los referencia **un solo lugar**:
+  `src/screens/agentes/tiles.tsx:80`, o sea el tile inventado.
+- `AgentesRoster` —la pantalla real— dibuja `AgentSparkles`, un ícono, no fotos.
+
+Reemplazar ese tile por la pantalla real **cuesta los siete chibis**. Es una pérdida de
+contenido, no un refactor.
 
 ---
 
 ## B1 · `RailPlane` apaisado · HECHO
 
 Commit `1efb77e`, 11 sep 2026. Queda como **la referencia de qué significa "reflow a dos
-columnas" en este repo**, porque ya pasó por todos los problemas que B3–B5 van a encontrar.
+columnas" en este repo**, y sus cuatro lecciones valen igual para el camino nuevo: el
+encuadre por módulos también hace entrar piezas enteras, y eso mueve zooms y obliga a sacar
+`focusH`/`focusDy` en el mismo commit.
 
 Las nueve paradas de rail eran el peor recorte del video: 420×1020 con `focusH` 501, o sea
 que **nunca se veía la mitad de abajo del panel**. 50,9 % perdido, repetido en 9 de las 32
