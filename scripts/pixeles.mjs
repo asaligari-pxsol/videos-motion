@@ -8,11 +8,13 @@ import { inflateSync } from "node:zlib";
  * tabla de "píxeles que cambian" y `detail.ts` justifica el nivel de detalle con
  * otra. Las dos mediciones se hicieron a mano y no quedó herramienta.
  *
- * Acá está. Decodifica un PNG con `zlib` —que viene con Node— y responde las dos
- * preguntas que aparecen todo el tiempo al ajustar el fondo desenfocado:
+ * Acá está. Decodifica un PNG con `zlib` —que viene con Node— y responde las
+ * preguntas que aparecen todo el tiempo:
  *
- *     node scripts/pixeles.mjs luz  a.png            · luminancia media por zona
- *     node scripts/pixeles.mjs diff a.png b.png      · qué cambió entre dos frames
+ *     node scripts/pixeles.mjs luz       a.png          · luminancia media por zona
+ *     node scripts/pixeles.mjs diff      a.png b.png    · qué cambió entre dos frames
+ *     node scripts/pixeles.mjs bbox      a.png          · el bounding box de la tinta
+ *     node scripts/pixeles.mjs contraste #AAA #BBB      · contraste WCAG entre dos colores
  *
  * `diff` acepta `--zona=x,y,w,h` para preguntar por un rectángulo: es lo que
  * permite verificar la regla dura —*"la tarjeta NO SE MUEVE"*—
@@ -113,35 +115,85 @@ const decodePng = (path) => {
 /** Luminancia perceptual (Rec. 709), 0–255. */
 const luma = (r, g, b) => 0.2126 * r + 0.7152 * g + 0.0722 * b;
 
+/**
+ * Estadísticas de una zona. `mean/min/max` son de **luma** —sirven para "qué tan
+ * clara es esta zona"— y `rgb` es el color medio por canal, que es lo que hay que
+ * pasarle a `contrast()`: promediar luma y contrastar eso es justo el error que
+ * documenta esa función.
+ */
 const regionStats = (img, x0, y0, w, h) => {
   let sum = 0;
   let min = 255;
   let max = 0;
   let n = 0;
+  let sr = 0;
+  let sg = 0;
+  let sb = 0;
   for (let y = y0; y < Math.min(y0 + h, img.height); y++) {
     for (let x = x0; x < Math.min(x0 + w, img.width); x++) {
       const i = (y * img.width + x) * img.channels;
-      const l = luma(img.rgba[i], img.rgba[i + 1], img.rgba[i + 2]);
+      const r = img.rgba[i];
+      const g = img.rgba[i + 1];
+      const b = img.rgba[i + 2];
+      const l = luma(r, g, b);
       sum += l;
       if (l < min) min = l;
       if (l > max) max = l;
+      sr += r;
+      sg += g;
+      sb += b;
       n++;
     }
   }
-  return { mean: sum / n, min, max, n };
+  return { mean: sum / n, min, max, n, rgb: [sr / n, sg / n, sb / n] };
 };
 
+/** Linealiza un canal 0–255 a su componente de luminancia relativa (sRGB → lineal). */
+const linear = (c) => {
+  const s = c / 255;
+  return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
+};
+
+/** Luminancia relativa WCAG de un color `[r, g, b]`. */
+const relLuminance = ([r, g, b]) => 0.2126 * linear(r) + 0.7152 * linear(g) + 0.0722 * linear(b);
+
 /**
- * Contraste WCAG entre dos luminancias 0–255. Es la cuenta que decide si "la
+ * Contraste WCAG entre dos colores `[r, g, b]`. Es la cuenta que decide si "la
  * tarjeta blanca sigue teniendo contraste suficiente".
+ *
+ * ## ⚠️ Esta función estuvo mal hasta el 16 sep 2026, y el error era invisible
+ *
+ * Recibía dos **lumas** —o sea `0,2126R + 0,7152G + 0,0722B`, ya ponderadas y
+ * todavía en gamma— y linealizaba ese único número. WCAG pide lo contrario:
+ * **linealizar cada canal y recién después ponderar.**
+ *
+ * En grises las dos cuentas dan **exactamente lo mismo**, porque con R = G = B la
+ * suma ponderada devuelve el mismo valor del canal. Y en grises era todo lo que
+ * se había usado: papel contra grafito, los círculos de `sistemasField` contra el
+ * titular. Por eso nunca falló a la vista.
+ *
+ * En un color saturado se parte:
+ *
+ * | Par | Correcta | Como estaba | Error |
+ * |---|---|---|---|
+ * | papel vs grafito | 16,53:1 | 16,53:1 | 0 % |
+ * | **rojo `#D20A11` vs grafito** | **3,14:1** | **1,42:1** | **−55 %** |
+ * | **rojo `#D20A11` vs papel** | **5,26:1** | **11,65:1** | **+121 %** |
+ * | rojo `#D20A11` vs negro | 3,79:1 | 1,71:1 | −55 % |
+ *
+ * El caso que lo fijó: se midió con esto el contraste del acento rojo de la intro
+ * para decidir si las tarjetas pasaban de oscuras a claras. Daba 1,42 → 11,65, o
+ * sea "casi ilegible" pasando a "excelente". Los valores reales son 3,14 → 5,26:
+ * la mejora existe, pero es un tercio de la que el número decía. **Una decisión de
+ * diseño se tomó sobre una premisa inflada 121 %.**
+ *
+ * ⚠️ Cualquier número de contraste anotado en el repo **antes** de esa fecha vale
+ * sólo si los dos colores eran grises. Si alguno era el rojo de marca, un acento de
+ * producto o el celeste, hay que volver a medirlo.
  */
-const contrast = (l1, l2) => {
-  const rel = (l) => {
-    const s = l / 255;
-    return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
-  };
-  const a = rel(l1);
-  const b = rel(l2);
+const contrast = (rgb1, rgb2) => {
+  const a = relLuminance(rgb1);
+  const b = relLuminance(rgb2);
   return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
 };
 
@@ -156,24 +208,31 @@ const flags = Object.fromEntries(
 
 if (cmd === "luz") {
   const img = decodePng(args[0]);
-  // Las zonas están pensadas para un cuadro vertical de 1080×1920 con una pieza
-  // centrada: la tarjeta ocupa la banda del medio y el fondo se ve arriba, abajo
-  // y en los costados.
+  // Las zonas se derivan del tamaño del PNG, no se hardcodean.
+  //
+  // ⚠️ Estaban fijas para un cuadro **vertical de 1080×1920** y quedaron viejas en
+  // el pasaje a apaisado: "fondo abajo" pedía píxeles en y 1620–1880, que en un
+  // cuadro de 1080 de alto no existen, y `regionStats` devolvía `NaN` sobre cero
+  // píxeles — sin tirar error. Un medidor que devuelve NaN en silencio es peor que
+  // uno que no existe. Derivadas, siguen valiendo para cualquier cuadro.
+  const W = img.width;
+  const H = img.height;
+  const f = (a, b, c, d) => [Math.round(a * W), Math.round(b * H), Math.round(c * W), Math.round(d * H)];
   const zones = {
-    "tarjeta (centro)": [400, 800, 280, 320],
-    "fondo arriba": [0, 40, 1080, 260],
-    "fondo abajo": [0, 1620, 1080, 260],
-    "fondo izq (a la altura de la tarjeta)": [0, 860, 90, 200],
-    "fondo der (a la altura de la tarjeta)": [990, 860, 90, 200],
-    "cuadro entero": [0, 0, img.width, img.height],
+    "pieza (centro)": f(0.37, 0.42, 0.26, 0.17),
+    "fondo arriba": f(0, 0.02, 1, 0.14),
+    "fondo abajo": f(0, 0.84, 1, 0.14),
+    "fondo izq (a la altura de la pieza)": f(0, 0.45, 0.083, 0.1),
+    "fondo der (a la altura de la pieza)": f(0.917, 0.45, 0.083, 0.1),
+    "cuadro entero": [0, 0, W, H],
   };
   console.log(`${args[0]} · ${img.width}×${img.height}`);
-  const card = regionStats(img, ...zones["tarjeta (centro)"]);
+  const card = regionStats(img, ...zones["pieza (centro)"]);
   for (const [name, box] of Object.entries(zones)) {
     const s = regionStats(img, ...box);
     const extra =
       name.startsWith("fondo")
-        ? `  contraste con la tarjeta: ${contrast(card.mean, s.mean).toFixed(2)}:1`
+        ? `  contraste con la pieza: ${contrast(card.rgb, s.rgb).toFixed(2)}:1`
         : "";
     console.log(
       `  ${name.padEnd(38)} luz media ${s.mean.toFixed(1).padStart(6)}` +
@@ -269,13 +328,37 @@ if (cmd === "luz") {
         `x ${nodo(x0, ox)}–${nodo(x1, ox)} · y ${nodo(y0, oy)}–${nodo(y1, oy)}`,
     );
   }
+} else if (cmd === "contraste") {
+  // **El contraste WCAG entre dos colores, preguntado directo.**
+  //
+  // Existe porque no existía: para decidir si el acento rojo de la intro se leía
+  // sobre tarjeta oscura hubo que llamar a la función interna, que estaba mal para
+  // colores saturados (ver `contrast`). Un comando propio es lo que evita que la
+  // próxima medición de un color vuelva a salir por la puerta de atrás.
+  const hex = (h) => {
+    const s = h.replace(/^#/, "");
+    if (!/^[0-9a-fA-F]{6}$/.test(s)) throw new Error(`"${h}" no es un color #RRGGBB`);
+    return [0, 2, 4].map((i) => parseInt(s.slice(i, i + 2), 16));
+  };
+  const a = hex(args[0]);
+  const b = hex(args[1]);
+  const c = contrast(a, b);
+  // Los umbrales de WCAG 2.1. El video se mira a 3-4 m, así que el que manda es el
+  // de texto grande — pero un acento que no llega a 3:1 no se lee de lejos.
+  const veredicto = c >= 4.5 ? "pasa AA en texto normal" : c >= 3 ? "pasa AA sólo en texto grande (+24px)" : "NO llega ni a texto grande";
+  console.log(
+    `${args[0]} sobre ${args[1]}\n` +
+      `  luminancia relativa: ${relLuminance(a).toFixed(4)} y ${relLuminance(b).toFixed(4)}\n` +
+      `  contraste: ${c.toFixed(2)}:1 — ${veredicto}`,
+  );
 } else {
   console.log(
     [
-      "uso: node scripts/pixeles.mjs luz  <png>",
-      "     node scripts/pixeles.mjs diff <a.png> <b.png> [--zona=x,y,w,h] [--umbral=N]",
-      "     node scripts/pixeles.mjs bbox <png> [--zona=x,y,w,h] [--tinta=oscura|clara]",
-      "                                        [--umbral=N] [--zoom=N] [--nodo=WxH]",
+      "uso: node scripts/pixeles.mjs luz       <png>",
+      "     node scripts/pixeles.mjs diff      <a.png> <b.png> [--zona=x,y,w,h] [--umbral=N]",
+      "     node scripts/pixeles.mjs bbox      <png> [--zona=x,y,w,h] [--tinta=oscura|clara]",
+      "                                             [--umbral=N] [--zoom=N] [--nodo=WxH]",
+      "     node scripts/pixeles.mjs contraste <#RRGGBB> <#RRGGBB>",
     ].join("\n"),
   );
   process.exitCode = 1;
