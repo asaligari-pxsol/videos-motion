@@ -156,6 +156,59 @@ Si un beat necesita un elemento gráfico de apoyo, **solo se usan los tres que d
 
 Si un plano se siente vacío, la solución es **tipografía más grande o mejor movimiento — nunca agregar decoración.** El manual define el espacio en blanco como "un recurso gráfico esencial", no como espacio a rellenar.
 
+## Principios de motion
+
+**Decisión, 16 sep 2026.** Son el marco de cualquier trabajo sobre `cameraPath.ts`
+y sobre los vuelos. Están antes que las convenciones de código a propósito: si un principio
+y una constante se contradicen, la que se toca es la constante.
+
+El detalle mecánico —cuál es el easing, cuántos frames dura un reveal— vive en §8. Esto es
+el criterio.
+
+### 1 · Los holds son 100 % estáticos
+
+**Cero zoom continuo, cero deriva.** Un hold no se acerca "apenas", no respira, no flota.
+
+No es gusto: **el temblor de texto en los holds fue un bug, ya diagnosticado, y su causa era
+el zoom continuo.** Por eso `HOLD_PUSH_IN` está apagado en `cameraPath.ts` y el tramo del
+hold une dos valores idénticos. Un hold sano da **cero** píxeles de diferencia entre dos
+frames consecutivos, y se verifica renderizando los dos y comparándolos.
+
+Cualquier propuesta de "darle vida" a un hold con movimiento de cámara es este bug otra vez.
+
+### 2 · La fluidez vive en las transiciones, no en los holds
+
+**El contraste entre movimiento rápido y quietud total es el efecto buscado**, no un efecto
+colateral que haya que suavizar. Un video que se mueve todo el tiempo no se siente más
+fluido: se siente más plano, porque no queda nada contra qué medir el movimiento.
+
+Si un tramo se siente muerto, lo que hay que mirar es la transición que lo precede, no el
+hold.
+
+### 3 · Los vuelos usan easing asimétrico
+
+**Aceleración fuerte, frenado largo.** El `--ease-pxs` de §8 es un out-quart justamente por
+eso: sale rápido y llega despacio. Un vuelo simétrico se lee como un carro en rieles; uno
+que frena largo se lee como una cámara que llega a mirar algo.
+
+### 4 · En el pico de un vuelo, el contenido puede volverse ilegible
+
+**Es deseable, no un defecto.** Si en el frame más rápido de un vuelo la tarjeta se lee
+perfecta, el vuelo va demasiado lento.
+
+Corolario práctico: **no se reporta como bug un still tomado a mitad de vuelo.** Los stills
+que juzgan legibilidad se toman en los holds, que es donde el espectador lee.
+
+### 5 · El tope de `paneo` atrapa regresiones, no define calidad
+
+`npm run paneo` (regla de método 5) está calibrado sobre el **pico actual** del video: 1000
+px/frame, con el clavado de apertura picando en 986.
+
+Eso lo vuelve un detector de regresiones y nada más. **Un vuelo que entra por poco no es un
+vuelo bueno: es un vuelo que todavía no empeoró.** Cuando se trabaje el motion en serio ese
+número probablemente baje, y bajarlo es una decisión deliberada — no algo que se ajuste para
+que pase lo que hay.
+
 ## Convenciones de código
 
 - Animar con `useCurrentFrame()` + `interpolate()`
