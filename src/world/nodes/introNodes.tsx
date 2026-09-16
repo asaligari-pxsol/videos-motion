@@ -41,9 +41,25 @@ import { useDetail } from "../detail";
 /** Todo nodo de intro recibe cuándo llega la cámara. */
 export type IntroNodeProps = { readonly startFrame: number };
 
-/** Cada plano ocupa exactamente un cuadro del video. */
-const W = 1080;
-const H = 1920;
+/**
+ * Cada plano ocupa exactamente un cuadro del video.
+ *
+ * Era 1080×1920 hasta el 16 sep 2026 — el lienzo vertical quedó hardcodeado acá cuando el
+ * proyecto pasó a apaisado, y se veía como una banda vertical con el mundo asomando a los
+ * costados.
+ *
+ * ⚠️ **Girar estos dos números no movió ni un corte de línea, y eso es por diseño.**
+ * `TextBlock` recibe `lines` —un array de arrays, cada línea con `flexWrap: "nowrap"`—,
+ * así que los cortes son **datos** y no una consecuencia del ancho del contenedor.
+ * Ensanchar la tarjeta no puede alargar una línea. Medido sobre el render, el bloque del
+ * beat 1 mide 532×231 px antes y después. El copy, los tamaños y los cortes aprobados por
+ * Diseño el 13 ago 2026 siguen intactos porque no hizo falta tocarlos.
+ *
+ * Lo que sí hubo que rehacer es el layout de los dos campos gráficos, que razonaban en
+ * dos franjas de ancho completo. Ver `sistemasField.tsx` y `caosField.tsx`.
+ */
+const W = 1920;
+const H = 1080;
 
 /** El ancho útil, respetando la zona segura del manual. */
 const SAFE_W = W - safeZone.marginHorizontalPx * 2;

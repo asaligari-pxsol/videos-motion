@@ -213,7 +213,70 @@ if (cmd === "luz") {
       `  píxeles que cambian: ${changed} de ${total} (${((changed / total) * 100).toFixed(2)} %)\n` +
       `  delta máximo: ${maxDelta}`,
   );
+} else if (cmd === "bbox") {
+  // **El bounding box de la tinta.** Responde la pregunta que aparece cada vez que
+  // hay que poner una gráfica alrededor de un texto: dónde termina el texto, de
+  // verdad, en píxeles del render — no dónde el CSS dice que debería terminar.
+  //
+  // `--tinta=oscura` cuenta los píxeles por debajo del umbral de luz (texto negro
+  // sobre papel) y `clara` los de arriba (texto blanco sobre grafito). El umbral
+  // es lo que separa el texto de las gráficas que lo acompañan: en el beat 1 los
+  // círculos más oscuros llegan a luz ~147 y el texto está en ~26, así que con 90
+  // el bbox es del titular y de nadie más.
+  const img = decodePng(args[0]);
+  const [zx, zy, zw, zh] = flags.zona
+    ? flags.zona.split(",").map(Number)
+    : [0, 0, img.width, img.height];
+  const oscura = (flags.tinta ?? "oscura") === "oscura";
+  const umbral = Number(flags.umbral ?? (oscura ? 90 : 200));
+
+  let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity, n = 0;
+  for (let y = zy; y < Math.min(zy + zh, img.height); y++) {
+    for (let x = zx; x < Math.min(zx + zw, img.width); x++) {
+      const i = (y * img.width + x) * img.channels;
+      const l = luma(img.rgba[i], img.rgba[i + 1], img.rgba[i + 2]);
+      if (oscura ? l < umbral : l > umbral) {
+        if (x < x0) x0 = x;
+        if (x > x1) x1 = x;
+        if (y < y0) y0 = y;
+        if (y > y1) y1 = y;
+        n++;
+      }
+    }
+  }
+
+  if (n === 0) {
+    console.log(`sin tinta ${oscura ? "oscura" : "clara"} bajo el umbral ${umbral} en la zona pedida`);
+    process.exitCode = 1;
+  } else {
+    // Y la conversión a coordenadas del nodo, que es lo que los campos necesitan:
+    // el nodo se dibuja centrado en el cuadro y escalado por el zoom de la parada.
+    const zoom = Number(flags.zoom ?? 1);
+    const nw = Number(flags.nodo?.split("x")[0] ?? img.width);
+    const nh = Number(flags.nodo?.split("x")[1] ?? img.height);
+    const ox = (img.width - nw * zoom) / 2;
+    const oy = (img.height - nh * zoom) / 2;
+    const nodo = (v, o) => Math.round((v - o) / zoom);
+
+    console.log(
+      `${args[0]} · ${img.width}×${img.height} · tinta ${oscura ? "oscura" : "clara"} umbral ${umbral}
+` +
+        `  píxeles de tinta: ${n}
+` +
+        `  bbox en el cuadro: x ${x0}–${x1} · y ${y0}–${y1}  (${x1 - x0 + 1}×${y1 - y0 + 1})
+` +
+        `  bbox en el nodo (${nw}×${nh} a zoom ${zoom}): ` +
+        `x ${nodo(x0, ox)}–${nodo(x1, ox)} · y ${nodo(y0, oy)}–${nodo(y1, oy)}`,
+    );
+  }
 } else {
-  console.log("uso: node scripts/pixeles.mjs luz <png> | diff <a.png> <b.png> [--zona=x,y,w,h] [--umbral=N]");
+  console.log(
+    [
+      "uso: node scripts/pixeles.mjs luz  <png>",
+      "     node scripts/pixeles.mjs diff <a.png> <b.png> [--zona=x,y,w,h] [--umbral=N]",
+      "     node scripts/pixeles.mjs bbox <png> [--zona=x,y,w,h] [--tinta=oscura|clara]",
+      "                                        [--umbral=N] [--zoom=N] [--nodo=WxH]",
+    ].join("\n"),
+  );
   process.exitCode = 1;
 }

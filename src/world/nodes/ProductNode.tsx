@@ -99,12 +99,22 @@ const REGION_FADE_FRAMES = 3;
 /**
  * Tamaño del afiche que representa al producto en el plano general.
  *
- * Del orden de un nodo de intro (1080×1920) para que el mapa se lea parejo: si
+ * Del orden de un nodo de intro (1920×1080) para que el mapa se lea parejo: si
  * los productos fueran más chicos, el ojo leería la intro como lo importante y
  * los ocho módulos como notas al pie.
+ *
+ * La relación con el nodo de intro es la de siempre, transpuesta: el afiche
+ * comparte el lado largo del nodo —antes el ancho, ahora el alto— y mide el
+ * 81 % en el otro eje. Era 1080×1560 contra un nodo de 1080×1920; es 1560×1080
+ * contra uno de 1920×1080.
+ *
+ * ⚠️ **No alimenta el bounding box del mundo.** Ese sale de `PRODUCT_HALF` en
+ * `coords.ts` (`{ w: 1200, h: 2600 }`, o sea la caja de 2400×5200 del nodo), y
+ * el afiche entra holgado adentro en las dos versiones. Por eso este cambio
+ * **no mueve `WIDE_SHOT_ZOOM`** ni el plano general de los frames 0 y 4500.
  */
-const POSTER_W = 1080;
-const POSTER_H = 1560;
+const POSTER_W = 1560;
+const POSTER_H = 1080;
 
 const NODE_W = 2400;
 // ⚠️ Subió de 5200 el 19 ago 2026: ERP pasó a tener 6 regiones y `stack()` las apila

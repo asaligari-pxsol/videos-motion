@@ -31,25 +31,36 @@ import { WORD_STAGGER_FRAMES } from "../text/ColorRevealWord";
  * Los cables van en blanco fino y no en rojo porque el fondo es oscuro. El rojo queda de
  * acento en dos píldoras, que es lo que pide el manual (*"acento únicamente"*).
  *
- * ## El texto tiene su propia banda, y además va por encima
+ * ## El texto tiene su propio rectángulo, y además va por encima
  *
  * Dos garantías distintas, y hacen falta las dos:
  *
- * 1. **Ningún elemento se DETIENE sobre el texto.** El caos vive en dos franjas de ancho
- *    completo —una arriba del titular y otra abajo— y entre las dos queda una banda limpia
- *    que nadie ocupa en reposo. Lo verifica `assertCaosClearsText()`.
+ * 1. **Ningún elemento se DETIENE sobre el texto.** El caos rodea al titular por los
+ *    cuatro lados y ninguno de los dieciséis toca, en reposo, el rectángulo del texto más
+ *    su margen. Lo verifica `assertCaosClearsText()`.
  * 2. **Durante la caída pasan POR DETRÁS.** El titular está en una capa superior
  *    (`introNodes.tsx` → el `zIndex: 1` del contenedor de contenido), así que aunque un
  *    elemento lo cruce en tránsito, el texto se dibuja encima y queda 100 % legible.
  *
- * Las franjas son de **ancho completo** y no los corredores laterales de 100 px que había
- * antes: en 100 px no entra una píldora con texto, y sin píldoras con texto esto no se
- * parece a la referencia. Ese fue el error de encuadre de la versión anterior.
+ * ⚠️ **Eran dos franjas de ancho completo hasta el 16 sep 2026**, y la garantía 1 se
+ * verificaba **solo en el eje y**. Tenía sentido en el nodo vertical, donde el titular
+ * cruzaba el lienzo de lado a lado. En 1920×1080 el titular ocupa 534 px de ancho y deja
+ * dos columnas de ~510 px libres a los costados: seguir con franjas metía las píldoras en
+ * 275 px de alto y desperdiciaba justo el espacio que el cuadro apaisado regala. Ahora la
+ * regla es de **rectángulo** —hay que separarse del texto en x **o** en y— y los dieciséis
+ * elementos arman dos cadenas laterales más una píldora arriba y otra abajo.
+ *
+ * Las píldoras siguen siendo de ancho real y no los corredores laterales de 100 px que
+ * hubo alguna vez: en 100 px no entra una píldora con texto, y sin píldoras con texto esto
+ * no se parece a la referencia.
  *
  * El bloque de texto se midió sobre el render y se convirtió a coordenadas del nodo — el
  * beat va a zoom 0,95, así que el cuadro y el nodo no coinciden:
  *
- *     bbox del texto, en coordenadas del nodo:  x 270–808 · y 825–1091
+ *     node scripts/pixeles.mjs bbox still.png --tinta=clara --umbral=200 \
+ *       --nodo=1920x1080 --zoom=0.95
+ *
+ *     bbox del texto, en coordenadas del nodo:  x 692–1226 · y 405–671
  *
  * ## Nada de datos reales
  *
@@ -59,8 +70,8 @@ import { WORD_STAGGER_FRAMES } from "../text/ColorRevealWord";
  */
 
 /** El cuadro del nodo de intro. */
-const W = 1080;
-const H = 1920;
+const W = 1920;
+const H = 1080;
 
 /**
  * **El bounding box del texto, medido.** En coordenadas del nodo.
@@ -68,13 +79,26 @@ const H = 1920;
  * ⚠️ Si cambia el copy, el `fontSize` o el `lineHeight` del beat 5, estos números quedan
  * viejos. Se vuelven a medir con un still del hold, no se estiman.
  */
-const TEXT_BOX = { x0: 270, x1: 808, y0: 825, y1: 1091 } as const;
+const TEXT_BOX = { x0: 692, x1: 1226, y0: 405, y1: 671 } as const;
 
 /**
- * Aire entre el texto y la franja de caos más cercana, en px del nodo.
+ * Aire entre el texto y el elemento de caos más cercano, en px del nodo. Dilata el bbox en
+ * los **dos** ejes.
  *
- * Con 60, la banda prohibida va de y 765 a y 1151: la franja de arriba termina en 610 y la
- * de abajo arranca en 1200, o sea que sobra holgura de los dos lados.
+ * Con 60, el rectángulo prohibido va de **x 632–1286 · y 345–731**, y deja cuatro zonas de
+ * trabajo dentro de la zona segura:
+ *
+ * | Zona | x | y |
+ * |---|---|---|
+ * | columna izquierda | 120–632 | 70–1010 |
+ * | columna derecha | 1286–1800 | 70–1010 |
+ * | banda de arriba | 120–1800 | 70–345 |
+ * | banda de abajo | 120–1800 | 731–1010 |
+ *
+ * Las columnas dan 512 px de ancho, que es lo que hace que la píldora más larga —«¿Se
+ * confirmó esa reserva?», 436 px— entre entera con margen. Ese número es el que manda el
+ * reparto: si una frase creciera más allá de 512 px habría que acortarla o mover la
+ * píldora a una de las bandas, no meterla a presión.
  */
 const TEXT_CLEARANCE = 60;
 
@@ -180,28 +204,35 @@ const heightOf = (e: CaosElement): number => (e.kind === "pill" ? PILL_H : e.h);
  * que el `w` declarado acá sea la geometría real y el assert diga la verdad. Verificado
  * además sobre el render: ninguna frase queda cortada.
  *
- * Las dos franjas: arriba termina en y 610, abajo arranca en y 1200. La banda del texto
- * (765–1151) queda vacía.
+ * **El reparto en el cuadro apaisado:** una cadena de cuatro píldoras en la columna
+ * izquierda, otra de tres en la derecha, y dos píldoras sueltas —una arriba y una abajo—
+ * que cierran el anillo alrededor del titular. Las dos cadenas están corridas en vertical
+ * a propósito (la izquierda arranca en cy 300, la derecha en 420): alineadas se leían como
+ * dos columnas de tabla, que es lo contrario de una maraña.
+ *
+ * Las frases, sus anchos, los dos acentos rojos y las tres cajas `boxy` son **los mismos
+ * dieciséis de la versión vertical**. Lo único que cambió es dónde está cada uno.
  */
+// ⚠️ El array va ordenado por `cy`, **no** agrupado por cadena: el orden ES el orden de la
+// caída. Con dos cadenas corridas en vertical las dos cosas ya no coinciden, así que cada
+// elemento lleva anotado a qué grupo pertenece.
 const ELEMENTS: readonly CaosElement[] = [
-  // ── Franja de arriba ───────────────────────────────────────────────────
-  { kind: "pill", text: "¿Se confirmó esa reserva?", cx: 350, cy: 170, w: 436 },
-  { kind: "wire", cx: 560, cy: 215, w: 280, h: 30 },
-  { kind: "pill", text: "¿Quién cargó esto?", cx: 760, cy: 260, w: 328, red: true },
-  { kind: "wire", cx: 500, cy: 310, w: 400, h: 40, flip: true },
-  { kind: "pill", text: "El canal no sincronizó", cx: 330, cy: 360, w: 390, boxy: true },
-  { kind: "wire", cx: 500, cy: 415, w: 400, h: 50 },
-  { kind: "pill", text: "¿Dónde está el reporte?", cx: 720, cy: 470, w: 406 },
-  { kind: "wire", cx: 515, cy: 525, w: 370, h: 50, flip: true },
-  { kind: "pill", text: "Falta la tarifa de hoy", cx: 380, cy: 580, w: 390, boxy: true },
-  // ── Franja de abajo ────────────────────────────────────────────────────
-  { kind: "pill", text: "Se duplicó la habitación", cx: 400, cy: 1230, w: 420 },
-  { kind: "wire", cx: 590, cy: 1285, w: 340, h: 50 },
-  { kind: "pill", text: "¿Cerraron la caja?", cx: 790, cy: 1340, w: 328 },
-  { kind: "wire", cx: 545, cy: 1395, w: 430, h: 50, flip: true },
-  { kind: "pill", text: "Sin respuesta desde ayer", cx: 360, cy: 1450, w: 420, red: true },
-  { kind: "wire", cx: 515, cy: 1510, w: 370, h: 60 },
-  { kind: "pill", text: "¿Qué cupo quedó libre?", cx: 700, cy: 1570, w: 390, boxy: true },
+  { kind: "pill", text: "Se duplicó la habitación", cx: 960, cy: 170, w: 420 },      // norte
+  { kind: "wire", cx: 640, cy: 235, w: 480, h: 70, flip: true },                     // norte → izq
+  { kind: "pill", text: "¿Se confirmó esa reserva?", cx: 376, cy: 300, w: 436 },     // izq 1
+  { kind: "wire", cx: 370, cy: 360, w: 220, h: 60 },                                 // izq 1 → 2
+  { kind: "pill", text: "¿Quién cargó esto?", cx: 1520, cy: 420, w: 328, red: true },// der 1
+  { kind: "pill", text: "El canal no sincronizó", cx: 350, cy: 420, w: 390, boxy: true }, // izq 2
+  { kind: "wire", cx: 385, cy: 480, w: 270, h: 60 },                                 // izq 2 → 3
+  { kind: "wire", cx: 1560, cy: 495, w: 280, h: 90 },                                // der 1 → 2
+  { kind: "pill", text: "Falta la tarifa de hoy", cx: 405, cy: 540, w: 390, boxy: true }, // izq 3
+  { kind: "pill", text: "¿Dónde está el reporte?", cx: 1550, cy: 570, w: 406 },      // der 2
+  { kind: "wire", cx: 385, cy: 600, w: 310, h: 60, flip: true },                     // izq 3 → 4
+  { kind: "wire", cx: 1540, cy: 645, w: 300, h: 90, flip: true },                    // der 2 → 3
+  { kind: "pill", text: "Sin respuesta desde ayer", cx: 365, cy: 660, w: 420, red: true }, // izq 4
+  { kind: "pill", text: "¿Cerraron la caja?", cx: 1485, cy: 720, w: 328 },           // der 3
+  { kind: "wire", cx: 1175, cy: 800, w: 550, h: 100, flip: true },                   // der 3 → sur
+  { kind: "pill", text: "¿Qué cupo quedó libre?", cx: 960, cy: 880, w: 390, boxy: true }, // sur
 ]
 
 /**
@@ -213,6 +244,8 @@ const ELEMENTS: readonly CaosElement[] = [
  * `introNodes.tsx`, y por eso está documentada allá y no se chequea acá.
  */
 const assertCaosClearsText = (): void => {
+  const fx0 = TEXT_BOX.x0 - TEXT_CLEARANCE;
+  const fx1 = TEXT_BOX.x1 + TEXT_CLEARANCE;
   const fy0 = TEXT_BOX.y0 - TEXT_CLEARANCE;
   const fy1 = TEXT_BOX.y1 + TEXT_CLEARANCE;
   const problems: string[] = [];
@@ -225,11 +258,14 @@ const assertCaosClearsText = (): void => {
     const bottom = e.cy + h / 2;
     const label = e.kind === "pill" ? `«${e.text}»` : "cable";
 
-    // En reposo, el elemento entero tiene que estar arriba o abajo de la banda del texto.
-    if (bottom > fy0 && top < fy1) {
+    // En reposo, el elemento entero tiene que quedar fuera del rectángulo del texto
+    // dilatado: separado en x **o** en y. Dos cajas no se tocan si se separan en un eje.
+    if (right > fx0 && left < fx1 && bottom > fy0 && top < fy1) {
       problems.push(
-        `${label} (y ${top}–${bottom}) se detiene sobre la banda del texto ` +
-          `(${fy0}–${fy1}, o sea el bbox ${TEXT_BOX.y0}–${TEXT_BOX.y1} más ${TEXT_CLEARANCE}px)`,
+        `${label} (x ${left}–${right} · y ${top}–${bottom}) se detiene sobre el rectángulo ` +
+          `del texto (x ${fx0}–${fx1} · y ${fy0}–${fy1}, o sea el bbox ` +
+          `x ${TEXT_BOX.x0}–${TEXT_BOX.x1} · y ${TEXT_BOX.y0}–${TEXT_BOX.y1} más ` +
+          `${TEXT_CLEARANCE}px)`,
       );
     }
     if (left < SAFE_X0 || right > SAFE_X1) {

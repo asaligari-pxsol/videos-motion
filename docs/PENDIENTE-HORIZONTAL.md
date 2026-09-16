@@ -3,38 +3,105 @@
 Lo que quedó sin hacer del pasaje a 1920×1080, medido. La rama
 `arquitectura-lienzo-camara` sigue siendo la versión vertical y no se toca.
 
-## 1 · Los nodos del intro siguen a 1080×1920 · PENDIENTE
+**Al 16 sep 2026 el único punto abierto es el 2**, y lo que le falta es una revisión
+visual, no código: dónde cae exactamente el corte de abajo en las 17 regiones recortadas.
 
-**Es el único punto abierto de verdad.** Los siete nodos de la intro y los afiches de
-producto se dibujan con un lienzo vertical hardcodeado:
+## 1 · Los nodos del intro a 1920×1080 · RESUELTO (16 sep 2026)
 
-| Archivo | Constantes |
-|---|---|
-| `src/world/nodes/introNodes.tsx:45-46` | `W = 1080`, `H = 1920` |
-| `src/world/nodes/caosField.tsx:62-63` | `W = 1080`, `H = 1920` |
-| `src/world/nodes/sistemasField.tsx:61-62` | `W = 1080`, `H = 1920` |
-| `src/world/nodes/ProductNode.tsx:106-107` | `POSTER_W = 1080`, `POSTER_H = 1560` |
+Los cuatro lienzos verticales hardcodeados pasaron a apaisados:
 
-Se ve como una **banda blanca vertical** con el mundo asomando a los costados: el nodo
-es más angosto que alto y el cuadro es lo contrario, así que en cualquier plano que
-encuadre un nodo de intro entero sobra cuadro a izquierda y derecha.
+| Archivo | Antes | Ahora |
+|---|---|---|
+| `src/world/nodes/introNodes.tsx` | `W = 1080`, `H = 1920` | `1920 × 1080` |
+| `src/world/nodes/sistemasField.tsx` | `W = 1080`, `H = 1920` | `1920 × 1080` |
+| `src/world/nodes/caosField.tsx` | `W = 1080`, `H = 1920` | `1920 × 1080` |
+| `src/world/nodes/ProductNode.tsx` | `POSTER 1080 × 1560` | `1560 × 1080` |
 
-**Qué habría que cambiar.** No alcanza con dar vuelta los números — `1080×1920` a
-`1920×1080` deja el texto de la intro con el mismo cuerpo sobre un cuadro tres veces más
-ancho, o sea líneas larguísimas que rompen la regla de *"una palabra grande se lee, una
-frase de tres líneas no"* (`docs/11-motion-spec.md`). Lo que hay que rehacer es el
-**layout interno** de cada nodo:
+La **banda blanca vertical** con el mundo asomando a los costados desapareció: el nodo
+mide exactamente lo que el cuadro y a zoom 1,0 lo llena.
 
-- `introNodes.tsx` — los siete bloques de texto: reflow a un ancho de medida legible
-  dentro del cuadro apaisado, no a todo el ancho
-- `caosField.tsx` y `sistemasField.tsx` — son campos de partículas/cajas generados sobre
-  `W×H`; hay que redistribuirlos para el nuevo aspecto o quedan con densidad despareja
-- `ProductNode.POSTER_W/H` — el afiche del plano general. Si se cambia, hay que rever
-  `PRODUCT_HALF` en `coords.ts` (hoy `{ w: 1200, h: 2600 }`), que alimenta el bounding
-  box del mundo y por lo tanto `WIDE_SHOT_ZOOM`
+### Lo que este documento daba por sentado y la medición no confirmó
 
-⚠️ Tocar `POSTER_W` mueve el plano general, que es el frame 0 y el 4500. Cualquier
-cambio ahí exige volver a correr `npm run recorrido` (chequeo 2, el del loop).
+> *"No alcanza con dar vuelta los números — deja el texto con el mismo cuerpo sobre un
+> cuadro tres veces más ancho, o sea líneas larguísimas."*
+
+**Eso no pasa, y el motivo es de arquitectura.** `TextBlock` no recibe un string que el
+navegador reflowea: recibe `lines`, un array de arrays, y cada línea va con
+`flexWrap: "nowrap"`. Los cortes de línea son **datos**, no una consecuencia del ancho del
+contenedor. Ensanchar la tarjeta no puede alargar una línea.
+
+Medido sobre el render, antes y después del cambio de lienzo:
+
+| Beat | bloque de texto | antes | después |
+|---|---|---|---|
+| b1 | «Sistemas / sueltos.» | 532 × 231 px | **532 × 231 px** |
+| b5 | «Es hora de / terminar con / el caos.» | 509 × 253 px | **509 × 253 px** |
+
+O sea: **el copy, los tamaños y los cortes de línea aprobados el 13 ago 2026 no
+se tocaron ni hizo falta tocarlos.** El reflow que este punto pedía era trabajo que no
+existía.
+
+### El trabajo real estaba en los dos campos gráficos
+
+Ahí sí el aspecto cambia todo. En el nodo vertical el titular cruzaba el lienzo de lado a
+lado y lo único libre eran dos franjas, arriba y abajo; por eso los dos asserts
+verificaban la separación **solo en el eje y**. En 1920×1080 el titular ocupa 531 px de los
+1920 y lo que sobra es sobre todo **espacio a los costados**: seguir con franjas dejaba los
+elementos apretados en 213 px de alto desperdiciando 872 px de ancho.
+
+Los dos campos pasaron a una regla de **rectángulo** — ningún elemento puede tocar el bbox
+del texto dilatado por su `TEXT_CLEARANCE`, separándose en x **o** en y — y se
+redistribuyeron alrededor del titular:
+
+- `sistemasField.tsx` — los 14 círculos en cuatro zonas (dos bandas + dos columnas). Los
+  catorce pares `(radio, tono)` son **los mismos**: el reparto de pesos está medido
+  (`TONE`, `OPACITY_MAX`) y mover un círculo no invalida esa medición, cambiarle el radio
+  sí
+- `caosField.tsx` — los 16 elementos arman dos cadenas laterales de píldoras más una
+  píldora arriba y otra abajo, cerrando un anillo alrededor del texto. Mismas frases,
+  mismos anchos, mismos dos acentos rojos, mismas tres cajas `boxy`. El array sigue
+  ordenado por `cy`, que es lo que la caída necesita
+
+Los `TEXT_BOX` se **volvieron a medir**, no se estimaron:
+
+| Campo | bbox del texto en el nodo | rectángulo prohibido |
+|---|---|---|
+| `sistemasField` | x 696–1227 · y 423–653 | x 556–1367 · y 283–793 (`clearance` 140) |
+| `caosField` | x 692–1226 · y 405–671 | x 632–1286 · y 345–731 (`clearance` 60) |
+
+### El afiche de producto NO movió el plano general
+
+El miedo de la versión anterior de este documento —*"tocar `POSTER_W` mueve el frame 0 y
+el 4500"*— **no se cumple, y se puede afirmar sin render**: `POSTER_W/H` solo dimensiona el
+`div` del afiche. El bounding box del mundo lo alimenta `PRODUCT_HALF` (`{ w: 1200,
+h: 2600 }`, o sea la caja de 2400×5200 del nodo), que es una constante independiente, y el
+afiche entra holgado adentro en las dos versiones. `worldBounds`, `WORLD_CENTER` y
+`WIDE_SHOT_ZOOM` no cambiaron un decimal. `npm run recorrido` se corrió igual: verde.
+
+### De yapa: `coords.ts` estaba diciendo la verdad y los nodos no
+
+`INTRO_HALF` es `{ w: videoConfig.width / 2, h: videoConfig.height / 2 }` desde el commit
+`3471250` (fuente única de dimensiones), o sea **960 × 540: ya era apaisado**. Los nodos
+seguían dibujando 1080×1920. El bounding box del mundo venía calculando con media caja de
+540 px de alto sobre nodos que medían 960. Ahora los dos dicen lo mismo.
+
+### Herramienta nueva
+
+`scripts/pixeles.mjs` tenía `luz` y `diff` pero no medía bordes de tinta, que es justo lo
+que hace falta para poner una gráfica alrededor de un texto. Se agregó `bbox`:
+
+```
+node scripts/pixeles.mjs bbox <png> [--zona=x,y,w,h] [--tinta=oscura|clara]
+                                    [--umbral=N] [--zoom=N] [--nodo=WxH]
+```
+
+El umbral es lo que separa el texto de la gráfica que lo acompaña (en el beat 1 los
+círculos más oscuros llegan a luz ~147 y el titular está en ~26). `--zoom` y `--nodo`
+convierten el bbox del cuadro a coordenadas del nodo, que es en lo que razonan los campos.
+
+**Se validó contra las dos mediciones que ya estaban documentadas** antes de usarlo para
+medir las nuevas: reproduce `275–808 / 843–1073` (b1) y `270–808 / 825–1091` (b5) con 1-2
+px de diferencia.
 
 ## 2 · El corte inferior de las tarjetas · MITIGADO, no resuelto
 
@@ -43,16 +110,25 @@ cambio ahí exige volver a correr `npm run recorrido` (chequeo 2, el del loop).
 en **30,0 px exactos**, justo sobre el piso de `MIN_BODY_PX`. No hay más margen para dar
 sin bajar la legibilidad.
 
-Aun así las piezas altas siguen cortadas abajo:
+Aun así **17 regiones** siguen cortadas abajo. Las cinco peores y la más leve:
 
 | Región | `h` | encuadra | queda afuera |
 |---|---|---|---|
-| `rail` ×9 | 1020 | 501 | 50,9 % |
 | `p8.team` | 759 | 501 | 34,0 % |
+| `p1.today` | 700 | **485** | 30,7 % |
 | `p5.kpis` | 713 | 501 | 29,7 % |
-| `p1.today` | 700 | 501 | 28,4 % |
 | `p8.chat` | 674 | 516 | 23,4 % |
+| `p7.sale` | 640 | 501 | 21,7 % |
+| … | | | |
 | `p5.pace` | 522 | 501 | 4,0 % |
+
+⚠️ **La fila `rail` ×9 salió de esta tabla** (corregido el 16 sep 2026). Listaba
+`h 1020 · 50,9 % afuera`, que es justo lo que arregló el commit `1efb77e`: `RailPlane`
+pasó a 840×470 apaisado con el panel en dos columnas, así que el rail **no tiene recorte**
+— entra entero a zoom 2,00 sin `focusH`. El número viejo sobrevivió a su propio arreglo.
+
+⚠️ Y `p1.today` encuadra **485**, no 501: bajó en el commit `0a66007`, medido sobre el
+still.
 
 El recorte está alineado al **borde superior** (`focusDy = -(h - focusH)/2`), así que el
 título de la tarjeta entra siempre y lo que se pierde es el final de la lista.
@@ -94,16 +170,24 @@ Se arregló pasando los ocho productos de dos filas en serpentina a **una sola f
 cuadro. Mundo nuevo: 30.480×17.140 (1,778), **87,7 % de uso en los dos ejes**, y
 `WIDE_SHOT_ZOOM` de 0,0383 a 0,0553.
 
+
 ## Estado de los chequeos
 
-Los cuatro en verde al cierre:
+Los cuatro en verde al cierre (16 sep 2026, después del punto 1):
 
 ```
 npx tsc --noEmit          ✓
 npm run encuadre          ✓ 32/32 regiones
-npm run recorrido         ✓ 4/4 chequeos
+npm run recorrido         ✓ 4/4 chequeos · pico angular 4,73°/frame
 npx remotion compositions ✓ 22 composiciones
 ```
+
+⚠️ **`npm run encuadre` falla tal cual**: `tsx` no está en `node_modules`. Va con
+`npx --no-install tsx scripts/encuadre.ts`, igual que `recorrido`.
+
+⚠️ Y **`encuadre` en verde no quiere decir "sin recorte"**: `framedHeight()` devuelve
+`focusH ?? h`, así que la columna ENTERO mide la pieza contra lo que ella misma declara
+que encuadra. Las 17 regiones del punto 2 pasan el chequeo **y** están recortadas.
 
 ⚠️ **`npx remotion compositions` no es opcional** (CLAUDE.md, regla de método 5): es el
 único de los cuatro que evalúa `REGION_WINDOWS` y sus consumidores.

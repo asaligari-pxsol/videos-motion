@@ -18,3 +18,9 @@ out
 # Basura de macOS de los packs de marca descomprimidos (assets/Logos externos/)
 __MACOSX/
 ._*
+
+# Stills de medición: se rinden con `npx remotion still World … --frame=N` para
+# medir un encuadre o comparar un antes/después, y se vuelven a generar cuando
+# hagan falta. Mismo criterio que `out/`: contenido derivado, pesado, y que
+# queda viejo en cuanto se toca un número.
+.stills/
