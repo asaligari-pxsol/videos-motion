@@ -29,10 +29,9 @@ Es el mismo movimiento que ya se hizo una vez y funcionó: ver B1.
 **La métrica de progreso es cuántas regiones quedan con `focusH` puesto: hoy 17, objetivo
 0.** No sirve que `encuadre` dé verde — ya lo da (ver el cierre de este documento).
 
-**Cómo se verificó que B2–B5 no están empezados** (16 sep 2026): `grep -rn spanAll src/`
-da cero, `kit.tsx` no tiene ningún mecanismo de columnas —su `tileBase` es
-`flexDirection: "column"` y nada más—, y ni `rms/tiles.tsx` ni `agentes/tiles.tsx`
-importan `kit`.
+**Cómo se verificó que B3–B5 no están empezados** (16 sep 2026): `grep -rn spanAll src/`
+da cero y `kit.tsx` no tiene ningún mecanismo de columnas — su `tileBase` es
+`flexDirection: "column"` y nada más.
 
 ---
 
@@ -72,19 +71,20 @@ Lo que hay que copiar de ahí:
 ## B2 · Consolidación: los dos `tiles.tsx` a `kit.tsx`
 
 **Es higiene, pero también es el prerrequisito de B3:** si el mecanismo de columnas se
-agrega a `kit` y hay dos archivos que no lo usan, siete regiones quedan afuera del arreglo.
+agrega a `kit` y hay dos archivos que no lo usan, **nueve** regiones quedan afuera del
+arreglo.
 
-### Estado actual, medido
+### De dónde se partía, y dónde quedó
 
-| Archivo | Líneas | Componentes | ¿Usa `kit`? |
-|---|---|---|---|
-| `src/screens/shared/productTiles.tsx` | 664 | 28 exports | ✅ sí — `Bar, Bubble, ListRow, PairRow, StatRow, TONE, Tile, tileBase` |
-| `src/screens/rms/tiles.tsx` | 387 | 4 componentes | ❌ no — `dcCardSurface` a mano, 2 veces |
-| `src/screens/agentes/tiles.tsx` | 416 | 4 componentes | ❌ no — `dcCardSurface` a mano, 2 veces |
+| Archivo | Líneas | Componentes | `tileBase` del kit | Primitivas de fila |
+|---|---|---|---|---|
+| `src/screens/shared/productTiles.tsx` | 664 | 28 exports | ✅ desde siempre | ✅ `Bar, Bubble, ListRow, PairRow, StatRow, Tile` |
+| `src/screens/rms/tiles.tsx` | 387 | 4 componentes | ✅ **desde `7c285e8`** | ❌ todavía no — driftea, ver abajo |
+| `src/screens/agentes/tiles.tsx` | 416 | 4 componentes | ✅ **desde `7c285e8`** | ❌ todavía no — pero coincide, ver abajo |
 
-**El patrón destino ya existe y está probado.** `productTiles.tsx` no usa `dcCardSurface`
-ni una vez: arma todo con las primitivas del kit. Los dos archivos que faltan hacen a mano
-lo que `Tile` y `tileBase` ya resuelven.
+**El patrón destino ya existe y está probado.** `productTiles.tsx` arma todo con las
+primitivas del kit. Los otros dos ya comparten la caja; falta que compartan las filas, y
+eso es lo que arrastra B3.
 
 ### Los ocho componentes a migrar
 
@@ -93,8 +93,9 @@ rms/tiles.tsx       RmsKpis · RmsPace · RmsRateChart · RmsDecisionTile
 agentes/tiles.tsx   AgentesTeam · AgenteConversation · AgenteSystemLog · AgenteRoutine
 ```
 
-Dibujan **7 de las 17 regiones recortadas** (`p5.kpis`, `p5.pace`, `p5.decision`,
-`p8.team`, `p8.chat`, `p8.log`, `p8.routine-b`) más `p5.chart`, que no está recortada.
+Dibujan **9 regiones en total**: 7 de las 17 recortadas (`p5.kpis`, `p5.pace`,
+`p5.decision`, `p8.team`, `p8.chat`, `p8.log`, `p8.routine-b`) más las **dos que entran
+enteras**, `p5.chart` y `p8.routine-a`.
 
 ### Cómo se verifica
 
