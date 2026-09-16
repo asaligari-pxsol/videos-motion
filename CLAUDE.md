@@ -209,6 +209,13 @@ vuelo bueno: es un vuelo que todavía no empeoró.** Cuando se trabaje el motion
 número probablemente baje, y bajarlo es una decisión deliberada — no algo que se ajuste para
 que pase lo que hay.
 
+### Deuda anotada
+
+⚠️ **El `zoomDip` 0,30 del quiebre `b4` → `b5` existe para pagar un barrido de 1566 px/frame
+introducido por el reparto. NO es una decisión de motion: es compensación.** Cuando se
+trabaje la fluidez, revisar si el barrido se puede bajar en vez de seguir tapándolo con
+zoom.
+
 ## Convenciones de código
 
 - Animar con `useCurrentFrame()` + `interpolate()`
