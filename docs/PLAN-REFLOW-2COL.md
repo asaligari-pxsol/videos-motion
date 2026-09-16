@@ -1,0 +1,249 @@
+# Plan de reflow a dos columnas — B1 → B5
+
+**El plan vivía sólo en la conversación.** Se escribe acá el 16 sep 2026 a pedido de
+Diseño, porque el estado real sólo se podía reconstruir leyendo `src/` a mano.
+
+## El problema, en una línea
+
+**17 de las 32 regiones están recortadas, y las 17 miden 420 px de ancho.** Son piezas
+retrato encajadas a la fuerza en un cuadro apaisado: la cámara encuadra `focusH` en vez de
+`h`, alineado al borde superior, así que el título entra siempre y lo que se pierde es el
+final de la lista.
+
+Subir `focusH` no es salida: 501 ya es el máximo que permite el piso de 30 px de cuerpo
+(`MIN_BODY_PX`). **La salida de fondo es que las piezas dejen de ser retrato** — dos
+columnas en vez de una— y eso es lo que hacen B2 a B5.
+
+Es el mismo movimiento que ya se hizo una vez y funcionó: ver B1.
+
+## Estado al 16 sep 2026
+
+| | Qué es | Estado |
+|---|---|---|
+| **B1** | `RailPlane` apaisado: 840×470, panel en dos columnas por grupos | ✅ **hecho** — commit `1efb77e` |
+| **B2** | Consolidación: migrar `rms/tiles.tsx` y `agentes/tiles.tsx` a `kit.tsx` | ⬜ no empezado |
+| **B3** | Mecanismo de 2 columnas en `kit` + `spanAll` del `Tile` | ⬜ no empezado |
+| **B4** | Aplicar a los 9 del Grupo 1 y los 4 del Grupo 2 | ⬜ bloqueado por B3 |
+| **B5** | Los 5 del Grupo 3 — chats, funnel, bulk, chart | ⬜ bloqueado por B3 |
+
+**La métrica de progreso es cuántas regiones quedan con `focusH` puesto: hoy 17, objetivo
+0.** No sirve que `encuadre` dé verde — ya lo da (ver el cierre de este documento).
+
+**Cómo se verificó que B2–B5 no están empezados** (16 sep 2026): `grep -rn spanAll src/`
+da cero, `kit.tsx` no tiene ningún mecanismo de columnas —su `tileBase` es
+`flexDirection: "column"` y nada más—, y ni `rms/tiles.tsx` ni `agentes/tiles.tsx`
+importan `kit`.
+
+---
+
+## B1 · `RailPlane` apaisado · HECHO
+
+Commit `1efb77e`, 11 sep 2026. Queda como **la referencia de qué significa "reflow a dos
+columnas" en este repo**, porque ya pasó por todos los problemas que B3–B5 van a encontrar.
+
+Las nueve paradas de rail eran el peor recorte del video: 420×1020 con `focusH` 501, o sea
+que **nunca se veía la mitad de abajo del panel**. 50,9 % perdido, repetido en 9 de las 32
+regiones. Ahora la tarjeta tiene la proporción del cuadro y entra entera, a zoom 2,00 y
+cuerpo de 32 px.
+
+Lo que hay que copiar de ahí:
+
+- **Las columnas salen de la estructura del contenido, no de partir por la mitad.**
+  `panelSplitAt()` reparte **grupos enteros** —nunca parte uno— con un corte contiguo, así
+  que el orden de lectura sigue siendo arriba-abajo, izquierda-derecha. Los separadores del
+  panel ya eran la jerarquía del producto; en vertical se dibujaban como filetes
+  horizontales y en apaisado pasan a ser la calle entre columnas. **No es un layout
+  inventado** (regla dura #1).
+- **El corte se verifica, no se estima.** Se comprobó contra los nueve paneles que el corte
+  contiguo coincide con el óptimo global en los nueve.
+- **Al entrar la pieza entera el zoom sube, y eso mueve otras cosas.** El arco del vuelo a
+  Agentes tuvo que bajar de 1020 a 988: el tope mide el arco en píxeles de **pantalla**
+  (`arc × midZoom`), y al subir el zoom de 1,876 a 2,00 el mismo arco de mundo pasó de
+  374,3 a 386,4 px y cruzó el tope. **Cada pieza que deje de estar recortada va a mover su
+  zoom.** Contar con eso.
+- **`focusH`/`focusDy` se sacan en el mismo commit que arregla la pieza.** Dejarlos puestos
+  con una pieza que ya entra es peor que no tenerlos: con `h` 470 un `focusH` 501 es más
+  alto que la propia tarjeta, `framedHeight()` devolvería 501, el zoom caería y el `focusDy`
+  correría el encuadre 487 px hacia arriba — **y los chequeos pasarían igual.** Un mal
+  encuadre silencioso.
+
+---
+
+## B2 · Consolidación: los dos `tiles.tsx` a `kit.tsx`
+
+**Es higiene, pero también es el prerrequisito de B3:** si el mecanismo de columnas se
+agrega a `kit` y hay dos archivos que no lo usan, siete regiones quedan afuera del arreglo.
+
+### Estado actual, medido
+
+| Archivo | Líneas | Componentes | ¿Usa `kit`? |
+|---|---|---|---|
+| `src/screens/shared/productTiles.tsx` | 664 | 28 exports | ✅ sí — `Bar, Bubble, ListRow, PairRow, StatRow, TONE, Tile, tileBase` |
+| `src/screens/rms/tiles.tsx` | 387 | 4 componentes | ❌ no — `dcCardSurface` a mano, 2 veces |
+| `src/screens/agentes/tiles.tsx` | 416 | 4 componentes | ❌ no — `dcCardSurface` a mano, 2 veces |
+
+**El patrón destino ya existe y está probado.** `productTiles.tsx` no usa `dcCardSurface`
+ni una vez: arma todo con las primitivas del kit. Los dos archivos que faltan hacen a mano
+lo que `Tile` y `tileBase` ya resuelven.
+
+### Los ocho componentes a migrar
+
+```
+rms/tiles.tsx       RmsKpis · RmsPace · RmsRateChart · RmsDecisionTile
+agentes/tiles.tsx   AgentesTeam · AgenteConversation · AgenteSystemLog · AgenteRoutine
+```
+
+Dibujan **7 de las 17 regiones recortadas** (`p5.kpis`, `p5.pace`, `p5.decision`,
+`p8.team`, `p8.chat`, `p8.log`, `p8.routine-b`) más `p5.chart`, que no está recortada.
+
+### Cómo se verifica
+
+Un diff de píxeles contra un still de cada región **antes** de la migración. B2 no debe
+cambiar un solo píxel: si cambia, es un bug de migración, no una mejora.
+
+```
+npx remotion still World antes.png --frame=<llegada de la región>
+# … migrar …
+node scripts/pixeles.mjs diff antes.png despues.png
+```
+
+---
+
+## B3 · El mecanismo de dos columnas en `kit`
+
+### Qué hay que agregar
+
+1. **Dos columnas en el contenedor.** Hoy `tileBase` es `flexDirection: "column"` y punto.
+2. **`spanAll` en el `Tile`** — la puerta de escape para la fila que no se puede partir: un
+   header, un total, un gráfico que necesita el ancho entero.
+
+### Lo que B1 ya enseñó y hay que respetar
+
+- **El corte reparte grupos enteros.** Ver `panelSplitAt()` en `RailPlane.tsx` como
+  referencia de implementación y de criterio.
+- **El orden de lectura se conserva**: arriba-abajo, izquierda-derecha, con corte contiguo.
+- **No inventar jerarquía.** Si el `.dc` no tiene grupos en esa pieza, el corte no se
+  improvisa: se pregunta. Regla dura #1.
+
+### El número que hay que medir antes de escribir código
+
+**El alto de una fila no se deriva del CSS.** Está documentado en `PENDIENTE-HORIZONTAL.md`
+§2 y es la razón por la que el reflow se había descartado: el modelo da 533 px para
+`PmsOccupancyTile` contra los **610 medidos**, 13 % de error, más que una fila entera. Cada
+alto nuevo necesita su medición sobre un still, con `node scripts/pixeles.mjs bbox`.
+
+---
+
+## Los tres grupos
+
+**División de Diseño, 16 sep 2026.** El criterio es la **forma del contenido**, no el
+archivo donde vive ni cuánto recorte tiene. Por eso `RmsKpis` y `PmsTodayTile` caen juntas
+aunque las dibujen archivos distintos: las dos son una pila de filas.
+
+| Grupo | Forma | Componentes | Regiones | de ellas recortadas |
+|---|---|---|---|---|
+| **1** | pila pura — reflow mecánico | 9 | 10 | **9** |
+| **2** | encabezado + pila — el encabezado hace `spanAll` | 4 | 4 | **4** |
+| **3** | layout propio — rediseño a mano | 5 | 5 | **4** |
+| | | **18** | **19** | **17** |
+
+Las 19 son **todas las regiones de 420 px de ancho** del video, o sea todas las piezas
+retrato. Las otras 13 regiones (los 9 rails de 840, el mosaico, los logos, las filas de
+proveedores y las recaudadoras) no entran en este plan.
+
+⚠️ **Dos de las 19 no están recortadas y entran enteras**, así que no suman a la métrica de
+progreso: `p5-rms.chart` (h 443, Grupo 3) y **`p8-agentes.routine-a` (h 430, Grupo 1)**.
+Eso es lo que hace que el Grupo 1 tenga 10 regiones pero sólo 9 recortadas, y que la cuenta
+cierre exacta: **9 + 4 + 4 = 17**.
+
+---
+
+## B4 · Los 9 del Grupo 1 y los 4 del Grupo 2
+
+### Grupo 1 — pila pura, reflow mecánico · 9 componentes, 10 regiones
+
+| Componente | Región | `h` | afuera | Archivo |
+|---|---|---|---|---|
+| `AgentesTeam` | `p8.team` | 759 | 34,0 % | `agentes/tiles.tsx` |
+| `PmsTodayTile` | `p1.today` | 700 | 30,7 % | `productTiles.tsx` |
+| `RmsKpis` | `p5.kpis` | 713 | 29,7 % | `rms/tiles.tsx` |
+| `PmsOccupancyTile` | `p1.plan` | 610 | 17,9 % | `productTiles.tsx` |
+| `RmsDecisionTile` | `p5.decision` | 609 | 17,7 % | `rms/tiles.tsx` |
+| `CrmInboxTile` | `p6.inbox` | 620 | 19,2 % | `productTiles.tsx` |
+| `AgenteRoutine` | `p8.routine-b` | 560 | 10,5 % | `agentes/tiles.tsx` |
+| `MotorScenariosTile` | `p2.scenarios` | 540 | 7,2 % | `productTiles.tsx` |
+| `RmsPace` | `p5.pace` | 522 | 4,0 % | `rms/tiles.tsx` |
+| ↳ *el mismo* `AgenteRoutine` | `p8.routine-a` | 430 | **entera** | `agentes/tiles.tsx` |
+
+⚠️ **`routine-a` no necesita reflow por recorte: entra entera.** Se toca igual porque
+comparte componente con `routine-b`, que sí está recortada — o sea que va de arrastre, y
+**no suma a la métrica de progreso**. Si al reflow la empeora visualmente, hay que
+plantearse partir el componente en vez de forzar las dos.
+
+### Grupo 2 — encabezado + pila, el encabezado hace `spanAll` · 4
+
+| Componente | Región | `h` | afuera | Archivo |
+|---|---|---|---|---|
+| `ErpPosSaleTile` | `p7.sale` | 640 | 21,7 % | `productTiles.tsx` |
+| `AgenteSystemLog` | `p8.log` | 630 | 20,5 % | `agentes/tiles.tsx` |
+| `MotorRatesTile` | `p2.rates` | 620 | 19,2 % | `productTiles.tsx` |
+| `CrmTemplatesTile` | `p6.templates` | 590 | 15,1 % | `productTiles.tsx` |
+
+**Estos cuatro son la razón de ser de `spanAll`.** El encabezado cruza las dos columnas y
+la pila se reparte debajo. Si `spanAll` no existe, estos cuatro no tienen reflow posible sin
+romper la lectura.
+
+---
+
+## B5 · Los 5 del Grupo 3 — layout propio, rediseño a mano
+
+| Componente | Región | `h` | Estado hoy | Qué es |
+|---|---|---|---|---|
+| `AgenteConversation` | `p8.chat` | 674 | recortada (`focusH` **516**, el único distinto) | 04.B · La conversación del Agente de Reservas |
+| `MotorChatTile` | `p2.chat` | 660 | recortada | 02.G · El agente cotiza y cierra reserva directa |
+| `ChannelBulkSyncTile` | `p4.bulk` | 600 | recortada · **ÉNFASIS** | 03.C · Sincronizar masivamente — "la joya" |
+| `WebFunnelTile` | `p3.funnel` | 560 | recortada | 08.D · Del buscador al pago, con eventos GA4 |
+| `RmsRateChart` | `p5.chart` | 443 | **entera, no recortada — va última** | 05.C · Tu tarifa contra la sugerida — el gap |
+
+Van aparte de B4 porque **ninguno es una lista de filas**, que es lo que el mecanismo de
+dos columnas resuelve bien:
+
+- Los dos **chats** son una conversación: partir burbujas en dos columnas rompe el orden
+  temporal, que es lo único que un chat comunica. Probablemente necesiten `spanAll` o un
+  tratamiento propio.
+- **`bulk`** es el plano ÉNFASIS del Channel Manager, "la joya" según los beats. Es el que
+  más caro sale equivocar.
+- **`chart`** ya entra entera, así que acá el objetivo **no es ganar altura**: es que no
+  quede desalineada respecto de sus vecinas cuando las otras cuatro pasen a dos columnas.
+  Si el reflow la empeora, se deja como está.
+
+---
+
+## Los cinco chequeos
+
+Cada paso de B2 a B5 cierra con los cinco en verde (CLAUDE.md, regla de método 5):
+
+```bash
+npx remotion compositions                    # 22 composiciones
+npx --no-install tsx scripts/encuadre.ts     # 32/32 regiones
+npx --no-install tsx scripts/recorrido.ts    # 4/4
+npx --no-install tsx scripts/paneo.ts        # 45/45 vuelos
+npx tsc --noEmit
+```
+
+⚠️ **`encuadre` en verde no quiere decir "sin recorte"**: `framedHeight()` devuelve
+`focusH ?? h`, así que mide la pieza contra lo que ella misma declara encuadrar. Las 17
+regiones recortadas de este plan pasan el chequeo **y** están recortadas. La métrica de
+progreso de B4/B5 **no es que `encuadre` dé verde** —ya lo da— sino **cuántas regiones
+quedan con `focusH` puesto**: hoy 17, el objetivo es 0.
+
+Se cuenta así:
+
+```bash
+npx --no-install tsx -e "import {NODE_REGIONS} from './src/world/nodes/regions'; \
+  console.log(Object.values(NODE_REGIONS).flat().filter((r:any)=>r.focusH!==undefined).length)"
+```
+
+Y ojo con B1: al sacarle el recorte a una pieza, **`focusH` y `focusDy` se borran en el
+mismo commit**. Dejarlos puestos sobre una pieza que ya entra es un mal encuadre silencioso
+que los cinco chequeos no atrapan.

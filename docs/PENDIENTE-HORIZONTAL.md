@@ -203,8 +203,44 @@ reparto daba casi igual (98 contra 96) pero el tirón se mudaba al vuelo de cier
 `b7` → `p1-pms`, que llegaba a **1906 px/frame** — y ése ya entra con `zoomDip 0,22`, o
 sea que no hay margen para abrirlo más: el piso de detalle está en 0,24. Por eso la
 columna vuelve a la izquierda: **el único vuelo que puede pagar el tirón es el del pivot**,
-que además es el beat de ÉNFASIS y usa la apertura para mostrar la maraña entera justo
-antes de la línea que dice basta.
+que además es el beat de ÉNFASIS.
+
+### Corrección: el `zoomDip` no muestra el mapa (16 sep 2026)
+
+Este documento decía que la apertura "muestra la maraña entera justo antes de la línea que
+dice basta". **Es falso, y lo desmiente la medición:**
+
+- A zoom 0,30 el cuadro abarca **6400 × 3600 px de mundo** sobre un mundo de 30.120 ×
+  17.140, o sea el **4,5 % del área**.
+- En **13 de los 28 frames** de ese vuelo no hay ningún nodo que cubra siquiera el 5 % del
+  cuadro. La cámara cruza vacío.
+
+El `zoomDip` sigue siendo necesario —paga un barrido de 1566 px/frame— pero es
+**compensación, no una decisión de motion**. Queda anotado como deuda al final de los
+principios de motion en `CLAUDE.md`.
+
+### Pendiente de motion: los frames vacíos que dejó el reparto
+
+Abrir la diagonal dejó vuelos que cruzan espacio vacío. Medido, frames con menos del 5 %
+del cuadro cubierto por un nodo:
+
+| Vuelo | frames | vacíos |
+|---|---|---|
+| `b4` → `b5` · el quiebre, ÉNFASIS | 363–390 | **13 de 28** |
+| `b1` → `b2` | 139–160 | 5 de 22 |
+| `b2` → `b3` | 221–242 | 5 de 22 |
+| `b3` → `b4` | 306–323 | 5 de 18 |
+
+En el frame 140 el nodo cubre 97,7 % del cuadro, en el 150 cubre **0,0 %**, en el 160 vuelve
+a 99,3 %.
+
+⚠️ **Esto no se arregla acortando la diagonal: el reparto la necesita** (decisión,
+16 sep 2026). Se arregla con **un elemento que cruce el cuadro durante el vuelo** —
+referencia: el hilo con punto y estelas de velocidad. Queda para cuando se trabaje el
+motion.
+
+Ojo que **no es el caso del principio 4** de motion: ahí lo deseable es contenido
+*ilegible* en el pico de velocidad, y un cuadro vacío no es contenido ilegible — es nada.
 
 ## Estado de los chequeos
 

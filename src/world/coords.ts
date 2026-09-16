@@ -91,8 +91,11 @@ const STEP_Y = 2200;
  * igual, pero el vuelo que cierra la intro —`b7` → `p1-pms`— pasaba a barrer
  * **1906 px de pantalla por frame**. Acá el tirón cae en el vuelo del pivot,
  * que es el beat de ÉNFASIS y el único que puede permitírselo: se paga con un
- * `zoomDip` en su parada de `cameraPath.ts`, que abre la cámara mientras cruza
- * y de paso muestra la maraña entera justo antes de la línea que dice basta.
+ * `zoomDip` en su parada de `cameraPath.ts`, que abre la cámara mientras cruza.
+ *
+ * ⚠️ Ese `zoomDip` **es compensación, no una decisión de motion**, y no muestra el
+ * mapa: a 0,30 el cuadro abarca el 4,5 % del área del mundo y 13 de los 28 frames
+ * del vuelo no tienen ningún nodo adentro. Ver la deuda anotada en CLAUDE.md.
  *
  * ⚠️ **El techo real es `y = 10860`**, no `STEP_Y`: los productos ocupan
  * y 11400–16600 a lo ancho de todo el mundo, así que un nodo de intro más abajo
