@@ -226,25 +226,64 @@ Dos corolarios de la misma familia:
 - **El Studio escribe al código fuente.** Cerrarlo antes de commitear y revisar `git status`
   buscando archivos que nadie tocó (ver `docs/09-bugs.md` → bug 9).
 
-### 5 · `npx remotion compositions` antes de todo render
+### 5 · Los cinco chequeos, y se corren los cinco
 
-**`npm run encuadre` y `npm run recorrido` en verde NO alcanzan para renderizar.** Los dos
-importan `regions.ts` y `cameraPath.ts`, pero **ninguno evalúa `REGION_WINDOWS` ni los módulos
-que la consumen** (`Wash.tsx`, `Backdrop.tsx`, `ProductNode.tsx`). `npx remotion compositions`
-sí: bundlea y evalúa el árbol entero, tarda ~10 s y lista las 22 composiciones.
+**Antes de todo render, y antes de todo commit que toque el mundo, la cámara o una región:**
 
-El caso que la fijó: al cablear el `focusDy`, el cinturón de `REGION_WINDOWS` quedó comparando
-el punto de la parada contra el centro de la pieza en vez de contra el punto con `focusDy`, y
-**descartaba las 26 regiones recortadas sin tirar error**. `encuadre` y `recorrido` daban verde.
-El síntoma apareció tres capas más abajo, en `Wash.tsx`, y **recién a los 7 minutos de render**.
+```bash
+npx remotion compositions                    # 22 composiciones
+npx --no-install tsx scripts/encuadre.ts     # 32/32 regiones
+npx --no-install tsx scripts/recorrido.ts    # 4/4 chequeos del recorrido
+npx --no-install tsx scripts/paneo.ts        # 45/45 vuelos
+npx tsc --noEmit                             # sin errores
+```
 
-Dos corolarios:
+⚠️ **`npm run encuadre`, `recorrido` y `paneo` fallan tal cual**: `tsx` no está en
+`node_modules`. Van con `npx --no-install tsx scripts/<script>.ts`.
+
+Cada uno cubre algo que ningún otro mira, y los cinco se ganaron el lugar rompiendo algo:
+
+| Chequeo | Qué mira | Qué se le escapa a los demás |
+|---|---|---|
+| `remotion compositions` | bundlea y evalúa el árbol entero | **es el único que evalúa `REGION_WINDOWS`** y sus consumidores (`Wash.tsx`, `Backdrop.tsx`, `ProductNode.tsx`) |
+| `encuadre` | zoom, cuerpo de letra, que la pieza entre | — |
+| `recorrido` | cierre del loop, mensajeros, velocidad **angular** (la rotación) | — |
+| `paneo` | velocidad de **traslado**, en px de pantalla por frame | ninguno de los otros cuatro mira el traslado |
+| `tsc --noEmit` | tipos | — |
+
+**El caso que fijó `compositions`:** al cablear el `focusDy`, el cinturón de
+`REGION_WINDOWS` quedó comparando el punto de la parada contra el centro de la pieza en vez
+de contra el punto con `focusDy`, y **descartaba las 26 regiones recortadas sin tirar
+error**. `encuadre` y `recorrido` daban verde. El síntoma apareció tres capas más abajo, en
+`Wash.tsx`, y **recién a los 7 minutos de render**.
+
+**El caso que fijó `paneo`** (16 sep 2026): al abrir la diagonal de la intro al ancho del
+mundo, el vuelo del pivot pasó a barrer 1566 px de pantalla por frame y el de entrada al PMS
+1906 —el cuadro entero, dos veces, en un frame—. **Los cuatro chequeos anteriores daban
+verde en los dos casos**, porque ninguno mide traslado. El defecto sólo aparecía mirando el
+video.
+
+`paneo` mide **píxeles de pantalla, no de mundo**: no es lo mismo un vuelo largo con la
+cámara abierta que uno corto con la cámara encima. Por eso el arreglo de un vuelo demasiado
+rápido casi siempre es un `zoomDip` en su parada, no acortar la distancia. El piso del
+`zoomDip` es `LOD_FLOOR_ZOOM` (0,25): por debajo, el cierre de `cameraPath.ts` tira error
+con el valor mínimo exacto.
+
+⚠️ **El tope de 1000 px/frame está calibrado sobre el pico actual del video** —el clavado
+de apertura pica en 986— y por lo tanto **sirve para atrapar regresiones, no como objetivo
+de calidad.** Un vuelo que entra por poco no es un vuelo bueno; es un vuelo que todavía no
+empeoró. Cuando se trabaje el motion en serio ese número probablemente baje.
+
+Tres corolarios:
 
 - **Un descarte silencioso es peor que un throw.** El cierre de `REGION_WINDOWS` ahora cuenta
   que quede una ventana por región y tira si no cierra
 - **Cuidado con enmascarar el exit code.** `remotion render … | grep -v "npm notice"` devuelve
   el status del `grep`, no el de Remotion: un render que abortó reporta **éxito**. Usar
   `set -o pipefail`, o no piped
+- **Verde en cuatro no es verde.** Los dos casos de arriba pasaron todos los chequeos que
+  existían en su momento. Cuando un defecto se cuela entero, lo que falta no es correr más
+  veces los mismos cinco: es el sexto
 
 ## Zona segura
 

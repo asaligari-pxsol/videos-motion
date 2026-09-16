@@ -31,7 +31,8 @@
     "upgrade": "remotion upgrade",
     "lint": "eslint src && tsc",
     "encuadre": "tsx scripts/encuadre.ts",
-    "recorrido": "tsx scripts/recorrido.ts"
+    "recorrido": "tsx scripts/recorrido.ts",
+    "paneo": "tsx scripts/paneo.ts"
   },
   "sideEffects": [
     "*.css"

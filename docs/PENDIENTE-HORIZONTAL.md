@@ -173,14 +173,31 @@ cuadro. Mundo nuevo: 30.480×17.140 (1,778), **87,7 % de uso en los dos ejes**, 
 
 ## Estado de los chequeos
 
-Los cuatro en verde al cierre (16 sep 2026, después del punto 1):
+**Ahora son cinco**, en verde al cierre (16 sep 2026):
 
 ```
 npx tsc --noEmit          ✓
 npm run encuadre          ✓ 32/32 regiones
 npm run recorrido         ✓ 4/4 chequeos · pico angular 4,73°/frame
+npm run paneo             ✓ 45/45 vuelos · pico 955 px/frame  ← NUEVO
 npx remotion compositions ✓ 22 composiciones
 ```
+
+### Por qué apareció `npm run paneo`
+
+Los otros no miran el **traslado**. `encuadre` mide zoom y cuerpo de letra, `recorrido`
+mide el cierre del loop, los mensajeros y la velocidad **angular** —o sea la rotación—, y
+`compositions` evalúa el árbol.
+
+El caso que lo fijó es el de acá arriba: al abrir la diagonal de la intro, dos vuelos
+pasaron a barrer 1566 y 1906 px de pantalla por frame, y **los cuatro chequeos daban verde
+en los dos casos**. El defecto sólo aparecía mirando el video.
+
+Mide **píxeles de pantalla**, no del mundo: no es lo mismo un vuelo largo con la cámara
+abierta que uno corto con la cámara encima, y por eso el arreglo típico es un `zoomDip` en
+la parada, no acortar la distancia. El tope son 1000 px/frame, y sale del propio video —
+el clavado de apertura pica en 986 y es el movimiento más violento que se permite a
+propósito.
 
 ⚠️ **`npm run encuadre` falla tal cual**: `tsx` no está en `node_modules`. Va con
 `npx --no-install tsx scripts/encuadre.ts`, igual que `recorrido`.
