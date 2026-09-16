@@ -9,6 +9,11 @@ Diseño, porque el estado real sólo se podía reconstruir leyendo `src/` a mano
 > inventario, y el dato que la decidió es que **las pantallas reales ya están en el repo y
 > el video no las usa**. Ver «El inventario que cambió la estrategia», abajo.
 >
+> ⚠️ **Ese inventario se corrigió dos veces el mismo día**, y la segunda corrección achica
+> bastante el terreno: de las diez transpiladas, **sólo cinco son pantalla completa y sólo
+> dos aceptan el prop `width`** que hace funcionar el patrón. Antes de comprometer los 17
+> reemplazos hay que leer esa corrección.
+>
 > Lo que sigue vigente de este documento: **el problema** (17 regiones recortadas), **B1**
 > como referencia de método, **B2** como hecho, y las tres tablas de grupos, que siguen
 > describiendo qué forma tiene cada pieza. Lo que cambia es **con qué se reemplaza** cada
@@ -53,7 +58,8 @@ En los dos casos la referencia de método es B1.
 da cero y `kit.tsx` no tiene ningún mecanismo de columnas — su `tileBase` es
 `flexDirection: "column"` y nada más. Quedaron superados antes de arrancar.
 
-**El piloto del camino nuevo es `p2-motor`**, y sólo ése hasta que se mida.
+**El piloto era `p2-motor` y no puede serlo**: Motor no tiene pantalla completa, sólo
+paneles. El candidato es **`p4-channel`**. Ver la corrección del inventario, abajo.
 
 ---
 
@@ -91,6 +97,46 @@ un `index.ts` tampoco es uso.
 Se llama *"La pantalla real de un producto, usándose"*, importa tres pantallas reales, y
 **no lo importa nadie**. Es el único lugar del repo donde las pantallas se animan en uso, y
 está desconectado. Verificado: `grep -rn "from .*ProductScreen"` en `src/` da cero.
+
+### ⚠️ Corrección: «transpilada» no quiere decir «pantalla». Sólo hay 5 pantallas
+
+**Segunda corrección al inventario, el mismo día.** La tabla de arriba dice qué está
+transpilado y quién lo usa, y eso es cierto. Lo que **no** distinguía es lo único que
+importa para el patrón nuevo: **panel** contra **pantalla completa**.
+
+Barrido del repo, verificado:
+
+| | Cuántos | Cuáles |
+|---|---|---|
+| Usan `AppShell` — o sea son **pantalla** | **5** | `AgentesRoster` · `RutinasList` · `ChannelListScreen` · `ErpSuppliersScreen` · `ErpCollectAccountsScreen` |
+| Aceptan prop `width` | **2** | sólo los dos de ERP |
+
+Todo lo demás —los dos de Motor incluidos— es un **panel**: `dcCardSurface` con
+`width: SCENE_WIDTH` (1180), sin `AppShell`, sin rail y sin topbar. Verificado en
+`MotorScenarios.tsx:31` y `MotorAgentChat.tsx:39`.
+
+**Y el prop `width` no es un detalle: es la palanca del patrón.** Renderizar la pantalla más
+angosta agranda el texto respecto del recorte, que es lo que hace que un módulo encuadrado
+pase el piso de 30 px. Sin ese prop, el patrón de ERP no se puede replicar.
+
+Medido con zona útil 1680×880 y piso de 30 px:
+
+| Pieza | Encuadre | Zoom | Cuerpo | ¿Pasa? |
+|---|---|---|---|---|
+| `MotorScenarios` | ancho completo | 1,42 | **22,8 px** | ✗ |
+| `MotorScenarios` | ventana de 896 | | 30,0 px | ✓ pero **pierde la columna ESTADO** |
+| `MotorAgentChat` | ancho completo | 1,26 | **21,4 px** | ✗ |
+| `ChannelListScreen` | entera, `establishing` | | 13,1 px | ✓ — el flag exime del mínimo, para eso existe |
+| `ChannelListScreen` | ventana de 900 | | 28,0 px | ✗ sin el prop `width` |
+
+**Consecuencia para el plan: el piloto no puede ser `p2-motor`.** Motor no tiene pantalla
+completa que encuadrar. El único candidato con pantalla real y no excluido es **`p4-channel`**.
+
+Y la consecuencia de fondo, que hay que mirar antes de comprometer los 17 reemplazos: de las
+5 pantallas, dos son de ERP —cuyas regiones ya entran enteras, o sea que no aportan a las
+17—, una es `AgentesRoster`, que está excluida por los chibis. **Quedan `RutinasList` y
+`ChannelListScreen`.** El resto de las 17 regiones no tiene hoy una pantalla que las
+reemplace: hay que transpilarla o ensanchar el panel a pantalla.
 
 ### El patrón de reemplazo ya está probado: ERP
 
