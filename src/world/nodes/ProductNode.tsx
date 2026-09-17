@@ -13,10 +13,10 @@ import { WebMosaicPlane } from "./webPlanes";
 import { RmsDecisionPlane } from "./rmsPlanes";
 import { CrmInboxPlane } from "./crmPlanes";
 import { PmsPlanPlane, PmsTodayPlane } from "./pmsPlanes";
+import { RoutineAPlane, RoutineBPlane } from "./agentesPlanes";
 import { RmsKpis, RmsPace, RmsRateChart } from "../../screens/rms/tiles";
 import {
   AgenteConversation,
-  AgenteRoutine,
   AgenteSystemLog,
   AgentesTeam,
   chat as chatMsgs,
@@ -280,10 +280,14 @@ export const ProductRegion: React.FC<{
     }
     case "p8-agentes.log":
       return <AgenteSystemLog rowsIn={rampCount(t, 24, 5, 16)} showBadge={t > 12} />;
+    // Las dos paradas de la rutina, ahora dos ventanas sobre la MISMA tarjeta de la 04.D.
+    // El gesto es el mismo que tenía el tile: los pasos entran en cascada.
     case "p8-agentes.routine-a":
-      return <AgenteRoutine from={0} to={2} stepsIn={rampCount(t, 6, 2, 14)} />;
+      return <RoutineAPlane stepsIn={rampCount(t, 6, 2, 14)} />;
+    // ⚠️ Los dos primeros pasos van sumados: la ventana empieza debajo de ellos, así que si
+    // la tarjeta no los dibujara, los tres de esta parada subirían 285 px. Ver `RoutineBPlane`.
     case "p8-agentes.routine-b":
-      return <AgenteRoutine from={2} to={5} stepsIn={rampCount(t, 6, 3, 13)} />;
+      return <RoutineBPlane stepsIn={2 + rampCount(t, 6, 3, 13)} />;
 
     default:
       return null;

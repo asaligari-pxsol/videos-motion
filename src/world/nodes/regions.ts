@@ -15,6 +15,13 @@ import { MOSAIC_BODY, MOSAIC_H, MOSAIC_W } from "./webPlanes";
 import { RMS_DECISION_BODY, RMS_DECISION_H, RMS_DECISION_W } from "./rmsPlanes";
 import { CRM_INBOX_BODY, CRM_INBOX_H, CRM_INBOX_W } from "./crmPlanes";
 import {
+  ROUTINE_A_H,
+  ROUTINE_A_W,
+  ROUTINE_B_H,
+  ROUTINE_B_W,
+  ROUTINE_BODY,
+} from "./agentesPlanes";
+import {
   PMS_PLAN_BODY,
   PMS_PLAN_H,
   PMS_PLAN_W,
@@ -462,8 +469,35 @@ export const NODE_REGIONS: Readonly<Record<string, readonly NodeRegion[]>> = {
     { id: "team", label: "04.A · Los 7 agentes, cada uno con su módulo", w: 420, h: 759, focusH: 501, focusDy: -129, bodyFontSize: 16, travelFrames: 16, holdFrames: 87, flight: { rollDeg: -12, zoomDip: 0.55, arc: -320 } },
     { id: "chat", label: "04.B · La conversación del Agente de Reservas", w: 420, h: 674, focusH: 516, focusDy: -79, bodyFontSize: 16.5, travelFrames: 14, holdFrames: 118, flight: { rollDeg: 10, zoomDip: 0.7, arc: 240 } },
     { id: "log", label: "04.B · Lo que hizo en el sistema · ÉNFASIS (cierra)", w: 420, h: 630, focusH: 501, focusDy: -64.5, bodyFontSize: 16, travelFrames: 16, holdFrames: 131, flight: { rollDeg: -13, zoomDip: 0.45, arc: -420 } },
-    { id: "routine-a", label: "04.C · Rutina — el disparador y la condición", w: 420, h: 430, bodyFontSize: 16, travelFrames: 14, holdFrames: 70, flight: { rollDeg: 11, zoomDip: 0.62, arc: 300 } },
-    { id: "routine-b", label: "04.C · Rutina — las tres acciones", w: 420, h: 598, focusH: 501, focusDy: -48.5, bodyFontSize: 16, travelFrames: 12, holdFrames: 83, flight: { rollDeg: -9, zoomDip: 0.72, arc: -240 } },
+    {
+      // Las dos paradas de la rutina son **dos ventanas sobre la misma tarjeta** de la
+      // 04.D transpilada. Esta encuadra la tarjeta entera con sus dos primeros pasos; la
+      // que sigue entra por abajo. Ver `agentesPlanes.tsx`.
+      //
+      // ⚠️ El rótulo dice 04.C y el contenido es 04.D: el `.dc` numera así la región del
+      // workflow. Se deja hasta decidir si se renumera, porque toca `docs/03-beats.md`.
+      id: "routine-a",
+      label: "04.C · Rutina — el disparador y la condición",
+      w: ROUTINE_A_W,
+      h: ROUTINE_A_H,
+      bodyFontSize: ROUTINE_BODY,
+      travelFrames: 14,
+      holdFrames: 70,
+      flight: { rollDeg: 11, zoomDip: 0.62, arc: 300 },
+    },
+    {
+      // Era un tile retrato de 420×598 con `focusH: 501` —y con el `h` subdeclarado en 38,
+      // o sea con la ventana más chica que el contenido, que es el peor de los 17 casos—.
+      // Pasa al tramo de abajo de la tarjeta de la 04.D: los tres pasos de acción y el pie.
+      id: "routine-b",
+      label: "04.C · Rutina — las tres acciones",
+      w: ROUTINE_B_W,
+      h: ROUTINE_B_H,
+      bodyFontSize: ROUTINE_BODY,
+      travelFrames: 12,
+      holdFrames: 83,
+      flight: { rollDeg: -9, zoomDip: 0.72, arc: -240 },
+    },
   ]),
 };
 
