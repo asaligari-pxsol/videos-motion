@@ -54,10 +54,14 @@ En los dos casos la referencia de método es B1.
 | **B7** | **Grupo B · 1 de 5: `p5.decision` a `RmsDecisionGrid`** | ✅ **hecho** — 17 sep 2026, ver abajo |
 | **B8** | **Grupo B · 2 de 5: `p6.inbox` a una ventana de `CrmInbox`** | ✅ **hecho** — 17 sep 2026, ver abajo |
 | **B9** | **Grupo B · 3 y 4 de 5: `p1.today` y `p1.plan`, juntas** | ✅ **hecho** — 17 sep 2026, ver abajo |
+| **B10** | **Grupo B · 5 de 5: `p8.routine-b`, y la 04.D transpilada** | ✅ **hecho** — 17 sep 2026, ver abajo |
 
-**La métrica de progreso es cuántas regiones quedan con `focusH` puesto: hoy **6**, objetivo
+**La métrica de progreso es cuántas regiones quedan con `focusH` puesto: hoy **5**, objetivo
 0.** (16 al escribirse este documento, 10 después del grupo A, 9 con `decision`, 8 con
-`inbox`, **6 con `today` y `plan`**.) No sirve que `encuadre` dé verde — ya lo da (ver el cierre de este documento).
+`inbox`, 6 con `today` y `plan`, **5 con `routine-b`**.)
+
+⚠️ **Las cinco que quedan son exactamente el grupo C**, o sea que este documento se queda sin
+trabajo definido: lo que sigue es una decisión, no una ejecución. No sirve que `encuadre` dé verde — ya lo da (ver el cierre de este documento).
 
 **Cómo se verificó que B3–B5 nunca se empezaron** (16 sep 2026): `grep -rn spanAll src/`
 da cero y `kit.tsx` no tiene ningún mecanismo de columnas — su `tileBase` es
@@ -408,7 +412,7 @@ dos columnas resuelve bien:
 Cada paso de B2 a B5 cierra con los cinco en verde (CLAUDE.md, regla de método 5):
 
 ```bash
-npx remotion compositions                    # 29 composiciones — 22 + los stills de la 09.E, la 05.D, la 06.A y la 01.B + el medidor de regiones
+npx remotion compositions                    # 30 composiciones — 22 + los stills de la 09.E, la 05.D, la 06.A, la 01.B y la 04.D + el medidor de regiones
 npx --no-install tsx scripts/encuadre.ts     # 32/32 regiones
 npx --no-install tsx scripts/recorrido.ts    # 4/4
 npx --no-install tsx scripts/paneo.ts        # 45/45 vuelos
@@ -747,6 +751,77 @@ que es la segunda vez seguida.
 
 ---
 
+## B10 · Grupo B, 5 de 5 · `p8.routine-b` y la 04.D transpilada · HECHO (17 sep 2026)
+
+Última del grupo, hecha al final por su `arc: -240` (pedido). El riesgo del arco
+se materializó, pero recién al final y en otra parada — ver abajo.
+
+### La cuarta corrección al inventario, y la más cara
+
+`RutinasList` **no era la fuente**. Dibuja la **04.C**, la lista de rutinas; los pasos
+DISPARADOR · CONDICIÓN · ACCIÓN son la **04.D**, que no estaba transpilada. Verificado: ni
+un archivo de `src/screens/agentes/` la dibujaba.
+
+Las cuatro correcciones, juntas, son una sola lección con cuatro caras:
+
+| # | Decía | Y en realidad |
+|---|---|---|
+| 1 | «hay transpilada» | transpilada ≠ **pantalla completa** |
+| 2 | «hay pantalla» | pantalla ≠ **acepta `width`** |
+| 3 | «hay fuente» | existe ≠ **dibuja lo que la parada muestra** (`today`) |
+| 4 | «hay pantalla del mismo `.dc`» | la pantalla es **otra región** de ese `.dc` (`routine-b`) |
+
+**De las cinco del grupo B, sólo dos tenían la fuente que este documento decía.**
+
+Y al transpilar la 04.D apareció lo mismo que en el piloto: **en el `.dc` la pieza ya es
+apaisada** (`grid 130px 1fr`) y el tile la deshacía en una pila de 420. Los datos ya estaban
+en el video —el tile los dibuja desde el `renderVals()` del export—; lo que faltaba era el
+layout.
+
+### El caso donde las dos palancas se pelean
+
+| Ancho | pasos 2-5 | Zoom | Cuerpo |
+|---|---|---|---|
+| 1180 | 1180 × 395 | 1,424 | **20,6 px** ✗ |
+| 900 | 900 × 418 | 1,867 | **27,1 px** ✗ |
+| 800 | 800 × **463** | 2,030 | **29,4 px** ✗ |
+
+Angostar sube el zoom **pero hace envolver el cuerpo**, y el alto crece: entre 760 y 850 la
+pieza mide 463 fijo y recién a 900 baja a 418. El ancho que da zoom suficiente es el que
+rompe el alto.
+
+Lo resolvió **dejar de cortar la tarjeta en dos**: una tarjeta de 800 × 714 y una ventana por
+parada —`routine-a` 800 × 303 desde y 0, `routine-b` 800 × 429 desde y 285—. Las dos quedan
+en zoom **2,10** y cuerpo **30,5 px**.
+
+⚠️ **`routine-a` se tocó sin estar recortada**, y es correcto: las dos paradas dibujan la
+misma región del `.dc`, y tenerla partida en dos componentes distintos era justo lo que este
+camino viene a sacar.
+
+### El arco que se movió
+
+`paneo` falló en la parada 40 —`F5·T1`, la red de Channel—: su `arc: -1250` daba 392 px de
+pantalla contra un tope de 378, porque el zoom medio del vuelo lo fija en parte la parada
+anterior, que es `routine-b`. Bajó a **−1200**. Segunda vez que pasa, y B1 lo tenía anotado.
+
+**Es un ajuste forzado, no una decisión de motion**, y está dicho así en `cameraPath.ts`: el
+chequeo tira error y sin eso el repo no renderiza.
+
+### Qué se tocó
+
+| Archivo | Qué |
+|---|---|
+| `screens/agentes/AgenteWorkflow.tsx` | **archivo nuevo** · la 04.D transpilada, con `width`, `from`/`to` y `stepsIn` |
+| `screens/agentes/index.ts` | la exporta, y **corrige la nota** que daba la 04.D por reemplazada |
+| `screens/agentes/tiles.tsx` | exporta `AVATARS`, que la pantalla necesita para el chibi del dueño |
+| `Root.tsx` | still `Screen-IA-04D-Workflow-1180` |
+| `world/nodes/agentesPlanes.tsx` | **archivo nuevo** · `RoutineAPlane` y `RoutineBPlane` |
+| `world/nodes/ProductNode.tsx` | las dos paradas dibujan sus planos |
+| `world/nodes/regions.ts` | `w/h/bodyFontSize` nuevos y `focusH`/`focusDy` de `routine-b` borrados |
+| `world/cameraPath.ts` | el arco de la parada 40, forzado |
+
+---
+
 ## El barrido de los 16 `h` · 17 sep 2026 · **cambia el alcance del plan**
 
 Pedido después del piloto: *"antes de seguir con más reemplazos, medí el `h` real
@@ -759,7 +834,7 @@ de las 16 regiones restantes sobre su still. Es barato y puede cambiar todo el p
 | Grupo | Qué es | Cuántas | Cuáles |
 |---|---|---|---|
 | **A** | `h` mal declarado · **no están recortadas** | **6** ✅ **hecho** | `rates` · `scenarios` · `chat`(Motor) · `funnel` · `bulk` · `templates` |
-| **B** | recortadas de verdad · **con fuente real** | **5** · van 4 | ~~`decision`~~ ✅ · ~~`inbox`~~ ✅ · ~~`today`~~ ✅ · ~~`plan`~~ ✅ · `routine-b` |
+| **B** | recortadas de verdad · **con fuente real** | **5** ✅ | ~~`decision`~~ · ~~`inbox`~~ · ~~`today`~~ · ~~`plan`~~ · ~~`routine-b`~~ |
 | **C** | recortadas de verdad · **sin fuente** | **5** | `kpis` · `pace` · `chat`(Agentes) · `log` · `team` (excluida) |
 
 ### Lo que esto le hace al plan

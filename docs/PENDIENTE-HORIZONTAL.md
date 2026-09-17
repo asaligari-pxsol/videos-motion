@@ -147,7 +147,7 @@ CSS ni de una estimación.
 | `p8.team` | 759 | **760** | +1 | 501 | **sí** · 259 px (34,1 %) | `AgentesRoster` (excluida) | **C** |
 | `p8.chat` | 674 | **674** | 0 | 516 | **sí** · 158 px (23,4 %) | — | **C** |
 | `p8.log` | 630 | **630** | 0 | 501 | **sí** · 129 px (20,5 %) | — | **C** |
-| `p8.routine-b` | 560 | **598** | **+38** | 501 | **sí** · 97 px (16,2 %) | `RutinasList` 04.C | **B** |
+| ~~`p8.routine-b`~~ | ~~560~~ | ~~598~~ | ~~+38~~ | — | resuelta · era **B** | `AgenteWorkflow` **04.D** ⚠️ | ✅ |
 | ~~`p7.sale`~~ | ~~640~~ | ~~414~~ | ~~−226~~ | — | ya resuelta · era **A** | `ErpPosSale` 09.E | ✅ |
 
 ### La regularidad: el error tiene un archivo
@@ -187,9 +187,12 @@ Junto con ellas se arregló `routine-b`, que es grupo B pero era el mismo trabaj
 | `p6.templates` | 590 | **488** | 1,88 → **1,93** | 30,0 → **30,8 px** |
 | `p8.routine-b` | 560 | **598** | 1,876 (igual) | 30,0 px (igual) |
 
-**Quedan 6 regiones con `focusH`**, de las 17 con las que arrancó el punto 2. Todo el 17 sep
-2026: las seis del grupo A (`0fbe487`), `p5.decision` (`bc2653a`), `p6.inbox` (`53ebdc7`) y
-**`p1.today` + `p1.plan` juntas** (`38ab201`).
+**Quedan 5 regiones con `focusH`**, de las 17 con las que arrancó el punto 2, y **son las
+cinco del grupo C**: `kpis` · `pace` · `chat`(Agentes) · `log` · `team`. Todo el 17 sep 2026:
+las seis del grupo A (`0fbe487`), `p5.decision` (`bc2653a`), `p6.inbox` (`53ebdc7`),
+**`p1.today` + `p1.plan` juntas** (`38ab201`) y `p8.routine-b` (`d486045`).
+
+**El grupo B está terminado: 5 de 5.**
 
 ### `p5.decision` · lo que agregó al método, y no estaba en el piloto
 
@@ -265,6 +268,55 @@ y queda reportado como **bug 11**. Consecuencia práctica: como el hueco entre b
 entre etiquetas no se superponen nunca, **no existe un borde horizontal que corte limpio**, y
 por eso esa ventana termina en el final del contenido y no en un hueco.
 
+### `p8.routine-b` · la fuente no era la que decía el inventario, y hubo que transpilarla
+
+La última del grupo B, hecha al final por su `arc: -240` (pedido). El chequeo de
+los 501 nunca llegó a correrse sobre la fuente que el plan indicaba, porque **esa fuente no
+era.** `RutinasList` dibuja la **04.C** —la lista de rutinas, una tarjeta con chips de canal
+y botones— y los pasos DISPARADOR · CONDICIÓN · ACCIÓN son la **04.D**, que no estaba
+transpilada. Cuarta corrección al mismo inventario.
+
+Los pasos **ya estaban en el video** desde siempre: el tile `AgenteRoutine` los dibuja con
+los datos del `renderVals()` del export. Lo que faltaba era el layout, y ahí estaba lo de
+siempre: en el `.dc` la pieza es apaisada —`grid 130px 1fr`— y el tile la deshacía.
+
+#### ⚠️ El caso donde las dos palancas se pelean
+
+Es el más instructivo de la tanda, y conviene tenerlo a mano para el grupo C:
+
+| Ancho de render | pasos 2-5 | Zoom | Cuerpo |
+|---|---|---|---|
+| 1180 (`SCENE_WIDTH`) | 1180 × 395 | 1,424 | **20,6 px** ✗ |
+| 900 | 900 × 418 | 1,867 | **27,1 px** ✗ |
+| 800 | 800 × **463** | 2,030 | **29,4 px** ✗ |
+
+**Angostar sube el zoom, pero hace envolver el cuerpo, y entonces el alto crece.** Entre 760
+y 850 la pieza mide 463 fijo; recién a 900 baja a 418, cuando una línea deja de partirse. O
+sea que el ancho que da zoom suficiente es justo el que rompe el alto: **ninguna combinación
+pasa.**
+
+Lo que lo resolvió no fue una palanca: fue **dejar de cortar la tarjeta en dos**. Las dos
+paradas pasan a ser **dos ventanas sobre la misma tarjeta** —`routine-a` la tarjeta entera
+con sus dos primeros pasos (800 × 303), `routine-b` el tramo de abajo desde y 285 (800 ×
+429)— y ahí el alto que cuenta es el del tramo, el zoom lo manda el ancho, y las dos quedan
+en **2,10 con cuerpo 30,5**.
+
+De yapa, el corte de cada una pasa a decir algo cierto: la 'a' termina donde termina la
+tarjeta y la 'b' entra cortada por arriba, que es *«esto sigue más arriba»*. Antes eran dos
+tarjetas con el mismo pie y distinto contenido.
+
+#### ⚠️ Y acá sí se movió un arco, que era el riesgo anunciado
+
+`paneo` falló: el vuelo de la parada 40 —`F5·T1`, la red de Channel— tenía `arc: -1250`, que
+a un zoom medio de 0,30 daban 375 px de pantalla. Al subir `routine-b` de 1,876 a 2,10, el
+zoom medio del vuelo pasó a 0,31 y los mismos −1250 se convirtieron en **392 px contra un
+tope de 378**.
+
+El arco bajó a **−1200**. Es la segunda vez que pasa y estaba anotado que iba a pasar: B1
+dejó escrito que cada pieza que deja de estar recortada mueve su zoom y puede mover otras
+cosas, y el vuelo a Agentes ya había bajado de 1020 a 988 por lo mismo. **Ajuste forzado, no
+elegido** — `cameraPath.ts` tira error y sin eso el repo no renderiza.
+
 ### `p6.inbox` · el chequeo de los 501 funcionando, y la respuesta fue otra
 
 Hecha el 17 sep 2026 (commit `53ebdc7`). El chequeo dio **531 contra 501**: se pasa por 30
@@ -309,9 +361,10 @@ B.**
   **menos** que su propio `focusH`, así que `framedHeight()` devuelve un alto que la pieza
   no tiene y el zoom queda más bajo de lo que podría. **Se arregla corrigiendo el `h` y
   borrando el `focusH`. No hay que tocar ninguna pantalla.**
-- **B · 5 regiones · recortadas de verdad, y hay fuente real del mismo `.dc`. Van 4 de 5.**
-  ~~`decision`~~ ✅ · ~~`inbox`~~ ✅ · ~~`today`~~ ✅ · ~~`plan`~~ ✅ (las cuatro el 17 sep
-  2026) · falta **`routine-b`**, que va última por su `arc: -240`. Es el camino del piloto. A `routine-b` ya se le corrigió el `h` con el grupo A, pero **sigue
+- **B · 5 regiones · ✅ TERMINADO** (17 sep 2026). ~~`decision`~~ · ~~`inbox`~~ ·
+  ~~`today`~~ · ~~`plan`~~ · ~~`routine-b`~~. Es el camino del piloto, y de las cinco
+  **sólo dos tenían la fuente que el inventario decía**: `today` y `routine-b` hubo que
+  resolverlas contra otra región del `.dc`, y la de `routine-b` hubo que transpilarla. A `routine-b` ya se le corrigió el `h` con el grupo A, pero **sigue
   recortada**: le falta el reemplazo.
 
   ⚠️ **Las cinco fuentes no son la misma receta**, verificado leyendo las cinco: `decision`
@@ -471,7 +524,7 @@ npx tsc --noEmit          ✓
 npm run encuadre          ✓ 32/32 regiones
 npm run recorrido         ✓ 4/4 chequeos · pico angular 4,73°/frame
 npm run paneo             ✓ 45/45 vuelos · pico 955 px/frame  ← NUEVO
-npx remotion compositions ✓ 29 composiciones
+npx remotion compositions ✓ 30 composiciones
 ```
 
 ### Por qué apareció `npm run paneo`
