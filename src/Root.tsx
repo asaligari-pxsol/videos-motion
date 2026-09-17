@@ -38,6 +38,7 @@ import { AgentesRoster, RutinasList } from "./screens/agentes";
 import { ErpSuppliersScreen } from "./screens/erp/ErpSuppliersScreen";
 import { ErpCollectAccountsScreen } from "./screens/erp/ErpCollectAccountsScreen";
 import { ErpPosSale } from "./screens/erp";
+import { ProductRegion } from "./world/nodes/ProductNode";
 import { AgentesWizardScreen } from "./screens/agentes/AgentesWizardScreen";
 import { CameraRigPreview } from "./world/CameraRigPreview";
 import { World } from "./world/World";
@@ -277,6 +278,37 @@ export const RemotionRoot: React.FC = () => {
           fps={30}
           width={1920}
           height={1000}
+        />
+      </Folder>
+      {/*
+        Carpeta "Medicion" — no es un beat ni una pantalla: es el medidor que al
+        repo le faltaba.
+
+        `PENDIENTE-HORIZONTAL.md` decia que no hay medidor de bordes de fila y que
+        derivar el alto de una pieza del CSS da 13 % de error. El 17 sep 2026
+        aparecio el costo de no tenerlo: `p7-erp.sale` declaraba `h: 640` y la
+        pieza medía 414, o sea que arrastraba un `focusH` para un desborde que no
+        existia, y los cinco chequeos daban verde.
+
+        Esta composicion dibuja UNA region sola, a zoom 1 y sin fondo, para poder
+        medirle el bbox con `pixeles.mjs bbox --tinta=clara`. El lienzo es holgado
+        a proposito: si la pieza lo tocara, el numero medido seria un piso y no un
+        alto.
+
+          npx remotion still Region-Medida salida.png             --props='{"node":"p5-rms","region":"kpis","t":200}'
+
+        `t: 200` deja toda animacion terminada: `rampCount` clampea de los dos
+        lados, asi que ningun valor se pasa de largo.
+      */}
+      <Folder name="Medicion">
+        <Composition
+          id="Region-Medida"
+          component={ProductRegion}
+          durationInFrames={1}
+          fps={30}
+          width={900}
+          height={1400}
+          defaultProps={{ node: "p7-erp", region: "sale", t: 200 }}
         />
       </Folder>
       {/*

@@ -151,7 +151,7 @@ const rampCount = (t: number, from: number, n: number, step: number) =>
  * estaba siempre en su última rama. Medido: 4 de 5 paradas de escena mostraban
  * solo la tarjeta de flujo, y la quinta su pantalla 22 frames de 201.
  */
-const ProductRegion: React.FC<{
+export const ProductRegion: React.FC<{
   readonly node: string;
   readonly region: string;
   readonly t: number;
