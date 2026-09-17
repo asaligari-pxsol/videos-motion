@@ -1,5 +1,6 @@
 import { ErpCollectAccountsScreen } from "../../screens/erp/ErpCollectAccountsScreen";
 import { ErpSuppliersScreen } from "../../screens/erp/ErpSuppliersScreen";
+import { ErpPosSale } from "../../screens/erp";
 import { opticalBox, payLogos } from "../../screens/shared/logoArea";
 
 /**
@@ -220,5 +221,79 @@ export const ErpAccountsPlane: React.FC = () => (
     >
       <ErpCollectAccountsScreen width={ACCOUNTS_SCREEN_W} height={ERP_SCREEN_H} />
     </div>
+  </div>
+);
+
+// ─────────────────────────────────────────────────────────────────────────
+// 09.E + 09.F · la venta del bar, la pieza ENTERA
+// ─────────────────────────────────────────────────────────────────────────
+
+/**
+ * **La venta del bar deja de ser un tile inventado y pasa a ser la pantalla real.**
+ *
+ * Es el piloto del camino nuevo (`docs/PLAN-REFLOW-2COL.md`): la región `p7-erp.sale` la
+ * dibujaba `ErpPosSaleTile`, una pila retrato de 420×640 con `focusH: 501` — o sea con el
+ * **21,7 % del final cortado**. La transcripción del `.dc`, `ErpPosSale`, dibuja el mismo
+ * contenido **ya apaisado**: el ticket a la izquierda, el depósito a la derecha.
+ *
+ * O sea que el reflow a dos columnas que B4 iba a escribir a mano para esta pieza **ya
+ * estaba hecho en la fuente**, y el tile era la versión que lo deshacía.
+ *
+ * ## Por qué no hace falta recortar, y sí angostar
+ *
+ * Al revés que las dos paradas de arriba, acá **no se encuadra una ventana**: entra la
+ * pieza completa. Lo único que hay que resolver es el cuerpo de letra, y se resuelve con
+ * la misma palanca de la 09.B — *las tarjetas son proporcionales al ancho y su texto es de
+ * tamaño fijo, así que renderizarlas más angostas las vuelve más legibles*.
+ *
+ * Medido sobre stills, no estimado del CSS (`Screen-ERP-09E-VentaBar-1180` y `-848`):
+ *
+ * | Ancho de render | Pieza | Zoom | Cuerpo en cuadro |
+ * |---|---|---|---|
+ * | 1180 (`SCENE_WIDTH`, el nativo) | 1159 × 285 | 1,449 | **23,2 px** ✗ |
+ * | **848** | **840 × 285** | **2,000** | **32,0 px** ✓ |
+ *
+ * El alto **no se movió**: 285 px en los dos anchos, o sea que angostar no hizo saltar
+ * ninguna línea. Verificado en el still: ni el nombre del insumo ni la píldora
+ * «Cargado a la habitación 214» se parten ni se truncan.
+ *
+ * 848 no es redondo: es el ancho con el que la pieza da **840 px**, que es la mitad justa
+ * de la zona útil y deja el zoom en 2,00 — el mismo de `suppliers-rows` y el tope natural
+ * de esta familia de planos. El texto más chico de la pieza es la bajada «1 unidad» de
+ * 15 px, que a ese zoom da **30,0 px**: la pieza entera queda sobre el piso, no sólo lo
+ * que declara `bodyFontSize`.
+ *
+ * ## Esta SÍ se anima
+ *
+ * Las otras dos paradas de ERP son estáticas porque son recortes de una tabla y el gesto
+ * corría en un contenedor que se sacó. Acá no: `sold` y `dropped` son los mismos props que
+ * ya manejaba el tile desde `ProductNode`, así que el gesto del `.dc` —*primero el ticket,
+ * después el depósito moviéndose solo*— **se conserva tal cual**. El hold sigue siendo
+ * estático de cámara (principio de motion 1); lo que se mueve es el contenido.
+ */
+
+/** El ancho al que se renderiza la 09.E. Ver la tabla de arriba. */
+const SALE_SCREEN_W = 848;
+
+/** La pieza, medida sobre `Screen-ERP-09E-VentaBar-848` con `pixeles.mjs bbox`. */
+export const ERP_SALE_W = 840;
+export const ERP_SALE_H = 285;
+
+/** El cuerpo de la 09.E, sin escalar. A zoom 2,00 da 32,0 px en cuadro. */
+export const ERP_SALE_BODY = 16;
+
+/**
+ * La venta del bar y la baja de stock, entera y sin recorte.
+ *
+ * No lleva `overflow: hidden` a propósito: la ventana es el **bbox de las dos tarjetas**, y
+ * las sombras de `dcCardSurface` desbordan hacia afuera igual que en cualquier tile.
+ * Recortarlas dejaría un corte duro en el borde de abajo.
+ */
+export const ErpSalePlane: React.FC<{
+  readonly sold?: boolean;
+  readonly dropped?: number;
+}> = ({ sold, dropped }) => (
+  <div style={{ width: ERP_SALE_W, height: ERP_SALE_H }}>
+    <ErpPosSale sold={sold} dropped={dropped} width={SALE_SCREEN_W} />
   </div>
 );
