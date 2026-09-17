@@ -212,7 +212,8 @@ export const CrmInbox: React.FC<{
   readonly opened?: number;
   readonly template?: number;
   readonly assigned?: boolean;
-}> = ({ opened = 0, template = -1, assigned = false }) => (
+  readonly rowsIn?: number;
+}> = ({ opened = 0, template = -1, assigned = false, rowsIn = cardThreads.length }) => (
   <div style={{ display: "flex", gap: 26, fontFamily: uiFontFamily, alignItems: "flex-start" }}>
     <div
       style={{
@@ -228,7 +229,7 @@ export const CrmInbox: React.FC<{
         Bandeja de entrada
       </span>
       <div style={{ display: "flex", flexDirection: "column" }}>
-        {cardThreads.map((t, i) => (
+        {cardThreads.slice(0, rowsIn).map((t, i) => (
           <ThreadRow key={t.name} t={t} open={i === opened} />
         ))}
       </div>

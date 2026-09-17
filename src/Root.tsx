@@ -39,6 +39,7 @@ import { ErpSuppliersScreen } from "./screens/erp/ErpSuppliersScreen";
 import { ErpCollectAccountsScreen } from "./screens/erp/ErpCollectAccountsScreen";
 import { ErpPosSale } from "./screens/erp";
 import { RmsDecisionGrid } from "./screens/rms";
+import { CrmInbox } from "./screens/crm";
 import { ProductRegion } from "./world/nodes/ProductNode";
 import { AgentesWizardScreen } from "./screens/agentes/AgentesWizardScreen";
 import { CameraRigPreview } from "./world/CameraRigPreview";
@@ -279,6 +280,20 @@ export const RemotionRoot: React.FC = () => {
           width={840}
           height={700}
           defaultProps={{ width: 840 }}
+        />
+        {/*
+          06.A + 06.B · la bandeja con el panel de plantillas al lado, a ancho nativo. Es el
+          still de medición del grupo B: lo que interesa es el alto de la tarjeta IZQUIERDA,
+          que es la pieza de la parada `inbox`. La derecha es la 06.B, que tiene parada
+          propia y ya entra entera.
+        */}
+        <Composition
+          id="Screen-CRM-06A-Bandeja-1180"
+          component={CrmInbox}
+          durationInFrames={1}
+          fps={30}
+          width={1180}
+          height={900}
         />
         <Composition
           id="Screen-IA-04A-Agentes"
