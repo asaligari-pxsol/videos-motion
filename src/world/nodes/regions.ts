@@ -184,11 +184,26 @@ export const NODE_REGIONS: Readonly<Record<string, readonly NodeRegion[]>> = {
   ]),
 
   // ── Motor de Reservas ─────────────────────────────────────────────────
+  // ⚠️ **Los `h` de este archivo se volvieron a medir el 17 sep 2026**, región por región,
+  // sobre su propio still con la composición `Region-Medida`. Antes estaban estimados y
+  // las diez piezas de `shared/productTiles.tsx` venían sobredeclaradas de 12 a 226 px.
+  //
+  // Seis regiones —`rates`, `scenarios`, `chat` de Motor, `funnel`, `bulk` y `templates`—
+  // medían MENOS que su propio `focusH`, o sea que **nunca estuvieron recortadas**: el
+  // `focusH` compensaba un número mal declarado y `framedHeight()` devolvía un alto que la
+  // pieza no tiene, bajándoles el zoom. Se les corrige el `h` y se les borra el recorte.
+  //
+  // `routine-b` es el caso al revés y es el que más importaba: declaraba 560 con una pieza
+  // de 598, o sea **una ventana más chica que su contenido**, que es lo que alimenta
+  // `REGION_WINDOWS`. Sigue recortada —598 contra `focusH` 501— pero ahora con el alto real
+  // y el `focusDy` recalculado.
+  //
+  // La tabla completa, con las 17, está en `docs/PENDIENTE-HORIZONTAL.md` §2.
   "p2-motor": stack([
     RAIL("Reservas", ENTRY_TRAVEL, ENTRY_PULLBACK),
-    { id: "rates", label: "02.D · Tarifas y Disponibilidad: se elige el rango", w: 420, h: 620, focusH: 501, focusDy: -59.5, bodyFontSize: 16, travelFrames: 16, holdFrames: 91 },
-    { id: "scenarios", label: "02.F · Escenarios: la regla del intervalo", w: 420, h: 540, focusH: 501, focusDy: -19.5, bodyFontSize: 16, travelFrames: 14, holdFrames: 83 },
-    { id: "chat", label: "02.G · El agente cotiza y cierra reserva directa", w: 420, h: 660, focusH: 501, focusDy: -79.5, bodyFontSize: 16, travelFrames: 14, holdFrames: 113 },
+    { id: "rates", label: "02.D · Tarifas y Disponibilidad: se elige el rango", w: 420, h: 487, bodyFontSize: 16, travelFrames: 16, holdFrames: 91 },
+    { id: "scenarios", label: "02.F · Escenarios: la regla del intervalo", w: 420, h: 473, bodyFontSize: 16, travelFrames: 14, holdFrames: 83 },
+    { id: "chat", label: "02.G · El agente cotiza y cierra reserva directa", w: 420, h: 475, bodyFontSize: 16, travelFrames: 14, holdFrames: 113 },
   ]),
 
   // ── Página Web y Publicidad ───────────────────────────────────────────
@@ -214,7 +229,7 @@ export const NODE_REGIONS: Readonly<Record<string, readonly NodeRegion[]>> = {
       travelFrames: 16,
       holdFrames: 100,
     },
-    { id: "funnel", label: "08.D · Del buscador al pago, con eventos GA4", w: 420, h: 560, focusH: 501, focusDy: -29.5, bodyFontSize: 16, travelFrames: 14, holdFrames: 83 },
+    { id: "funnel", label: "08.D · Del buscador al pago, con eventos GA4", w: 420, h: 389, bodyFontSize: 16, travelFrames: 14, holdFrames: 83 },
   ]),
 
   // ── Channel Manager ───────────────────────────────────────────────────
@@ -251,7 +266,7 @@ export const NODE_REGIONS: Readonly<Record<string, readonly NodeRegion[]>> = {
       // que se lleva 30 de los 54 frames que liberó. Los otros 24 fueron a la intro.
       holdFrames: 168,
     },
-    { id: "bulk", label: "03.C · Sincronizar masivamente · ÉNFASIS (la joya)", w: 420, h: 600, focusH: 501, focusDy: -49.5, bodyFontSize: 16, travelFrames: 14, holdFrames: 122 },
+    { id: "bulk", label: "03.C · Sincronizar masivamente · ÉNFASIS (la joya)", w: 420, h: 448, bodyFontSize: 16, travelFrames: 14, holdFrames: 122 },
   ]),
 
   // ── RMS ───────────────────────────────────────────────────────────────
@@ -271,7 +286,7 @@ export const NODE_REGIONS: Readonly<Record<string, readonly NodeRegion[]>> = {
   "p6-crm": stack([
     RAIL("CRM", ENTRY_TRAVEL, ENTRY_PULLBACK),
     { id: "inbox", label: "06.A · Bandeja: correo, WhatsApp y OTA en una sola", w: 420, h: 620, focusH: 501, focusDy: -59.5, bodyFontSize: 16, travelFrames: 16, holdFrames: 96 },
-    { id: "templates", label: "06.B · Se asigna y se responde con plantilla", w: 420, h: 590, focusH: 501, focusDy: -44.5, bodyFontSize: 16, travelFrames: 14, holdFrames: 96 },
+    { id: "templates", label: "06.B · Se asigna y se responde con plantilla", w: 420, h: 488, bodyFontSize: 16, travelFrames: 14, holdFrames: 96 },
   ]),
 
   // ── ERP y POS ─────────────────────────────────────────────────────────
@@ -386,7 +401,7 @@ export const NODE_REGIONS: Readonly<Record<string, readonly NodeRegion[]>> = {
     { id: "chat", label: "04.B · La conversación del Agente de Reservas", w: 420, h: 674, focusH: 516, focusDy: -79, bodyFontSize: 16.5, travelFrames: 14, holdFrames: 118, flight: { rollDeg: 10, zoomDip: 0.7, arc: 240 } },
     { id: "log", label: "04.B · Lo que hizo en el sistema · ÉNFASIS (cierra)", w: 420, h: 630, focusH: 501, focusDy: -64.5, bodyFontSize: 16, travelFrames: 16, holdFrames: 131, flight: { rollDeg: -13, zoomDip: 0.45, arc: -420 } },
     { id: "routine-a", label: "04.C · Rutina — el disparador y la condición", w: 420, h: 430, bodyFontSize: 16, travelFrames: 14, holdFrames: 70, flight: { rollDeg: 11, zoomDip: 0.62, arc: 300 } },
-    { id: "routine-b", label: "04.C · Rutina — las tres acciones", w: 420, h: 560, focusH: 501, focusDy: -29.5, bodyFontSize: 16, travelFrames: 12, holdFrames: 83, flight: { rollDeg: -9, zoomDip: 0.72, arc: -240 } },
+    { id: "routine-b", label: "04.C · Rutina — las tres acciones", w: 420, h: 598, focusH: 501, focusDy: -48.5, bodyFontSize: 16, travelFrames: 12, holdFrames: 83, flight: { rollDeg: -9, zoomDip: 0.72, arc: -240 } },
   ]),
 };
 
