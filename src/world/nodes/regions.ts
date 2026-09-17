@@ -7,6 +7,9 @@ import {
   ERP_ROWS_BODY,
   ERP_ROWS_H,
   ERP_ROWS_W,
+  ERP_SALE_BODY,
+  ERP_SALE_H,
+  ERP_SALE_W,
 } from "./erpPlanes";
 import { MOSAIC_BODY, MOSAIC_H, MOSAIC_W } from "./webPlanes";
 import { LOGO_PLANE_BODY, LOGO_WINDOW_H, LOGO_WINDOW_W } from "./channelPlanes";
@@ -294,7 +297,19 @@ export const NODE_REGIONS: Readonly<Record<string, readonly NodeRegion[]>> = {
   // el módulo, después se lee una fila de su pantalla.
   "p7-erp": stack([
     RAIL("Servicios", ENTRY_TRAVEL, ENTRY_PULLBACK),
-    { id: "sale", label: "09.E · La venta del bar baja el stock por receta", w: 420, h: 640, focusH: 501, focusDy: -69.5, bodyFontSize: 16, travelFrames: 16, holdFrames: 100 },
+    {
+      // Era un tile retrato de 420×640 con `focusH: 501`, o sea con el 21,7 % del final
+      // afuera de cuadro. Pasa a la pantalla real, que dibuja el mismo contenido ya
+      // apaisado y **entra entera**: sin `focusH` ni `focusDy`. Ver `erpPlanes.tsx`
+      // → `ErpSalePlane` para la medición del ancho de render.
+      id: "sale",
+      label: "09.E · La venta del bar baja el stock por receta",
+      w: ERP_SALE_W,
+      h: ERP_SALE_H,
+      bodyFontSize: ERP_SALE_BODY,
+      travelFrames: 16,
+      holdFrames: 100,
+    },
     { ...RAIL("Administración", 14), id: "rail-2", label: "Rail del PMS · el cobro entra por Administración", holdFrames: 62 },
     {
       id: "suppliers-rows",

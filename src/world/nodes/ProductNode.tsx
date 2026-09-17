@@ -8,7 +8,7 @@ import { NODE_REGIONS } from "./regions";
 import { REGION_WINDOWS, regionArrivalFrame } from "../cameraPath";
 import { RailPlane, panelItemCount } from "../../screens/shared/RailPlane";
 import { ChannelLogoPlane } from "./channelPlanes";
-import { ErpAccountsPlane, ErpRowsPlane } from "./erpPlanes";
+import { ErpAccountsPlane, ErpRowsPlane, ErpSalePlane } from "./erpPlanes";
 import { WebMosaicPlane } from "./webPlanes";
 import { RmsDecisionTile, RmsKpis, RmsPace, RmsRateChart } from "../../screens/rms/tiles";
 import {
@@ -22,7 +22,6 @@ import {
   ChannelBulkSyncTile,
   CrmInboxTile,
   CrmTemplatesTile,
-  ErpPosSaleTile,
   MotorChatTile,
   MotorRatesTile,
   MotorScenariosTile,
@@ -247,8 +246,10 @@ const ProductRegion: React.FC<{
       );
 
     // ── ERP y POS ─────────────────────────────────────────────────────
+    // La 09.E entera, con la pantalla real en vez del tile retrato. Los props son los
+    // mismos que tenía el tile: el gesto del `.dc` no cambia. Ver `ErpSalePlane`.
     case "p7-erp.sale":
-      return <ErpPosSaleTile sold={t > 14} dropped={rampCount(t, 30, 3, 12)} />;
+      return <ErpSalePlane sold={t > 14} dropped={rampCount(t, 30, 3, 12)} />;
     // Las dos paradas de la 09.B. El contenedor va estático: a 13,4 px de cuerpo una
     // cascada de filas no se ve, y el hold dura 1 s.
     case "p7-erp.suppliers-rows":
