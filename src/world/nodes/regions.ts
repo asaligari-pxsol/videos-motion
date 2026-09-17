@@ -12,6 +12,7 @@ import {
   ERP_SALE_W,
 } from "./erpPlanes";
 import { MOSAIC_BODY, MOSAIC_H, MOSAIC_W } from "./webPlanes";
+import { RMS_DECISION_BODY, RMS_DECISION_H, RMS_DECISION_W } from "./rmsPlanes";
 import { LOGO_PLANE_BODY, LOGO_WINDOW_H, LOGO_WINDOW_W } from "./channelPlanes";
 import { RAIL_CARD_H, RAIL_CARD_W } from "../../screens/shared/RailPlane";
 
@@ -279,7 +280,20 @@ export const NODE_REGIONS: Readonly<Record<string, readonly NodeRegion[]>> = {
     { id: "kpis", label: "05.A · Ocupación, ADR, RevPAR y Revenue contando", w: 420, h: 713, focusH: 501, focusDy: -106, bodyFontSize: 16, displayFontSize: 34, travelFrames: 16, holdFrames: 83 },
     { id: "pace", label: "05.B · Pace contra el año pasado — el +25,2 %", w: 420, h: 522, focusH: 501, focusDy: -10.5, bodyFontSize: 16, travelFrames: 14, holdFrames: 78 },
     { id: "chart", label: "05.C · Tu tarifa contra la sugerida — el gap", w: 420, h: 443, bodyFontSize: 17, travelFrames: 14, holdFrames: 96 },
-    { id: "decision", label: "05.D · Se aceptan las sugerencias · ÉNFASIS", w: 420, h: 609, focusH: 501, focusDy: -54, bodyFontSize: 16, travelFrames: 16, holdFrames: 113 },
+    {
+      // Era un tile retrato de 420×609 con `focusH: 501`, o sea con el 17,2 % del final
+      // afuera de cuadro **y** con tres de las siete columnas del `.dc` ya tiradas para
+      // entrar en 420 px de ancho. Pasa a la pantalla real, que entra entera: sin
+      // `focusH` ni `focusDy`. Ver `rmsPlanes.tsx` → `RmsDecisionPlane` para por qué el
+      // render va a 840 de ancho y por qué la pieza lleva cinco filas y no seis.
+      id: "decision",
+      label: "05.D · Se aceptan las sugerencias · ÉNFASIS",
+      w: RMS_DECISION_W,
+      h: RMS_DECISION_H,
+      bodyFontSize: RMS_DECISION_BODY,
+      travelFrames: 16,
+      holdFrames: 113,
+    },
   ]),
 
   // ── CRM ───────────────────────────────────────────────────────────────

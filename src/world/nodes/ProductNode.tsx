@@ -10,7 +10,8 @@ import { RailPlane, panelItemCount } from "../../screens/shared/RailPlane";
 import { ChannelLogoPlane } from "./channelPlanes";
 import { ErpAccountsPlane, ErpRowsPlane, ErpSalePlane } from "./erpPlanes";
 import { WebMosaicPlane } from "./webPlanes";
-import { RmsDecisionTile, RmsKpis, RmsPace, RmsRateChart } from "../../screens/rms/tiles";
+import { RmsDecisionPlane } from "./rmsPlanes";
+import { RmsKpis, RmsPace, RmsRateChart } from "../../screens/rms/tiles";
 import {
   AgenteConversation,
   AgenteRoutine,
@@ -230,8 +231,11 @@ export const ProductRegion: React.FC<{
       return <RmsPace rowsIn={rampCount(t, 6, 4, 9)} />;
     case "p5-rms.chart":
       return <RmsRateChart drawn={ease(8, 52)} showGap={t > 56} />;
+    // La 05.D entera, con la pantalla real en vez del tile retrato. Los props de
+    // animación son los mismos; lo único que cambia es que ahora entran CINCO filas, y
+    // se aceptan cuatro de esas cinco. Ver `RmsDecisionPlane`.
     case "p5-rms.decision":
-      return <RmsDecisionTile rowsIn={rampCount(t, 6, 4, 7)} accepted={rampCount(t, 56, 4, 14)} />;
+      return <RmsDecisionPlane rowsIn={rampCount(t, 6, 5, 7)} accepted={rampCount(t, 56, 4, 14)} />;
 
     // ── CRM ───────────────────────────────────────────────────────────
     case "p6-crm.inbox":
