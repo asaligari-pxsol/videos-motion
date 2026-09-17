@@ -51,9 +51,10 @@ En los dos casos la referencia de método es B1.
 | **B4** | Aplicar a los 9 del Grupo 1 y los 4 del Grupo 2 | ⛔ **superado** — las piezas se reemplazan por pantallas reales |
 | **B5** | Los 5 del Grupo 3 — chats, funnel, bulk, chart | ⛔ **superado** — ídem |
 | **B6** | **El piloto del camino nuevo: `p7.sale` a la pantalla real** | ✅ **hecho** — 17 sep 2026, ver abajo |
+| **B7** | **Grupo B · 1 de 5: `p5.decision` a `RmsDecisionGrid`** | ✅ **hecho** — 17 sep 2026, ver abajo |
 
-**La métrica de progreso es cuántas regiones quedan con `focusH` puesto: hoy 16, objetivo
-0.** No sirve que `encuadre` dé verde — ya lo da (ver el cierre de este documento).
+**La métrica de progreso es cuántas regiones quedan con `focusH` puesto: hoy **9**, objetivo
+0.** (16 al escribirse este documento, 10 después del grupo A, 9 después de `decision`.) No sirve que `encuadre` dé verde — ya lo da (ver el cierre de este documento).
 
 **Cómo se verificó que B3–B5 nunca se empezaron** (16 sep 2026): `grep -rn spanAll src/`
 da cero y `kit.tsx` no tiene ningún mecanismo de columnas — su `tileBase` es
@@ -123,7 +124,9 @@ Todo lo demás —los dos de Motor incluidos— es un **panel**: `dcCardSurface`
 angosta agranda el texto respecto del recorte, que es lo que hace que un módulo encuadrado
 pase el piso de 30 px. Sin ese prop, el patrón de ERP no se puede replicar.
 
-Medido con zona útil 1680×880 y piso de 30 px:
+Medido con zona útil 1680×940 y piso de 30 px (este documento decía 880, que es la zona
+de antes de bajar `SAFE_MARGIN_Y` a 70; los cinco números de la tabla los manda el **ancho**,
+así que no se mueven):
 
 | Pieza | Encuadre | Zoom | Cuerpo | ¿Pasa? |
 |---|---|---|---|---|
@@ -402,7 +405,7 @@ dos columnas resuelve bien:
 Cada paso de B2 a B5 cierra con los cinco en verde (CLAUDE.md, regla de método 5):
 
 ```bash
-npx remotion compositions                    # 25 composiciones — 22 + los dos stills de la 09.E + el medidor de regiones
+npx remotion compositions                    # 27 composiciones — 22 + los dos stills de la 09.E + los dos de la 05.D + el medidor de regiones
 npx --no-install tsx scripts/encuadre.ts     # 32/32 regiones
 npx --no-install tsx scripts/recorrido.ts    # 4/4
 npx --no-install tsx scripts/paneo.ts        # 45/45 vuelos
@@ -529,6 +532,81 @@ tomar de una sola vez cuando se sepa cuántos van a quedar huérfanos.
 
 ---
 
+## B7 · Grupo B, 1 de 5 · `p5.decision` a la pantalla real · HECHO (17 sep 2026)
+
+Elegida sobre `today` —que está más recortada— porque **`RmsDecisionGrid` es un panel a
+`SCENE_WIDTH`, o sea exactamente la forma del piloto**, y `PmsScreenFull` no: es una
+pantalla de 1920 hardcodeado, que es receta nueva. Primero repetir el caso probado, después
+inventar el segundo.
+
+⚠️ **Las cinco fuentes del grupo B no son la misma receta**, verificado el 17 sep 2026
+leyendo las cinco: `decision` e `inbox` son paneles a `SCENE_WIDTH`; `today` y `plan` son
+pantallas de **1920 hardcodeado** sin prop `width`; `routine-b` sale de `RutinasList`, que
+es `AppShell`. O sea que de las cuatro que quedan, **sólo `inbox` es copia de este caso.**
+
+### El tile no era sólo más chico: mostraba menos
+
+Es el mismo argumento del piloto, y acá está escrito en el repo. `decisionTileRows` se
+documenta a sí mismo como *"las fechas con sugerencia, **recortadas a lo que entra en
+vertical**"*:
+
+| | Tile (`decisionTileRows`) | Pantalla (`decisionRows`) |
+|---|---|---|
+| Columnas | 4 · fecha, tu tarifa, sugerida, diferencia | **7** · + **OCUP.**, **PICKUP** y el botón |
+| Filas | 4, y el recorte se comía la última | **5 enteras** |
+
+`OCUP.` y `PICKUP` no son relleno: son **de dónde sale la sugerencia**. El paso 01 del flujo
+del `.dc` es textual —*"Lee tus propios datos: ocupación del plano en vivo, pick up de las
+últimas 24 h"*—, o sea que el tile cortaba justo la evidencia que el beat afirma.
+
+### La medición, y la lección nueva
+
+| Ancho de render | Filas | Pieza | Zoom | Cuerpo |
+|---|---|---|---|---|
+| 1180 (`SCENE_WIDTH`, nativo) | 6 | 1180 × 511 | 1,449 | **23,2 px** ✗ |
+| 840 | 6 | 840 × 511 | 1,839 | **29,4 px** ✗ |
+| **840** | **5** | **840 × 450** | **2,000** | **32,0 px** ✓ |
+
+⚠️ **La palanca del ancho sola no alcanzó, y es la primera vez que pasa.** El alto de la
+pieza **no depende del ancho** —511 px a los dos anchos, medido— así que a 840 el zoom lo
+empieza a mandar el alto y se clava en 1,839, a 0,6 px del piso. Lo que lo movió fue sacar
+una fila: cada fila mide 61 px exactos y con cinco la pieza cae a 450.
+
+El detalle completo, con el techo de 501 px y por qué es el mismo número del `focusH` que la
+región arrastraba, está en `PENDIENTE-HORIZONTAL.md` §2.
+
+### Lo que se dice y no se tapa
+
+A zoom 2,00 los **encabezados de columna (12,5 px) dan 25,0 px** y la píldora `Aceptar`
+(13,5) da 27,0: por debajo del piso, que mide el `bodyFontSize` declarado y no el texto más
+chico de la pieza. Subirlos a 30 pide zoom 2,40, o sea 700 × 391, o sea **cuatro filas**.
+Cambiar una fila de datos por agrandar un encabezado es mal negocio, así que queda anotado.
+
+Aun así es **mejor que lo que había**: el tile se encuadra a 1,876 y su texto más chico
+—labels de 13 px— da 24,4.
+
+### Qué se tocó
+
+| Archivo | Qué |
+|---|---|
+| `screens/rms/index.tsx` | `RmsDecisionGrid` recibe `width`, default `SCENE_WIDTH` — el default reproduce la transcripción tal cual |
+| `Root.tsx` | dos composiciones de still, `Screen-RMS-05D-Decision-1180` y `-840` |
+| `world/nodes/rmsPlanes.tsx` | **archivo nuevo** · `RmsDecisionPlane` + `RMS_DECISION_W/H/BODY/ROWS` |
+| `world/nodes/ProductNode.tsx` | la región dibuja el plano; `rowsIn` pasa de 4 a 5, `accepted` queda en 4 |
+| `world/nodes/regions.ts` | `w/h/bodyFontSize` nuevos y **`focusH`/`focusDy` borrados en el mismo commit** |
+
+**Por qué se aceptan 4 de 5 y no las 5:** con las cinco, la última «Aplicada» caía en el
+frame 112 de 113 de hold. Y dejar una sin aceptar es el argumento del `.dc` —*"Aceptás,
+rechazás o corregís. El modelo no publica solo."*
+
+### Lo que quedó afuera
+
+`RmsDecisionTile` y `decisionTileRows` siguen exportados en `rms/tiles.tsx` y ya no los usa
+nadie en `World`. **Misma política que el piloto**: borrar tiles huérfanos es una limpieza
+que conviene hacer de una sola vez, cuando se sepa cuántos quedan.
+
+---
+
 ## El barrido de los 16 `h` · 17 sep 2026 · **cambia el alcance del plan**
 
 Pedido después del piloto: *"antes de seguir con más reemplazos, medí el `h` real
@@ -541,7 +619,7 @@ de las 16 regiones restantes sobre su still. Es barato y puede cambiar todo el p
 | Grupo | Qué es | Cuántas | Cuáles |
 |---|---|---|---|
 | **A** | `h` mal declarado · **no están recortadas** | **6** ✅ **hecho** | `rates` · `scenarios` · `chat`(Motor) · `funnel` · `bulk` · `templates` |
-| **B** | recortadas de verdad · **con fuente real** | **5** | `today` · `plan` · `decision` · `inbox` · `routine-b` |
+| **B** | recortadas de verdad · **con fuente real** | **5** · va 1 | ~~`decision`~~ ✅ · `today` · `plan` · `inbox` · `routine-b` |
 | **C** | recortadas de verdad · **sin fuente** | **5** | `kpis` · `pace` · `chat`(Agentes) · `log` · `team` (excluida) |
 
 ### Lo que esto le hace al plan
@@ -566,7 +644,8 @@ de las 16 regiones restantes sobre su still. Es barato y puede cambiar todo el p
 **A primero** — ✅ **hecho el 17 sep 2026**, commit `0fbe487`, junto con el `h` de
 `routine-b`. Bajó la métrica de 16 a **10** sin tocar una sola pantalla, y `paneo` no se
 movió: ninguna de las seis tiene `flight` con `arc`. Después —
-Después **B**, que es el camino del piloto y ya tiene un caso probado. **C queda para
+Después **B**, que es el camino del piloto y ya tiene un caso probado. **`decision` es la
+primera de las cinco, hecha el 17 sep 2026** — ver B7. **C queda para
 decidir**: cuatro piezas sin fuente (hay que transpilar o rediseñar) más `team`, que Diseño
 ya excluyó por los chibis.
 

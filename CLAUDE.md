@@ -291,7 +291,7 @@ Dos corolarios de la misma familia:
 **Antes de todo render, y antes de todo commit que toque el mundo, la cámara o una región:**
 
 ```bash
-npx remotion compositions                    # 25 composiciones — 22 + los dos stills de la 09.E + el medidor de regiones
+npx remotion compositions                    # 27 composiciones — 22 + los dos stills de la 09.E + los dos de la 05.D + el medidor de regiones
 npx --no-install tsx scripts/encuadre.ts     # 32/32 regiones
 npx --no-install tsx scripts/recorrido.ts    # 4/4 chequeos del recorrido
 npx --no-install tsx scripts/paneo.ts        # 45/45 vuelos
@@ -350,10 +350,12 @@ Tres corolarios:
 El manual define zona segura: el contenido ocupa ~80% del cuadro.
 
 - **Margen horizontal mínimo: 120px** (no 50px, como se indicó en versiones previas de este archivo)
-- Margen vertical: ≥100px por overscan del televisor
+- Margen vertical: **70px**. Era ≥100 por overscan del televisor y **bajó a 70 el 16 sep 2026**,
+  midiendo: es lo que permite encuadrar 501px de pieza con el cuerpo justo en el piso de 30
+  (`docs/PENDIENTE-HORIZONTAL.md` §2). El número vive en `tokens.ts` → `safeZone`
 - Tipografía grande: se mira caminando, de reojo, a 3-4 metros
 
-En 1920×1080 eso deja **1680×880 de zona útil**. Los márgenes viven en un solo lugar,
+En 1920×1080 eso deja **1680×940 de zona útil**. Los márgenes viven en un solo lugar,
 `tokens.ts` → `safeZone`, y `framing.ts` los lee de ahí.
 
 ### El recorte de encuadre: `focusH` + `focusDy` al borde superior

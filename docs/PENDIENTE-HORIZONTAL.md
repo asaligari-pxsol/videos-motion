@@ -141,7 +141,7 @@ CSS ni de una estimación.
 | `p4.bulk` | 600 | **448** | −152 | 501 | **no** | `ChannelBulkSync` 03.C | **A** |
 | `p5.kpis` | 713 | **713** | 0 | 501 | **sí** · 212 px (29,7 %) | — | **C** |
 | `p5.pace` | 522 | **523** | +1 | 501 | **sí** · 22 px (4,2 %) | — | **C** |
-| `p5.decision` | 609 | **605** | −4 | 501 | **sí** · 104 px (17,2 %) | `RmsDecisionGrid` 05.D | **B** |
+| ~~`p5.decision`~~ | ~~609~~ | ~~605~~ | ~~−4~~ | — | resuelta · era **B** | `RmsDecisionGrid` 05.D | ✅ |
 | `p6.inbox` | 620 | **538** | −82 | 501 | **sí** · 37 px (6,9 %) | `CrmInbox` 06.A | **B** |
 | `p6.templates` | 590 | **488** | −102 | 501 | **no** | `CrmInbox` 06.B | **A** |
 | `p8.team` | 759 | **760** | +1 | 501 | **sí** · 259 px (34,1 %) | `AgentesRoster` (excluida) | **C** |
@@ -187,7 +187,34 @@ Junto con ellas se arregló `routine-b`, que es grupo B pero era el mismo trabaj
 | `p6.templates` | 590 | **488** | 1,88 → **1,93** | 30,0 → **30,8 px** |
 | `p8.routine-b` | 560 | **598** | 1,876 (igual) | 30,0 px (igual) |
 
-**Quedan 10 regiones con `focusH`**, de las 17 con las que arrancó el punto 2.
+**Quedan 9 regiones con `focusH`**, de las 17 con las que arrancó el punto 2: las seis del
+grupo A y **`p5.decision`**, las dos el 17 sep 2026, primera del grupo B (commit
+`bc2653a`).
+
+### `p5.decision` · lo que agregó al método, y no estaba en el piloto
+
+**La palanca del ancho sola no siempre alcanza.** La 09.B, la 09.D y la 09.E se resolvieron
+angostando el render: columnas proporcionales con texto de tamaño fijo, o sea que a menos
+ancho más zoom y más cuerpo. Acá eso topó, y el motivo es que **el alto de la pieza no
+depende del ancho**: 511 px a 1180 de ancho y 511 px a 840. Medido en los dos stills.
+
+Entonces a 840 el zoom deja de mandarlo el ancho (1680/840 = 2,00) y pasa a mandarlo el
+alto (940/511 = **1,839**): cuerpo 29,4 px, a 0,6 del piso. Angostar más no mueve ese
+número ni un decimal.
+
+Lo que lo movió fue **sacar una fila**. Cada fila mide 61 px exactos —511 → 450 → 389
+midiendo con `rowsIn` 6, 5 y 4— y con cinco la pieza da 450, que devuelve el zoom a 2,00 y
+el cuerpo a 32,0.
+
+⚠️ **Y el número que aparece ahí ya lo conocíamos: 501.** El alto máximo que un cuerpo de
+16 px admite sin bajar de 30 es `940 / (30/16)` = 501,3 — el mismo `focusH` que estas
+regiones venían arrastrando. O sea que **501 nunca fue un número arbitrario: es el techo de
+legibilidad del cuadro**, y lo sigue siendo después del reemplazo. Lo que cambia es que la
+pieza ahora *mide* menos que el techo en vez de *quedar cortada* en él.
+
+Corolario para las cuatro que faltan del grupo B: antes de tocar nada, **medir el alto de la
+pantalla real y compararlo contra 501**. Si se pasa, la pregunta no es a qué ancho renderizar
+— es qué se saca.
 
 `paneo` no se movió: los diez vuelos más rápidos dan idénticos y el pico sigue en 955
 px/frame. El riesgo que dejó anotado B1 —subir el zoom mueve el arco medido en píxeles de
@@ -202,10 +229,15 @@ B.**
   **menos** que su propio `focusH`, así que `framedHeight()` devuelve un alto que la pieza
   no tiene y el zoom queda más bajo de lo que podría. **Se arregla corrigiendo el `h` y
   borrando el `focusH`. No hay que tocar ninguna pantalla.**
-- **B · 5 regiones · recortadas de verdad, y hay fuente real del mismo `.dc`.**
-  `today` · `plan` · `decision` · `inbox` · `routine-b`. Es el camino del piloto. A
-  `routine-b` ya se le corrigió el `h` con el grupo A, pero **sigue recortada**: le falta el
-  reemplazo.
+- **B · 5 regiones · recortadas de verdad, y hay fuente real del mismo `.dc`. Va 1 de 5.**
+  ~~`decision`~~ ✅ (17 sep 2026) · `today` · `plan` · `inbox` · `routine-b`. Es el camino
+  del piloto. A `routine-b` ya se le corrigió el `h` con el grupo A, pero **sigue
+  recortada**: le falta el reemplazo.
+
+  ⚠️ **Las cinco fuentes no son la misma receta**, verificado leyendo las cinco: `decision`
+  e `inbox` son paneles a `SCENE_WIDTH` —la forma del piloto—, `today` y `plan` son
+  pantallas de **1920 hardcodeado** sin prop `width`, y `routine-b` sale de `RutinasList`,
+  que es `AppShell`. De las cuatro que quedan, **sólo `inbox` es copia del caso hecho.**
 - **C · 5 regiones · recortadas de verdad y sin fuente.** `kpis` (05.A) · `pace` (05.B) ·
   `chat`(Agentes) y `log` (04.B) no tienen pantalla transpilada — el único 04.B que existe
   es `AgenteWizardModal`, que es otro contenido. `team` (04.A) **sí** tiene `AgentesRoster`
@@ -358,7 +390,7 @@ npx tsc --noEmit          ✓
 npm run encuadre          ✓ 32/32 regiones
 npm run recorrido         ✓ 4/4 chequeos · pico angular 4,73°/frame
 npm run paneo             ✓ 45/45 vuelos · pico 955 px/frame  ← NUEVO
-npx remotion compositions ✓ 25 composiciones
+npx remotion compositions ✓ 27 composiciones
 ```
 
 ### Por qué apareció `npm run paneo`
