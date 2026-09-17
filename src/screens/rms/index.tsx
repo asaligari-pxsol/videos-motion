@@ -187,14 +187,15 @@ export const RmsModuleCard: React.FC<{
 export const RmsDecisionGrid: React.FC<{
   readonly rowsIn?: number;
   readonly accepted?: number;
-}> = ({ rowsIn = decisionRows.length, accepted = 0 }) => {
+  readonly width?: number;
+}> = ({ rowsIn = decisionRows.length, accepted = 0, width = SCENE_WIDTH }) => {
   const COLS = "1fr .7fr .7fr .9fr 1fr .9fr 90px";
   return (
     <div
       data-anim="decision-grid"
       style={{
         ...dcCardSurface,
-        width: SCENE_WIDTH,
+        width,
         padding: "30px 34px",
         display: "flex",
         flexDirection: "column",

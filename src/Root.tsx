@@ -38,6 +38,7 @@ import { AgentesRoster, RutinasList } from "./screens/agentes";
 import { ErpSuppliersScreen } from "./screens/erp/ErpSuppliersScreen";
 import { ErpCollectAccountsScreen } from "./screens/erp/ErpCollectAccountsScreen";
 import { ErpPosSale } from "./screens/erp";
+import { RmsDecisionGrid } from "./screens/rms";
 import { ProductRegion } from "./world/nodes/ProductNode";
 import { AgentesWizardScreen } from "./screens/agentes/AgentesWizardScreen";
 import { CameraRigPreview } from "./world/CameraRigPreview";
@@ -254,6 +255,30 @@ export const RemotionRoot: React.FC = () => {
           width={848}
           height={400}
           defaultProps={{ width: 848 }}
+        />
+        {/*
+          05.D · la grilla de decisión, a los DOS anchos que mide el grupo B del
+          `PLAN-REFLOW-2COL.md`. Mismo criterio que la 09.E: es un panel del `.dc`, no una
+          pantalla con `AppShell`, y sus siete columnas son proporcionales con texto de
+          tamaño fijo — o sea que angostarla es lo que la vuelve legible, hasta que el
+          layout se rompa. Dónde se rompe es justo lo que hay que medir acá.
+        */}
+        <Composition
+          id="Screen-RMS-05D-Decision-1180"
+          component={RmsDecisionGrid}
+          durationInFrames={1}
+          fps={30}
+          width={1180}
+          height={700}
+        />
+        <Composition
+          id="Screen-RMS-05D-Decision-840"
+          component={RmsDecisionGrid}
+          durationInFrames={1}
+          fps={30}
+          width={840}
+          height={700}
+          defaultProps={{ width: 840 }}
         />
         <Composition
           id="Screen-IA-04A-Agentes"
