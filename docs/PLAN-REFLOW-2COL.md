@@ -52,9 +52,11 @@ En los dos casos la referencia de método es B1.
 | **B5** | Los 5 del Grupo 3 — chats, funnel, bulk, chart | ⛔ **superado** — ídem |
 | **B6** | **El piloto del camino nuevo: `p7.sale` a la pantalla real** | ✅ **hecho** — 17 sep 2026, ver abajo |
 | **B7** | **Grupo B · 1 de 5: `p5.decision` a `RmsDecisionGrid`** | ✅ **hecho** — 17 sep 2026, ver abajo |
+| **B8** | **Grupo B · 2 de 5: `p6.inbox` a una ventana de `CrmInbox`** | ✅ **hecho** — 17 sep 2026, ver abajo |
 
-**La métrica de progreso es cuántas regiones quedan con `focusH` puesto: hoy **9**, objetivo
-0.** (16 al escribirse este documento, 10 después del grupo A, 9 después de `decision`.) No sirve que `encuadre` dé verde — ya lo da (ver el cierre de este documento).
+**La métrica de progreso es cuántas regiones quedan con `focusH` puesto: hoy **8**, objetivo
+0.** (16 al escribirse este documento, 10 después del grupo A, 9 con `decision`, 8 con
+`inbox`.) No sirve que `encuadre` dé verde — ya lo da (ver el cierre de este documento).
 
 **Cómo se verificó que B3–B5 nunca se empezaron** (16 sep 2026): `grep -rn spanAll src/`
 da cero y `kit.tsx` no tiene ningún mecanismo de columnas — su `tileBase` es
@@ -405,7 +407,7 @@ dos columnas resuelve bien:
 Cada paso de B2 a B5 cierra con los cinco en verde (CLAUDE.md, regla de método 5):
 
 ```bash
-npx remotion compositions                    # 27 composiciones — 22 + los dos stills de la 09.E + los dos de la 05.D + el medidor de regiones
+npx remotion compositions                    # 28 composiciones — 22 + los dos stills de la 09.E + los dos de la 05.D + el de la 06.A + el medidor de regiones
 npx --no-install tsx scripts/encuadre.ts     # 32/32 regiones
 npx --no-install tsx scripts/recorrido.ts    # 4/4
 npx --no-install tsx scripts/paneo.ts        # 45/45 vuelos
@@ -607,6 +609,73 @@ que conviene hacer de una sola vez, cuando se sepa cuántos quedan.
 
 ---
 
+## B8 · Grupo B, 2 de 5 · `p6.inbox` a una ventana de la pantalla real · HECHO (17 sep 2026)
+
+La región la dibujaba `CrmInboxTile`, retrato de 420×538 con `focusH: 501`: **37 px
+afuera**, que es la fila de Booking partida al medio.
+
+Es el primer caso del camino nuevo que **no** termina en «la pieza entera», y las dos
+razones valen para lo que viene.
+
+### 1 · La pantalla trae DOS paradas, así que el plano es una ventana
+
+`CrmInbox` dibuja las dos tarjetas del `.dc` —la bandeja (06.A) y el panel de plantillas
+(06.B)— una al lado de la otra. Y la 06.B **tiene parada propia**, la siguiente del mismo
+beat, que además ya entra entera (grupo A). Mostrar la pantalla completa en la 06.A sería
+adelantar el plano que viene.
+
+Así que la pieza es la **tarjeta izquierda sola**, con el patrón de `ErpRowsPlane`: ventana
+con `overflow: hidden` y la pantalla trasladada adentro.
+
+⚠️ **Antes de reemplazar, mirar si la pantalla cubre más de una parada.** De las que quedan,
+`RutinasList` es la que hay que revisar con esto en la mano: el beat de Agentes tiene
+`routine-a` y `routine-b`.
+
+### 2 · El chequeo de los 501 dio «hay que sacar», pero no una fila
+
+Medido sobre `Screen-CRM-06A-Bandeja-1180`: **fila = 86 px exactos, título = 75**.
+
+| Encuadre | Pieza | Zoom | Cuerpo | Qué cuesta |
+|---|---|---|---|---|
+| tarjeta entera, 5 filas | 661 × 531 | 1,770 | **28,3 px** ✗ | — |
+| tarjeta entera, 4 filas | 661 × 445 | 2,112 | 33,8 px ✓ | **la fila de Booking** |
+| **ventana de las 5 filas** | **661 × 456** | **2,061** | **33,0 px** ✓ | el título |
+
+`rowsIn` corta por el final y la última fila es **Booking, la única OTA de las cinco**. La
+parada se llama *"Bandeja: correo, WhatsApp y OTA en una sola"*: sacar esa fila era sacar lo
+que el beat afirma. Se eligió sacar el título.
+
+**Eso invierte la convención del recorte del repo** —alinear arriba para que el título entre
+siempre— y está anotado en CLAUDE.md como lo que es: un **push-in** es otro plano, no una
+variante del encuadre con `focusH`. Termina donde termina el contenido, en vez de partir una
+fila al medio. Lo que el título decía lo siguen diciendo los cinco chips de canal.
+
+### 3 · El bug que los cinco chequeos no vieron
+
+El `div` que traslada la pantalla adentro de la ventana **no declaraba ancho**. `CrmInbox`
+es un `display: flex`, así que sus dos tarjetas encogieron para entrar en los 661 px: cada
+fila se envolvía en dos líneas y la tarjeta de plantillas quedaba visible.
+
+`tsc`, `encuadre`, `recorrido`, `paneo` y `compositions` daban **los cinco verdes**, porque
+`encuadre` mide la región contra lo que ella misma declara medir y la región declaraba bien.
+Lo atrapó el still del hold (frame 2940). Es el corolario de la regla de método 5 otra vez:
+**verde en cinco no es verde.**
+
+Regla práctica que queda: **si un plano traslada una pantalla adentro de una ventana, el
+wrapper lleva `width`.** Es lo que `ErpRowsPlane` ya hacía con `PUSHIN_SCREEN_W`.
+
+### Qué se tocó
+
+| Archivo | Qué |
+|---|---|
+| `screens/crm/index.tsx` | `CrmInbox` recibe `rowsIn`, default `cardThreads.length` — lo necesita la cascada, que ya existía en el tile |
+| `Root.tsx` | **un** still de medición, `Screen-CRM-06A-Bandeja-1180`, no dos: acá no hay palanca de ancho |
+| `world/nodes/crmPlanes.tsx` | **archivo nuevo** · `CrmInboxPlane` + `CRM_INBOX_W/H/BODY` |
+| `world/nodes/ProductNode.tsx` | la región dibuja el plano; `rowsIn` y `opened` sin cambios |
+| `world/nodes/regions.ts` | `w/h/bodyFontSize` nuevos y **`focusH`/`focusDy` borrados en el mismo commit** |
+
+---
+
 ## El barrido de los 16 `h` · 17 sep 2026 · **cambia el alcance del plan**
 
 Pedido después del piloto: *"antes de seguir con más reemplazos, medí el `h` real
@@ -619,7 +688,7 @@ de las 16 regiones restantes sobre su still. Es barato y puede cambiar todo el p
 | Grupo | Qué es | Cuántas | Cuáles |
 |---|---|---|---|
 | **A** | `h` mal declarado · **no están recortadas** | **6** ✅ **hecho** | `rates` · `scenarios` · `chat`(Motor) · `funnel` · `bulk` · `templates` |
-| **B** | recortadas de verdad · **con fuente real** | **5** · va 1 | ~~`decision`~~ ✅ · `today` · `plan` · `inbox` · `routine-b` |
+| **B** | recortadas de verdad · **con fuente real** | **5** · van 2 | ~~`decision`~~ ✅ · ~~`inbox`~~ ✅ · `today` · `plan` · `routine-b` |
 | **C** | recortadas de verdad · **sin fuente** | **5** | `kpis` · `pace` · `chat`(Agentes) · `log` · `team` (excluida) |
 
 ### Lo que esto le hace al plan
@@ -644,9 +713,10 @@ de las 16 regiones restantes sobre su still. Es barato y puede cambiar todo el p
 **A primero** — ✅ **hecho el 17 sep 2026**, commit `0fbe487`, junto con el `h` de
 `routine-b`. Bajó la métrica de 16 a **10** sin tocar una sola pantalla, y `paneo` no se
 movió: ninguna de las seis tiene `flight` con `arc`. Después —
-Después **B**, que es el camino del piloto y ya tiene un caso probado. **`decision` es la
-primera de las cinco, hecha el 17 sep 2026** — ver B7. **C queda para
-decidir**: cuatro piezas sin fuente (hay que transpilar o rediseñar) más `team`, que Diseño
+Después **B**, que es el camino del piloto y ya tiene un caso probado. **`decision` e
+`inbox` son las dos primeras de las cinco, hechas el 17 sep 2026** — ver B7 y B8. El orden
+que queda lo fijó **`today` y `plan` juntas** —misma forma, una sola receta para las
+dos— y **`routine-b` al final**, por su `arc: -240`. **C queda para decidir**: cuatro piezas sin fuente (hay que transpilar o rediseñar) más `team`, que Diseño
 ya excluyó por los chibis.
 
 ⚠️ **Y ojo con el grupo A**: sacar el `focusH` sube el zoom de esas seis paradas, y B1 dejó

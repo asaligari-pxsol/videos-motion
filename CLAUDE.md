@@ -291,7 +291,7 @@ Dos corolarios de la misma familia:
 **Antes de todo render, y antes de todo commit que toque el mundo, la cámara o una región:**
 
 ```bash
-npx remotion compositions                    # 27 composiciones — 22 + los dos stills de la 09.E + los dos de la 05.D + el medidor de regiones
+npx remotion compositions                    # 28 composiciones — 22 + los dos stills de la 09.E + los dos de la 05.D + el de la 06.A + el medidor de regiones
 npx --no-install tsx scripts/encuadre.ts     # 32/32 regiones
 npx --no-install tsx scripts/recorrido.ts    # 4/4 chequeos del recorrido
 npx --no-install tsx scripts/paneo.ts        # 45/45 vuelos
@@ -373,6 +373,12 @@ televisor es el mismo panel físico, así que 30px siguen siendo 30px reales. Lo
   así que el zoom sube a 1,93 y el cuerpo a 30,9px. 455 es el máximo que se puede encuadrar
   sin bajar de 30 (el límite exacto es 469)
 - **`focusDy = -(h - focusH)/2`**, que alinea el recorte al **borde superior** de la pieza
+
+⚠️ **Hay una excepción, y es un plano distinto, no una variante de éste.** Un **push-in**
+—una ventana sobre la pantalla real, como `ErpRowsPlane` (09.B) o `CrmInboxPlane` (06.A)—
+puede cortar **arriba**, porque no encuadra una tarjeta con su título sino un fragmento que
+termina donde termina el contenido. Lo que nunca se hace es lo que este `focusH` evita: una
+fila partida al medio.
 
 ⚠️ **El signo importa y está verificado, no deducido.** El mundo tiene y positiva hacia abajo
 (`Node.tsx` → `top: node.y`, nodo anclado por su centro), así que un `focusDy` **negativo sube

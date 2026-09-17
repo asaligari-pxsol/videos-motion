@@ -142,7 +142,7 @@ CSS ni de una estimación.
 | `p5.kpis` | 713 | **713** | 0 | 501 | **sí** · 212 px (29,7 %) | — | **C** |
 | `p5.pace` | 522 | **523** | +1 | 501 | **sí** · 22 px (4,2 %) | — | **C** |
 | ~~`p5.decision`~~ | ~~609~~ | ~~605~~ | ~~−4~~ | — | resuelta · era **B** | `RmsDecisionGrid` 05.D | ✅ |
-| `p6.inbox` | 620 | **538** | −82 | 501 | **sí** · 37 px (6,9 %) | `CrmInbox` 06.A | **B** |
+| ~~`p6.inbox`~~ | ~~620~~ | ~~538~~ | ~~−82~~ | — | resuelta · era **B** | `CrmInbox` 06.A | ✅ |
 | `p6.templates` | 590 | **488** | −102 | 501 | **no** | `CrmInbox` 06.B | **A** |
 | `p8.team` | 759 | **760** | +1 | 501 | **sí** · 259 px (34,1 %) | `AgentesRoster` (excluida) | **C** |
 | `p8.chat` | 674 | **674** | 0 | 516 | **sí** · 158 px (23,4 %) | — | **C** |
@@ -187,9 +187,9 @@ Junto con ellas se arregló `routine-b`, que es grupo B pero era el mismo trabaj
 | `p6.templates` | 590 | **488** | 1,88 → **1,93** | 30,0 → **30,8 px** |
 | `p8.routine-b` | 560 | **598** | 1,876 (igual) | 30,0 px (igual) |
 
-**Quedan 9 regiones con `focusH`**, de las 17 con las que arrancó el punto 2: las seis del
-grupo A y **`p5.decision`**, las dos el 17 sep 2026, primera del grupo B (commit
-`bc2653a`).
+**Quedan 8 regiones con `focusH`**, de las 17 con las que arrancó el punto 2: las seis del
+grupo A, más **`p5.decision`** y **`p6.inbox`**, las tres tandas el 17 sep 2026 (commits
+`0fbe487`, `bc2653a` y `53ebdc7`).
 
 ### `p5.decision` · lo que agregó al método, y no estaba en el piloto
 
@@ -212,9 +212,40 @@ regiones venían arrastrando. O sea que **501 nunca fue un número arbitrario: e
 legibilidad del cuadro**, y lo sigue siendo después del reemplazo. Lo que cambia es que la
 pieza ahora *mide* menos que el techo en vez de *quedar cortada* en él.
 
-Corolario para las cuatro que faltan del grupo B: antes de tocar nada, **medir el alto de la
+Corolario para las que faltan del grupo B: antes de tocar nada, **medir el alto de la
 pantalla real y compararlo contra 501**. Si se pasa, la pregunta no es a qué ancho renderizar
 — es qué se saca.
+
+### `p6.inbox` · el chequeo de los 501 funcionando, y la respuesta fue otra
+
+Hecha el 17 sep 2026 (commit `53ebdc7`). El chequeo dio **531 contra 501**: se pasa por 30
+px, o sea el mismo diagnóstico que `decision`. Pero el remedio no pudo ser el mismo, y eso
+es lo que esta parada agrega:
+
+**Sacar una fila no siempre es barato.** `rowsIn` corta por el final, y la última fila de la
+bandeja es **Booking — la única OTA de las cinco**. La parada se llama *"Bandeja: correo,
+WhatsApp y OTA en una sola"*, así que esa fila **es** lo que el beat afirma. Medido, fila =
+86 px y título = 75, o sea que las dos salidas eran:
+
+| Encuadre | Pieza | Zoom | Cuerpo | Qué cuesta |
+|---|---|---|---|---|
+| tarjeta entera, 5 filas | 661 × 531 | 1,770 | **28,3 px** ✗ | — |
+| tarjeta entera, 4 filas | 661 × 445 | 2,112 | 33,8 px ✓ | **la fila de Booking** |
+| **ventana de las 5 filas** | **661 × 456** | **2,061** | **33,0 px** ✓ | el título |
+
+Se eligió: se saca el título. **Y eso invierte la convención del recorte** —el repo
+alinea arriba para que el título entre siempre— pero no inventa nada: es el push-in de la
+09.B, que nunca tuvo título. La diferencia con el `focusH` que esto viene a sacar es que un
+push-in **termina donde termina el contenido**, mientras que el recorte cortaba la fila de
+Booking por la mitad.
+
+⚠️ **Y dejó un bug que los cinco chequeos no vieron.** El plano es una ventana con la
+pantalla trasladada adentro, y al `div` interno le faltaba declarar el ancho. `CrmInbox` es
+un `display: flex`, así que sus dos tarjetas **encogieron** para entrar en los 661 px de la
+ventana: cada fila se envolvía en dos líneas y la tarjeta de plantillas quedaba visible.
+`encuadre` daba verde porque mide la región contra lo que ella declara medir, y la región
+declaraba bien — lo roto era lo que se dibujaba adentro. **Lo atrapó el still del hold.**
+Si un plano nuevo traslada una pantalla adentro de una ventana, el wrapper lleva `width`.
 
 `paneo` no se movió: los diez vuelos más rápidos dan idénticos y el pico sigue en 955
 px/frame. El riesgo que dejó anotado B1 —subir el zoom mueve el arco medido en píxeles de
@@ -229,15 +260,16 @@ B.**
   **menos** que su propio `focusH`, así que `framedHeight()` devuelve un alto que la pieza
   no tiene y el zoom queda más bajo de lo que podría. **Se arregla corrigiendo el `h` y
   borrando el `focusH`. No hay que tocar ninguna pantalla.**
-- **B · 5 regiones · recortadas de verdad, y hay fuente real del mismo `.dc`. Va 1 de 5.**
-  ~~`decision`~~ ✅ (17 sep 2026) · `today` · `plan` · `inbox` · `routine-b`. Es el camino
-  del piloto. A `routine-b` ya se le corrigió el `h` con el grupo A, pero **sigue
+- **B · 5 regiones · recortadas de verdad, y hay fuente real del mismo `.dc`. Van 2 de 5.**
+  ~~`decision`~~ ✅ · ~~`inbox`~~ ✅ (las dos el 17 sep 2026) · `today` · `plan` ·
+  `routine-b`. Es el camino del piloto. A `routine-b` ya se le corrigió el `h` con el grupo A, pero **sigue
   recortada**: le falta el reemplazo.
 
   ⚠️ **Las cinco fuentes no son la misma receta**, verificado leyendo las cinco: `decision`
   e `inbox` son paneles a `SCENE_WIDTH` —la forma del piloto—, `today` y `plan` son
   pantallas de **1920 hardcodeado** sin prop `width`, y `routine-b` sale de `RutinasList`,
-  que es `AppShell`. De las cuatro que quedan, **sólo `inbox` es copia del caso hecho.**
+  que es `AppShell`. `today` y `plan` **se hacen juntas**, que es una sola receta para las
+  dos (decisión, 17 sep 2026), y `routine-b` va última por su `arc: -240`.
 - **C · 5 regiones · recortadas de verdad y sin fuente.** `kpis` (05.A) · `pace` (05.B) ·
   `chat`(Agentes) y `log` (04.B) no tienen pantalla transpilada — el único 04.B que existe
   es `AgenteWizardModal`, que es otro contenido. `team` (04.A) **sí** tiene `AgentesRoster`
@@ -390,7 +422,7 @@ npx tsc --noEmit          ✓
 npm run encuadre          ✓ 32/32 regiones
 npm run recorrido         ✓ 4/4 chequeos · pico angular 4,73°/frame
 npm run paneo             ✓ 45/45 vuelos · pico 955 px/frame  ← NUEVO
-npx remotion compositions ✓ 27 composiciones
+npx remotion compositions ✓ 28 composiciones
 ```
 
 ### Por qué apareció `npm run paneo`
