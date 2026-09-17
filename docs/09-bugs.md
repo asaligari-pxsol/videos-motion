@@ -287,7 +287,7 @@ recibir un arrastre sin que se note.
 
 ---
 
-## 10 · `p7-erp.sale` muestra una tarjeta del repo, no una pantalla del `.dc` — ABIERTO (20 ago 2026)
+## 10 · `p7-erp.sale` muestra una tarjeta del repo, no una pantalla del `.dc` — **PARCIALMENTE RESUELTO** (17 sep 2026)
 
 **Qué se ve.** La parada rotulada `09.E · La venta del bar baja el stock por receta`
 (frames 3185–3285) muestra un ticket de bar: *Bar · Mesa 4*, *Gin tonic*, *$ 8.400*, y una
@@ -321,6 +321,77 @@ armados desde el `decisionRows` de la 05.D, más un punto extrapolado).
 se usan desde `src/world/nodes/ProductScreen.tsx`, que es **código huérfano** (cero referencias
 desde todo `src/`). `PmsScreenFull` aparece únicamente como fondo desenfocado.
 
-**Por qué está abierto y no arreglado.** Decisión: se reporta y se atiende aparte.
-El arreglo no es cosmético — es reemplazar cinco paradas por sus regiones reales del `.dc`, y
-eso cambia altos, y con los altos cambia el zoom que calcula `framing.ts`.
+**Por qué estuvo abierto un mes.** Decisión: se reporta y se atiende aparte. El
+arreglo no es cosmético — es reemplazar cinco paradas por sus regiones reales del `.dc`, y eso
+cambia altos, y con los altos cambia el zoom que calcula `framing.ts`.
+
+### Estado al 17 sep 2026 · tres de las cinco, hechas
+
+Se atendieron desde el otro lado: el punto 2 de `PENDIENTE-HORIZONTAL.md` venía arreglando el
+**recorte** de las regiones, y el camino que eligió —reemplazar el tile por la pantalla real—
+es el arreglo de este bug.
+
+| Parada | Estado |
+|---|---|
+| `p7-erp.sale` | ✅ **resuelta** · pasó a `ErpPosSale`, el piloto del camino nuevo |
+| `p1-pms.today` | ✅ **resuelta** · pasó a la tarjeta de arribos y salidas de la 01.A real. **El label de la región cambió**: los cuatro KPI no existían y la parada ya no los promete |
+| `p1-pms.plan` | ✅ **resuelta** · pasó a una ventana sobre la grilla real, con la banda de conteos y las reservas como barras |
+| `p2-motor.scenarios` | ⛔ **abierta** |
+| `p2-motor.chat` | ⛔ **abierta** |
+
+⚠️ **Las dos que quedan son el eje que el punto 2 no toca.** El barrido del 17 sep midió que
+`scenarios` y `chat` **no están recortadas** (grupo A: miden 473 y 475 contra un `focusH` de
+501), así que por el lado del encuadre no había nada que hacer y se les borró el `focusH` sin
+tocar la pantalla. Pero su **contenido** sigue siendo el que este bug describe: inventado. Son
+dos problemas distintos sobre la misma parada, y arreglar uno no arregla el otro.
+
+### ⚠️ Corrección a la lista de parciales: `p6-crm.inbox` no era una
+
+Este bug decía: *"la columna de canal Correo/WhatsApp/Booking se agrega acá; en el `.dc` las
+cinco filas son mails"*. **Es falso**, verificado sobre el export el 17 sep 2026:
+`06 CRM.dc.html` trae las cinco filas **con su chip de canal** —Correo, WhatsApp, Correo,
+WhatsApp y Booking— y una nota que es textual:
+
+> *"Los hilos entran de arriba hacia abajo y los pills de canal aparecen después, uno por uno:
+> correo, WhatsApp, Booking. Es el plano que muestra que todo llega al mismo lugar."*
+
+La lista de mails que este bug miraba es **otra región** del mismo `.dc` (la de la casilla, con
+`mailbox`/`from`/`subject`). `CrmInbox` transcribe la correcta y es fiel.
+
+Importa porque el 17 sep esa fila decidió un encuadre: al pasar `p6-crm.inbox` a la pantalla
+real había que sacar contenido, y sacar una fila costaba justo la de Booking. Se sacó el título
+en su lugar. **La nota del `.dc` dice que eso estuvo bien.**
+
+## 11 · La 01.B tiene las dos columnas desfasadas medio renglón — ABIERTO (17 sep 2026)
+
+**Qué se ve.** En la parada `p1-pms.plan`, que desde el 17 sep 2026 encuadra la grilla real, el
+número de habitación **no se alinea con su barra de reserva**: queda a igual distancia de dos.
+Lo mismo le pasa a la banda de arriba — `Disponibles` no cae en la fila de conteos que le
+corresponde, sino entre esa y la siguiente.
+
+**Medido**, aislando tres habitaciones con `Region-Medida` sobre la pieza a 1:1:
+
+| | y de la pieza |
+|---|---|
+| etiqueta `101` | 206–254 |
+| su barra (`R. Ovalle`) | 185–244 |
+| paso de fila | 30 px exactos en las dos columnas |
+
+O sea **16 px de desfasaje sobre un paso de 30**: medio renglón.
+
+**Causa raíz, en el `.dc` y no en la transcripción.** En
+`assets/claude-design/01 PMS.dc.html`, la columna izquierda arranca con el botón «Ocultar
+categorías» declarado `height: 58px` **más `margin: 8px`** —74 px ocupados— y la columna de
+días arranca con su encabezado de `height: 58px` **sin margen**. Son exactamente los 16 px.
+
+**Por qué recién ahora.** El desfasaje siempre estuvo, pero la 01.B no se veía en el video: la
+parada mostraba un tile inventado (ver bug 10). Al encuadrar la pantalla real a zoom 2,44 los
+16 px del `.dc` pasan a ser 39 px de pantalla, y ahí se lee.
+
+**No se toca desde el repo** (regla dura #1): si hay que corregirlo, se corrige en Claude Design
+y se vuelve a exportar. Queda reportado y no tapado (regla de método 1).
+
+**Consecuencia mientras tanto**, y está documentada en `pmsPlanes.tsx`: como el hueco entre
+barras y el hueco entre etiquetas no se superponen nunca, **no existe un borde horizontal que
+corte limpio**. Por eso la ventana de esa parada no termina en un hueco sino en el final del
+contenido: entran seis habitaciones y el recorte cae 10 px después de la última.

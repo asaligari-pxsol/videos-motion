@@ -132,8 +132,8 @@ CSS ni de una estimación.
 
 | Región | `h` decl. | `h` medido | dif | `focusH` | ¿recortada? | fuente real | grupo |
 |---|---|---|---|---|---|---|---|
-| `p1.today` | 700 | **654** | −46 | 485 | **sí** · 169 px (25,8 %) | `PmsScreenFull` 01.A | **B** |
-| `p1.plan` | 610 | **598** | −12 | 501 | **sí** · 97 px (16,2 %) | `PmsOccupancyPlan` 01.B | **B** |
+| ~~`p1.today`~~ | ~~700~~ | ~~654~~ | ~~−46~~ | — | resuelta · era **B** | `PmsScreenFull` 01.A ⚠️ | ✅ |
+| ~~`p1.plan`~~ | ~~610~~ | ~~598~~ | ~~−12~~ | — | resuelta · era **B** | `PmsOccupancyPlan` 01.B | ✅ |
 | `p2.rates` | 620 | **487** | −133 | 501 | **no** | dudosa (`MotorModuleCard`) | **A** |
 | `p2.scenarios` | 540 | **473** | −67 | 501 | **no** | `MotorScenarios` 02.F | **A** |
 | `p2.chat` | 660 | **475** | −185 | 501 | **no** | `MotorAgentChat` 02.G | **A** |
@@ -187,9 +187,9 @@ Junto con ellas se arregló `routine-b`, que es grupo B pero era el mismo trabaj
 | `p6.templates` | 590 | **488** | 1,88 → **1,93** | 30,0 → **30,8 px** |
 | `p8.routine-b` | 560 | **598** | 1,876 (igual) | 30,0 px (igual) |
 
-**Quedan 8 regiones con `focusH`**, de las 17 con las que arrancó el punto 2: las seis del
-grupo A, más **`p5.decision`** y **`p6.inbox`**, las tres tandas el 17 sep 2026 (commits
-`0fbe487`, `bc2653a` y `53ebdc7`).
+**Quedan 6 regiones con `focusH`**, de las 17 con las que arrancó el punto 2. Todo el 17 sep
+2026: las seis del grupo A (`0fbe487`), `p5.decision` (`bc2653a`), `p6.inbox` (`53ebdc7`) y
+**`p1.today` + `p1.plan` juntas** (`38ab201`).
 
 ### `p5.decision` · lo que agregó al método, y no estaba en el piloto
 
@@ -215,6 +215,55 @@ pieza ahora *mide* menos que el techo en vez de *quedar cortada* en él.
 Corolario para las que faltan del grupo B: antes de tocar nada, **medir el alto de la
 pantalla real y compararlo contra 501**. Si se pasa, la pregunta no es a qué ancho renderizar
 — es qué se saca.
+
+### `p1.today` + `p1.plan` · la receta de pantalla completa, y lo que el bug 10 ya sabía
+
+Hechas juntas el 17 sep 2026 por decisión: sus fuentes son **la misma forma**
+—pantallas de 1920 hardcodeado, la aplicación entera con rail y topbar, no un panel— así que
+la receta se escribe una vez. Es la de `ErpRowsPlane` y no la del piloto: **ventana sobre la
+pantalla**, con dos palancas separadas —el ancho de render decide *cuánto contenido* entra, el
+tamaño de la ventana decide *la legibilidad*—.
+
+| | Ventana | Render | Zoom | Cuerpo |
+|---|---|---|---|---|
+| `today` | 580 × 422 | 1920, el nativo | 2,227 | **31,2 px** |
+| `plan` | 679 × 385 | **1000** | 2,442 | **30,5 px** |
+
+En `plan` la palanca del ancho sí sirve, y es el caso más claro que hay: la grilla es
+`250px 1fr` con los días en `repeat(14, 1fr)`, o sea que angostar el render angosta los días y
+deja quieta la columna de habitaciones. **A 1920 entran 3,6 días en la ventana; a 1000 entran
+8.** El cuerpo no cambia en ningún caso — lo que cambia es cuántas fechas ve el espectador.
+
+#### ⚠️ El `today` que este documento prometía no existía, y el bug 10 lo decía desde agosto
+
+`PmsTodayTile` dibuja cuatro KPI —OCUPACIÓN DE HOY 82 %, LLEGADAS 12, SALIDAS 9, EN LIMPIEZA
+6— y **ninguno de los cuatro existe en `PmsScreenFull`**, que es el panel de bienvenida. La
+tabla de este punto la daba como «fuente real» mirando de qué `.dc` venía, no qué dibujaba.
+
+**No es un hallazgo nuevo: es el bug 10 de `docs/09-bugs.md`, abierto el 20 ago 2026**, que ya
+había verificado exactamente esto contra el export —y también que la 01.B real es la grilla de
+barras y no una lista de habitaciones con chips—. El inventario de `PLAN-REFLOW-2COL.md` lo
+contradecía sin citarlo. **El bug tenía razón y el inventario no.**
+
+Lección de método, que es la tercera vez que aparece: **«hay pantalla del mismo `.dc`» no es
+«hay fuente». Hay que mirar qué dibuja.** Y antes de inventariar, leer `09-bugs.md`.
+
+La parada pasó a la tarjeta **«Arribos (Check-in) y Salidas (Check-out) de hoy»**, que es lo
+más cercano que el `.dc` tiene, y **el label de la región cambió** para decir lo que la pieza
+muestra: se perdieron el 82 % de ocupación y EN LIMPIEZA, se ganaron los nombres y las fechas
+reales. Con el label se fue el `displayFontSize`, que existía por las cifras grandes del tile.
+
+#### ⚠️ Y encuadrar la 01.B real destapó un defecto del `.dc`
+
+Las dos columnas de la grilla están **desfasadas 16 px sobre un paso de fila de 30** —medio
+renglón—, así que el número de habitación queda a igual distancia de dos barras. La causa está
+en `01 PMS.dc.html`: el botón «Ocultar categorías» lleva `height: 58px` **más `margin: 8px`** y
+el encabezado de días lleva `height: 58px` sin margen.
+
+Está en el `.dc`, no en la transcripción, así que **no se toca desde el repo** (regla dura #1)
+y queda reportado como **bug 11**. Consecuencia práctica: como el hueco entre barras y el hueco
+entre etiquetas no se superponen nunca, **no existe un borde horizontal que corte limpio**, y
+por eso esa ventana termina en el final del contenido y no en un hueco.
 
 ### `p6.inbox` · el chequeo de los 501 funcionando, y la respuesta fue otra
 
@@ -260,9 +309,9 @@ B.**
   **menos** que su propio `focusH`, así que `framedHeight()` devuelve un alto que la pieza
   no tiene y el zoom queda más bajo de lo que podría. **Se arregla corrigiendo el `h` y
   borrando el `focusH`. No hay que tocar ninguna pantalla.**
-- **B · 5 regiones · recortadas de verdad, y hay fuente real del mismo `.dc`. Van 2 de 5.**
-  ~~`decision`~~ ✅ · ~~`inbox`~~ ✅ (las dos el 17 sep 2026) · `today` · `plan` ·
-  `routine-b`. Es el camino del piloto. A `routine-b` ya se le corrigió el `h` con el grupo A, pero **sigue
+- **B · 5 regiones · recortadas de verdad, y hay fuente real del mismo `.dc`. Van 4 de 5.**
+  ~~`decision`~~ ✅ · ~~`inbox`~~ ✅ · ~~`today`~~ ✅ · ~~`plan`~~ ✅ (las cuatro el 17 sep
+  2026) · falta **`routine-b`**, que va última por su `arc: -240`. Es el camino del piloto. A `routine-b` ya se le corrigió el `h` con el grupo A, pero **sigue
   recortada**: le falta el reemplazo.
 
   ⚠️ **Las cinco fuentes no son la misma receta**, verificado leyendo las cinco: `decision`
@@ -422,7 +471,7 @@ npx tsc --noEmit          ✓
 npm run encuadre          ✓ 32/32 regiones
 npm run recorrido         ✓ 4/4 chequeos · pico angular 4,73°/frame
 npm run paneo             ✓ 45/45 vuelos · pico 955 px/frame  ← NUEVO
-npx remotion compositions ✓ 28 composiciones
+npx remotion compositions ✓ 29 composiciones
 ```
 
 ### Por qué apareció `npm run paneo`

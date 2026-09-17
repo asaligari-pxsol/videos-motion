@@ -53,10 +53,11 @@ En los dos casos la referencia de método es B1.
 | **B6** | **El piloto del camino nuevo: `p7.sale` a la pantalla real** | ✅ **hecho** — 17 sep 2026, ver abajo |
 | **B7** | **Grupo B · 1 de 5: `p5.decision` a `RmsDecisionGrid`** | ✅ **hecho** — 17 sep 2026, ver abajo |
 | **B8** | **Grupo B · 2 de 5: `p6.inbox` a una ventana de `CrmInbox`** | ✅ **hecho** — 17 sep 2026, ver abajo |
+| **B9** | **Grupo B · 3 y 4 de 5: `p1.today` y `p1.plan`, juntas** | ✅ **hecho** — 17 sep 2026, ver abajo |
 
-**La métrica de progreso es cuántas regiones quedan con `focusH` puesto: hoy **8**, objetivo
+**La métrica de progreso es cuántas regiones quedan con `focusH` puesto: hoy **6**, objetivo
 0.** (16 al escribirse este documento, 10 después del grupo A, 9 con `decision`, 8 con
-`inbox`.) No sirve que `encuadre` dé verde — ya lo da (ver el cierre de este documento).
+`inbox`, **6 con `today` y `plan`**.) No sirve que `encuadre` dé verde — ya lo da (ver el cierre de este documento).
 
 **Cómo se verificó que B3–B5 nunca se empezaron** (16 sep 2026): `grep -rn spanAll src/`
 da cero y `kit.tsx` no tiene ningún mecanismo de columnas — su `tileBase` es
@@ -407,7 +408,7 @@ dos columnas resuelve bien:
 Cada paso de B2 a B5 cierra con los cinco en verde (CLAUDE.md, regla de método 5):
 
 ```bash
-npx remotion compositions                    # 28 composiciones — 22 + los dos stills de la 09.E + los dos de la 05.D + el de la 06.A + el medidor de regiones
+npx remotion compositions                    # 29 composiciones — 22 + los stills de la 09.E, la 05.D, la 06.A y la 01.B + el medidor de regiones
 npx --no-install tsx scripts/encuadre.ts     # 32/32 regiones
 npx --no-install tsx scripts/recorrido.ts    # 4/4
 npx --no-install tsx scripts/paneo.ts        # 45/45 vuelos
@@ -676,6 +677,76 @@ wrapper lleva `width`.** Es lo que `ErpRowsPlane` ya hacía con `PUSHIN_SCREEN_W
 
 ---
 
+## B9 · Grupo B, 3 y 4 de 5 · `p1.today` y `p1.plan`, juntas · HECHO (17 sep 2026)
+
+Van juntas por decisión, y el motivo es el que las distingue de las dos anteriores:
+**sus fuentes son la misma forma.** `PmsScreenFull` y `PmsOccupancyPlan` son pantallas de 1920
+hardcodeado —la aplicación entera, con rail y topbar— y no paneles `dcCardSurface`. La receta
+es una sola y se escribe una vez.
+
+### La receta de pantalla completa
+
+Es la de `ErpRowsPlane`, no la del piloto: **ventana con `overflow: hidden` y la pantalla
+trasladada adentro**. Lo que conviene tener separado son sus dos palancas, porque hacen cosas
+distintas:
+
+1. **El ancho de render** decide *cuánto contenido* entra en la ventana. No cambia el cuerpo.
+2. **El tamaño de la ventana** decide *la legibilidad*: el zoom es `min(1680/w, 940/h)`.
+
+Y el wrapper lleva `width`, que es la trampa de B8.
+
+| | Ventana | Render | Zoom | Cuerpo |
+|---|---|---|---|---|
+| `today` | 580 × 422 | 1920, el nativo | 2,227 | **31,2 px** |
+| `plan` | 679 × 385 | **1000** | 2,442 | **30,5 px** |
+
+`plan` es el caso más limpio de la palanca 1 que hay en el repo: la grilla es `250px 1fr` con
+los días en `repeat(14, 1fr)`, así que angostar el render angosta los días y deja quieta la
+columna de habitaciones. **A 1920 entran 3,6 días en la ventana; a 1000 entran 8.**
+
+### ⚠️ Este documento tenía mal a `today`, y el bug 10 lo sabía desde agosto
+
+El inventario de este plan daba `PmsScreenFull` 01.A como «fuente real» de `today`. **La
+pantalla no tiene lo que el tile dibuja**: los cuatro KPI —ocupación 82 %, llegadas 12, salidas
+9, en limpieza 6— no están en ninguna parte de la 01.A, que es el panel de bienvenida.
+
+Eso estaba **verificado y escrito desde el 20 ago 2026** en `docs/09-bugs.md` → bug 10, que
+además dice lo mismo de la 01.B (la lista de habitaciones con chips no existe; la 01.B real es
+la grilla de barras). El inventario lo contradijo sin citarlo.
+
+**Tercera vez que el inventario se corrige, y siempre por lo mismo:** «hay pantalla del mismo
+`.dc`» no es «hay fuente». Las tres correcciones fueron *transpilada ≠ pantalla completa*,
+*pantalla completa ≠ acepta `width`*, y ahora *existe ≠ dibuja lo que la parada muestra*.
+Antes de inventariar, leer `09-bugs.md`.
+
+`today` pasó a la tarjeta de arribos y salidas —lo más cercano que el `.dc` tiene— y **el label
+de la región cambió**, con su `displayFontSize`. Se pierden el 82 % de ocupación y EN LIMPIEZA.
+
+### ⚠️ Encuadrar la 01.B real destapó el bug 11
+
+Las dos columnas de la grilla están desfasadas **16 px sobre un paso de fila de 30**, y la causa
+está en el `.dc`: el botón «Ocultar categorías» lleva `margin: 8px` y el encabezado de días no.
+No se toca desde el repo (regla dura #1). El detalle y la medición están en `09-bugs.md` → 11.
+
+Consecuencia para el encuadre: **no existe un borde horizontal que corte limpio**, porque el
+hueco entre barras y el hueco entre etiquetas no se superponen nunca. La ventana termina en el
+final del contenido —seis habitaciones y 10 px de aire— y no en un hueco. La primera versión
+medía 375 y partía el `Doble` de la habitación 212: **se vio en el still, no en un chequeo**,
+que es la segunda vez seguida.
+
+### Qué se tocó
+
+| Archivo | Qué |
+|---|---|
+| `screens/pms/PmsScreenFull.tsx` | `width`/`height` + `arribosIn` |
+| `screens/pms/PmsOccupancyPlan.tsx` | `width`/`height` + `roomsIn`, que corta las **dos** columnas |
+| `Root.tsx` | un still, `Screen-PMS-01B-PlanoOcupacion-1000`. La 01.A no lleva: no hay nada que angostar |
+| `world/nodes/pmsPlanes.tsx` | **archivo nuevo** · `PmsTodayPlane` y `PmsPlanPlane` |
+| `world/nodes/ProductNode.tsx` | las dos regiones dibujan sus planos; el gesto pasa a ser cascada en las dos |
+| `world/nodes/regions.ts` | `w/h/bodyFontSize` nuevos, **`focusH`/`focusDy` borrados**, y el label de `today` reescrito |
+
+---
+
 ## El barrido de los 16 `h` · 17 sep 2026 · **cambia el alcance del plan**
 
 Pedido después del piloto: *"antes de seguir con más reemplazos, medí el `h` real
@@ -688,7 +759,7 @@ de las 16 regiones restantes sobre su still. Es barato y puede cambiar todo el p
 | Grupo | Qué es | Cuántas | Cuáles |
 |---|---|---|---|
 | **A** | `h` mal declarado · **no están recortadas** | **6** ✅ **hecho** | `rates` · `scenarios` · `chat`(Motor) · `funnel` · `bulk` · `templates` |
-| **B** | recortadas de verdad · **con fuente real** | **5** · van 2 | ~~`decision`~~ ✅ · ~~`inbox`~~ ✅ · `today` · `plan` · `routine-b` |
+| **B** | recortadas de verdad · **con fuente real** | **5** · van 4 | ~~`decision`~~ ✅ · ~~`inbox`~~ ✅ · ~~`today`~~ ✅ · ~~`plan`~~ ✅ · `routine-b` |
 | **C** | recortadas de verdad · **sin fuente** | **5** | `kpis` · `pace` · `chat`(Agentes) · `log` · `team` (excluida) |
 
 ### Lo que esto le hace al plan
