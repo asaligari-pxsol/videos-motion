@@ -110,7 +110,7 @@ px de diferencia.
 en **30,0 px exactos**, justo sobre el piso de `MIN_BODY_PX`. No hay más margen para dar
 sin bajar la legibilidad.
 
-Aun así **17 regiones** siguen cortadas abajo. Las cinco peores y la más leve:
+Aun así **16 regiones** siguen con `focusH` puesto. Las cuatro peores y la más leve:
 
 | Región | `h` | encuadra | queda afuera |
 |---|---|---|---|
@@ -118,9 +118,39 @@ Aun así **17 regiones** siguen cortadas abajo. Las cinco peores y la más leve:
 | `p1.today` | 700 | **485** | 30,7 % |
 | `p5.kpis` | 713 | 501 | 29,7 % |
 | `p8.chat` | 674 | 516 | 23,4 % |
-| `p7.sale` | 640 | 501 | 21,7 % |
 | … | | | |
 | `p5.pace` | 522 | 501 | 4,0 % |
+
+⚠️ **`p7.sale` salió de la tabla el 17 sep 2026**, y no por el arreglo: **nunca había
+estado recortada.** Ver abajo.
+
+### ⚠️ `h` es un número declarado, y al menos uno estaba mal
+
+**Medido el 17 sep 2026 sobre el still del hold, no deducido.** La región `p7.sale`
+declaraba `h: 640` con `focusH: 501`, o sea "21,7 % afuera". El tile que dibujaba **medía
+414 px de alto**:
+
+```
+still World frame 3245 · bbox de la tarjeta = 788 × 776 px de pantalla
+zoom de la parada 1,876  →  pieza 420 × 413,6
+```
+
+788 / 1,876 da los 420 de `TILE_W` exactos, así que el zoom está bien y la pieza medía
+**414, no 640**. La tarjeta terminaba en y 1058 de un cuadro de 1080: **entraba entera, con
+22 px de sobra.** El `focusH: 501` era más alto que la propia pieza, o sea el caso que B1
+dejó anotado como *mal encuadre silencioso* — `framedHeight()` devolvía 501, el zoom
+bajaba a 1,876 cuando la pieza permitía 2,27, y los cinco chequeos daban verde igual.
+
+**Lo que esto NO significa.** Se verificaron tres regiones más de la tabla en el mismo
+barrido y las tres están recortadas de verdad: `p8.team` y `p5.kpis` llegan a y 1079 —el
+borde del cuadro— y `p1.today` también. O sea que el recorte es real y el problema sigue
+siendo el problema. Lo que está mal es **el número `h` de al menos una fila**.
+
+**Consecuencia para el plan:** antes de comprometer el resto de los reemplazos hay que
+**volver a medir el `h` de cada región sobre su still**. Cuesta un still por región
+(~40 s) más un `bbox`, y decide si la pieza necesita reemplazo o sólo que le corrijan el
+número. La métrica de progreso —cuántas regiones quedan con `focusH`— sigue valiendo, pero
+mide declaraciones, no recortes.
 
 ⚠️ **La fila `rail` ×9 salió de esta tabla** (corregido el 16 sep 2026). Listaba
 `h 1020 · 50,9 % afuera`, que es justo lo que arregló el commit `1efb77e`: `RailPlane`
@@ -251,7 +281,7 @@ npx tsc --noEmit          ✓
 npm run encuadre          ✓ 32/32 regiones
 npm run recorrido         ✓ 4/4 chequeos · pico angular 4,73°/frame
 npm run paneo             ✓ 45/45 vuelos · pico 955 px/frame  ← NUEVO
-npx remotion compositions ✓ 22 composiciones
+npx remotion compositions ✓ 24 composiciones
 ```
 
 ### Por qué apareció `npm run paneo`

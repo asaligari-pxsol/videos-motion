@@ -50,8 +50,9 @@ En los dos casos la referencia de método es B1.
 | **B3** | Mecanismo de 2 columnas en `kit` + `spanAll` del `Tile` | ⛔ **superado** — no se hace |
 | **B4** | Aplicar a los 9 del Grupo 1 y los 4 del Grupo 2 | ⛔ **superado** — las piezas se reemplazan por pantallas reales |
 | **B5** | Los 5 del Grupo 3 — chats, funnel, bulk, chart | ⛔ **superado** — ídem |
+| **B6** | **El piloto del camino nuevo: `p7.sale` a la pantalla real** | ✅ **hecho** — 17 sep 2026, ver abajo |
 
-**La métrica de progreso es cuántas regiones quedan con `focusH` puesto: hoy 17, objetivo
+**La métrica de progreso es cuántas regiones quedan con `focusH` puesto: hoy 16, objetivo
 0.** No sirve que `encuadre` dé verde — ya lo da (ver el cierre de este documento).
 
 **Cómo se verificó que B3–B5 nunca se empezaron** (16 sep 2026): `grep -rn spanAll src/`
@@ -59,7 +60,10 @@ da cero y `kit.tsx` no tiene ningún mecanismo de columnas — su `tileBase` es
 `flexDirection: "column"` y nada más. Quedaron superados antes de arrancar.
 
 **El piloto era `p2-motor` y no puede serlo**: Motor no tiene pantalla completa, sólo
-paneles. El candidato es **`p4-channel`**. Ver la corrección del inventario, abajo.
+paneles. Se propuso `p4-channel` y **se eligió `p7.sale`** (17 sep 2026): *"un piloto
+es donde conviene equivocarse barato, y sale está en el producto que ya tiene
+`ErpRowsPlane` y `ErpAccountsPlane` andando al lado. Si el patrón falla, se ve comparando
+contra dos casos que funcionan en el mismo archivo."* **`bulk` va segundo.**
 
 ---
 
@@ -358,7 +362,7 @@ plantearse partir el componente en vez de forzar las dos.
 
 | Componente | Región | `h` | afuera | Archivo |
 |---|---|---|---|---|
-| `ErpPosSaleTile` | `p7.sale` | 640 | 21,7 % | `productTiles.tsx` |
+| ~~`ErpPosSaleTile`~~ | `p7.sale` | ~~640~~ | ~~21,7 %~~ | ✅ **hecha** — pasó a `ErpSalePlane`, y el `h` estaba mal: ver B6 |
 | `AgenteSystemLog` | `p8.log` | 630 | 20,5 % | `agentes/tiles.tsx` |
 | `MotorRatesTile` | `p2.rates` | 620 | 19,2 % | `productTiles.tsx` |
 | `CrmTemplatesTile` | `p6.templates` | 590 | 15,1 % | `productTiles.tsx` |
@@ -398,7 +402,7 @@ dos columnas resuelve bien:
 Cada paso de B2 a B5 cierra con los cinco en verde (CLAUDE.md, regla de método 5):
 
 ```bash
-npx remotion compositions                    # 22 composiciones
+npx remotion compositions                    # 24 composiciones — 22 + los dos stills de la 09.E
 npx --no-install tsx scripts/encuadre.ts     # 32/32 regiones
 npx --no-install tsx scripts/recorrido.ts    # 4/4
 npx --no-install tsx scripts/paneo.ts        # 45/45 vuelos
@@ -421,3 +425,104 @@ npx --no-install tsx -e "import {NODE_REGIONS} from './src/world/nodes/regions';
 Y ojo con B1: al sacarle el recorte a una pieza, **`focusH` y `focusDy` se borran en el
 mismo commit**. Dejarlos puestos sobre una pieza que ya entra es un mal encuadre silencioso
 que los cinco chequeos no atrapan.
+
+---
+
+## ⚠️ Tercera corrección al inventario: hay fuente real para 11 de las 17
+
+**17 sep 2026.** La segunda corrección filtró por **`AppShell`** y concluyó que quedaban
+dos pantallas usables. Ese filtro es el equivocado, y se ve en el patrón que el plan dice
+copiar: **`erpPlanes.tsx` no encuadra por chrome de aplicación.** Renderiza el contenido
+más angosto y recorta una ventana. El hallazgo que cita es textual —*"renderizar la
+pantalla MÁS ANGOSTA la vuelve MÁS legible"*— y no dice nada de rail ni de topbar.
+
+El filtro que decide es otro, y son tres preguntas: **¿hay fuente transpilada del mismo
+`.dc`?**, **¿se puede renderizar más angosta?**, **¿el resultado pasa los 30 px?**
+
+Mapeando las 17 regiones contra su sección del `.dc`:
+
+| | Cuántas | Cuáles |
+|---|---|---|
+| **Fuente real del mismo `.dc`** | **11** | `today` 01.A `PmsScreenFull` · `plan` 01.B `PmsOccupancyPlan` · `scenarios` 02.F · `chat`(p2) 02.G · `funnel` 08.D `WebFunnel` · `bulk` 03.C `ChannelBulkSync` · `decision` 05.D `RmsDecisionGrid` · `inbox` 06.A y `templates` 06.B `CrmInbox` · **`sale` 09.E `ErpPosSale`** · `routine-b` 04.C `RutinasList` |
+| Excluida por decisión | 1 | `team` 04.A — cuesta los siete chibis |
+| Fuente dudosa | 1 | `rates` 02.D → `MotorModuleCard` es tarjeta de módulo, no la pantalla |
+| **Sin fuente real** | 4 | `kpis` 05.A · `pace` 05.B · `chat`(p8) y `log` 04.B — el único 04.B transpilado es `AgenteWizardModal`, que es otro contenido |
+
+El inventario de diez también dejaba afuera `PmsScreenFull`, `MotorModuleCard`,
+`AgenteWizardModal`, `ChannelFlow` y `MotorFlow`.
+
+### Y la fila del `establishing` se tacha
+
+La tabla de mediciones de la segunda corrección listaba *"`ChannelListScreen` entera,
+`establishing` → 13,1 px ✓ el flag exime del mínimo, para eso existe"*. **Eso es
+exactamente el plano contenedor que se sacó el 20 ago 2026**, por la regla:
+*ninguna parada puede quedarse sobre una pantalla que no se lee*. Verificado: hoy la única
+región con `establishing` en todo el video es el mosaico de tres webs, que es un plano de
+**reconocimiento**, no de lectura. No es una salida disponible.
+
+---
+
+## B6 · El piloto · `p7.sale` a la pantalla real · HECHO (17 sep 2026)
+
+La región `09.E · La venta del bar baja el stock por receta` la dibujaba `ErpPosSaleTile`:
+una pila retrato de 420 px de ancho. La transcripción del `.dc`, **`ErpPosSale`, dibuja el
+mismo contenido ya apaisado** —el ticket a la izquierda, el depósito a la derecha—, y no la
+usaba nadie.
+
+O sea que **el reflow a dos columnas que B4 iba a escribir a mano para esta pieza ya estaba
+hecho en la fuente**, y el tile era la versión que lo deshacía. Ése es el argumento entero
+del camino nuevo, y acá se ve sin interpretación.
+
+### Qué se tocó
+
+| Archivo | Qué |
+|---|---|
+| `screens/erp/index.tsx` | `ErpPosSale` recibe el prop `width`, con default `SCENE_WIDTH` — el default reproduce la transcripción tal cual |
+| `Root.tsx` | dos composiciones de still, `Screen-ERP-09E-VentaBar-1180` y `-848`, mismo criterio que los dos anchos de la 09.B |
+| `world/nodes/erpPlanes.tsx` | `ErpSalePlane` + `ERP_SALE_W/H/BODY` |
+| `world/nodes/ProductNode.tsx` | la región dibuja el plano; **los props de animación son los mismos** |
+| `world/nodes/regions.ts` | `w/h/bodyFontSize` nuevos y **`focusH`/`focusDy` borrados en el mismo commit** (lección de B1) |
+
+### La medición
+
+Sobre stills, no deducida del CSS:
+
+| Ancho de render | Pieza | Zoom | Cuerpo en cuadro |
+|---|---|---|---|
+| 1180 (`SCENE_WIDTH`, nativo) | 1159 × 285 | 1,449 | **23,2 px** ✗ |
+| **848** | **840 × 285** | **2,000** | **32,0 px** ✓ |
+
+**El alto no se movió: 285 px a los dos anchos**, o sea que angostar no partió ninguna
+línea. Verificado en el still: ni el nombre del insumo ni la píldora «Cargado a la
+habitación 214» se truncan.
+
+848 da una pieza de 840 px, que es la mitad justa de la zona útil y deja el zoom en 2,00 —
+el mismo de `suppliers-rows`. El texto más chico de la pieza es la bajada «1 unidad» de
+15 px, que a ese zoom da **30,0 px**: la pieza entera queda sobre el piso, no sólo lo que
+declara `bodyFontSize`.
+
+### Lo que el piloto enseñó, y es lo caro
+
+**El `h` declarado de la región estaba mal, y el recorte que este plan iba a arreglar no
+existía.** El detalle está en `PENDIENTE-HORIZONTAL.md` §2: `p7.sale` declaraba `h: 640`
+y la pieza medía **414**. Entraba entera con 22 px de sobra.
+
+Así que el piloto **no recuperó 21,7 % de contenido perdido: no había nada perdido.** Lo
+que sí dio, y es real:
+
+- cuerpo de **30,0 → 32,0 px**
+- la pantalla real del `.dc` en vez de un tile inventado que duplicaba `recipe`
+- composición apaisada: la pieza ocupa **1680 × 570** del cuadro contra los 788 × 776 de
+  antes, en un cuadro que es apaisado
+- una región menos con `focusH`: **17 → 16**
+
+**Antes de comprometer los otros 10 reemplazos hay que volver a medir el `h` de cada región
+sobre su still.** Tres del barrido —`p8.team`, `p5.kpis`, `p1.today`— están recortadas de
+verdad, así que el problema es real; pero al menos un `h` de la tabla era ficción, y un
+reemplazo que se justifica con un número inventado no se puede defender después.
+
+### Lo que quedó afuera
+
+`ErpPosSaleTile` sigue exportado en `productTiles.tsx` y ya no lo usa nadie en `World`. No
+se borró en este commit a propósito: borrar tiles es una decisión de limpieza que conviene
+tomar de una sola vez cuando se sepa cuántos van a quedar huérfanos.
