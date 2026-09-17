@@ -402,7 +402,7 @@ dos columnas resuelve bien:
 Cada paso de B2 a B5 cierra con los cinco en verde (CLAUDE.md, regla de método 5):
 
 ```bash
-npx remotion compositions                    # 24 composiciones — 22 + los dos stills de la 09.E
+npx remotion compositions                    # 25 composiciones — 22 + los dos stills de la 09.E + el medidor de regiones
 npx --no-install tsx scripts/encuadre.ts     # 32/32 regiones
 npx --no-install tsx scripts/recorrido.ts    # 4/4
 npx --no-install tsx scripts/paneo.ts        # 45/45 vuelos
@@ -526,3 +526,49 @@ reemplazo que se justifica con un número inventado no se puede defender despué
 `ErpPosSaleTile` sigue exportado en `productTiles.tsx` y ya no lo usa nadie en `World`. No
 se borró en este commit a propósito: borrar tiles es una decisión de limpieza que conviene
 tomar de una sola vez cuando se sepa cuántos van a quedar huérfanos.
+
+---
+
+## El barrido de los 16 `h` · 17 sep 2026 · **cambia el alcance del plan**
+
+Pedido después del piloto: *"antes de seguir con más reemplazos, medí el `h` real
+de las 16 regiones restantes sobre su still. Es barato y puede cambiar todo el plan."*
+
+**Cambió todo el plan.** La tabla completa —`h` declarado, `h` medido, diferencia y si el
+`focusH` compensa un desborde real o un número mal declarado— está en
+`PENDIENTE-HORIZONTAL.md` §2. Acá va lo que decide el alcance.
+
+| Grupo | Qué es | Cuántas | Cuáles |
+|---|---|---|---|
+| **A** | `h` mal declarado · **no están recortadas** | **6** | `rates` · `scenarios` · `chat`(Motor) · `funnel` · `bulk` · `templates` |
+| **B** | recortadas de verdad · **con fuente real** | **5** | `today` · `plan` · `decision` · `inbox` · `routine-b` |
+| **C** | recortadas de verdad · **sin fuente** | **5** | `kpis` · `pace` · `chat`(Agentes) · `log` · `team` (excluida) |
+
+### Lo que esto le hace al plan
+
+1. **Las 11 "reemplazables" no son 11: son 5.** La tercera corrección contó fuentes reales,
+   que es una pregunta distinta de *¿hace falta reemplazar?*. Seis de esas 11 no necesitan
+   nada de la pantalla real para dejar de estar recortadas, **porque no lo están**.
+2. **`bulk` —"la joya", el ÉNFASIS que iba a ser el segundo piloto— es grupo A.** Mide 448
+   contra un `focusH` de 501: el plano entra entero y siempre entró. Si igual se quiere
+   pasar a `ChannelBulkSync`, el argumento tiene que ser el contenido —la pantalla real
+   pinta los 7 meses y propaga el log— y **no el recorte**, que no existe.
+3. **El grupo A no toca pantallas.** Es corregir un número y borrar dos campos por región:
+   el `focusH` cae solo. Y al caer, el zoom sube: las seis piezas pasan a encuadrarse contra
+   su alto real.
+4. **El error tiene un archivo.** Las diez regiones de `productTiles.tsx` están
+   sobredeclaradas (−12 a −226 px) y las siete de `rms/tiles.tsx` y `agentes/tiles.tsx`
+   están medidas (±4). La única excepción es `routine-b`, **subdeclarada en 38 px**: su
+   ventana es más chica que su contenido, que es peor que un `focusH` de más.
+
+### El orden que sale de acá
+
+**A primero**, porque es barato, no toca pantallas y baja la métrica de 16 a 10 sin riesgo.
+Después **B**, que es el camino del piloto y ya tiene un caso probado. **C queda para
+decidir**: cuatro piezas sin fuente (hay que transpilar o rediseñar) más `team`, que Diseño
+ya excluyó por los chibis.
+
+⚠️ **Y ojo con el grupo A**: sacar el `focusH` sube el zoom de esas seis paradas, y B1 dejó
+anotado que **cada pieza que deja de estar recortada mueve su zoom y puede mover otras
+cosas** —el arco del vuelo a Agentes tuvo que bajar de 1020 a 988 por eso—. Los cinco
+chequeos se corren igual, y `paneo` es el que mira eso.

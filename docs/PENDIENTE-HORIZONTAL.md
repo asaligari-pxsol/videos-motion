@@ -124,41 +124,93 @@ Aun así **16 regiones** siguen con `focusH` puesto. Las cuatro peores y la más
 ⚠️ **`p7.sale` salió de la tabla el 17 sep 2026**, y no por el arreglo: **nunca había
 estado recortada.** Ver abajo.
 
-### ⚠️ `h` es un número declarado, y al menos uno estaba mal
+### ⚠️ `h` era un número declarado, y en 10 de 17 estaba mal
 
-**Medido el 17 sep 2026 sobre el still del hold, no deducido.** La región `p7.sale`
-declaraba `h: 640` con `focusH: 501`, o sea "21,7 % afuera". El tile que dibujaba **medía
-414 px de alto**:
+**Barrido completo del 17 sep 2026, medido región por región sobre su propio still** con la
+composición `Region-Medida` (ver «El medidor», abajo). Ninguno de estos números sale del
+CSS ni de una estimación.
+
+| Región | `h` decl. | `h` medido | dif | `focusH` | ¿recortada? | fuente real | grupo |
+|---|---|---|---|---|---|---|---|
+| `p1.today` | 700 | **654** | −46 | 485 | **sí** · 169 px (25,8 %) | `PmsScreenFull` 01.A | **B** |
+| `p1.plan` | 610 | **598** | −12 | 501 | **sí** · 97 px (16,2 %) | `PmsOccupancyPlan` 01.B | **B** |
+| `p2.rates` | 620 | **487** | −133 | 501 | **no** | dudosa (`MotorModuleCard`) | **A** |
+| `p2.scenarios` | 540 | **473** | −67 | 501 | **no** | `MotorScenarios` 02.F | **A** |
+| `p2.chat` | 660 | **475** | −185 | 501 | **no** | `MotorAgentChat` 02.G | **A** |
+| `p3.funnel` | 560 | **389** | −171 | 501 | **no** | `WebFunnel` 08.D | **A** |
+| `p4.bulk` | 600 | **448** | −152 | 501 | **no** | `ChannelBulkSync` 03.C | **A** |
+| `p5.kpis` | 713 | **713** | 0 | 501 | **sí** · 212 px (29,7 %) | — | **C** |
+| `p5.pace` | 522 | **523** | +1 | 501 | **sí** · 22 px (4,2 %) | — | **C** |
+| `p5.decision` | 609 | **605** | −4 | 501 | **sí** · 104 px (17,2 %) | `RmsDecisionGrid` 05.D | **B** |
+| `p6.inbox` | 620 | **538** | −82 | 501 | **sí** · 37 px (6,9 %) | `CrmInbox` 06.A | **B** |
+| `p6.templates` | 590 | **488** | −102 | 501 | **no** | `CrmInbox` 06.B | **A** |
+| `p8.team` | 759 | **760** | +1 | 501 | **sí** · 259 px (34,1 %) | `AgentesRoster` (excluida) | **C** |
+| `p8.chat` | 674 | **674** | 0 | 516 | **sí** · 158 px (23,4 %) | — | **C** |
+| `p8.log` | 630 | **630** | 0 | 501 | **sí** · 129 px (20,5 %) | — | **C** |
+| `p8.routine-b` | 560 | **598** | **+38** | 501 | **sí** · 97 px (16,2 %) | `RutinasList` 04.C | **B** |
+| ~~`p7.sale`~~ | ~~640~~ | ~~414~~ | ~~−226~~ | — | ya resuelta · era **A** | `ErpPosSale` 09.E | ✅ |
+
+### La regularidad: el error tiene un archivo
+
+No está repartido al azar. **Ordenado por quién dibuja la pieza, el error es de un solo
+archivo:**
+
+| Archivo | Regiones | Error de `h` |
+|---|---|---|
+| `shared/productTiles.tsx` | today, plan, rates, scenarios, chat, funnel, bulk, inbox, templates, sale | **−12 a −226, las diez sobredeclaradas** |
+| `rms/tiles.tsx` | kpis, pace, decision | 0, +1, −4 — **medidas** |
+| `agentes/tiles.tsx` | team, chat, log, routine-b | +1, 0, 0 … y **+38 en `routine-b`** |
+
+O sea: **los `h` de `productTiles.tsx` se estimaron y los de los otros dos archivos se
+midieron.** Es la misma división que ya había aparecido en B2 por otro lado —los dos
+`tiles.tsx` driftearon del kit pero cada uno es internamente consistente—, y explica por
+qué la tabla vieja de «17 recortadas» sobrevivió tanto: nadie volvió a medir las diez que
+venían de una estimación.
+
+⚠️ **`routine-b` es el único error al revés, y es el peor de los 17.** La pieza mide 598 y
+la región declara 560: **la ventana es más chica que el contenido.** No es sólo un `focusH`
+de más, es un `w/h` que miente sobre lo que hay adentro, que es justo lo que alimenta
+`REGION_WINDOWS`.
+
+### Los tres grupos
+
+- **A · 6 regiones · el `focusH` tapa un número mal declarado, no un desborde.**
+  `rates` · `scenarios` · `chat`(Motor) · `funnel` · `bulk` · `templates`. Las seis miden
+  **menos** que su propio `focusH`, así que `framedHeight()` devuelve un alto que la pieza
+  no tiene y el zoom queda más bajo de lo que podría. **Se arregla corrigiendo el `h` y
+  borrando el `focusH`. No hay que tocar ninguna pantalla.**
+- **B · 5 regiones · recortadas de verdad, y hay fuente real del mismo `.dc`.**
+  `today` · `plan` · `decision` · `inbox` · `routine-b`. Es el camino del piloto.
+- **C · 5 regiones · recortadas de verdad y sin fuente.** `kpis` (05.A) · `pace` (05.B) ·
+  `chat`(Agentes) y `log` (04.B) no tienen pantalla transpilada — el único 04.B que existe
+  es `AgenteWizardModal`, que es otro contenido. `team` (04.A) **sí** tiene `AgentesRoster`
+  pero está excluida por decisión: cuesta los siete chibis.
+
+### Dónde cae el corte, que era el otro pendiente de este punto
+
+El medidor lo contesta de paso, porque dibuja la pieza entera: el corte cae en `focusH`
+contado desde arriba. En **`p8.team`, el peor de los 17, cae a 501 sobre 760 — en el medio
+de la fila «Customer Experience»**. O sea que el video muestra cuatro agentes enteros, uno
+partido por la mitad, y **pierde Marketing y Operaciones**. Un corte de fila a la mitad se
+lee como error de render, no como encuadre.
+
+### El medidor
+
+`Region-Medida` (carpeta «Medicion» de `Root.tsx`) dibuja **una región sola, a zoom 1 y sin
+fondo**, para poder medirle el bbox de la tinta:
 
 ```
-still World frame 3245 · bbox de la tarjeta = 788 × 776 px de pantalla
-zoom de la parada 1,876  →  pieza 420 × 413,6
+npx remotion still Region-Medida salida.png   --props='{"node":"p5-rms","region":"kpis","t":200}'
+node scripts/pixeles.mjs bbox salida.png --tinta=clara --umbral=230
 ```
 
-788 / 1,876 da los 420 de `TILE_W` exactos, así que el zoom está bien y la pieza medía
-**414, no 640**. La tarjeta terminaba en y 1058 de un cuadro de 1080: **entraba entera, con
-22 px de sobra.** El `focusH: 501` era más alto que la propia pieza, o sea el caso que B1
-dejó anotado como *mal encuadre silencioso* — `framedHeight()` devolvía 501, el zoom
-bajaba a 1,876 cuando la pieza permitía 2,27, y los cinco chequeos daban verde igual.
+`t: 200` deja toda animación terminada — `rampCount` clampea de los dos lados. El lienzo es
+900×1400, holgado a propósito: si la pieza lo tocara, el número medido sería un piso y no un
+alto.
 
-**Lo que esto NO significa.** Se verificaron tres regiones más de la tabla en el mismo
-barrido y las tres están recortadas de verdad: `p8.team` y `p5.kpis` llegan a y 1079 —el
-borde del cuadro— y `p1.today` también. O sea que el recorte es real y el problema sigue
-siendo el problema. Lo que está mal es **el número `h` de al menos una fila**.
-
-**Consecuencia para el plan:** antes de comprometer el resto de los reemplazos hay que
-**volver a medir el `h` de cada región sobre su still**. Cuesta un still por región
-(~40 s) más un `bbox`, y decide si la pieza necesita reemplazo o sólo que le corrijan el
-número. La métrica de progreso —cuántas regiones quedan con `focusH`— sigue valiendo, pero
-mide declaraciones, no recortes.
-
-⚠️ **La fila `rail` ×9 salió de esta tabla** (corregido el 16 sep 2026). Listaba
-`h 1020 · 50,9 % afuera`, que es justo lo que arregló el commit `1efb77e`: `RailPlane`
-pasó a 840×470 apaisado con el panel en dos columnas, así que el rail **no tiene recorte**
-— entra entero a zoom 2,00 sin `focusH`. El número viejo sobrevivió a su propio arreglo.
-
-⚠️ Y `p1.today` encuadra **485**, no 501: bajó en el commit `0a66007`, medido sobre el
-still.
+**Se validó antes de usarlo**, con el mismo criterio con el que se validó `bbox`: reproduce
+los 840×285 de la 09.E que ya se habían medido por otro camino, sobre el still
+`Screen-ERP-09E-VentaBar-848`.
 
 El recorte está alineado al **borde superior** (`focusDy = -(h - focusH)/2`), así que el
 título de la tarjeta entra siempre y lo que se pierde es el final de la lista.
@@ -281,7 +333,7 @@ npx tsc --noEmit          ✓
 npm run encuadre          ✓ 32/32 regiones
 npm run recorrido         ✓ 4/4 chequeos · pico angular 4,73°/frame
 npm run paneo             ✓ 45/45 vuelos · pico 955 px/frame  ← NUEVO
-npx remotion compositions ✓ 24 composiciones
+npx remotion compositions ✓ 25 composiciones
 ```
 
 ### Por qué apareció `npm run paneo`

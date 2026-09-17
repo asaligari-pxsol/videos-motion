@@ -291,7 +291,7 @@ Dos corolarios de la misma familia:
 **Antes de todo render, y antes de todo commit que toque el mundo, la cámara o una región:**
 
 ```bash
-npx remotion compositions                    # 24 composiciones — 22 + los dos stills de la 09.E
+npx remotion compositions                    # 25 composiciones — 22 + los dos stills de la 09.E + el medidor de regiones
 npx --no-install tsx scripts/encuadre.ts     # 32/32 regiones
 npx --no-install tsx scripts/recorrido.ts    # 4/4 chequeos del recorrido
 npx --no-install tsx scripts/paneo.ts        # 45/45 vuelos
