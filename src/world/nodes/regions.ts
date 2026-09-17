@@ -13,6 +13,7 @@ import {
 } from "./erpPlanes";
 import { MOSAIC_BODY, MOSAIC_H, MOSAIC_W } from "./webPlanes";
 import { RMS_DECISION_BODY, RMS_DECISION_H, RMS_DECISION_W } from "./rmsPlanes";
+import { CRM_INBOX_BODY, CRM_INBOX_H, CRM_INBOX_W } from "./crmPlanes";
 import { LOGO_PLANE_BODY, LOGO_WINDOW_H, LOGO_WINDOW_W } from "./channelPlanes";
 import { RAIL_CARD_H, RAIL_CARD_W } from "../../screens/shared/RailPlane";
 
@@ -299,7 +300,20 @@ export const NODE_REGIONS: Readonly<Record<string, readonly NodeRegion[]>> = {
   // ── CRM ───────────────────────────────────────────────────────────────
   "p6-crm": stack([
     RAIL("CRM", ENTRY_TRAVEL, ENTRY_PULLBACK),
-    { id: "inbox", label: "06.A · Bandeja: correo, WhatsApp y OTA en una sola", w: 420, h: 620, focusH: 501, focusDy: -59.5, bodyFontSize: 16, travelFrames: 16, holdFrames: 96 },
+    {
+      // Era un tile retrato de 420×538 con `focusH: 501`, o sea con la fila de Booking
+      // —la única OTA de las cinco— partida al medio. Pasa a una **ventana** sobre la
+      // pantalla real: las cinco filas enteras, sin el título de la tarjeta. Sin `focusH`
+      // ni `focusDy`. Ver `crmPlanes.tsx` → `CrmInboxPlane` para por qué acá el corte cae
+      // arriba y no abajo.
+      id: "inbox",
+      label: "06.A · Bandeja: correo, WhatsApp y OTA en una sola",
+      w: CRM_INBOX_W,
+      h: CRM_INBOX_H,
+      bodyFontSize: CRM_INBOX_BODY,
+      travelFrames: 16,
+      holdFrames: 96,
+    },
     { id: "templates", label: "06.B · Se asigna y se responde con plantilla", w: 420, h: 488, bodyFontSize: 16, travelFrames: 14, holdFrames: 96 },
   ]),
 

@@ -11,6 +11,7 @@ import { ChannelLogoPlane } from "./channelPlanes";
 import { ErpAccountsPlane, ErpRowsPlane, ErpSalePlane } from "./erpPlanes";
 import { WebMosaicPlane } from "./webPlanes";
 import { RmsDecisionPlane } from "./rmsPlanes";
+import { CrmInboxPlane } from "./crmPlanes";
 import { RmsKpis, RmsPace, RmsRateChart } from "../../screens/rms/tiles";
 import {
   AgenteConversation,
@@ -21,7 +22,6 @@ import {
 } from "../../screens/agentes/tiles";
 import {
   ChannelBulkSyncTile,
-  CrmInboxTile,
   CrmTemplatesTile,
   MotorChatTile,
   MotorRatesTile,
@@ -238,8 +238,10 @@ export const ProductRegion: React.FC<{
       return <RmsDecisionPlane rowsIn={rampCount(t, 6, 5, 7)} accepted={rampCount(t, 56, 4, 14)} />;
 
     // ── CRM ───────────────────────────────────────────────────────────
+    // La 06.A con la pantalla real, recortada a sus cinco filas. Los props de animación
+    // son los mismos que tenía el tile. Ver `CrmInboxPlane`.
     case "p6-crm.inbox":
-      return <CrmInboxTile rowsIn={rampCount(t, 8, 5, 10)} opened={t > 74 ? 0 : -1} />;
+      return <CrmInboxPlane rowsIn={rampCount(t, 8, 5, 10)} opened={t > 74 ? 0 : -1} />;
     case "p6-crm.templates":
       return (
         <CrmTemplatesTile
