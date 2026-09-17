@@ -64,7 +64,12 @@ const tile = tileBase;
  *
  * Optimizados de 6,8 MB a 880 KB (lanczos a 340px de ancho, RGBA intacto).
  */
-const AVATARS = [
+/**
+ * Los siete chibis, en el orden de `agents`. **Exportado** desde el 17 sep 2026 porque la
+ * 04.D transpilada (`AgenteWorkflow`) dibuja el avatar del dueño de cada paso con el markup
+ * del `.dc`, que no es el de acá.
+ */
+export const AVATARS = [
   "pxsol-ia",
   "reservas",
   "recepcion",

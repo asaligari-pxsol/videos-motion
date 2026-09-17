@@ -34,7 +34,7 @@ import {
   ProductBeatSchema,
 } from "./scenes/products/products";
 import { PmsScreenFull, PmsOccupancyPlan, PmsModuleCard } from "./screens/pms";
-import { AgentesRoster, RutinasList } from "./screens/agentes";
+import { AgenteWorkflow, AgentesRoster, RutinasList } from "./screens/agentes";
 import { ErpSuppliersScreen } from "./screens/erp/ErpSuppliersScreen";
 import { ErpCollectAccountsScreen } from "./screens/erp/ErpCollectAccountsScreen";
 import { ErpPosSale } from "./screens/erp";
@@ -356,6 +356,18 @@ export const RemotionRoot: React.FC = () => {
         lados, asi que ningun valor se pasa de largo.
       */}
       <Folder name="Medicion">
+        {/*
+          04.D · el workflow, a ancho nativo. Es el still de medición de las dos paradas de
+          rutina: `from`/`to` recortan qué pasos entran, así que se mide con props.
+        */}
+        <Composition
+          id="Screen-IA-04D-Workflow-1180"
+          component={AgenteWorkflow}
+          durationInFrames={1}
+          fps={30}
+          width={1180}
+          height={900}
+        />
         <Composition
           id="Region-Medida"
           component={ProductRegion}
