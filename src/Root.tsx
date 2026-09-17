@@ -37,6 +37,7 @@ import { PmsScreenFull, PmsOccupancyPlan, PmsModuleCard } from "./screens/pms";
 import { AgentesRoster, RutinasList } from "./screens/agentes";
 import { ErpSuppliersScreen } from "./screens/erp/ErpSuppliersScreen";
 import { ErpCollectAccountsScreen } from "./screens/erp/ErpCollectAccountsScreen";
+import { ErpPosSale } from "./screens/erp";
 import { AgentesWizardScreen } from "./screens/agentes/AgentesWizardScreen";
 import { CameraRigPreview } from "./world/CameraRigPreview";
 import { World } from "./world/World";
@@ -227,6 +228,31 @@ export const RemotionRoot: React.FC = () => {
           width={1440}
           height={1000}
           defaultProps={{ width: 1440 }}
+        />
+        {/*
+          09.E + 09.F · la venta del bar, a los DOS anchos que usa el beat — mismo criterio
+          que la 09.B de arriba.
+
+          A diferencia de las otras dos no es una pantalla con `AppShell`: son las dos
+          tarjetas del `.dc` una al lado de la otra, y **ya vienen apaisadas**. Lo que se
+          mide acá es cuánto se puede angostar antes de que el layout se rompa.
+        */}
+        <Composition
+          id="Screen-ERP-09E-VentaBar-1180"
+          component={ErpPosSale}
+          durationInFrames={1}
+          fps={30}
+          width={1180}
+          height={400}
+        />
+        <Composition
+          id="Screen-ERP-09E-VentaBar-848"
+          component={ErpPosSale}
+          durationInFrames={1}
+          fps={30}
+          width={848}
+          height={400}
+          defaultProps={{ width: 848 }}
         />
         <Composition
           id="Screen-IA-04A-Agentes"

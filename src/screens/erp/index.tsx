@@ -293,16 +293,28 @@ export const ErpPosCard: React.FC<{ readonly rowsIn?: number }> = ({
  * `sold` dispara la venta y `dropped` cuántas líneas de la receta ya
  * descontaron. El orden importa: primero el ticket, después el depósito
  * moviéndose solo. Al revés no se entiende la causa.
+ *
+ * ## El prop `width`
+ *
+ * Mismo prop y misma razón que en `ErpSuppliersScreen` y `ErpCollectAccountsScreen`:
+ * **las dos tarjetas son proporcionales (`0,46` y `0,50` del ancho) y su texto es de
+ * tamaño fijo, así que renderizarlas más angostas las vuelve más legibles.** Es el
+ * hallazgo de la 09.B, anotado en `world/nodes/erpPlanes.tsx`.
+ *
+ * Por defecto vale `SCENE_WIDTH`, o sea que nada de lo que ya existía cambia: el default
+ * reproduce la transcripción tal cual. Lo usa `ErpSalePlane`, que la pide a 848 para que
+ * la pieza entera entre en cuadro a zoom 2,0 con el cuerpo en 32 px.
  */
 export const ErpPosSale: React.FC<{
   readonly sold?: boolean;
   readonly dropped?: number;
-}> = ({ sold = true, dropped = recipe.length }) => (
+  readonly width?: number;
+}> = ({ sold = true, dropped = recipe.length, width = SCENE_WIDTH }) => (
   <div style={{ display: "flex", gap: 26, fontFamily: uiFontFamily, alignItems: "flex-start" }}>
     <div
       style={{
         ...dcCardSurface,
-        width: SCENE_WIDTH * 0.46,
+        width: width * 0.46,
         padding: "28px 30px",
         display: "flex",
         flexDirection: "column",
@@ -352,7 +364,7 @@ export const ErpPosSale: React.FC<{
     <div
       style={{
         ...dcCardSurface,
-        width: SCENE_WIDTH * 0.5,
+        width: width * 0.5,
         padding: "28px 30px",
         display: "flex",
         flexDirection: "column",
