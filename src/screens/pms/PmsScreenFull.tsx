@@ -93,12 +93,16 @@ const Panel: React.FC<{
   </div>
 );
 
-export const PmsScreenFull: React.FC = () => {
+export const PmsScreenFull: React.FC<{
+  readonly width?: number;
+  readonly height?: number;
+  readonly arribosIn?: number;
+}> = ({ width = 1920, height = 1000, arribosIn = pmsArribos.length }) => {
   return (
     <div
       style={{
-        width: 1920,
-        height: 1000,
+        width,
+        height,
         background: "#0A0A0A",
         borderRadius: 20,
         overflow: "hidden",
@@ -348,7 +352,7 @@ export const PmsScreenFull: React.FC = () => {
               Arribos (Check-in) y Salidas (Check-out) de hoy
             </span>
             <div style={{ display: "flex", flexDirection: "column" }}>
-              {pmsArribos.map((a) => (
+              {pmsArribos.slice(0, arribosIn).map((a) => (
                 <div
                   key={a.name}
                   data-anim="arrival-row"

@@ -193,6 +193,21 @@ export const RemotionRoot: React.FC = () => {
           width={1920}
           height={1000}
         />
+        {/*
+          01.B al ancho que usa el plano del beat. Mismo criterio que la 09.B: la grilla
+          tiene columnas proporcionales y texto de tamaño fijo, así que angostarla mete más
+          días en la misma ventana sin cambiar el cuerpo. A 1920 entran 3,6 días; a 1000,
+          ocho.
+        */}
+        <Composition
+          id="Screen-PMS-01B-PlanoOcupacion-1000"
+          component={PmsOccupancyPlan}
+          durationInFrames={1}
+          fps={30}
+          width={1000}
+          height={1000}
+          defaultProps={{ width: 1000 }}
+        />
         <Composition
           id="Screen-PMS-01C-TarjetaModulo"
           component={PmsModuleCard}

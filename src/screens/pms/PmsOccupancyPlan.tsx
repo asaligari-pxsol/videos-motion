@@ -74,12 +74,16 @@ const RedButton: React.FC<{
   </span>
 );
 
-export const PmsOccupancyPlan: React.FC = () => {
+export const PmsOccupancyPlan: React.FC<{
+  readonly width?: number;
+  readonly height?: number;
+  readonly roomsIn?: number;
+}> = ({ width = 1920, height = 1000, roomsIn = planRooms.length }) => {
   return (
     <div
       style={{
-        width: 1920,
-        height: 1000,
+        width,
+        height,
         background: "#fff",
         borderRadius: 20,
         overflow: "hidden",
@@ -292,7 +296,7 @@ export const PmsOccupancyPlan: React.FC = () => {
             </span>
           ))}
 
-          {planRooms.map((r) => (
+          {planRooms.slice(0, roomsIn).map((r) => (
             <div
               key={r.number}
               data-anim="plan-room"
@@ -394,7 +398,7 @@ export const PmsOccupancyPlan: React.FC = () => {
             </div>
           ))}
 
-          {planRooms.map((r) => (
+          {planRooms.slice(0, roomsIn).map((r) => (
             <div
               key={r.number}
               style={{
