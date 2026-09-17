@@ -586,7 +586,18 @@ export const CAMERA_PATH: readonly CameraStop[] = [
     zoom: WIDE_SHOT_ZOOM,
     travelFrames: 58,
     holdFrames: 0,
-    flight: { zoomDip: 0.92, arc: -1250 },
+    // ⚠️ **El arco bajó de −1250 a −1200 el 17 sep 2026, y no por una decisión de motion.**
+    // El arco se mide en **píxeles de pantalla**, o sea `arc × zoom medio del vuelo`, y el
+    // zoom medio lo fija en parte la parada anterior — `p8-agentes.routine-b`. Al pasar esa
+    // parada a la pantalla real su zoom subió de 1,876 a 2,10, el zoom medio de este vuelo
+    // pasó de 0,30 a 0,31 y los −1250 quedaron en 392 px de pantalla contra un tope de 378.
+    //
+    // Es exactamente lo que dejó anotado B1 —*cada pieza que deja de estar recortada mueve
+    // su zoom y puede mover otras cosas*— y la segunda vez que pasa: el vuelo a Agentes ya
+    // había tenido que bajar de 1020 a 988 por lo mismo. **Ajuste forzado, no elegido**: el
+    // chequeo tira error y sin esto el repo no renderiza. Revisar cuando se trabaje el
+    // motion en serio.
+    flight: { zoomDip: 0.92, arc: -1200 },
     narrative: true,
     note: "F5·T1 — se abre y se revela la red: los 17 tramos con sus pulsos",
   },
