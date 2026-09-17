@@ -12,6 +12,7 @@ import { ErpAccountsPlane, ErpRowsPlane, ErpSalePlane } from "./erpPlanes";
 import { WebMosaicPlane } from "./webPlanes";
 import { RmsDecisionPlane } from "./rmsPlanes";
 import { CrmInboxPlane } from "./crmPlanes";
+import { PmsPlanPlane, PmsTodayPlane } from "./pmsPlanes";
 import { RmsKpis, RmsPace, RmsRateChart } from "../../screens/rms/tiles";
 import {
   AgenteConversation,
@@ -26,8 +27,6 @@ import {
   MotorChatTile,
   MotorRatesTile,
   MotorScenariosTile,
-  PmsOccupancyTile,
-  PmsTodayTile,
   RANGE_MONTHS_TILE,
   WebFunnelTile,
 } from "../../screens/shared/productTiles";
@@ -186,10 +185,13 @@ export const ProductRegion: React.FC<{
 
   switch (`${node}.${region}`) {
     // ── PMS ───────────────────────────────────────────────────────────
+    // Las dos paradas del PMS con la pantalla real, recortada por ventana. El gesto pasa a
+    // ser el mismo en las dos —las filas entran en cascada—: los cuatro KPI que contaban
+    // hacia arriba no existen en la 01.A. Ver `pmsPlanes.tsx`.
     case "p1-pms.today":
-      return <PmsTodayTile progress={ease(8, 60)} />;
+      return <PmsTodayPlane rowsIn={rampCount(t, 8, 4, 10)} />;
     case "p1-pms.plan":
-      return <PmsOccupancyTile rowsIn={rampCount(t, 8, 6, 9)} />;
+      return <PmsPlanPlane rowsIn={rampCount(t, 8, 6, 9)} />;
 
     // ── Motor de Reservas ─────────────────────────────────────────────
     case "p2-motor.rates":

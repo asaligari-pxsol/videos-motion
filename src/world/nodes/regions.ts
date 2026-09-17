@@ -14,6 +14,14 @@ import {
 import { MOSAIC_BODY, MOSAIC_H, MOSAIC_W } from "./webPlanes";
 import { RMS_DECISION_BODY, RMS_DECISION_H, RMS_DECISION_W } from "./rmsPlanes";
 import { CRM_INBOX_BODY, CRM_INBOX_H, CRM_INBOX_W } from "./crmPlanes";
+import {
+  PMS_PLAN_BODY,
+  PMS_PLAN_H,
+  PMS_PLAN_W,
+  PMS_TODAY_BODY,
+  PMS_TODAY_H,
+  PMS_TODAY_W,
+} from "./pmsPlanes";
 import { LOGO_PLANE_BODY, LOGO_WINDOW_H, LOGO_WINDOW_W } from "./channelPlanes";
 import { RAIL_CARD_H, RAIL_CARD_W } from "../../screens/shared/RailPlane";
 
@@ -181,8 +189,34 @@ export const NODE_REGIONS: Readonly<Record<string, readonly NodeRegion[]>> = {
     // en `1,0745 × focusH` desde ese borde —el cuadro muestra 1080px, no los 940 de zona
     // segura—, así que 485 lo pone en 521,1: **6,7px después del tercer separador y 8px
     // antes del cuarto label**. El cuarto KPI queda afuera entero en vez de cortado.
-    { id: "today", label: "01.A · El día de hoy: ocupación, llegadas, salidas", w: 420, h: 700, focusH: 485, focusDy: -107.5, bodyFontSize: 16, displayFontSize: 34, travelFrames: 16, holdFrames: 87 },
-    { id: "plan", label: "01.B · Plano de ocupación · ÉNFASIS (abre el bloque)", w: 420, h: 610, focusH: 501, focusDy: -54.5, bodyFontSize: 16, travelFrames: 14, holdFrames: 105 },
+    {
+      // ⚠️ **El label cambió el 17 sep 2026, y el `displayFontSize` desapareció con él.**
+      // El tile dibujaba cuatro KPI —ocupación 82 %, llegadas 12, salidas 9, en limpieza 6—
+      // con una cifra grande cada uno, y **ninguno de los cuatro existe en la pantalla
+      // real**: la 01.A es el panel de bienvenida. La parada pasa a su tarjeta de arribos y
+      // salidas, que es lo más cercano que el `.dc` tiene, y el label dice lo que la pieza
+      // muestra. Ver `pmsPlanes.tsx` → `PmsTodayPlane`.
+      id: "today",
+      label: "01.A · Los arribos y las salidas de hoy, con nombre y fecha",
+      w: PMS_TODAY_W,
+      h: PMS_TODAY_H,
+      bodyFontSize: PMS_TODAY_BODY,
+      travelFrames: 16,
+      holdFrames: 87,
+    },
+    {
+      // Era un tile retrato de 420×610 con `focusH: 501` que además **no dibujaba un
+      // plano**: era una lista de habitaciones con su estado. Pasa a una ventana sobre el
+      // Plano de Ocupación real —ocho días, seis habitaciones y sus reservas—, con el borde
+      // de abajo cayendo en un borde de fila. Ver `pmsPlanes.tsx` → `PmsPlanPlane`.
+      id: "plan",
+      label: "01.B · Plano de ocupación · ÉNFASIS (abre el bloque)",
+      w: PMS_PLAN_W,
+      h: PMS_PLAN_H,
+      bodyFontSize: PMS_PLAN_BODY,
+      travelFrames: 14,
+      holdFrames: 105,
+    },
   ]),
 
   // ── Motor de Reservas ─────────────────────────────────────────────────
