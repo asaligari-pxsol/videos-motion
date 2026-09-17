@@ -540,7 +540,7 @@ de las 16 regiones restantes sobre su still. Es barato y puede cambiar todo el p
 
 | Grupo | Qué es | Cuántas | Cuáles |
 |---|---|---|---|
-| **A** | `h` mal declarado · **no están recortadas** | **6** | `rates` · `scenarios` · `chat`(Motor) · `funnel` · `bulk` · `templates` |
+| **A** | `h` mal declarado · **no están recortadas** | **6** ✅ **hecho** | `rates` · `scenarios` · `chat`(Motor) · `funnel` · `bulk` · `templates` |
 | **B** | recortadas de verdad · **con fuente real** | **5** | `today` · `plan` · `decision` · `inbox` · `routine-b` |
 | **C** | recortadas de verdad · **sin fuente** | **5** | `kpis` · `pace` · `chat`(Agentes) · `log` · `team` (excluida) |
 
@@ -563,7 +563,9 @@ de las 16 regiones restantes sobre su still. Es barato y puede cambiar todo el p
 
 ### El orden que sale de acá
 
-**A primero**, porque es barato, no toca pantallas y baja la métrica de 16 a 10 sin riesgo.
+**A primero** — ✅ **hecho el 17 sep 2026**, commit `0fbe487`, junto con el `h` de
+`routine-b`. Bajó la métrica de 16 a **10** sin tocar una sola pantalla, y `paneo` no se
+movió: ninguna de las seis tiene `flight` con `arc`. Después —
 Después **B**, que es el camino del piloto y ya tiene un caso probado. **C queda para
 decidir**: cuatro piezas sin fuente (hay que transpilar o rediseñar) más `team`, que Diseño
 ya excluyó por los chibis.

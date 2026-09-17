@@ -172,15 +172,40 @@ la región declara 560: **la ventana es más chica que el contenido.** No es só
 de más, es un `w/h` que miente sobre lo que hay adentro, que es justo lo que alimenta
 `REGION_WINDOWS`.
 
+### ⚠️ El grupo A ya está hecho (17 sep 2026, commit `0fbe487`)
+
+Las seis del grupo A tienen su `h` corregido al medido y **`focusH`/`focusDy` borrados**.
+Junto con ellas se arregló `routine-b`, que es grupo B pero era el mismo trabajo.
+
+| Región | `h` antes | `h` ahora | zoom | cuerpo |
+|---|---|---|---|---|
+| `p2.rates` | 620 | **487** | 1,88 → **1,93** | 30,0 → **30,9 px** |
+| `p2.scenarios` | 540 | **473** | 1,88 → **1,99** | 30,0 → **31,8 px** |
+| `p2.chat` | 660 | **475** | 1,88 → **1,98** | 30,0 → **31,7 px** |
+| `p3.funnel` | 560 | **389** | 1,88 → **2,42** | 30,0 → **38,7 px** |
+| `p4.bulk` | 600 | **448** | 1,88 → **2,10** | 30,0 → **33,6 px** |
+| `p6.templates` | 590 | **488** | 1,88 → **1,93** | 30,0 → **30,8 px** |
+| `p8.routine-b` | 560 | **598** | 1,876 (igual) | 30,0 px (igual) |
+
+**Quedan 10 regiones con `focusH`**, de las 17 con las que arrancó el punto 2.
+
+`paneo` no se movió: los diez vuelos más rápidos dan idénticos y el pico sigue en 955
+px/frame. El riesgo que dejó anotado B1 —subir el zoom mueve el arco medido en píxeles de
+pantalla— **no se materializó acá** porque ninguna de las seis tiene `flight` con `arc`, y
+el zoom de `routine-b`, que sí tiene `arc: -240`, no cambió. **Va a estar vivo en el grupo
+B.**
+
 ### Los tres grupos
 
-- **A · 6 regiones · el `focusH` tapa un número mal declarado, no un desborde.**
+- **A · 6 regiones · ✅ HECHO.** El `focusH` tapaba un número mal declarado, no un desborde.
   `rates` · `scenarios` · `chat`(Motor) · `funnel` · `bulk` · `templates`. Las seis miden
   **menos** que su propio `focusH`, así que `framedHeight()` devuelve un alto que la pieza
   no tiene y el zoom queda más bajo de lo que podría. **Se arregla corrigiendo el `h` y
   borrando el `focusH`. No hay que tocar ninguna pantalla.**
 - **B · 5 regiones · recortadas de verdad, y hay fuente real del mismo `.dc`.**
-  `today` · `plan` · `decision` · `inbox` · `routine-b`. Es el camino del piloto.
+  `today` · `plan` · `decision` · `inbox` · `routine-b`. Es el camino del piloto. A
+  `routine-b` ya se le corrigió el `h` con el grupo A, pero **sigue recortada**: le falta el
+  reemplazo.
 - **C · 5 regiones · recortadas de verdad y sin fuente.** `kpis` (05.A) · `pace` (05.B) ·
   `chat`(Agentes) y `log` (04.B) no tienen pantalla transpilada — el único 04.B que existe
   es `AgenteWizardModal`, que es otro contenido. `team` (04.A) **sí** tiene `AgentesRoster`
