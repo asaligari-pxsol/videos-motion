@@ -1,4 +1,5 @@
 import { CrmInbox } from "../../screens/crm";
+import { SCENE_WIDTH } from "../../screens/shared/dcSurface";
 
 /**
  * **Los planos del CRM con pantalla real.**
@@ -73,6 +74,21 @@ import { CrmInbox } from "../../screens/crm";
  */
 const INBOX_CROP_Y = 75;
 
+/**
+ * El ancho al que se renderiza la pantalla adentro de la ventana. Es el nativo — acá no
+ * hay palanca de ancho que usar, porque el que aprieta es el alto.
+ *
+ * ⚠️ **No es decorativo, y su ausencia fue un bug.** `CrmInbox` es un `display: flex` con
+ * las dos tarjetas adentro, y los ítems de un flex **encogen** para entrar en su
+ * contenedor. Sin este ancho el `div` interno heredaba los 661 px de la ventana y las dos
+ * tarjetas se apretaban ahí adentro: el texto de cada fila pasaba a envolverse en dos
+ * líneas y la tarjeta de plantillas quedaba visible en vez de recortada. Se vio en el
+ * still del hold, no en ningún chequeo — los cinco daban verde.
+ *
+ * Es la misma razón por la que `ErpRowsPlane` fija `PUSHIN_SCREEN_W` en su wrapper.
+ */
+const INBOX_SCREEN_W = SCENE_WIDTH;
+
 /** La ventana, medida sobre el still: la tarjeta izquierda menos su título. */
 export const CRM_INBOX_W = 661;
 export const CRM_INBOX_H = 456;
@@ -96,7 +112,13 @@ export const CrmInboxPlane: React.FC<{
   readonly opened?: number;
 }> = ({ rowsIn, opened }) => (
   <div style={{ width: CRM_INBOX_W, height: CRM_INBOX_H, overflow: "hidden" }}>
-    <div style={{ transformOrigin: "0 0", transform: `translate(0px, ${-INBOX_CROP_Y}px)` }}>
+    <div
+      style={{
+        width: INBOX_SCREEN_W,
+        transformOrigin: "0 0",
+        transform: `translate(0px, ${-INBOX_CROP_Y}px)`,
+      }}
+    >
       <CrmInbox rowsIn={rowsIn} opened={opened} />
     </div>
   </div>
