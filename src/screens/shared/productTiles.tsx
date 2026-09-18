@@ -188,7 +188,7 @@ export const MotorChatTile: React.FC<{
   readonly showOutcome?: boolean;
 }> = ({ bubblesIn = motorChat.length, showOutcome = true }) => (
   <div style={{ ...tileBase, padding: "26px 24px", gap: 11 }}>
-    <span style={{ fontSize: 22, fontWeight: 700, color: "#0A0A0A", marginBottom: 6 }}>
+    <span style={{ fontFamily: displayFontFamily, fontSize: 28, fontWeight: 400, color: "#0A0A0A", marginBottom: 6 }}>
       Motor de Reservas
     </span>
     {motorChat.slice(0, bubblesIn).map((m, i) => (

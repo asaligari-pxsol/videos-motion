@@ -30,8 +30,8 @@ import type { ProductRamp } from "../../tokens";
 /** El cuerpo de todo el kit. Ver por qué no es una prop, arriba. */
 export const BODY = 16;
 
-/** El titular de una pieza. */
-const TITLE = 22;
+/** El titular de una pieza. **Work Sans 400 a 28px** — ver la nota de arriba. */
+const TITLE = 28;
 
 /** Cifras grandes: 34 × zoom 2,0 = 68px, sobre el mínimo de 60. */
 const DISPLAY = 34;
@@ -56,7 +56,7 @@ export const Tile: React.FC<{
   <div style={{ ...tileBase, padding: "28px 26px", gap }}>
     {title ? (
       <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 10 }}>
-        <span style={{ fontSize: TITLE, fontWeight: 700, color: "#0A0A0A", flex: 1 }}>{title}</span>
+        <span style={{ fontFamily: displayFontFamily, fontSize: TITLE, fontWeight: 400, color: "#0A0A0A", flex: 1 }}>{title}</span>
         {action ? (
           <span
             style={{

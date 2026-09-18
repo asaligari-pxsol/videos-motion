@@ -66,7 +66,7 @@ export const kpis = [
  */
 export const RmsKpis: React.FC<{ readonly progress?: number }> = ({ progress = 1 }) => (
   <div style={{ ...tile, padding: "30px 28px", gap: 18 }}>
-    <span style={{ fontSize: 22, fontWeight: 700, color: "#0A0A0A" }}>
+    <span style={{ fontFamily: displayFontFamily, fontSize: 28, fontWeight: 400, color: "#0A0A0A" }}>
       Tus propios datos
     </span>
     {kpis.map((k) => {
@@ -131,7 +131,7 @@ export const RmsPace: React.FC<{ readonly rowsIn?: number }> = ({
 }) => (
   <div style={{ ...tile, padding: "30px 28px", gap: 16 }}>
     <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-      <span style={{ fontSize: 22, fontWeight: 700, color: "#0A0A0A", flex: 1 }}>Pace</span>
+      <span style={{ fontFamily: displayFontFamily, fontSize: 28, fontWeight: 400, color: "#0A0A0A", flex: 1 }}>Pace</span>
       <span
         style={{
           fontSize: 15,
@@ -228,8 +228,8 @@ export const RmsRateChart: React.FC<{
 
   return (
     <div style={{ ...tile, padding: "30px 28px", gap: 18 }}>
-      <span style={{ fontSize: 22, fontWeight: 700, color: "#0A0A0A" }}>
-        Tu tarifa contra la sugerida
+      <span style={{ fontFamily: displayFontFamily, fontSize: 28, fontWeight: 400, color: "#0A0A0A" }}>
+        Tu tarifa vs. la sugerida
       </span>
 
       <svg width={CH_W} height={CH_H} style={{ overflow: "visible" }}>
@@ -337,7 +337,7 @@ export const RmsDecisionTile: React.FC<{
   readonly accepted?: number;
 }> = ({ rowsIn = decisionTileRows.length, accepted = 0 }) => (
   <div style={{ ...tile, padding: "30px 28px", gap: 14 }}>
-    <span style={{ fontSize: 22, fontWeight: 700, color: "#0A0A0A" }}>Vos decidís</span>
+    <span style={{ fontFamily: displayFontFamily, fontSize: 28, fontWeight: 400, color: "#0A0A0A" }}>Vos decidís</span>
 
     {decisionTileRows.slice(0, rowsIn).map((r, i) => {
       const ok = i < accepted;

@@ -119,7 +119,7 @@ export const AgentesTeam: React.FC<{ readonly rowsIn?: number }> = ({
   rowsIn = agents.length,
 }) => (
   <div style={{ ...tile, padding: "28px 26px", gap: 4 }}>
-    <span style={{ fontSize: 22, fontWeight: 700, color: "#0A0A0A", marginBottom: 10 }}>
+    <span style={{ fontFamily: displayFontFamily, fontSize: 28, fontWeight: 400, color: "#0A0A0A", marginBottom: 10 }}>
       El equipo
     </span>
     {agents.slice(0, rowsIn).map((a, i) => {
@@ -262,7 +262,7 @@ export const AgenteSystemLog: React.FC<{
   readonly showBadge?: boolean;
 }> = ({ rowsIn = actions.length, showBadge = true }) => (
   <div style={{ ...tile, padding: "28px 26px", gap: 6 }}>
-    <span style={{ fontSize: 22, fontWeight: 700, color: "#0A0A0A" }}>
+    <span style={{ fontFamily: displayFontFamily, fontSize: 28, fontWeight: 400, color: "#0A0A0A" }}>
       Lo que hizo en el sistema
     </span>
 
@@ -374,7 +374,7 @@ export const AgenteRoutine: React.FC<{
   readonly to?: number;
 }> = ({ stepsIn = workflow.length, from = 0, to = workflow.length }) => (
   <div style={{ ...tile, padding: "28px 26px", gap: 12 }}>
-    <span style={{ fontSize: 22, fontWeight: 700, color: "#0A0A0A" }}>
+    <span style={{ fontFamily: displayFontFamily, fontSize: 28, fontWeight: 400, color: "#0A0A0A" }}>
       {from === 0 ? "Rutina · cuándo se dispara" : "Rutina · qué hace"}
     </span>
 
