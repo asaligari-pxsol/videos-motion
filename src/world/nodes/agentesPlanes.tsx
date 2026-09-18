@@ -56,6 +56,17 @@ import { AgenteWorkflow } from "../../screens/agentes";
  * arranca en `34 + 211 + 40` = **285**.
  */
 
+/**
+ * **04.A · El equipo, apaisado.** Ancho de la grilla de cuatro columnas del `.dc`.
+ *
+ * 840 es el mismo ancho que B1 le dio al `RailPlane`, así que las dos piezas apaisadas
+ * del video comparten medida. `TEAM_H` va medido con `Region-Medida`, no calculado.
+ */
+export const TEAM_W = 840;
+
+/** Medido con `Region-Medida` sobre la grilla de cuatro: 840×448. Techo 501. */
+export const TEAM_H = 448;
+
 /** El ancho al que se renderiza la 04.D. Ver la tabla de arriba. */
 const WORKFLOW_SCREEN_W = 800;
 

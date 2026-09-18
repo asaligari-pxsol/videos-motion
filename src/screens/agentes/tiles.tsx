@@ -3,6 +3,7 @@ import { Icon } from "../pms/icons";
 import type { IconName } from "../pms/icons";
 import { displayFontFamily } from "../fonts";
 import { tileBase } from "../shared/kit";
+import { TILE_W } from "../../world/framing";
 import { productRamps } from "../../tokens";
 
 /**
@@ -114,31 +115,51 @@ export const agents = [
  *
  * Cada agente con el chip del producto que opera. Ese chip es el argumento de
  * la región: no es un chatbot, es un equipo repartido por módulo.
+ *
+ * ## Apaisada: la grilla de cuatro es del `.dc`, no inventada
+ *
+ * En retrato son siete filas apiladas y la pieza mide 769 px, o sea 268 por
+ * encima del techo de 501: el `focusH` cortaba **a la mitad de la fila de
+ * Customer Experience** y se perdían Marketing y Operaciones. Dos agentes de
+ * siete, y un corte de fila por el medio que se lee como error de render.
+ *
+ * La salida no es reflowear a ojo. El `.dc` **ya dibuja esta región apaisada**:
+ * `04.A` es `grid-template-columns: repeat(4, 1fr)` con tarjetas verticales
+ * —avatar arriba, nombre, chip— y los siete entran en 4 + 3. Acá se usa esa
+ * grilla, que es la regla dura #1 aplicada al revés: no se inventa estructura
+ * porque el `.dc` ya la tiene.
+ *
+ * ⚠️ **Lo único que no se toma del `.dc` es el `role`**, la línea de texto que
+ * describe qué hace cada agente. Medido: con el `role` la tarjeta pasa de ~173
+ * a ~255 px y la pieza se va a 574, sobre el techo. Sin él entra en **448**, medido. El
+ * chip del producto se queda porque **es el argumento de la región**; el `role`
+ * es glosa y en un plano de 2,9 s no se lee.
+ *
+ * Los siete chibis quedan intactos y más grandes que en retrato (64 contra 54),
+ * que era la condición de Diseño: `AgentesRoster` —la pantalla real del `.dc`—
+ * se descartó justamente porque cuesta los chibis.
  */
-export const AgentesTeam: React.FC<{ readonly rowsIn?: number }> = ({
-  rowsIn = agents.length,
-}) => (
-  <div style={{ ...tile, padding: "28px 26px", gap: 4 }}>
-    <span style={{ fontFamily: displayFontFamily, fontSize: 28, fontWeight: 400, color: "#0A0A0A", marginBottom: 10 }}>
-      El equipo
-    </span>
-    {agents.slice(0, rowsIn).map((a, i) => {
-      const r = productRamps[a.tone];
-      return (
-        <div
-          key={a.name}
-          data-anim="agent-card"
-          style={{
-            display: "flex",
-            alignItems: "center",
-            gap: 14,
-            padding: "13px 0",
-            borderTop: i === 0 ? "none" : "1px solid rgba(0,0,23,.08)",
-          }}
-        >
-          <Avatar index={i} size={54} />
-          <div style={{ display: "flex", flexDirection: "column", gap: 4, minWidth: 0, flex: 1 }}>
-            <span style={{ fontSize: 18, fontWeight: 600, color: "#0A0A0A" }}>{a.name}</span>
+export const AgentesTeam: React.FC<{
+  readonly rowsIn?: number;
+  /** Ancho de la pieza. Sin esto es la columna de 420 de siempre. */
+  readonly width?: number;
+}> = ({ rowsIn = agents.length, width }) => {
+  const wide = width != null && width > TILE_W;
+  return (
+    <div style={{ ...tile, width: width ?? TILE_W, padding: "28px 26px", gap: 4 }}>
+      <span style={{ fontFamily: displayFontFamily, fontSize: 28, fontWeight: 400, color: "#0A0A0A", marginBottom: 10 }}>
+        El equipo
+      </span>
+      <div
+        style={
+          wide
+            ? { display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 22 }
+            : { display: "flex", flexDirection: "column" }
+        }
+      >
+        {agents.slice(0, rowsIn).map((a, i) => {
+          const r = productRamps[a.tone];
+          const chip = (extra?: React.CSSProperties) => (
             <span
               style={{
                 alignSelf: "flex-start",
@@ -148,16 +169,58 @@ export const AgentesTeam: React.FC<{ readonly rowsIn?: number }> = ({
                 background: r.light,
                 borderRadius: 100,
                 padding: "5px 12px",
+                ...extra,
               }}
             >
               {a.product}
             </span>
-          </div>
-        </div>
-      );
-    })}
-  </div>
-);
+          );
+
+          return wide ? (
+            // `height: 100%` + `marginTop: auto` en el chip: las celdas de una fila de la
+            // grilla ya se estiran a la más alta, así que el chip se apoya en el piso común
+            // y los cuatro quedan alineados aunque un nombre envuelva —«Customer Experience»
+            // es el único que lo hace—. Sin esto el chip cuelga del nombre y la fila queda
+            // despareja. No cuesta alto: el piso lo pone la tarjeta más alta, que ya existía.
+            <div
+              key={a.name}
+              data-anim="agent-card"
+              style={{
+                display: "flex",
+                flexDirection: "column",
+                alignItems: "flex-start",
+                gap: 10,
+                height: "100%",
+              }}
+            >
+              <Avatar index={i} size={64} />
+              <span style={{ fontSize: 18, fontWeight: 600, color: "#0A0A0A" }}>{a.name}</span>
+              {chip({ marginTop: "auto" })}
+            </div>
+          ) : (
+            <div
+              key={a.name}
+              data-anim="agent-card"
+              style={{
+                display: "flex",
+                alignItems: "center",
+                gap: 14,
+                padding: "13px 0",
+                borderTop: i === 0 ? "none" : "1px solid rgba(0,0,23,.08)",
+              }}
+            >
+              <Avatar index={i} size={54} />
+              <div style={{ display: "flex", flexDirection: "column", gap: 4, minWidth: 0, flex: 1 }}>
+                <span style={{ fontSize: 18, fontWeight: 600, color: "#0A0A0A" }}>{a.name}</span>
+                {chip()}
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+};
 
 // ─────────────────────────────────────────────────────────────────────────
 // 04.B · La conversación

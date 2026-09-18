@@ -13,7 +13,7 @@ import { WebMosaicPlane } from "./webPlanes";
 import { RmsDecisionPlane } from "./rmsPlanes";
 import { CrmInboxPlane } from "./crmPlanes";
 import { PmsPlanPlane, PmsTodayPlane } from "./pmsPlanes";
-import { RoutineAPlane, RoutineBPlane } from "./agentesPlanes";
+import { RoutineAPlane, RoutineBPlane, TEAM_W } from "./agentesPlanes";
 import { RmsKpis, RmsPace, RmsRateChart } from "../../screens/rms/tiles";
 import {
   AgenteConversation,
@@ -268,7 +268,7 @@ export const ProductRegion: React.FC<{
 
     // ── Agentes de IA ─────────────────────────────────────────────────
     case "p8-agentes.team":
-      return <AgentesTeam rowsIn={rampCount(t, 6, 7, 8)} />;
+      return <AgentesTeam width={TEAM_W} rowsIn={rampCount(t, 6, 7, 8)} />;
     case "p8-agentes.chat": {
       const bubbles = rampCount(t, 8, chatMsgs.length, 16);
       return (

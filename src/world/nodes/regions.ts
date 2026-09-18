@@ -20,6 +20,8 @@ import {
   ROUTINE_B_H,
   ROUTINE_B_W,
   ROUTINE_BODY,
+  TEAM_H,
+  TEAM_W,
 } from "./agentesPlanes";
 import {
   PMS_PLAN_BODY,
@@ -466,7 +468,7 @@ export const NODE_REGIONS: Readonly<Record<string, readonly NodeRegion[]>> = {
     // cambio de zoom en esta parada lo vuelve a disparar. Es el chequeo
     // haciendo su trabajo, no un número frágil de más.
     RAIL("Pxsol IA", ENTRY_TRAVEL, { rollDeg: 32, zoomDip: 0.16, arc: 988 }),
-    { id: "team", label: "04.A · Los 7 agentes, cada uno con su módulo", w: 420, h: 769, focusH: 501, focusDy: -129, bodyFontSize: 16, travelFrames: 16, holdFrames: 87, flight: { rollDeg: -12, zoomDip: 0.55, arc: -320 } },
+    { id: "team", label: "04.A · Los 7 agentes, los 7 enteros — apaisada", w: TEAM_W, h: TEAM_H, bodyFontSize: 16, travelFrames: 16, holdFrames: 87, flight: { rollDeg: -12, zoomDip: 0.55, arc: -320 } },
     { id: "chat", label: "04.B · La conversación del Agente de Reservas", w: 420, h: 674, focusH: 516, focusDy: -79, bodyFontSize: 16.5, travelFrames: 14, holdFrames: 118, flight: { rollDeg: 10, zoomDip: 0.7, arc: 240 } },
     { id: "log", label: "04.B · Lo que hizo en el sistema · ÉNFASIS (cierra)", w: 420, h: 639, focusH: 501, focusDy: -64.5, bodyFontSize: 16, travelFrames: 16, holdFrames: 131, flight: { rollDeg: -13, zoomDip: 0.45, arc: -420 } },
     {
