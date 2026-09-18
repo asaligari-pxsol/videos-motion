@@ -20,6 +20,19 @@ export const { fontFamily: uiFontFamily } = loadInter("normal", {
 });
 
 export const { fontFamily: displayFontFamily } = loadWorkSans("normal", {
-  weights: ["500", "600"],
+  weights: ["300", "400", "500", "600"],
+  subsets: ["latin"],
+});
+
+/**
+ * **La itálica de Work Sans**, para los énfasis dentro de un título de región.
+ *
+ * Devuelve el mismo `fontFamily` que la carga `normal` — lo que agrega es el
+ * archivo itálico real, para que `fontStyle: "italic"` no caiga en la oblicua
+ * sintética que inventa el navegador. Se carga sólo en los dos pesos livianos,
+ * que son los únicos que la usan.
+ */
+export const { fontFamily: displayItalicFontFamily } = loadWorkSans("italic", {
+  weights: ["300", "400"],
   subsets: ["latin"],
 });
