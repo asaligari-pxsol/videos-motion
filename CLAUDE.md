@@ -114,6 +114,46 @@ lo nombra, es decoración, y ahí manda la regla de superficie de §2a.
 
 Tracking: `-0.04em` en display, `-0.02em` en H1/H2.
 
+#### Los títulos de región van en Work Sans 400 a 28px
+
+**Decisión (revisión de diseño) y Diseño, 18 sep 2026.** Es un rol nuevo, distinto
+del de arriba: **no toca los titulares de la intro, que siguen en SemiBold 600.**
+
+| Rol | Familia · peso · tamaño |
+|---|---|
+| Titulares de la intro, display de marca | Work Sans **600**, +100pt — sin cambios |
+| **Títulos de región** (los 20 de las piezas del mundo) | **Work Sans 400 · 28px** |
+| UI dentro de las pantallas del `.dc` | **Inter** — no se toca, es transcripción |
+
+**La regla de fondo es dónde queda el límite de Inter:** Inter vive *dentro* de las pantallas
+transpiladas, porque es la UI del producto; Work Sans vive *fuera*, y el título de una región
+está afuera. El contraste entre un título y las filas de su tarjeta lo da **el cambio de
+familia, no el peso**.
+
+Eso resuelve un problema medido: los títulos estaban en **Inter 700**, más pesados que
+cualquier fila del DS —que no usa 700 en ninguna—, y bajarlos de peso dentro de la misma
+familia los dejaba *más livianos que las filas de su propia tarjeta*, invirtiendo la
+jerarquía. Con Work Sans no compiten.
+
+⚠️ **28px es el tamaño, y tiene tope medido.** A 30px el margen contra los 501px de alto
+máximo queda en 1-2px en `rates` y `templates`; a 32px las dos se pasan solas, y
+«Responder con plantilla» además envuelve. **El gate no es el tamaño sino el wrapping**: un
+título que envuelve suma una línea entera (~45px) y tira la pieza sobre el techo. A 28px
+entra cualquier título de hasta ~25 caracteres en los 364px útiles de una pieza de 420.
+
+Por eso `05.C` pasó de «Tu tarifa contra la sugerida» (28 car.) a **«Tu tarifa vs. la
+sugerida»** (25): a 28px el original envolvía y el cuerpo caía a 28,3px, bajo el piso de 30.
+
+**Los 20 títulos están en cuatro archivos**, y se cambian los cuatro o el video mezcla dos
+criterios: `shared/kit.tsx` (el `Tile`, cubre 13), `rms/tiles.tsx` (4), `agentes/tiles.tsx`
+(3) y `shared/productTiles.tsx` (1).
+
+**La itálica está cargada pero no se usa todavía** (`displayItalicFontFamily`, Work Sans
+italic 300/400). Marketing decide dónde va. De los 13 títulos del `Tile`, sólo tres tienen un
+énfasis que signifique algo —«Del buscador al *pago*», «Sincronizar *masivamente*»,
+«Responder *con plantilla*»—; los otros diez son nombres de módulo, donde enfatizar media
+palabra es decorado y no jerarquía.
+
 ### 2c · El logo no se improvisa
 
 El logotipo es `PXSOL` en Negro Grafito con **la X como trazo angular rojo**. No es una tipografía con una letra de color: la X es una forma gráfica propia. Nunca tipear "PXSOL" como texto.
