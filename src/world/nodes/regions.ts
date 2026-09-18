@@ -244,9 +244,9 @@ export const NODE_REGIONS: Readonly<Record<string, readonly NodeRegion[]>> = {
   // La tabla completa, con las 17, está en `docs/PENDIENTE-HORIZONTAL.md` §2.
   "p2-motor": stack([
     RAIL("Reservas", ENTRY_TRAVEL, ENTRY_PULLBACK),
-    { id: "rates", label: "02.D · Tarifas y Disponibilidad: se elige el rango", w: 420, h: 487, bodyFontSize: 16, travelFrames: 16, holdFrames: 91 },
-    { id: "scenarios", label: "02.F · Escenarios: la regla del intervalo", w: 420, h: 473, bodyFontSize: 16, travelFrames: 14, holdFrames: 83 },
-    { id: "chat", label: "02.G · El agente cotiza y cierra reserva directa", w: 420, h: 475, bodyFontSize: 16, travelFrames: 14, holdFrames: 113 },
+    { id: "rates", label: "02.D · Tarifas y Disponibilidad: se elige el rango", w: 420, h: 496, bodyFontSize: 16, travelFrames: 16, holdFrames: 91 },
+    { id: "scenarios", label: "02.F · Escenarios: la regla del intervalo", w: 420, h: 477, bodyFontSize: 16, travelFrames: 14, holdFrames: 83 },
+    { id: "chat", label: "02.G · El agente cotiza y cierra reserva directa", w: 420, h: 484, bodyFontSize: 16, travelFrames: 14, holdFrames: 113 },
   ]),
 
   // ── Página Web y Publicidad ───────────────────────────────────────────
@@ -272,7 +272,7 @@ export const NODE_REGIONS: Readonly<Record<string, readonly NodeRegion[]>> = {
       travelFrames: 16,
       holdFrames: 100,
     },
-    { id: "funnel", label: "08.D · Del buscador al pago, con eventos GA4", w: 420, h: 389, bodyFontSize: 16, travelFrames: 14, holdFrames: 83 },
+    { id: "funnel", label: "08.D · Del buscador al pago, con eventos GA4", w: 420, h: 398, bodyFontSize: 16, travelFrames: 14, holdFrames: 83 },
   ]),
 
   // ── Channel Manager ───────────────────────────────────────────────────
@@ -309,7 +309,7 @@ export const NODE_REGIONS: Readonly<Record<string, readonly NodeRegion[]>> = {
       // que se lleva 30 de los 54 frames que liberó. Los otros 24 fueron a la intro.
       holdFrames: 168,
     },
-    { id: "bulk", label: "03.C · Sincronizar masivamente · ÉNFASIS (la joya)", w: 420, h: 448, bodyFontSize: 16, travelFrames: 14, holdFrames: 122 },
+    { id: "bulk", label: "03.C · Sincronizar masivamente · ÉNFASIS (la joya)", w: 420, h: 457, bodyFontSize: 16, travelFrames: 14, holdFrames: 122 },
   ]),
 
   // ── RMS ───────────────────────────────────────────────────────────────
@@ -319,9 +319,9 @@ export const NODE_REGIONS: Readonly<Record<string, readonly NodeRegion[]>> = {
   // quién decide. La última es la que importa: el modelo no publica solo.
   "p5-rms": stack([
     RAIL("RMS", ENTRY_TRAVEL, ENTRY_PULLBACK),
-    { id: "kpis", label: "05.A · Ocupación, ADR, RevPAR y Revenue contando", w: 420, h: 713, focusH: 501, focusDy: -106, bodyFontSize: 16, displayFontSize: 34, travelFrames: 16, holdFrames: 83 },
-    { id: "pace", label: "05.B · Pace contra el año pasado — el +25,2 %", w: 420, h: 522, focusH: 501, focusDy: -10.5, bodyFontSize: 16, travelFrames: 14, holdFrames: 78 },
-    { id: "chart", label: "05.C · Tu tarifa contra la sugerida — el gap", w: 420, h: 443, bodyFontSize: 17, travelFrames: 14, holdFrames: 96 },
+    { id: "kpis", label: "05.A · Ocupación, ADR, RevPAR y Revenue contando", w: 420, h: 722, focusH: 501, focusDy: -106, bodyFontSize: 16, displayFontSize: 34, travelFrames: 16, holdFrames: 83 },
+    { id: "pace", label: "05.B · Pace contra el año pasado — el +25,2 %", w: 420, h: 528, focusH: 501, focusDy: -10.5, bodyFontSize: 16, travelFrames: 14, holdFrames: 78 },
+    { id: "chart", label: "05.C · Tu tarifa vs. la sugerida — el gap", w: 420, h: 522, bodyFontSize: 17, travelFrames: 14, holdFrames: 96 },
     {
       // Era un tile retrato de 420×609 con `focusH: 501`, o sea con el 17,2 % del final
       // afuera de cuadro **y** con tres de las siete columnas del `.dc` ya tiradas para
@@ -355,7 +355,7 @@ export const NODE_REGIONS: Readonly<Record<string, readonly NodeRegion[]>> = {
       travelFrames: 16,
       holdFrames: 96,
     },
-    { id: "templates", label: "06.B · Se asigna y se responde con plantilla", w: 420, h: 488, bodyFontSize: 16, travelFrames: 14, holdFrames: 96 },
+    { id: "templates", label: "06.B · Se asigna y se responde con plantilla", w: 420, h: 497, bodyFontSize: 16, travelFrames: 14, holdFrames: 96 },
   ]),
 
   // ── ERP y POS ─────────────────────────────────────────────────────────
@@ -466,9 +466,9 @@ export const NODE_REGIONS: Readonly<Record<string, readonly NodeRegion[]>> = {
     // cambio de zoom en esta parada lo vuelve a disparar. Es el chequeo
     // haciendo su trabajo, no un número frágil de más.
     RAIL("Pxsol IA", ENTRY_TRAVEL, { rollDeg: 32, zoomDip: 0.16, arc: 988 }),
-    { id: "team", label: "04.A · Los 7 agentes, cada uno con su módulo", w: 420, h: 759, focusH: 501, focusDy: -129, bodyFontSize: 16, travelFrames: 16, holdFrames: 87, flight: { rollDeg: -12, zoomDip: 0.55, arc: -320 } },
+    { id: "team", label: "04.A · Los 7 agentes, cada uno con su módulo", w: 420, h: 769, focusH: 501, focusDy: -129, bodyFontSize: 16, travelFrames: 16, holdFrames: 87, flight: { rollDeg: -12, zoomDip: 0.55, arc: -320 } },
     { id: "chat", label: "04.B · La conversación del Agente de Reservas", w: 420, h: 674, focusH: 516, focusDy: -79, bodyFontSize: 16.5, travelFrames: 14, holdFrames: 118, flight: { rollDeg: 10, zoomDip: 0.7, arc: 240 } },
-    { id: "log", label: "04.B · Lo que hizo en el sistema · ÉNFASIS (cierra)", w: 420, h: 630, focusH: 501, focusDy: -64.5, bodyFontSize: 16, travelFrames: 16, holdFrames: 131, flight: { rollDeg: -13, zoomDip: 0.45, arc: -420 } },
+    { id: "log", label: "04.B · Lo que hizo en el sistema · ÉNFASIS (cierra)", w: 420, h: 639, focusH: 501, focusDy: -64.5, bodyFontSize: 16, travelFrames: 16, holdFrames: 131, flight: { rollDeg: -13, zoomDip: 0.45, arc: -420 } },
     {
       // Las dos paradas de la rutina son **dos ventanas sobre la misma tarjeta** de la
       // 04.D transpilada. Esta encuadra la tarjeta entera con sus dos primeros pasos; la
