@@ -56,12 +56,31 @@ En los dos casos la referencia de método es B1.
 | **B9** | **Grupo B · 3 y 4 de 5: `p1.today` y `p1.plan`, juntas** | ✅ **hecho** — 17 sep 2026, ver abajo |
 | **B10** | **Grupo B · 5 de 5: `p8.routine-b`, y la 04.D transpilada** | ✅ **hecho** — 17 sep 2026, ver abajo |
 
-**La métrica de progreso es cuántas regiones quedan con `focusH` puesto: hoy **5**, objetivo
+**La métrica de progreso es cuántas regiones quedan con `focusH` puesto: hoy **2**, objetivo
 0.** (16 al escribirse este documento, 10 después del grupo A, 9 con `decision`, 8 con
 `inbox`, 6 con `today` y `plan`, **5 con `routine-b`**.)
 
-⚠️ **Las cinco que quedan son exactamente el grupo C**, o sea que este documento se queda sin
-trabajo definido: lo que sigue es una decisión, no una ejecución. No sirve que `encuadre` dé verde — ya lo da (ver el cierre de este documento).
+> ## El grupo C se resolvió por reflow, no por reemplazo · 18 sep 2026
+>
+> **Decisión.** Las tres de Agentes —`team`, `chat` y `log`— pasaron a **piezas
+> apaisadas de 840 px**, no a pantallas reales. Quedan `kpis` y `pace`, las dos del RMS.
+>
+> **El inventario decía «sin fuente» y estaba mal — quinta corrección al mismo documento.**
+> Tres de las cuatro abiertas sí tenían fuente en el `.dc`: `kpis` es la 05.A (`RmsDaily`,
+> con los cuatro KPI en `repeat(4, 1fr)`), `pace` es la 05.B (`RmsPace`, barras + tabla +
+> franja de recomendación), y `chat` y `log` **son una sola pieza**, la 04.B «Conversación
+> con acción», que el `.dc` ya dibuja apaisada en dos columnas. El error vino de que
+> `AgenteWizardModal.tsx` se rotula a sí mismo «04.B» y está transcrito de una captura, no
+> del `.dc`: el inventario leyó ese encabezado y dio el 04.B por ocupado.
+>
+> Es la misma idea de siempre con una cara nueva: **«no hay transpilada» ≠ «no hay fuente»**.
+>
+> Aunque la decisión fue reflowear y no reemplazar, **el layout apaisado salió igual del
+> `.dc`**: la grilla de cuatro de `team` es literalmente la de la 04.A. No se inventó
+> estructura.
+
+⚠️ **Las dos que quedan son `kpis` y `pace`**, las dos del RMS y las dos con fuente
+identificada en el `.dc`. Son las únicas para las que sigue abierto reemplazo contra reflow.
 
 **Cómo se verificó que B3–B5 nunca se empezaron** (16 sep 2026): `grep -rn spanAll src/`
 da cero y `kit.tsx` no tiene ningún mecanismo de columnas — su `tileBase` es
