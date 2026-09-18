@@ -67,6 +67,25 @@ export const TEAM_W = 840;
 /** Medido con `Region-Medida` sobre la grilla de cuatro: 840×448. Techo 501. */
 export const TEAM_H = 448;
 
+/**
+ * **Las dos piezas de la 04.B, al mismo ancho que `team`.** Altos medidos, no calculados.
+ *
+ * ⚠️ **Acá el ancho solo no alcanzó**, que es la lección de `routine-b` otra vez. A 840 la
+ * conversación medía 554 y el log 594, las dos sobre el techo de 501: ensanchar desarma
+ * parte del envoltorio pero no todo —tres de las seis burbujas siguen en dos líneas porque
+ * el texto es largo— y el resto del alto lo ponen los espaciados, no el texto.
+ *
+ * Lo que bajó cada una, **sin perder una sola burbuja ni una sola fila**:
+ * - `chat` 554 → 489: `gap` 12 → 8, padding de burbuja 13 → 10 y el margen del encabezado
+ *   6 → 1.
+ * - `log` 594 → 479: la chapa «Sin intervención humana» se sienta al lado del título en vez
+ *   de debajo (−60), padding de fila 14 → 10 (−40) y `gap` 6 → 3.
+ */
+export const CHAT_W = 840;
+export const CHAT_H = 489;
+export const LOG_W = 840;
+export const LOG_H = 479;
+
 /** El ancho al que se renderiza la 04.D. Ver la tabla de arriba. */
 const WORKFLOW_SCREEN_W = 800;
 

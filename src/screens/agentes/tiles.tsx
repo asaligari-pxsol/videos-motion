@@ -7,7 +7,8 @@ import { TILE_W } from "../../world/framing";
 import { productRamps } from "../../tokens";
 
 /**
- * **Agentes de IA · las regiones ricas, en piezas verticales.**
+ * **Agentes de IA · las regiones ricas.** Las tres del grupo C —`team`, la conversación
+ * y el log— pasaron a **apaisadas de 840** el 18 sep 2026; la rutina ya salía de la 04.D.
  *
  * | Pieza | Región del `.dc` | Qué encuadra |
  * |---|---|---|
@@ -31,8 +32,9 @@ import { productRamps } from "../../tokens";
  *
  * ## El log va CON la conversación, no en su lugar
  *
- * A 420px de ancho los dos paneles del `.dc` no entran lado a lado, así que
- * `04.B` es **dos paradas** y no una. Es exactamente lo que quiere decir "una
+ * El `.dc` dibuja la 04.B como **una** pieza de dos columnas —chat 560 + rail de acciones
+ * `flex: 1`—, y acá es **dos paradas**. Se mantuvo así al pasar a apaisado: cada parada
+ * toma una de las dos columnas del `.dc` a ancho completo. Es exactamente lo que quiere decir "una
  * pantalla = varias paradas": el orden importa —primero se lee lo que el
  * huésped pidió, después lo que el sistema hizo— y separarlas lo refuerza.
  *
@@ -245,9 +247,13 @@ export const chat = [
 export const AgenteConversation: React.FC<{
   readonly bubblesIn?: number;
   readonly typing?: boolean;
-}> = ({ bubblesIn = chat.length, typing = false }) => (
-  <div style={{ ...tile, padding: "26px 24px", gap: 12 }}>
-    <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 6 }}>
+  /** Ancho de la pieza. Sin esto es la columna de 420 de siempre. */
+  readonly width?: number;
+}> = ({ bubblesIn = chat.length, typing = false, width }) => {
+  const wide = width != null && width > TILE_W;
+  return (
+  <div style={{ ...tile, width: width ?? TILE_W, padding: "26px 24px", gap: wide ? 8 : 12 }}>
+    <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: wide ? 1 : 6 }}>
       <Avatar index={1} size={46} />
       <div style={{ display: "flex", flexDirection: "column", gap: 2 }}>
         <span style={{ fontSize: 19, fontWeight: 700, color: "#0A0A0A" }}>Agente de Reservas</span>
@@ -271,7 +277,7 @@ export const AgenteConversation: React.FC<{
             borderRadius: 16,
             borderBottomRightRadius: mine ? 5 : 16,
             borderBottomLeftRadius: mine ? 16 : 5,
-            padding: "13px 16px",
+            padding: wide ? "10px 16px" : "13px 16px",
           }}
         >
           {m.text}
@@ -300,7 +306,8 @@ export const AgenteConversation: React.FC<{
       </span>
     ) : null}
   </div>
-);
+  );
+};
 
 // ─────────────────────────────────────────────────────────────────────────
 // 04.B · Lo que hizo en el sistema
@@ -323,33 +330,57 @@ export const actions = [
 export const AgenteSystemLog: React.FC<{
   readonly rowsIn?: number;
   readonly showBadge?: boolean;
-}> = ({ rowsIn = actions.length, showBadge = true }) => (
-  <div style={{ ...tile, padding: "28px 26px", gap: 6 }}>
+  /** Ancho de la pieza. Sin esto es la columna de 420 de siempre. */
+  readonly width?: number;
+}> = ({ rowsIn = actions.length, showBadge = true, width }) => {
+  const wide = width != null && width > TILE_W;
+
+  // Apaisada la chapa se sienta al lado del título, no debajo. A 840 el título termina
+  // en la mitad de la tarjeta y la chapa sola ocupaba una línea entera —60 px— sobre un
+  // presupuesto de 501. Además el `.dc` tampoco la pone debajo del título: en la 04.B va
+  // al final del rail de acciones. Ninguna de las dos posiciones es "la del diseño", así
+  // que se elige la que cabe.
+  const badge = showBadge ? (
+    <span
+      data-anim="no-human"
+      style={{
+        alignSelf: "flex-start",
+        display: "flex",
+        alignItems: "center",
+        gap: 9,
+        fontSize: 16,
+        fontWeight: 600,
+        color: ramp.dark,
+        background: ramp.light,
+        borderRadius: 100,
+        padding: "9px 15px",
+        margin: wide ? 0 : "6px 0 10px",
+      }}
+    >
+      <Icon name="sparkles" size={17} />
+      Sin intervención humana
+    </span>
+  ) : null;
+
+  const titulo = (
     <span style={{ fontFamily: displayFontFamily, fontSize: 28, fontWeight: 400, color: "#0A0A0A" }}>
       Lo que hizo en el sistema
     </span>
+  );
 
-    {showBadge ? (
-      <span
-        data-anim="no-human"
-        style={{
-          alignSelf: "flex-start",
-          display: "flex",
-          alignItems: "center",
-          gap: 9,
-          fontSize: 16,
-          fontWeight: 600,
-          color: ramp.dark,
-          background: ramp.light,
-          borderRadius: 100,
-          padding: "9px 15px",
-          margin: "6px 0 10px",
-        }}
-      >
-        <Icon name="sparkles" size={17} />
-        Sin intervención humana
-      </span>
-    ) : null}
+  return (
+  <div style={{ ...tile, width: width ?? TILE_W, padding: "28px 26px", gap: wide ? 3 : 6 }}>
+    {wide ? (
+      <div style={{ display: "flex", alignItems: "center", gap: 18, marginBottom: 4 }}>
+        {titulo}
+        {badge}
+      </div>
+    ) : (
+      <>
+        {titulo}
+        {badge}
+      </>
+    )}
 
     {actions.slice(0, rowsIn).map((a, i) => {
       const live = "live" in a && a.live;
@@ -360,7 +391,7 @@ export const AgenteSystemLog: React.FC<{
           style={{
             display: "flex",
             gap: 13,
-            padding: "14px 0",
+            padding: wide ? "10px 0" : "14px 0",
             borderTop: i === 0 ? "none" : "1px solid rgba(0,0,23,.08)",
           }}
         >
@@ -401,7 +432,8 @@ export const AgenteSystemLog: React.FC<{
       );
     })}
   </div>
-);
+  );
+};
 
 // ─────────────────────────────────────────────────────────────────────────
 // 04.C · La rutina

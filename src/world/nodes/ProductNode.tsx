@@ -13,7 +13,7 @@ import { WebMosaicPlane } from "./webPlanes";
 import { RmsDecisionPlane } from "./rmsPlanes";
 import { CrmInboxPlane } from "./crmPlanes";
 import { PmsPlanPlane, PmsTodayPlane } from "./pmsPlanes";
-import { RoutineAPlane, RoutineBPlane, TEAM_W } from "./agentesPlanes";
+import { CHAT_W, LOG_W, RoutineAPlane, RoutineBPlane, TEAM_W } from "./agentesPlanes";
 import { RmsKpis, RmsPace, RmsRateChart } from "../../screens/rms/tiles";
 import {
   AgenteConversation,
@@ -273,13 +273,14 @@ export const ProductRegion: React.FC<{
       const bubbles = rampCount(t, 8, chatMsgs.length, 16);
       return (
         <AgenteConversation
+          width={CHAT_W}
           bubblesIn={bubbles}
           typing={bubbles > 0 && bubbles < chatMsgs.length}
         />
       );
     }
     case "p8-agentes.log":
-      return <AgenteSystemLog rowsIn={rampCount(t, 24, 5, 16)} showBadge={t > 12} />;
+      return <AgenteSystemLog width={LOG_W} rowsIn={rampCount(t, 24, 5, 16)} showBadge={t > 12} />;
     // Las dos paradas de la rutina, ahora dos ventanas sobre la MISMA tarjeta de la 04.D.
     // El gesto es el mismo que tenía el tile: los pasos entran en cascada.
     case "p8-agentes.routine-a":

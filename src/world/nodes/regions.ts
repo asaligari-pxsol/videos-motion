@@ -19,6 +19,10 @@ import {
   ROUTINE_A_W,
   ROUTINE_B_H,
   ROUTINE_B_W,
+  CHAT_H,
+  CHAT_W,
+  LOG_H,
+  LOG_W,
   ROUTINE_BODY,
   TEAM_H,
   TEAM_W,
@@ -469,8 +473,8 @@ export const NODE_REGIONS: Readonly<Record<string, readonly NodeRegion[]>> = {
     // haciendo su trabajo, no un número frágil de más.
     RAIL("Pxsol IA", ENTRY_TRAVEL, { rollDeg: 32, zoomDip: 0.16, arc: 988 }),
     { id: "team", label: "04.A · Los 7 agentes, los 7 enteros — apaisada", w: TEAM_W, h: TEAM_H, bodyFontSize: 16, travelFrames: 16, holdFrames: 87, flight: { rollDeg: -12, zoomDip: 0.55, arc: -320 } },
-    { id: "chat", label: "04.B · La conversación del Agente de Reservas", w: 420, h: 674, focusH: 516, focusDy: -79, bodyFontSize: 16.5, travelFrames: 14, holdFrames: 118, flight: { rollDeg: 10, zoomDip: 0.7, arc: 240 } },
-    { id: "log", label: "04.B · Lo que hizo en el sistema · ÉNFASIS (cierra)", w: 420, h: 639, focusH: 501, focusDy: -64.5, bodyFontSize: 16, travelFrames: 16, holdFrames: 131, flight: { rollDeg: -13, zoomDip: 0.45, arc: -420 } },
+    { id: "chat", label: "04.B · La conversación del Agente de Reservas", w: CHAT_W, h: CHAT_H, bodyFontSize: 16.5, travelFrames: 14, holdFrames: 118, flight: { rollDeg: 10, zoomDip: 0.7, arc: 240 } },
+    { id: "log", label: "04.B · Lo que hizo en el sistema · ÉNFASIS (cierra)", w: LOG_W, h: LOG_H, bodyFontSize: 16, travelFrames: 16, holdFrames: 131, flight: { rollDeg: -13, zoomDip: 0.45, arc: -420 } },
     {
       // Las dos paradas de la rutina son **dos ventanas sobre la misma tarjeta** de la
       // 04.D transpilada. Esta encuadra la tarjeta entera con sus dos primeros pasos; la
