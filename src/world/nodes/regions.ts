@@ -216,6 +216,7 @@ export const NODE_REGIONS: Readonly<Record<string, readonly NodeRegion[]>> = {
       bodyFontSize: PMS_TODAY_BODY,
       travelFrames: 16,
       holdFrames: 87,
+      flight: { rollDeg: -11, zoomDip: 0.58, arc: -280 },
     },
     {
       // Era un tile retrato de 420×610 con `focusH: 501` que además **no dibujaba un
@@ -229,6 +230,7 @@ export const NODE_REGIONS: Readonly<Record<string, readonly NodeRegion[]>> = {
       bodyFontSize: PMS_PLAN_BODY,
       travelFrames: 14,
       holdFrames: 105,
+      flight: { rollDeg: 12, zoomDip: 0.66, arc: 230 },
     },
   ]),
 
@@ -250,9 +252,9 @@ export const NODE_REGIONS: Readonly<Record<string, readonly NodeRegion[]>> = {
   // La tabla completa, con las 17, está en `docs/PENDIENTE-HORIZONTAL.md` §2.
   "p2-motor": stack([
     RAIL("Reservas", ENTRY_TRAVEL, ENTRY_PULLBACK),
-    { id: "rates", label: "02.D · Tarifas y Disponibilidad: se elige el rango", w: 420, h: 496, bodyFontSize: 16, travelFrames: 16, holdFrames: 91 },
-    { id: "scenarios", label: "02.F · Escenarios: la regla del intervalo", w: 420, h: 477, bodyFontSize: 16, travelFrames: 14, holdFrames: 83 },
-    { id: "chat", label: "02.G · El agente cotiza y cierra reserva directa", w: 420, h: 484, bodyFontSize: 16, travelFrames: 14, holdFrames: 113 },
+    { id: "rates", label: "02.D · Tarifas y Disponibilidad: se elige el rango", w: 420, h: 496, bodyFontSize: 16, travelFrames: 16, holdFrames: 91, flight: { rollDeg: -10, zoomDip: 0.52, arc: -300 } },
+    { id: "scenarios", label: "02.F · Escenarios: la regla del intervalo", w: 420, h: 477, bodyFontSize: 16, travelFrames: 14, holdFrames: 83, flight: { rollDeg: 13, zoomDip: 0.68, arc: 260 } },
+    { id: "chat", label: "02.G · El agente cotiza y cierra reserva directa", w: 420, h: 484, bodyFontSize: 16, travelFrames: 14, holdFrames: 113, flight: { rollDeg: -12, zoomDip: 0.6, arc: -300 } },
   ]),
 
   // ── Página Web y Publicidad ───────────────────────────────────────────
@@ -277,8 +279,9 @@ export const NODE_REGIONS: Readonly<Record<string, readonly NodeRegion[]>> = {
       establishing: true,
       travelFrames: 16,
       holdFrames: 100,
+      flight: { rollDeg: 9, zoomDip: 0.7, arc: 240 },
     },
-    { id: "funnel", label: "08.D · Del buscador al pago, con eventos GA4", w: 420, h: 398, bodyFontSize: 16, travelFrames: 14, holdFrames: 83 },
+    { id: "funnel", label: "08.D · Del buscador al pago, con eventos GA4", w: 420, h: 398, bodyFontSize: 16, travelFrames: 14, holdFrames: 83, flight: { rollDeg: -11, zoomDip: 0.55, arc: -320 } },
   ]),
 
   // ── Channel Manager ───────────────────────────────────────────────────
@@ -314,8 +317,9 @@ export const NODE_REGIONS: Readonly<Record<string, readonly NodeRegion[]>> = {
       // 20 ago 2026: con el contenedor afuera, este es el plano protagonista del beat, así
       // que se lleva 30 de los 54 frames que liberó. Los otros 24 fueron a la intro.
       holdFrames: 168,
+      flight: { rollDeg: -13, zoomDip: 0.5, arc: -360 },
     },
-    { id: "bulk", label: "03.C · Sincronizar masivamente · ÉNFASIS (la joya)", w: 420, h: 457, bodyFontSize: 16, travelFrames: 14, holdFrames: 122 },
+    { id: "bulk", label: "03.C · Sincronizar masivamente · ÉNFASIS (la joya)", w: 420, h: 457, bodyFontSize: 16, travelFrames: 14, holdFrames: 122, flight: { rollDeg: 10, zoomDip: 0.64, arc: 280 } },
   ]),
 
   // ── RMS ───────────────────────────────────────────────────────────────
@@ -339,6 +343,7 @@ export const NODE_REGIONS: Readonly<Record<string, readonly NodeRegion[]>> = {
       displayFontSize: 34,
       travelFrames: 16,
       holdFrames: 83,
+      flight: { rollDeg: -9, zoomDip: 0.63, arc: -260 },
     },
     {
       // Era un tile retrato de 420×528 con `focusH: 501` — 27 px de recorte, el más chico
@@ -353,8 +358,9 @@ export const NODE_REGIONS: Readonly<Record<string, readonly NodeRegion[]>> = {
       bodyFontSize: 16,
       travelFrames: 14,
       holdFrames: 78,
+      flight: { rollDeg: 11, zoomDip: 0.57, arc: 258 },
     },
-    { id: "chart", label: "05.C · Tu tarifa vs. la sugerida — el gap", w: 420, h: 522, bodyFontSize: 17, travelFrames: 14, holdFrames: 96 },
+    { id: "chart", label: "05.C · Tu tarifa vs. la sugerida — el gap", w: 420, h: 522, bodyFontSize: 17, travelFrames: 14, holdFrames: 96, flight: { rollDeg: -12, zoomDip: 0.69, arc: -246 } },
     {
       // Era un tile retrato de 420×609 con `focusH: 501`, o sea con el 17,2 % del final
       // afuera de cuadro **y** con tres de las siete columnas del `.dc` ya tiradas para
@@ -368,6 +374,7 @@ export const NODE_REGIONS: Readonly<Record<string, readonly NodeRegion[]>> = {
       bodyFontSize: RMS_DECISION_BODY,
       travelFrames: 16,
       holdFrames: 113,
+      flight: { rollDeg: 10, zoomDip: 0.48, arc: 400 },
     },
   ]),
 
@@ -387,8 +394,9 @@ export const NODE_REGIONS: Readonly<Record<string, readonly NodeRegion[]>> = {
       bodyFontSize: CRM_INBOX_BODY,
       travelFrames: 16,
       holdFrames: 96,
+      flight: { rollDeg: -10, zoomDip: 0.66, arc: -264 },
     },
-    { id: "templates", label: "06.B · Se asigna y se responde con plantilla", w: 420, h: 497, bodyFontSize: 16, travelFrames: 14, holdFrames: 96 },
+    { id: "templates", label: "06.B · Se asigna y se responde con plantilla", w: 420, h: 497, bodyFontSize: 16, travelFrames: 14, holdFrames: 96, flight: { rollDeg: 12, zoomDip: 0.54, arc: 350 } },
   ]),
 
   // ── ERP y POS ─────────────────────────────────────────────────────────
@@ -426,8 +434,9 @@ export const NODE_REGIONS: Readonly<Record<string, readonly NodeRegion[]>> = {
       bodyFontSize: ERP_SALE_BODY,
       travelFrames: 16,
       holdFrames: 100,
+      flight: { rollDeg: -11, zoomDip: 0.61, arc: -290 },
     },
-    { ...RAIL("Administración", 14), id: "rail-2", label: "Rail del PMS · el cobro entra por Administración", holdFrames: 62 },
+    { ...RAIL("Administración", 14), id: "rail-2", label: "Rail del PMS · el cobro entra por Administración", holdFrames: 62, flight: { rollDeg: 9, zoomDip: 0.72, arc: 250 } },
     {
       id: "suppliers-rows",
       label: "09.B · Tres filas, con el saldo en rojo · ÉNFASIS",
@@ -439,6 +448,7 @@ export const NODE_REGIONS: Readonly<Record<string, readonly NodeRegion[]>> = {
       // `docs/09-bugs.md` → bug 5.
       travelFrames: 16,
       holdFrames: 66,
+      flight: { zoomDip: 0.47, arc: -390 },
     },
     {
       // Era `09.A · Caja del día` con una tarjeta genérica del repo: cuatro filas
@@ -452,6 +462,7 @@ export const NODE_REGIONS: Readonly<Record<string, readonly NodeRegion[]>> = {
       bodyFontSize: ERP_ACCOUNTS_BODY,
       travelFrames: 14,
       holdFrames: 91,
+      flight: { rollDeg: 12, zoomDip: 0.59, arc: 254 },
     },
   ]),
 
