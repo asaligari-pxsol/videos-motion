@@ -93,13 +93,39 @@ opacidad** (se baja con `#55555C` sólido o cambiando el recurso).
 
 ## 4 · Pantallas de producto — los `.dc`
 
-`assets/claude-design/*.dc.html`, **once archivos, de sólo lectura.** Son la fuente de verdad del
+`assets/claude-design/*.dc.html`, **doce archivos, de sólo lectura.** Son la fuente de verdad del
 diseño: transcripciones de capturas reales recreadas en Claude Design.
 
 ```
 00 Sistema · 01 PMS · 02 Motor de Reservas · 03 Channel Manager · 04 Agentes de IA
 05 RMS · 06 CRM · 07 Huesped Plus · 08 Pagina Web y Publicidad · 09 ERP y POS · 10 GDS y B2B
+11 Navegador PMS   ← entró el 22 sep 2026
 ```
+
+### ⚠️ `11 Navegador PMS` no es como los otros once, y es el más útil para un screencast
+
+Los once primeros son **catálogos de pantallas**: cada uno trae varias secciones rotuladas con
+`data-screen-label` (`05.A`, `05.B`…). **El 11 no tiene ninguna**: es **una sola pieza**, el
+**shell completo del PMS a 1920×1080** — el cromo oscuro real, con header negro, logo, buscador,
+la barra de scope, Soporte, notificaciones y **el rail de módulos entero y desplegado**.
+
+Es exactamente el "cromo oscuro del PMS" que el playbook de motion manda no mezclar con el cromo
+claro de Pxsol IA. Para cualquier pieza que tenga que mostrar **dónde vive** un módulo, éste es
+el archivo.
+
+**Y trae los ítems de menú reales, con su ícono Lucide declarado.** Dentro de **Marketing**:
+
+| id | Label | Ícono Lucide |
+|---|---|---|
+| `sitios` | Sitio Web *(grupo: Website Editor · Popups Web · Blog · SEO · Hotel Geo · **Gestión de QR y Links** · Biblioteca de Archivos · Traducciones)* | `globe` |
+| **`rrss`** | **Redes Sociales** | **`share-2`** |
+| **`mylinks`** | **MyLinks** | **`link`** |
+| `analytics` | Panel de Analytics | `bar-chart-3` |
+
+⚠️ **Esto corrige lo que decía antes este documento.** Los once primeros no tienen pantallas del
+Gestor de Redes ni de MyLinks —y sigue siendo cierto—, pero **el 11 sí los nombra en el rail con
+su ícono oficial**. O sea que el plano de "dónde se entra al módulo" **se puede hacer con material
+real**; lo que falta es el **interior** de los dos módulos.
 
 **Cómo se busca una pantalla adentro:** por `data-screen-label`.
 
@@ -111,10 +137,11 @@ grep -n "data-screen-label" "assets/claude-design/05 RMS.dc.html"
 fuentes que estaban **seis veces**. Antes de afirmar que una pantalla no tiene fuente, abrir el
 `.dc` y buscar el `data-screen-label`.
 
-⚠️ **Qué NO cubren los once.** Verificado por barrido el 22 sep 2026: **el Gestor de Redes
-Sociales y MyLinks no existen en ninguno.** Lo único parecido es una fila «Organic Social» en la
-analítica de Ads (08.C), que es un canal de tráfico. Para una pieza de la suite de marketing hace
-falta material nuevo.
+⚠️ **Qué sigue faltando.** Verificado por barrido el 22 sep 2026: **ninguno de los doce trae
+pantallas del interior del Gestor de Redes ni de MyLinks** — ni composer, ni calendario de
+publicaciones, ni editor de enlaces. Lo que hay es la entrada del rail (en el 11) y una fila
+«Organic Social» en la analítica de Ads (08.C), que es un canal de tráfico. Para las escenas 3 y
+4 del video de la suite de marketing **hace falta material nuevo**.
 
 ---
 
@@ -246,8 +273,8 @@ poder revertirlo con un script si se objeta.
 
 | Falta | Para qué | Estado |
 |---|---|---|
-| Pantallas del **Gestor de Redes Sociales** | video de la suite de marketing | ⏳ Diseño va a pasar un `.dc` nuevo |
-| Pantallas de **MyLinks** | ídem | ⏳ mismo `.dc` |
+| **Interior** del Gestor de Redes: composer, calendario, estados | escena 3 del video (17 s) | ⏳ el export del 22/09 trae la entrada del rail, no las pantallas |
+| **Interior** de MyLinks: editor de enlaces y vista pública | escena 4 (11 s) | ⏳ ídem |
 | Logos de **Amex** y **Cabal** | 09.D, hoy con ícono genérico | sin archivo |
 | OTAs regionales de Paraguay | mosaico de canales | sin definir cuáles |
 | Cuenta de PayPal/Stripe en el `.dc` | para poder usar sus logos | no existe en el producto |
