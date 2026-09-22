@@ -1,12 +1,20 @@
 import { RmsDecisionGrid } from "../../screens/rms";
 
 /**
- * **Los planos del RMS con pantalla real.**
+ * **Los planos del RMS con pantalla real, y las medidas de las otras tres.**
  *
- * Por ahora uno solo: la 05.D. Las otras tres paradas del beat —`kpis`, `pace` y
- * `chart`— siguen con su tile, y dos de ellas son el **grupo C** del
- * `docs/PLAN-REFLOW-2COL.md`: están recortadas de verdad y **no tienen pantalla real
- * que las reemplace**. Este archivo existe para cuando la tengan.
+ * Con pantalla real hay una sola: la 05.D. Las otras tres paradas del beat —`kpis`,
+ * `pace` y `chart`— siguen con su tile, pero **ninguna está recortada**: las tres entran
+ * enteras, y `kpis` y `pace` guardan sus medidas más abajo en este mismo archivo.
+ *
+ * ⚠️ **Acá decía que `kpis` y `pace` «no tienen pantalla real que las reemplace», y era
+ * falso.** Las dos tienen fuente en `assets/claude-design/05 RMS.dc.html`: `kpis` es la
+ * **05.A** (`RmsDaily`, con los cuatro KPI en `repeat(4, 1fr)`) y `pace` es la **05.B**
+ * (`RmsPace`). Fue la **sexta** vez que el mismo inventario dio por inexistente una fuente
+ * que estaba, así que vale repetir la regla: **«no hay transpilada» ≠ «no hay fuente»**, y
+ * antes de afirmar que algo no tiene fuente se abre el `.dc` y se busca el
+ * `data-screen-label`. El reflow de las dos terminó siendo, palabra por palabra, la
+ * estructura que el `.dc` ya tenía.
  *
  * ## 05.D · la grilla de decisión deja de ser un tile retrato
  *

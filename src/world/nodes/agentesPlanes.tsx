@@ -4,8 +4,16 @@ import { AgenteWorkflow } from "../../screens/agentes";
  * **Los planos de Agentes con pantalla real.**
  *
  * Las dos paradas de la rutina, que son **dos ventanas sobre la misma tarjeta**. Las otras
- * tres del beat —`team`, `chat` y `log`— son grupo C y siguen con su tile: `team` está
- * excluida por los siete chibis y las otras dos no tienen región transpilable.
+ * tres del beat —`team`, `chat` y `log`— siguen con su tile, las tres ya apaisadas y
+ * **ninguna recortada**; sus medidas están más abajo en este mismo archivo.
+ *
+ * ⚠️ **Acá decía que `chat` y `log` «no tienen región transpilable», y era falso.** Las
+ * dos son **una sola pieza del `.dc`**, la **04.B «Conversación con acción»**, que ya está
+ * dibujada apaisada en dos columnas. El error vino de que `AgenteWizardModal.tsx` **se
+ * rotula a sí mismo «04.B» y está transcrito de una captura, no del `.dc`**: el inventario
+ * leyó ese encabezado y dio el número por ocupado. **«No hay transpilada» ≠ «no hay
+ * fuente»** — antes de afirmar que algo no tiene fuente, abrir el `.dc` y buscar el
+ * `data-screen-label`.
  *
  * ## La cuarta corrección al inventario
  *

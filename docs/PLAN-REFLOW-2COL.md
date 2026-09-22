@@ -56,9 +56,14 @@ En los dos casos la referencia de método es B1.
 | **B9** | **Grupo B · 3 y 4 de 5: `p1.today` y `p1.plan`, juntas** | ✅ **hecho** — 17 sep 2026, ver abajo |
 | **B10** | **Grupo B · 5 de 5: `p8.routine-b`, y la 04.D transpilada** | ✅ **hecho** — 17 sep 2026, ver abajo |
 
-**La métrica de progreso es cuántas regiones quedan con `focusH` puesto: hoy **2**, objetivo
-0.** (16 al escribirse este documento, 10 después del grupo A, 9 con `decision`, 8 con
-`inbox`, 6 con `today` y `plan`, **5 con `routine-b`**.)
+**La métrica de progreso es cuántas regiones quedan con `focusH` puesto: hoy **0**.
+✅ **Cerrada.**** (16 al escribirse este documento, 10 después del grupo A, 9 con
+`decision`, 8 con `inbox`, 6 con `today` y `plan`, 5 con `routine-b`, 2 con las tres de
+Agentes, **0 con `kpis` y `pace`** el 22 sep 2026.)
+
+⚠️ **Este documento ya no tiene trabajo abierto.** Lo que queda de él es la memoria de
+cómo se resolvió cada grupo y las seis correcciones al inventario — que es justamente lo
+que conviene leer antes de escribir un plan nuevo a partir de acá.
 
 > ## El grupo C se resolvió por reflow, no por reemplazo · 18 sep 2026
 >
@@ -79,8 +84,37 @@ En los dos casos la referencia de método es B1.
 > `.dc`**: la grilla de cuatro de `team` es literalmente la de la 04.A. No se inventó
 > estructura.
 
-⚠️ **Las dos que quedan son `kpis` y `pace`**, las dos del RMS y las dos con fuente
-identificada en el `.dc`. Son las únicas para las que sigue abierto reemplazo contra reflow.
+> ## `kpis` y `pace` cierran el grupo C, y con él la métrica · 22 sep 2026
+>
+> **Las dos por reflow, y las dos terminaron siendo la estructura del `.dc`** — que ya es
+> la tercera vez, después de `team`. La decisión de reemplazo contra reflow que había
+> quedado abierta **no era la misma para las dos**, y se resolvió con aritmética, no con
+> criterio:
+>
+> - **`kpis` (05.A): reemplazo y reflow son lo mismo.** Medía 722 contra el techo de 501
+>   —el recorte más grande que quedaba, 30,6 %, y se llevaba RevPAR y Revenue total
+>   enteros— porque los cuatro KPI estaban apilados en columna. El `.dc` los pone en una
+>   **fila** (`repeat(4, 1fr)`), y así mide **248**.
+> - **`pace` (05.B): el reemplazo está bloqueado.** La tarjeta completa de la 05.B tiene un
+>   ancho mínimo que fija su propio CSS —barras `400 flex:none` + `gap 24` + tabla
+>   `min-width: 560` + padding 60 = **1044 px**— contra los **896** de
+>   `maxWidthForLegibility(16)`. Y con `flex-wrap: wrap`, por debajo de 1044 la tabla cae
+>   debajo de las barras y el alto se dispara. **No entra ni apaisada ni envuelta.** Lo que
+>   sí entra es su **tabla de cuatro columnas**, donde cada métrica es una fila en vez de
+>   dos: la pieza pasa de 528 a **389**.
+>
+> **`kpis` es la única apaisada que no va a 840**, y el porqué está medido sobre tres
+> stills: de 840 a 700 el alto **no se movió** (248 en los dos), así que angostar subió el
+> zoom de 2,00 a 2,40 gratis. A 560 se rompe, y **el gate no es el cuerpo sino la cifra**:
+> «USD 30» y «USD 59k» se parten en dos renglones y las cuatro columnas quedan
+> desalineadas. Es la lección de los títulos otra vez — **el gate es el wrapping, no el
+> tamaño**.
+>
+> **Sexta corrección al inventario.** El rótulo «sin pantalla real» seguía escrito en
+> `rmsPlanes.tsx` y en `agentesPlanes.tsx` aunque este documento ya lo había corregido el
+> 18/09, y de ahí salió un plan de trabajo que pedía rehacer `team`, `chat` y `log` — las
+> tres ya hechas. **Corregir el documento no alcanza si el rótulo vive además en el
+> código**: los dos encabezados se arreglaron el 22/09.
 
 **Cómo se verificó que B3–B5 nunca se empezaron** (16 sep 2026): `grep -rn spanAll src/`
 da cero y `kit.tsx` no tiene ningún mecanismo de columnas — su `tileBase` es
@@ -854,7 +888,7 @@ de las 16 regiones restantes sobre su still. Es barato y puede cambiar todo el p
 |---|---|---|---|
 | **A** | `h` mal declarado · **no están recortadas** | **6** ✅ **hecho** | `rates` · `scenarios` · `chat`(Motor) · `funnel` · `bulk` · `templates` |
 | **B** | recortadas de verdad · **con fuente real** | **5** ✅ | ~~`decision`~~ · ~~`inbox`~~ · ~~`today`~~ · ~~`plan`~~ · ~~`routine-b`~~ |
-| **C** | recortadas de verdad · **sin fuente** | **5** | `kpis` · `pace` · `chat`(Agentes) · `log` · `team` (excluida) |
+| **C** | recortadas de verdad · ~~sin fuente~~ **las 5 tenían fuente en el `.dc`** | **5** → ✅ 0 | `kpis` · `pace` · `chat`(Agentes) · `log` · `team` |
 
 ### Lo que esto le hace al plan
 

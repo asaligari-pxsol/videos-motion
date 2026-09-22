@@ -372,15 +372,20 @@ B.**
   pantallas de **1920 hardcodeado** sin prop `width`, y `routine-b` sale de `RutinasList`,
   que es `AppShell`. `today` y `plan` **se hacen juntas**, que es una sola receta para las
   dos (decisión, 17 sep 2026), y `routine-b` va última por su `arc: -240`.
-- ✅ **C · resuelto en 3 de 5 el 18 sep 2026 por reflow a apaisado** (decisión):
-  `team` 840×448 con los 7 chibis y la grilla de cuatro del `.dc`, `chat` 840×489 y `log`
-  840×479. Quedan `kpis` y `pace`. Y **el rótulo «sin fuente» era falso**: `kpis` es la 05.A
-  del `.dc`, `pace` la 05.B, y `chat`+`log` son la 04.B, una sola pieza de dos columnas. Ver
-  el recuadro del 18 sep en `PLAN-REFLOW-2COL.md`.
-- **C · el texto viejo, que decía 5 regiones sin fuente.** `kpis` (05.A) · `pace` (05.B) ·
-  `chat`(Agentes) y `log` (04.B) no tienen pantalla transpilada — el único 04.B que existe
-  es `AgenteWizardModal`, que es otro contenido. `team` (04.A) **sí** tiene `AgentesRoster`
-  pero está excluida por decisión: cuesta los siete chibis.
+- ✅ **C · cerrado, 5 de 5, por reflow a apaisado** (decisión). El 18 sep 2026
+  las tres de Agentes: `team` 840×448 con los 7 chibis y la grilla de cuatro del `.dc`,
+  `chat` 840×489 y `log` 840×479. El **22 sep 2026** las dos del RMS: **`kpis` 700×248** —la
+  fila de cuatro de la 05.A, y la única apaisada que no va a 840, ver la tabla de los tres
+  stills en `rmsPlanes.tsx`— y **`pace` 616×389**, la tabla de cuatro columnas de la 05.B.
+  **Con eso la métrica llega a 0: no queda ninguna región con `focusH`.**
+  Y **el rótulo «sin fuente» era falso**: `kpis` es la 05.A del `.dc`, `pace` la 05.B, y
+  `chat`+`log` son la 04.B, una sola pieza de dos columnas. Ver los recuadros del 18 y el 22
+  de sep en `PLAN-REFLOW-2COL.md`.
+- ~~**C · el texto viejo, que decía 5 regiones sin fuente.**~~ **Estaba mal y se deja
+  tachado a propósito**, porque es el párrafo del que salieron seis planes equivocados: las
+  cinco tenían fuente en el `.dc`. Lo único cierto de acá es que `AgenteWizardModal` no es
+  la 04.B —la 04.B real está en el `.dc`, apaisada— y que `AgentesRoster` quedó descartada
+  por decisión, porque cuesta los siete chibis.
 
 ### Dónde cae el corte, que era el otro pendiente de este punto
 

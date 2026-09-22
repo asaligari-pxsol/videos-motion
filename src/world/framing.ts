@@ -42,7 +42,7 @@ export const SAFE_MARGIN_Y = safeZone.marginVerticalPx;
 
 /** Lo que queda para el contenido, en píxeles de cuadro. */
 export const USABLE_W = FRAME_W - 2 * SAFE_MARGIN_X; // 1680
-export const USABLE_H = FRAME_H - 2 * SAFE_MARGIN_Y; // 880
+export const USABLE_H = FRAME_H - 2 * SAFE_MARGIN_Y; // 940
 
 /**
  * Tope duro de zoom en una parada.
