@@ -312,11 +312,24 @@ export const NODE_REGIONS: Readonly<Record<string, readonly NodeRegion[]>> = {
       // realmente entra en cuadro, aunque de él se vea solo el arranque.
       bodyFontSize: LOGO_PLANE_BODY,
       travelFrames: 16,
-      // 168 frames = 5,6 s. Es el hold más largo del video, y es deliberado:
+      // 148 frames = 4,93 s. Es el hold más largo del video, y es deliberado:
       // "el frame que tiene que frenar a alguien que pasa caminando". Subió de 138 el
       // 20 ago 2026: con el contenedor afuera, este es el plano protagonista del beat, así
       // que se lleva 30 de los 54 frames que liberó. Los otros 24 fueron a la intro.
-      holdFrames: 168,
+      //
+      // ⚠️ **Bajó de 168 a 148 el 22 sep 2026** para pagar los 20 frames que los tres
+      // vuelos más rápidos de la intro necesitaron para bajar el pico de paneo de 955 a
+      // **785**. Se eligió éste y no un recorte proporcional porque **es el hold con más
+      // margen del video**: a 4,93 s sigue dentro de los "4-5 segundos" que pide su propio
+      // spec, así que los 20 frames salen del único lugar donde no se notan.
+      //
+      // Se presupuestaron 12 y costó 20. El desvío está en **`b5-pivot`**, que no escala
+      // linealmente con la duración porque su `zoomDip: 0,30` domina el movimiento en
+      // pantalla: el barrido no lo produce el traslado sino el alejarse y volver. De 28 a
+      // 34 frames bajó de 948 a 801, y de 34 a 35 **no bajó nada**; hicieron falta 42 para
+      // sacarlo del top. Ese `zoomDip` ya era compensación de un barrido de 1566 px/frame
+      // (ver la deuda anotada en CLAUDE.md), así que es el tramo más caro del video.
+      holdFrames: 148,
       flight: { rollDeg: -13, zoomDip: 0.5, arc: -360 },
     },
     { id: "bulk", label: "03.C · Sincronizar masivamente · ÉNFASIS (la joya)", w: 420, h: 457, bodyFontSize: 16, travelFrames: 14, holdFrames: 122, flight: { rollDeg: 10, zoomDip: 0.64, arc: 280 } },

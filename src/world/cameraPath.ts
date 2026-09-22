@@ -499,10 +499,10 @@ export const CAMERA_PATH: readonly CameraStop[] = [
   { at: WORLD_CENTER, zoom: WIDE_SHOT_ZOOM, travelFrames: 0, holdFrames: 50, note: "Plano general — abre el loop" },
 
   // ── Intro: los cuatro dolores ───────────────────────────────────────
-  { at: "b1-sistemas", zoom: 1.0, travelFrames: 26, holdFrames: 63, note: "Sistemas sueltos." },
+  { at: "b1-sistemas", zoom: 1.0, travelFrames: 28, holdFrames: 63, note: "Sistemas sueltos." },
   { at: "b2-planillas", zoom: 1.0, travelFrames: 22, holdFrames: 60, note: "Planillas que no se hablan" },
   { at: "b3-canales", zoom: 1.0, travelFrames: 22, holdFrames: 63, note: "Cada canal, un mundo aparte" },
-  { at: "b4-contexto", zoom: 1.1, travelFrames: 18, holdFrames: 39, note: "Contexto perdido. — corto y seco" },
+  { at: "b4-contexto", zoom: 1.1, travelFrames: 22, holdFrames: 39, note: "Contexto perdido. — corto y seco" },
 
   // ── Intro: pivot y reveal ───────────────────────────────────────────
   // ⚠️ El `zoomDip` **no es decoración: es lo que hace posible el mapa nuevo.**
@@ -527,7 +527,7 @@ export const CAMERA_PATH: readonly CameraStop[] = [
   // de los 28 frames de este vuelo **no hay ningún nodo en cuadro**: la cámara cruza
   // vacío. Es compensación de un barrido, nada más — ver la deuda anotada al final de
   // los principios de motion en CLAUDE.md.
-  { at: "b5-pivot", zoom: 0.95, travelFrames: 28, holdFrames: 90, flight: { zoomDip: 0.3 }, note: "Es hora de terminar con el caos — ÉNFASIS" },
+  { at: "b5-pivot", zoom: 0.95, travelFrames: 42, holdFrames: 90, flight: { zoomDip: 0.3 }, note: "Es hora de terminar con el caos — ÉNFASIS" },
   { at: "b6-puente", zoom: 1.2, travelFrames: 16, holdFrames: 26, note: "Conocé — una palabra, cortísimo" },
   { at: "b7-reveal", zoom: 1.0, travelFrames: 16, holdFrames: 108, note: "Reveal de marca — ÉNFASIS" },
 
