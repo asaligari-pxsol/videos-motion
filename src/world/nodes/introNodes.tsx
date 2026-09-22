@@ -1,6 +1,7 @@
 import { interpolate, useCurrentFrame } from "remotion";
 import type { PropsWithChildren } from "react";
 import { TextBlock } from "../text/TextBlock";
+import { Resalte } from "../text/Resalte";
 import { TITLE_TO_SUBTITLE_HOLD } from "../text/ColorRevealWord";
 import { PxsolLogo } from "../../scenes/intro/PxsolLogo";
 import { SistemasField } from "./sistemasField";
@@ -214,7 +215,22 @@ export const NodeContexto: React.FC<IntroNodeProps> = ({ startFrame }) => (
       on="dark"
       color={colors.white}
       fontSize={128}
-      lines={[[{ text: "Contexto" }], [{ text: "perdido.", color: colors.red }]]}
+      lines={[
+        [{ text: "Contexto" }],
+        [
+          {
+            text: "perdido.",
+            render: (w) => (
+              <Resalte
+                word={w}
+                startFrame={startFrame + RESALTE_DELAY}
+                box={colors.white}
+                on={colors.black}
+              />
+            ),
+          },
+        ],
+      ]}
       startFrame={startFrame}
     />
   </IntroCard>
@@ -245,6 +261,12 @@ export const NodeContexto: React.FC<IntroNodeProps> = ({ startFrame }) => (
  * (`blockSettled` con 6 palabras) y **este número hay que volver a subirlo** — a 30 como
  * mínimo— o el tachado va a dibujarse sobre palabras todavía grises.
  */
+/**
+ * Cuánto espera el resalte desde que arranca el bloque. La caja no puede
+ * dibujarse antes de que la palabra haya terminado de revelarse por color.
+ */
+const RESALTE_DELAY = 12;
+
 const CAOS_STRIKE_START = 10;
 const CAOS_STRIKE_FRAMES = 14;
 
