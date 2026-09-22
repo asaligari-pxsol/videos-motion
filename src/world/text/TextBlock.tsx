@@ -122,7 +122,7 @@ export const TextBlock: React.FC<{
                 key={`${li}-${w.text}-${wordIndex}`}
                 color={w.color ?? color}
                 fontSize={fontSize}
-                fontWeight={workSansWeight.semiBold}
+                fontWeight={workSansWeight.regular}
                 startFrame={start}
                 from={from}
                 // En `far` se fuerza el estado final: el bloque no se anima.
