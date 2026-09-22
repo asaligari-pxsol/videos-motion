@@ -55,6 +55,7 @@ npx skills add remotion-dev/skills
 | `docs/09-bugs.md` | Bugs con causa raíz confirmada contra el render. **Dos abiertos: el 6 y el 10.** |
 | `docs/10-onboarding-edicion.md` | Puesta al día para Edición. |
 | `docs/11-motion-spec.md` | Especificación de movimiento. **Leer primero la advertencia del encabezado**: la mitad describe la cámara vieja, y las seis reglas del final mandan. |
+| `docs/12-assets.md` | **Registro de assets**: dónde está cada logo, ícono, fuente, captura y pantalla — y cuál de las versiones duplicadas manda. Es el mapa para arrancar una pieza nueva sin salir a buscar. |
 | `CLAUDE.md` | Instrucciones para Claude Code en el repo de Remotion. |
 
 Estos cuatro archivos son el **contrato entre las tres herramientas**. Claude Design, Remotion y CapCut leen los mismos números. Si un hex vive en dos lados, en algún momento van a diferir y se va a ver en el video.
