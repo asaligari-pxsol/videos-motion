@@ -268,7 +268,7 @@ export const NODE_REGIONS: Readonly<Record<string, readonly NodeRegion[]>> = {
     RAIL("Marketing", ENTRY_TRAVEL, ENTRY_PULLBACK),
     {
       id: "mosaico",
-      label: "08.A · Tres sitios hechos con Pxsol, con su buscador · CONTENEDOR",
+      label: "08.A · Seis sitios hechos con Pxsol, con su buscador · CONTENEDOR",
       w: MOSAIC_W,
       h: MOSAIC_H,
       bodyFontSize: MOSAIC_BODY,
