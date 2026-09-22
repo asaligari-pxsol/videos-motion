@@ -86,6 +86,46 @@ export const RMS_DECISION_ROWS = 5;
 export const RMS_DECISION_W = 840;
 export const RMS_DECISION_H = 450;
 
+/**
+ * **05.A · Los cuatro KPI, en la fila del `.dc`.**
+ *
+ * `KPIS_H` va **medido con `Region-Medida`, no calculado** — ver el bloque de `RmsKpis` en
+ * `screens/rms/tiles.tsx` para por qué la fila de cuatro es la estructura del `.dc` y no
+ * una invención de este repo.
+ *
+ * Acá el ancho solo **sí** alcanzó, al revés de `chat` y `log`: los cuatro KPI son cuatro
+ * cajas cortas, así que pasarlos de columna a fila baja la pieza de 722 a 248 de una y no
+ * hace falta apretar ningún espaciado.
+ *
+ * ## Por qué 700 y no los 840 de las otras apaisadas
+ *
+ * Es la única de las apaisadas que **no** va a 840, y el motivo está medido sobre tres
+ * stills. El alto no depende del ancho hasta que una línea se parte, así que angostar es
+ * gratis mientras nada envuelva — y cada píxel que se angosta sube el zoom:
+ *
+ * | Ancho | Pieza | Zoom | Cuerpo | Cifra | Qué pasa en el still |
+ * |---|---|---|---|---|---|
+ * | 840 | 840 × 248 | 2,00 | 32,0 | 68,0 | limpio, pero la pieza ocupa **medio cuadro** |
+ * | **700** | **700 × 248** | **2,40** | **38,4** | **81,6** | **limpio** |
+ * | 560 | 560 × 344 | 2,73 | 43,7 | 92,8 | **roto** — ver abajo |
+ *
+ * De 840 a 700 el alto **no se movió**: 248 en los dos. Angostar 140 px no partió una sola
+ * línea y el zoom subió de 2,00 a 2,40 sin costo — la pieza pasa de 496 a 595 px de alto
+ * en cuadro, que es lo que la saca de verse como una franja contra las otras apaisadas
+ * (team 448, chat 489, log 479, decision 450).
+ *
+ * ⚠️ **A 560 se rompe, y el gate no es el cuerpo sino la cifra.** «USD 30» y «USD 59k» se
+ * parten en dos renglones, «REVENUE TOTAL» también, y como ese label ocupa dos líneas su
+ * columna arranca más abajo que las otras tres: las cuatro cifras quedan desalineadas y se
+ * lee como error de render. Es la misma lección que fijó el tamaño de los títulos de
+ * región (§2b del CLAUDE.md): **el gate es el wrapping, no el tamaño.**
+ *
+ * 700 se queda con margen a propósito. El mínimo exacto está entre 560 y 700 y no se buscó:
+ * a 38,4 px de cuerpo no hay nada que ganar acercándose al borde donde una cifra se parte.
+ */
+export const KPIS_W = 700;
+export const KPIS_H = 248;
+
 /** El cuerpo de la 05.D, sin escalar. A zoom 2,00 da 32,0 px en cuadro. */
 export const RMS_DECISION_BODY = 16;
 
@@ -114,3 +154,21 @@ export const RmsDecisionPlane: React.FC<{
     />
   </div>
 );
+
+/**
+ * **05.B · Pace, en la tabla de cuatro columnas del `.dc`.** `PACE_H` medido con
+ * `Region-Medida`, no calculado. Ver `screens/rms/tiles.tsx` → `RmsPace` para por qué va
+ * la tabla y no la tarjeta completa de la 05.B.
+ *
+ * **616 = los 560 del `min-width` de esa tabla en el `.dc` + los 56 de padding lateral de
+ * la pieza.** O sea que el ancho no se eligió: sale de respetar el mínimo que el propio
+ * `.dc` le pone a la tabla.
+ *
+ * A 616 × 389 el zoom es `min(1680/616, 940/389)` = **2,416**, y lo manda el **alto**, no
+ * el ancho. Eso tiene una consecuencia práctica: **angostar no gana nada acá**, al revés
+ * que en `kpis`. El alto pasa a mandar a partir de los 695 px de ancho, así que cualquier
+ * medida entre 560 y 695 da el mismo 2,416 — lo único que cambia es cuánto aire queda a la
+ * derecha de la columna `DIFERENCIA`.
+ */
+export const PACE_W = 616;
+export const PACE_H = 389;

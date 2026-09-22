@@ -12,7 +12,7 @@ import {
   ERP_SALE_W,
 } from "./erpPlanes";
 import { MOSAIC_BODY, MOSAIC_H, MOSAIC_W } from "./webPlanes";
-import { RMS_DECISION_BODY, RMS_DECISION_H, RMS_DECISION_W } from "./rmsPlanes";
+import { KPIS_H, KPIS_W, PACE_H, PACE_W, RMS_DECISION_BODY, RMS_DECISION_H, RMS_DECISION_W } from "./rmsPlanes";
 import { CRM_INBOX_BODY, CRM_INBOX_H, CRM_INBOX_W } from "./crmPlanes";
 import {
   ROUTINE_A_H,
@@ -325,8 +325,35 @@ export const NODE_REGIONS: Readonly<Record<string, readonly NodeRegion[]>> = {
   // quién decide. La última es la que importa: el modelo no publica solo.
   "p5-rms": stack([
     RAIL("RMS", ENTRY_TRAVEL, ENTRY_PULLBACK),
-    { id: "kpis", label: "05.A · Ocupación, ADR, RevPAR y Revenue contando", w: 420, h: 722, focusH: 501, focusDy: -106, bodyFontSize: 16, displayFontSize: 34, travelFrames: 16, holdFrames: 83 },
-    { id: "pace", label: "05.B · Pace contra el año pasado — el +25,2 %", w: 420, h: 528, focusH: 501, focusDy: -10.5, bodyFontSize: 16, travelFrames: 14, holdFrames: 78 },
+    {
+      // Era un tile retrato de 420×722 con `focusH: 501` — el recorte más grande que
+      // quedaba en el video: el 30,6 % del final, que se llevaba puestos RevPAR y
+      // Revenue total enteros y cortaba ADR por la mitad. Ahora es la **fila de cuatro
+      // del `.dc`** a 840 de ancho y **entra entera**: sin `focusH` ni `focusDy`. Ver
+      // `screens/rms/tiles.tsx` → `RmsKpis` para por qué la fila no es invención.
+      id: "kpis",
+      label: "05.A · Ocupación, ADR, RevPAR y Revenue contando — apaisada",
+      w: KPIS_W,
+      h: KPIS_H,
+      bodyFontSize: 16,
+      displayFontSize: 34,
+      travelFrames: 16,
+      holdFrames: 83,
+    },
+    {
+      // Era un tile retrato de 420×528 con `focusH: 501` — 27 px de recorte, el más chico
+      // que quedaba, pero caía sobre la fila `Revenue`, que es la del +25,2 % que da
+      // nombre a la región. Ahora es la **tabla de cuatro columnas del `.dc`** y **entra
+      // entera**: sin `focusH` ni `focusDy`. Ver `screens/rms/tiles.tsx` → `RmsPace`
+      // para por qué va la tabla y no la tarjeta completa de la 05.B.
+      id: "pace",
+      label: "05.B · Pace contra el año pasado — el +25,2 %",
+      w: PACE_W,
+      h: PACE_H,
+      bodyFontSize: 16,
+      travelFrames: 14,
+      holdFrames: 78,
+    },
     { id: "chart", label: "05.C · Tu tarifa vs. la sugerida — el gap", w: 420, h: 522, bodyFontSize: 17, travelFrames: 14, holdFrames: 96 },
     {
       // Era un tile retrato de 420×609 con `focusH: 501`, o sea con el 17,2 % del final

@@ -10,7 +10,7 @@ import { RailPlane, panelItemCount } from "../../screens/shared/RailPlane";
 import { ChannelLogoPlane } from "./channelPlanes";
 import { ErpAccountsPlane, ErpRowsPlane, ErpSalePlane } from "./erpPlanes";
 import { WebMosaicPlane } from "./webPlanes";
-import { RmsDecisionPlane } from "./rmsPlanes";
+import { KPIS_W, PACE_W, RmsDecisionPlane } from "./rmsPlanes";
 import { CrmInboxPlane } from "./crmPlanes";
 import { PmsPlanPlane, PmsTodayPlane } from "./pmsPlanes";
 import { CHAT_W, LOG_W, RoutineAPlane, RoutineBPlane, TEAM_W } from "./agentesPlanes";
@@ -228,9 +228,9 @@ export const ProductRegion: React.FC<{
 
     // ── RMS ───────────────────────────────────────────────────────────
     case "p5-rms.kpis":
-      return <RmsKpis progress={ease(6, 46)} />;
+      return <RmsKpis width={KPIS_W} progress={ease(6, 46)} />;
     case "p5-rms.pace":
-      return <RmsPace rowsIn={rampCount(t, 6, 4, 9)} />;
+      return <RmsPace width={PACE_W} rowsIn={rampCount(t, 6, 4, 9)} />;
     case "p5-rms.chart":
       return <RmsRateChart drawn={ease(8, 52)} showGap={t > 56} />;
     // La 05.D entera, con la pantalla real en vez del tile retrato. Los props de

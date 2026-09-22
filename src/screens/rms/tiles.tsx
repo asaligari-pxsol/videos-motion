@@ -1,6 +1,7 @@
 import { Icon } from "../pms/icons";
 import { displayFontFamily } from "../fonts";
 import { tileBase } from "../shared/kit";
+import { TILE_W } from "../../world/framing";
 import { productRamps } from "../../tokens";
 
 /**
@@ -63,51 +64,94 @@ export const kpis = [
  * `progress` va de 0 a 1 y cuenta las cuatro cifras hacia arriba a la vez. Es
  * el gancho `counter` del `.dc`: el RMS abre mostrando de dónde saca todo, que
  * son los datos del propio hotel.
+ *
+ * ## Apaisada: la fila de cuatro es del `.dc`, no inventada
+ *
+ * En retrato son cuatro KPI apilados y la pieza mide 722 px, o sea **221 por
+ * encima del techo de 501**: el `focusH` mostraba dos KPI y medio y se comía
+ * RevPAR y Revenue total. Era el recorte más grande que quedaba en el video
+ * —el 30,6 % de la pieza— y encima se llevaba puesta la cifra que cierra el
+ * argumento.
+ *
+ * La salida es la misma que en `AgentesTeam`: el `.dc` **ya dibuja esta región
+ * apaisada**. La `05.A` pone los cuatro KPI en `grid-template-columns:
+ * repeat(4, 1fr)` con `gap: 20` —una fila, cada tarjeta con label arriba, la
+ * cifra en el medio y la nota abajo—, que es exactamente lo que se usa acá.
+ * Regla dura #1 aplicada al revés: no se inventa estructura porque el `.dc` ya
+ * la tiene.
+ *
+ * ⚠️ **Las celdas no repiten la superficie de tarjeta del `.dc`.** Allá cada
+ * KPI es una tarjeta blanca con sombra porque el fondo del `main` es el gris
+ * `#F2F2F4`; acá la pieza entera ya es `dcCardSurface`, así que cuatro
+ * tarjetas blancas sobre blanco no se separarían de nada. Las separa el `gap`,
+ * igual que en `team`.
+ *
+ * El ancho lo fija `KPIS_W` (700), y es el único de las apaisadas que no son
+ * 840: el porqué está medido en `world/nodes/rmsPlanes.tsx`, con la tabla de
+ * los tres stills. A 700 el zoom lo manda el ancho y no el alto —1680/700 =
+ * 2,40—, así que el cuerpo sale a 38,4px y la cifra a 81,6: los dos con margen
+ * sobre sus mínimos de 30 y 60.
  */
-export const RmsKpis: React.FC<{ readonly progress?: number }> = ({ progress = 1 }) => (
-  <div style={{ ...tile, padding: "30px 28px", gap: 18 }}>
-    <span style={{ fontFamily: displayFontFamily, fontSize: 28, fontWeight: 400, color: "#0A0A0A" }}>
-      Tus propios datos
-    </span>
-    {kpis.map((k) => {
-      const v = k.value * progress;
-      return (
-        <div
-          key={k.label}
-          data-anim="kpi"
-          style={{
-            display: "flex",
-            flexDirection: "column",
-            gap: 4,
-            padding: "16px 0",
-            borderTop: "1px solid rgba(0,0,23,.09)",
-          }}
-        >
-          <span style={{ fontSize: 14, fontWeight: 600, letterSpacing: ".06em", color: "#999999" }}>
-            {k.label}
-          </span>
-          {/* 34px de componente × zoom 2,0 = 68px en cuadro: pasa el mínimo de
-              60 que pide una cifra (framing.ts → MIN_DISPLAY_PX). */}
-          <span
-            data-anim="counter"
-            style={{
-              fontFamily: displayFontFamily,
-              fontSize: 34,
-              fontWeight: 600,
-              letterSpacing: "-0.02em",
-              color: "#0A0A0A",
-            }}
-          >
-            {"prefix" in k ? k.prefix : ""}
-            {v.toFixed(k.decimals)}
-            {k.suffix}
-          </span>
-          <span style={{ fontSize: 16, color: "#555555" }}>{k.note}</span>
-        </div>
-      );
-    })}
-  </div>
-);
+export const RmsKpis: React.FC<{
+  readonly progress?: number;
+  /** Ancho de la pieza. Sin esto es la columna de 420 de siempre. */
+  readonly width?: number;
+}> = ({ progress = 1, width }) => {
+  const wide = width != null && width > TILE_W;
+  return (
+    <div style={{ ...tile, width: width ?? TILE_W, padding: "30px 28px", gap: 18 }}>
+      <span style={{ fontFamily: displayFontFamily, fontSize: 28, fontWeight: 400, color: "#0A0A0A" }}>
+        Tus propios datos
+      </span>
+      <div
+        style={
+          wide
+            ? { display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 22 }
+            : { display: "flex", flexDirection: "column" }
+        }
+      >
+        {kpis.map((k) => {
+          const v = k.value * progress;
+          return (
+            <div
+              key={k.label}
+              data-anim="kpi"
+              style={{
+                display: "flex",
+                flexDirection: "column",
+                gap: 4,
+                // En fila el separador es el `gap` de la grilla; en columna, la
+                // línea de arriba, que es lo que venía desde siempre.
+                ...(wide ? {} : { padding: "16px 0", borderTop: "1px solid rgba(0,0,23,.09)" }),
+              }}
+            >
+              <span style={{ fontSize: 14, fontWeight: 600, letterSpacing: ".06em", color: "#999999" }}>
+                {k.label}
+              </span>
+              {/* 34px de componente × zoom 2,0 = 68px en cuadro: pasa el mínimo de
+                  60 que pide una cifra (framing.ts → MIN_DISPLAY_PX). */}
+              <span
+                data-anim="counter"
+                style={{
+                  fontFamily: displayFontFamily,
+                  fontSize: 34,
+                  fontWeight: 600,
+                  letterSpacing: "-0.02em",
+                  color: "#0A0A0A",
+                }}
+              >
+                {"prefix" in k ? k.prefix : ""}
+                {v.toFixed(k.decimals)}
+                {k.suffix}
+              </span>
+              <span style={{ fontSize: 16, color: "#555555" }}>{k.note}</span>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+};
 
 /** 05.B · pace: on-the-books contra las mismas noches del año pasado. */
 export const paceRows = [
@@ -117,6 +161,9 @@ export const paceRows = [
   { metric: "Revenue", otb: "USD 25k", stly: "USD 20k", delta: "+25,2 %" },
 ] as const;
 
+/** Los encabezados de la tabla del `.dc`, en su orden. */
+const paceCols = ["MÉTRICA", "ON THE BOOKS", "AÑO PASADO", "DIFERENCIA"] as const;
+
 /**
  * **05.B · Pace de revenue.**
  *
@@ -125,11 +172,109 @@ export const paceRows = [
  * on-the-books contra el año pasado. Es la misma información y la misma
  * comparación; lo que cambia es que el delta queda en la línea que se lee
  * primero, que es el dato del que se trata la región.
+ *
+ * ## Apaisada: las cuatro columnas del `.dc`, que a 420 no entraban
+ *
+ * En retrato la pieza mide 528 contra el techo de 501: **27 px de más**, el
+ * recorte más chico que quedaba en el video —un 5,1 %— pero recorte al fin, y
+ * caía sobre la última fila, que es `Revenue`: justo la que lleva el +25,2 %
+ * que da nombre a la región.
+ *
+ * Esos 27 px **no salen de apretar espaciados**, que es lo que resolvió `chat`
+ * y `log`. Acá cada fila ocupa dos renglones **por construcción del componente**
+ * —un `flexDirection: column` con el nombre arriba y el par abajo—, no porque
+ * algo envuelva, así que ensanchar la pieza tal cual no movería el alto ni un
+ * píxel: los dos renglones seguirían siendo dos.
+ *
+ * Lo que sí lo mueve es volver a la estructura del `.dc`. La `05.B` dibuja esto
+ * como una **tabla de cuatro columnas** (`grid-template-columns: 1.1fr 1fr 1fr
+ * 1fr`) con encabezado, y ahí cada métrica es **una sola fila**. El propio
+ * comentario de arriba dice por qué no estaba: *"a 420px de ancho las cuatro
+ * columnas del `.dc` no entran"*. A 616 entran, y es la tercera vez que el
+ * reflow apaisado termina siendo la estructura que el `.dc` ya tenía —después
+ * de `team` y de `kpis`.
+ *
+ * ⚠️ **Lo que no se toma del `.dc` es el resto de la tarjeta.** La `05.B`
+ * completa lleva, además de la tabla, el bloque de barras de 400px con el
+ * +25,2 % y la franja verde de recomendación. Esa tarjeta entera **no entra**:
+ * su ancho mínimo lo fija su propio CSS —barras `400 flex:none` + `gap 24` +
+ * tabla `min-width: 560` + padding 60 = **1044 px**— contra los 896 que es el
+ * ancho máximo de una pieza que quiere leerse con cuerpo 16
+ * (`maxWidthForLegibility(16)`). Y como el contenedor lleva `flex-wrap: wrap`,
+ * por debajo de 1044 la tabla cae debajo de las barras y el alto se va muy por
+ * encima de 501. No entra ni apaisada ni envuelta: por eso acá va la tabla y no
+ * la pantalla.
  */
-export const RmsPace: React.FC<{ readonly rowsIn?: number }> = ({
-  rowsIn = paceRows.length,
-}) => (
-  <div style={{ ...tile, padding: "30px 28px", gap: 16 }}>
+export const RmsPace: React.FC<{
+  readonly rowsIn?: number;
+  /** Ancho de la pieza. Sin esto es la columna de 420 de siempre. */
+  readonly width?: number;
+}> = ({ rowsIn = paceRows.length, width }) => {
+  const wide = width != null && width > TILE_W;
+  return wide ? (
+    <div style={{ ...tile, width, padding: "30px 28px", gap: 16 }}>
+      <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+        <span style={{ fontFamily: displayFontFamily, fontSize: 28, fontWeight: 400, color: "#0A0A0A", flex: 1 }}>Pace</span>
+        <span
+          style={{
+            fontSize: 15,
+            fontWeight: 600,
+            color: "#fff",
+            background: "#0A0A0A",
+            borderRadius: 100,
+            padding: "7px 15px",
+          }}
+        >
+          Mes
+        </span>
+      </div>
+
+      {/* La grilla del `.dc`: 1.1fr para la métrica, 1fr las otras tres. El
+          encabezado y las filas comparten el mismo `gridTemplateColumns`, que es
+          lo que mantiene las columnas alineadas sin medir nada a mano. */}
+      <div>
+        <div
+          style={{
+            display: "grid",
+            gridTemplateColumns: "1.1fr 1fr 1fr 1fr",
+            gap: 14,
+            paddingBottom: 12,
+          }}
+        >
+          {paceCols.map((c) => (
+            <span key={c} style={{ fontSize: 14, fontWeight: 600, letterSpacing: ".04em", color: "#999999" }}>
+              {c}
+            </span>
+          ))}
+        </div>
+        {paceRows.slice(0, rowsIn).map((r) => (
+          <div
+            key={r.metric}
+            data-anim="pace-row"
+            style={{
+              display: "grid",
+              gridTemplateColumns: "1.1fr 1fr 1fr 1fr",
+              gap: 14,
+              alignItems: "baseline",
+              padding: "15px 0",
+              borderTop: "1px solid rgba(0,0,23,.09)",
+            }}
+          >
+            <span style={{ fontSize: 19, fontWeight: 600, color: "#0A0A0A" }}>{r.metric}</span>
+            <span style={{ fontSize: 16, fontWeight: 600, color: "#0A0A0A" }}>{r.otb}</span>
+            <span style={{ fontSize: 16, color: "#555555" }}>{r.stly}</span>
+            <span
+              data-anim="pace-delta"
+              style={{ fontSize: 19, fontWeight: 700, color: "#176A46" }}
+            >
+              {r.delta}
+            </span>
+          </div>
+        ))}
+      </div>
+    </div>
+  ) : (
+    <div style={{ ...tile, padding: "30px 28px", gap: 16 }}>
     <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
       <span style={{ fontFamily: displayFontFamily, fontSize: 28, fontWeight: 400, color: "#0A0A0A", flex: 1 }}>Pace</span>
       <span
@@ -177,8 +322,9 @@ export const RmsPace: React.FC<{ readonly rowsIn?: number }> = ({
         </div>
       </div>
     ))}
-  </div>
-);
+    </div>
+  );
+};
 
 // ─────────────────────────────────────────────────────────────────────────
 // 05.C · Tarifa del hotel contra la sugerida
