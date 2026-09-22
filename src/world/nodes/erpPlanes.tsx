@@ -165,7 +165,7 @@ const ACCOUNTS_CROP_Y = 395;
 export const ERP_ACCOUNTS_W = 310;
 export const ERP_ACCOUNTS_H = 336;
 
-/** El cuerpo de la 09.D, sin escalar. A zoom 2,71 da 44,7 px en cuadro. */
+/** El cuerpo de la 09.D, sin escalar. A zoom 2,80 da 46,2 px en cuadro. */
 export const ERP_ACCOUNTS_BODY = 16.5;
 
 /**
@@ -177,8 +177,19 @@ export const ERP_ACCOUNTS_BODY = 16.5;
  */
 const MARK_SIDE = 34;
 
-/** El zoom de esta parada, de `zoomToFrame`: `min(840/310, 1720/336)`. */
-const ACCOUNTS_ZOOM = Math.min(840 / ERP_ACCOUNTS_W, 1720 / ERP_ACCOUNTS_H);
+/**
+ * El zoom de esta parada, de `zoomToFrame`: `min(1680/310, 940/336)` = **2,80**. Manda el
+ * alto.
+ *
+ * ⚠️ Iba con `min(840/310, 1720/336)`, que es la zona útil del cuadro **vertical**: quedó
+ * de la rama `arquitectura-lienzo-camara` y sobrevivió al pasaje a 1920×1080. Daba 2,71
+ * donde el encuadre real usa 2,80, o sea que **subestimaba el tamaño de los tres logos en
+ * un 3,3 %** en el reporte. Mismo bug que tenía `shotScaleAtHold()` en `webPlanes.tsx`.
+ *
+ * Sólo afecta al reporte —`payLogoSizes` no lo consume nadie del render—, pero un número
+ * que miente es exactamente lo que este repo no quiere tener anotado.
+ */
+const ACCOUNTS_ZOOM = Math.min(1680 / ERP_ACCOUNTS_W, 940 / ERP_ACCOUNTS_H);
 
 /**
  * El tamaño en píxeles de cuadro de cada logo de pago, en el hold.

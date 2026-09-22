@@ -69,10 +69,40 @@ const svg = (file: string, w: number, h: number, inkRatio: number): BrandLogo =>
  * EPS. Alcanza: los dos círculos entrelazados se reconocen sin el texto, que es
  * justamente para lo que existe el símbolo.
  *
- * ⚠️ **Amex y Cabal no están.** Aparecen en las 12 cuentas del `.dc` igual que Visa y
- * Mastercard, así que por el criterio de "el material lo respalda" les correspondería
- * logo — pero `assets/Logos externos/` no los tiene. Quedan con el ícono genérico de
- * tarjeta hasta que lleguen los archivos.
+ * ## El criterio para que una marca tenga logo, y los dos casos que no lo cumplen
+ *
+ * Hacen falta **las dos cosas**: que la marca aparezca en el `.dc` y que haya archivo en
+ * `assets/Logos externos/`. Hoy hay un caso incompleto de cada lado, y son espejo:
+ *
+ * | | ¿Está en el `.dc`? | ¿Hay archivo? | Qué se dibuja |
+ * |---|---|---|---|
+ * | **Amex**, **Cabal** | **sí**, son 2 de las 12 cuentas | **no** | ícono genérico de tarjeta |
+ * | **PayPal**, **Stripe** | **no**, en ninguno de los 11 | **sí**, con kit oficial | **nada** |
+ *
+ * ⚠️ **Amex y Cabal** quedan con el ícono genérico hasta que lleguen los archivos. Que dos
+ * filas tengan ícono al lado de tres con logo es el estado real del material, no un
+ * descuido.
+ *
+ * ⚠️ **PayPal y Stripe no se cablean, y no es por falta de material.** Verificado por
+ * barrido sobre los once `.dc` el 22 sep 2026: **no aparecen en ninguno**, ni como cuenta
+ * recaudadora ni en ninguna otra pantalla. Las 12 cuentas de la 09.D son Efectivo, Cheque,
+ * LINK, Transferencia, Mercado Pago, Visa (crédito y débito), Master (crédito y débito),
+ * Amex y Cabal.
+ *
+ * Agregarlos acá sería **inventar interfaz** —poner en el video un medio de pago que el
+ * producto transcripto no muestra—, que es la regla dura #1. El camino es el de siempre:
+ * si Pxsol cobra por PayPal o Stripe, la cuenta se agrega **en Claude Design**, se
+ * re-exporta el `.dc`, y recién ahí el logo tiene dónde ir. No se resuelve en este repo.
+ *
+ * El material ya está y queda esperando: PayPal en `PayPal-logos/` (PNG) y además en SVG
+ * desde el 22 sep (`LOGOS OTAS 22-09/PayPal-Logo-Black-RGB 1.svg`, que es el que
+ * convendría usar), Stripe en `Stripe_logo_kit/asset-wordmark/` (SVG en tres variantes).
+ *
+ * ## Los tres que sí están ya salen de los kits nuevos
+ *
+ * Verificado por hash el 22 sep 2026, no por lectura de esta doc: los tres archivos de
+ * `public/pagos/` son **idénticos** a los del kit oficial correspondiente. No hay una
+ * versión vieja conviviendo con una nueva.
  *
  * ⚠️ Los tres packs traen su propio archivo de uso obligatorio (`LEER ANTES DE USAR`,
  * `ReadMe_VBM_digital_2025`, `mc_brandcenter_READ-ME`). No los abrí: si estos logos van a
