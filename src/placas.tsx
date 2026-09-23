@@ -49,9 +49,9 @@ export const PlacaView: React.FC<{ placa: Placa; f: number; len: number; fmt: Fo
 
   if (placa.tipo === "cierre") {
     // Jerarquía pedida (23/09): logo arriba y protagonista, frase al centro, llamado
-    // al asesor abajo.
+    // al asesor abajo — los tres agrupados y centrados en el cuadro, no repartidos a los bordes.
     return (
-      <div style={{ position: "absolute", inset: 0, padding: sq ? "110px 80px 130px" : "120px 150px 130px", display: "flex", flexDirection: "column", justifyContent: "space-between", alignItems: "center", textAlign: "center" }}>
+      <div style={{ position: "absolute", inset: 0, padding: sq ? 80 : 150, display: "flex", flexDirection: "column", justifyContent: "center", alignItems: "center", textAlign: "center", gap: sq ? 64 : 72 }}>
         <div style={{ ...entra(f, 0) }}>
           <Img src={staticFile("marca/pxsol-logo.svg")} style={{ height: sq ? 96 : 112 }} />
         </div>
