@@ -11,6 +11,21 @@ const fly = (t, as) => ["click", { text: t, minX: 112, maxX: 440, as }];
 const input = (ph, as) => ["click", { sel: `[placeholder="${ph}"]`, as }];
 
 export const ESCENARIOS = {
+  // ⚠️ Recreadas: Web Check-in y Ajustes automáticos no tienen pantalla en el .dc.
+  recreadas: [
+    ["abrir", PMS],
+    rail("Operaci", "railOper"),
+    fly("Web Check-In", "flyCheckin"),
+    ["inyectar", "webcheckin"],
+    ["shot", "webcheckin"],
+    ["rect", "btnEnviar", { text: "ENVIAR LINK" }],
+    ["rect", "filaSosa", { text: "Sosa Martina" }],
+    ["inyectar", "ajustesOff"],
+    ["shot", "ajustesOff"],
+    ["rect", "inactivo", { text: "Inactivo" }],
+    ["inyectar", "ajustesOn"],
+    ["shot", "ajustesOn"],
+  ],
   plano: [
     ["abrir", PMS],
     ["shot", "inicio"],

@@ -57,13 +57,6 @@ const encuadre = (r: Rect | "full", fmt: Formato, lado: Lado): Cam => {
   return { s, cx: rect.x + rect.w / 2, cy: rect.y + rect.h / 2, zx: z.x + z.w / 2, zy: z.y + z.h / 2 };
 };
 
-const mezclar = (a: Cam, b: Cam, t: number): Cam => ({
-  s: Math.exp(Math.log(a.s) + (Math.log(b.s) - Math.log(a.s)) * t),
-  cx: a.cx + (b.cx - a.cx) * t,
-  cy: a.cy + (b.cy - a.cy) * t,
-  zx: a.zx + (b.zx - a.zx) * t,
-  zy: a.zy + (b.zy - a.zy) * t,
-});
 
 const igual = (a: Cam, b: Cam) =>
   Math.abs(a.s - b.s) < 1e-4 && Math.abs(a.cx - b.cx) < 0.5 && Math.abs(a.cy - b.cy) < 0.5
@@ -107,7 +100,23 @@ const preparar = (video: Video, fmt: Formato): Resuelto[] => {
 const camT = (r: Resuelto, f: number) => igual(r.camIni, r.camF) ? 1 : interpolate(f, [r.camDesde, r.camDesde + CAM_F], [0, 1], {
   easing: EASE_CAM, extrapolateLeft: "clamp", extrapolateRight: "clamp",
 });
-const camEn = (r: Resuelto, f: number): Cam => mezclar(r.camIni, r.camF, camT(r, f));
+type Transf = { s: number; tx: number; ty: number };
+
+/**
+ * Límite de ventana: si la ventana es más grande que el cuadro su borde no entra al cuadro; si
+ * es más chica, no se sale. Continuo en el cruce (las dos ramas dan 0 cuando miden igual).
+ */
+const lim = (t: number, tam: number, cuadro: number) =>
+  tam >= cuadro ? Math.min(0, Math.max(cuadro - tam, t)) : Math.max(0, Math.min(cuadro - tam, t));
+
+/** Transformación final de un encuadre. Con pieza al costado (`libre`) no se limita. */
+const aTransf = (c: Cam, libre: boolean, fmt: Formato): Transf => {
+  const rx = c.zx - c.cx * c.s, ry = c.zy - c.cy * c.s;
+  return libre ? { s: c.s, tx: rx, ty: ry } : { s: c.s, tx: lim(rx, UI_W * c.s, fmt.w), ty: lim(ry, UI_H * c.s, fmt.h) };
+};
+
+/** El rectángulo de UI que se ve en el cuadro con esa transformación. */
+const visible = (t: Transf, fmt: Formato) => ({ x: -t.tx / t.s, y: -t.ty / t.s, w: fmt.w / t.s });
 
 const Captura: React.FC<{ nombre: string; style?: React.CSSProperties }> = ({ nombre, style }) => (
   <Img src={staticFile(`cap/${nombre}.png`)} style={{ position: "absolute", left: 0, top: 0, width: UI_W, height: UI_H, ...style }} />
@@ -124,23 +133,21 @@ export const Escena: React.FC<{ videoId: string; fmtId: "h" | "c"; durs?: number
   const k = Math.max(0, pasos.findIndex((p) => f >= p.desde && f < p.hasta));
   const p = pasos[k] ?? pasos[pasos.length - 1];
   const ant = k > 0 ? pasos[k - 1] : null;
-  const cam = camEn(p, f);
-  // Límite de cámara: si la ventana es más grande que el cuadro, su borde no entra al cuadro; si
-  // es más chica, no se sale. Las dos ramas valen lo mismo cuando la ventana mide igual que el
-  // cuadro, así que el límite es CONTINUO — la versión anterior sólo limitaba de un lado y
-  // saltaba ~400 px en un frame al cruzar zoom 1× (medido en Plano-16x9, f547→548).
-  const lim = (t: number, tam: number, cuadro: number) =>
-    tam >= cuadro ? Math.min(0, Math.max(cuadro - tam, t)) : Math.max(0, Math.min(cuadro - tam, t));
-  // Con una pieza al costado no se limita (la ventana queda de su lado y la pieza sobre el
-  // fondo). El paso de un modo al otro se funde con el reencuadre, sin salto.
+  // ── Cámara ──
+  // Cada extremo del reencuadre es una transformación ya resuelta (escala + posición, con el
+  // límite de ventana aplicado). Entre los dos NO se interpolan centro y zoom por separado: se
+  // interpola en línea recta el RECTÁNGULO VISIBLE (en px de UI). Así cada punto de la pantalla
+  // se mueve en un solo sentido, sin el «amague» hacia arriba o al costado antes de acomodarse
+  // que daba la versión anterior (centro lineal + zoom exponencial + límite por frame).
   const libre = p.ladoR !== "todo";
   const antLibre = ant && !ant.placa ? ant.ladoR !== "todo" : libre;
   const tC = camT(p, f);
-  const w = (antLibre ? 0 : 1) + ((libre ? 0 : 1) - (antLibre ? 0 : 1)) * tC;
-  const rx = cam.zx - cam.cx * cam.s, ry = cam.zy - cam.cy * cam.s;
-  const tx = rx + (lim(rx, UI_W * cam.s, fmt.w) - rx) * w;
-  const ty = ry + (lim(ry, UI_H * cam.s, fmt.h) - ry) * w;
-  const proj = (x: number, y: number): [number, number] => [tx + x * cam.s, ty + y * cam.s];
+  const a0 = aTransf(p.camIni, antLibre, fmt), a1 = aTransf(p.camF, libre, fmt);
+  const v0 = visible(a0, fmt), v1 = visible(a1, fmt);
+  const vx = v0.x + (v1.x - v0.x) * tC, vy = v0.y + (v1.y - v0.y) * tC, vw = v0.w + (v1.w - v0.w) * tC;
+  const sC = fmt.w / vw;
+  const tx = -vx * sC, ty = -vy * sC;
+  const proj = (x: number, y: number): [number, number] => [tx + x * sC, ty + y * sC];
 
   // ── capas de la ventana ──
   const rel = f - p.desde;
@@ -173,7 +180,7 @@ export const Escena: React.FC<{ videoId: string; fmtId: "h" | "c"; durs?: number
   const ventana = (
     <div style={{
       position: "absolute", left: 0, top: 0, width: UI_W, height: UI_H, transformOrigin: "0 0",
-      transform: `translate(${tx}px, ${ty}px) scale(${cam.s})`,
+      transform: `translate(${tx}px, ${ty}px) scale(${sC})`,
       borderRadius: 18, overflow: "hidden", boxShadow: SHADOW_WINDOW, background: "#0A0A0A",
     }}>
       {capas}
@@ -191,7 +198,7 @@ export const Escena: React.FC<{ videoId: string; fmtId: "h" | "c"; durs?: number
   return (
     <AbsoluteFill style={{ background: `linear-gradient(180deg, ${colors.lightBlue} 0%, ${colors.white} 70%)`, fontFamily: FONT, overflow: "hidden" }}>
       {ventanaFinal}
-      <Piezas pasos={pasos} f={f} fmt={fmt} proj={proj} s={cam.s} />
+      <Piezas pasos={pasos} f={f} fmt={fmt} proj={proj} s={sC} />
       <Cursor pasos={pasos} f={f} proj={proj} />
       <Seccion pasos={pasos} f={f} fmt={fmt} />
       <Subtitulo pasos={pasos} f={f} fmt={fmt} />

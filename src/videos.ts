@@ -5,6 +5,8 @@ import habitaciones from "../public/cap/habitaciones.json";
 import caja from "../public/cap/caja.json";
 import factura from "../public/cap/factura.json";
 import inventario from "../public/cap/inventario.json";
+// ⚠️ Recreadas (no están en el .dc): ver scripts/recreadas/pantallas.mjs.
+import recreadas from "../public/cap/recreadas.json";
 
 /**
  * Los cinco guiones. Cada subtítulo es también la línea de locución.
@@ -16,7 +18,10 @@ type Rects = Record<string, Rect>;
 const R = {
   plano: plano.rects as Rects, reservas: reservas.rects as Rects, hab: habitaciones.rects as Rects,
   caja: caja.rects as Rects, fac: factura.rects as Rects, inv: inventario.rects as Rects,
+  rec: recreadas.rects as Rects,
 };
+/** Toggle de «Cancelación de reservas sin garantía»: a la derecha de su rótulo «Inactivo». */
+const TOGGLE_CANCEL: [number, number] = [R.rec.inactivo.x + R.rec.inactivo.w + 49, R.rec.inactivo.y + 12];
 
 // Encuadres que se repiten
 const FLY: Rect = { x: 0, y: 88, w: 470, h: 800 };
@@ -112,9 +117,13 @@ export const GENERAL: Video = {
     { img: "inventario-lista", cam: { x: 143, y: 100, w: 1746, h: 560 }, camSq: { x: 143, y: 190, w: 1100, h: 460 }, dur: s(5), seccion: "Inventario y adicionales", sub: "Controlás el stock de lo que vende tu hotel." },
     { img: "inventario-lista", pieza: "alerta", dur: s(4.5), sub: "Y ves qué productos quedaron por debajo del mínimo." },
     { img: "inventario-hotel", cam: { x: 190, y: 220, w: 1730, h: 860 }, camSq: { x: 190, y: 220, w: 1100, h: 860 }, dur: s(5), sub: "Frigobar, lavandería, late check-out o traslados, cada uno con su precio." },
-    // Web Check-in y ajustes automáticos
-    { img: "habitaciones-fly", cam: FLY, dur: s(4), seccion: "Y además", sub: "También tenés Web Check-in…", cur: R.hab.flyCheckin },
-    { img: "habitaciones-fly", dur: s(3.5), sub: "…y ajustes automáticos de reservas." },
+    // Web Check-in (recreada)
+    { img: "habitaciones-fly", cam: FLY, dur: s(3.5), seccion: "Web Check-in", sub: "Con Web Check-in, tus huéspedes hacen el check-in online antes de llegar.", cur: R.rec.flyCheckin, click: true },
+    { img: "recreadas-webcheckin", cam: "full", dur: s(4.5) },
+    { img: "recreadas-webcheckin", cam: { x: 112, y: 88, w: 1808, h: 560 }, camSq: { x: 112, y: 88, w: 1000, h: 560 }, dur: s(4.5), sub: "Ves quién ya lo completó y a quién falta enviarle el link." },
+    // Ajustes automáticos (recreada)
+    { img: "recreadas-ajustesOff", cam: { x: 112, y: 88, w: 1700, h: 620 }, camSq: { x: 112, y: 88, w: 1000, h: 620 }, dur: s(5), seccion: "Ajustes automáticos de reservas", sub: "Los ajustes automáticos aplican reglas sobre tus reservas, sin cargas manuales.", cur: TOGGLE_CANCEL, click: true },
+    { img: "recreadas-ajustesOn", dur: s(3.5), sub: "Los activás una vez, y el PMS se ocupa." },
     cierre("Tu operación diaria,", "en un solo lugar."),
   ],
 };

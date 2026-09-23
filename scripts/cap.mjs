@@ -140,6 +140,10 @@ for (const paso of esc) {
     await send("Input.dispatchKeyEvent", { type: "keyUp", key: arg, code: arg }); await sleep(600);
   } else if (op === "eval") {
     await evaluate(arg); await sleep(arg2 ?? 700);
+  } else if (op === "inyectar") {
+    // Pantallas recreadas (ver scripts/recreadas/pantallas.mjs): contenido dentro del cromo real.
+    const P = await import("./recreadas/pantallas.mjs");
+    await evaluate(P.INYECTAR(P[arg])); await sleep(600);
   } else if (op === "wait") await sleep(arg);
   else if (op === "shot") {
     const { data } = await send("Page.captureScreenshot", { format: "png" });

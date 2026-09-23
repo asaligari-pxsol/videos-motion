@@ -4,7 +4,7 @@ Para Edición. Cada línea es el subtítulo que ya está en el video, con el tie
 
 Español rioplatense, con voseo. Si una línea no entra leída con calma en su tramo, avisá y ajusto el tiempo del video — no al revés.
 
-## PMS · Recorrido general — 02:38
+## PMS · Recorrido general — 02:52
 
 | Desde | Hasta | Texto |
 |---|---|---|
@@ -38,9 +38,11 @@ Español rioplatense, con voseo. Si una línea no entra leída con calma en su t
 | 02:11 | 02:16 | Controlás el stock de lo que vende tu hotel. |
 | 02:16 | 02:20 | Y ves qué productos quedaron por debajo del mínimo. |
 | 02:20 | 02:25 | Frigobar, lavandería, late check-out o traslados, cada uno con su precio. |
-| 02:25 | 02:29 | También tenés Web Check-in… |
-| 02:29 | 02:33 | …y ajustes automáticos de reservas. |
-| 02:33 | 02:38 | [placa] Tu operación diaria, en un solo lugar. · Hablá con tu asesor comercial. |
+| 02:25 | 02:33 | Con Web Check-in, tus huéspedes hacen el check-in online antes de llegar. |
+| 02:33 | 02:38 | Ves quién ya lo completó y a quién falta enviarle el link. |
+| 02:38 | 02:43 | Los ajustes automáticos aplican reglas sobre tus reservas, sin cargas manuales. |
+| 02:43 | 02:46 | Los activás una vez, y el PMS se ocupa. |
+| 02:46 | 02:52 | [placa] Tu operación diaria, en un solo lugar. · Hablá con tu asesor comercial. |
 
 ## Plano de ocupación — 01:49
 

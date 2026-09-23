@@ -14,3 +14,10 @@ diaria, Inventario y productos adicionales, y Facturación. Cada uno en **16:9 (
 
 Sistema de diseño: `C:\Users\aldis\pxsol-design-system`. node_modules es un junction al de
 `pxsol-hotelga-tv`.
+
+## ⚠️ Pantallas recreadas
+
+**Web Check-in** y **Ajustes automáticos de reservas** no existen en el `.dc`: se recrearon a
+pedido (23/09/2026) dentro del cromo real del PMS (`scripts/recreadas/pantallas.mjs`).
+Columnas, estados y reglas son **supuestos**: confirmarlos con producto. Aparecen sólo en el
+video General.
