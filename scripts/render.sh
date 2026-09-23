@@ -6,8 +6,10 @@ cd "$(dirname "$0")/.."
 TRAMO=600
 IDS=${@:-"Plano-16x9 Plano-1x1 General-16x9 General-1x1 Caja-16x9 Caja-1x1 Inventario-16x9 Inventario-1x1 Facturacion-16x9 Facturacion-1x1"}
 npx remotion bundle src/index.ts --out-dir=.stills/bundle --log=error >/dev/null 2>&1 || { echo "bundle falló"; exit 1; }
+npx remotion compositions .stills/bundle 2>&1 | grep -E "^[A-Za-z]+-(16x9|1x1) " > .stills/comps.txt
 for id in $IDS; do
-  total=$(npx remotion compositions .stills/bundle --log=error 2>/dev/null | awk -v id="$id" '$1==id{print $4}')
+  total=$(awk -v id="$id" '$1==id{print $4}' .stills/comps.txt)
+  [ -n "$total" ] || { echo "sin duración para $id"; continue; }
   mkdir -p "out/tramos/$id"; : > "out/tramos/$id/lista.txt"
   for ((i=0; i<total; i+=TRAMO)); do
     fin=$(( i+TRAMO-1 < total-1 ? i+TRAMO-1 : total-1 ))
@@ -17,6 +19,8 @@ for id in $IDS; do
     npx remotion render .stills/bundle "$id" "$f.tmp.mp4" --frames=$i-$fin --concurrency=2 --log=error >/dev/null 2>&1 && mv "$f.tmp.mp4" "$f" || echo "FALLÓ $id $i"
     taskkill //F //IM chrome-headless-shell.exe >/dev/null 2>&1
   done
-  (cd "out/tramos/$id" && npx remotion ffmpeg -y -loglevel error -f concat -safe 0 -i lista.txt -c copy "../../$id.mp4") && echo "✓ $id ($total frames)"
+  # Se re-codifica la unión con tiempos continuos: con -c copy quedan huecos de ~50 ms en cada
+  # empalme (el audio mudo de cada tramo es más largo que el video) y se ven como micro-pausas.
+  ffmpeg -y -loglevel error -f concat -safe 0 -i "out/tramos/$id/lista.txt" -an -vf "setpts=N/30/TB" -r 30     -c:v libx264 -crf 15 -preset slow -pix_fmt yuv420p -movflags +faststart "out/$id.mp4" && echo "✓ $id ($total frames)"
 done
 echo FIN

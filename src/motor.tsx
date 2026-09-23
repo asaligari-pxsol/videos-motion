@@ -103,13 +103,11 @@ const preparar = (video: Video, fmt: Formato): Resuelto[] => {
   });
 };
 
-const camEn = (r: Resuelto, f: number): Cam => {
-  if (igual(r.camIni, r.camF)) return r.camF;
-  const t = interpolate(f, [r.camDesde, r.camDesde + CAM_F], [0, 1], {
-    easing: EASE_CAM, extrapolateLeft: "clamp", extrapolateRight: "clamp",
-  });
-  return mezclar(r.camIni, r.camF, t);
-};
+/** Avance del reencuadre del paso (0 → 1). 1 si el paso no mueve la cámara. */
+const camT = (r: Resuelto, f: number) => igual(r.camIni, r.camF) ? 1 : interpolate(f, [r.camDesde, r.camDesde + CAM_F], [0, 1], {
+  easing: EASE_CAM, extrapolateLeft: "clamp", extrapolateRight: "clamp",
+});
+const camEn = (r: Resuelto, f: number): Cam => mezclar(r.camIni, r.camF, camT(r, f));
 
 const Captura: React.FC<{ nombre: string; style?: React.CSSProperties }> = ({ nombre, style }) => (
   <Img src={staticFile(`cap/${nombre}.png`)} style={{ position: "absolute", left: 0, top: 0, width: UI_W, height: UI_H, ...style }} />
@@ -127,13 +125,21 @@ export const Escena: React.FC<{ videoId: string; fmtId: "h" | "c"; durs?: number
   const p = pasos[k] ?? pasos[pasos.length - 1];
   const ant = k > 0 ? pasos[k - 1] : null;
   const cam = camEn(p, f);
-  // Si la ventana escalada es más grande que el cuadro, su borde nunca entra al cuadro: la
-  // cámara se corre lo justo. Es continuo, así que no introduce saltos en los reencuadres.
-  const lim = (t: number, tam: number, cuadro: number) => tam >= cuadro ? Math.min(0, Math.max(cuadro - tam, t)) : t;
-  // Con una pieza al costado no se limita: la ventana queda de su lado y la pieza sobre el fondo.
+  // Límite de cámara: si la ventana es más grande que el cuadro, su borde no entra al cuadro; si
+  // es más chica, no se sale. Las dos ramas valen lo mismo cuando la ventana mide igual que el
+  // cuadro, así que el límite es CONTINUO — la versión anterior sólo limitaba de un lado y
+  // saltaba ~400 px en un frame al cruzar zoom 1× (medido en Plano-16x9, f547→548).
+  const lim = (t: number, tam: number, cuadro: number) =>
+    tam >= cuadro ? Math.min(0, Math.max(cuadro - tam, t)) : Math.max(0, Math.min(cuadro - tam, t));
+  // Con una pieza al costado no se limita (la ventana queda de su lado y la pieza sobre el
+  // fondo). El paso de un modo al otro se funde con el reencuadre, sin salto.
   const libre = p.ladoR !== "todo";
-  const tx = libre ? cam.zx - cam.cx * cam.s : lim(cam.zx - cam.cx * cam.s, UI_W * cam.s, fmt.w);
-  const ty = libre ? cam.zy - cam.cy * cam.s : lim(cam.zy - cam.cy * cam.s, UI_H * cam.s, fmt.h);
+  const antLibre = ant && !ant.placa ? ant.ladoR !== "todo" : libre;
+  const tC = camT(p, f);
+  const w = (antLibre ? 0 : 1) + ((libre ? 0 : 1) - (antLibre ? 0 : 1)) * tC;
+  const rx = cam.zx - cam.cx * cam.s, ry = cam.zy - cam.cy * cam.s;
+  const tx = rx + (lim(rx, UI_W * cam.s, fmt.w) - rx) * w;
+  const ty = ry + (lim(ry, UI_H * cam.s, fmt.h) - ry) * w;
   const proj = (x: number, y: number): [number, number] => [tx + x * cam.s, ty + y * cam.s];
 
   // ── capas de la ventana ──
@@ -176,9 +182,11 @@ export const Escena: React.FC<{ videoId: string; fmtId: "h" | "c"; durs?: number
 
   // En el cuadrado, con pieza abajo, la ventana se recorta al borde de su zona: la pieza nunca
   // queda encima de la interfaz.
-  const zonaSq = fmt.id === "c" && libre ? fmt.zona(p.ladoR) : null;
-  const corte = zonaSq ? fmt.h - (zonaSq.y + zonaSq.h + 24) : 0;
-  const ventanaFinal = zonaSq ? <div style={{ position: "absolute", inset: 0, clipPath: `inset(0 0 ${corte}px 0)` }}>{ventana}</div> : ventana;
+  // El recorte entra y sale fundido con el reencuadre, no de golpe.
+  const pesoCorte = libre ? (antLibre ? 1 : tC) : (antLibre ? 1 - tC : 0);
+  const corteMax = fmt.h - (fmt.zona("izq").y + fmt.zona("izq").h + 24);
+  const corte = fmt.id === "c" ? corteMax * pesoCorte : 0;
+  const ventanaFinal = corte > 0.5 ? <div style={{ position: "absolute", inset: 0, clipPath: `inset(0 0 ${corte}px 0)` }}>{ventana}</div> : ventana;
 
   return (
     <AbsoluteFill style={{ background: `linear-gradient(180deg, ${colors.lightBlue} 0%, ${colors.white} 70%)`, fontFamily: FONT, overflow: "hidden" }}>
@@ -206,8 +214,14 @@ const Cursor: React.FC<{ pasos: Resuelto[]; f: number; proj: (x: number, y: numb
   }
   const actual = pasos.find((p) => f >= p.desde && f < p.hasta);
   if (!kf.length || !actual || actual.placa) return null;
-  // Durante una pieza complementaria sin acción, el cursor se aparta: no se posa sobre la pieza.
-  if (actual.pieza && !actual.cur) return null;
+  // Durante una pieza complementaria sin acción el cursor se va (fundido de 8 frames) para no
+  // posarse sobre la pieza, y vuelve igual al paso siguiente.
+  const oculto = (q: Resuelto | undefined) => !!q && !!q.pieza && !q.cur;
+  const ia = pasos.indexOf(actual);
+  let fade = 1;
+  if (oculto(actual)) fade = oculto(pasos[ia - 1]) ? 0 : interpolate(f - actual.desde, [0, 8], [1, 0], { extrapolateRight: "clamp" });
+  else if (oculto(pasos[ia - 1])) fade = interpolate(f - actual.desde, [0, 8], [0, 1], { extrapolateRight: "clamp" });
+  if (fade <= 0) return null;
   let x = 1500, y = 760;
   const sig = kf.findIndex((k) => k[0] > f);
   const prevK = sig === -1 ? kf[kf.length - 1] : sig > 0 ? kf[sig - 1] : null;
@@ -232,7 +246,7 @@ const Cursor: React.FC<{ pasos: Resuelto[]; f: number; proj: (x: number, y: numb
   const [sx, sy] = proj(x, y);
   return (
     <svg width={40} height={40} viewBox="0 0 24 24" style={{
-      position: "absolute", left: sx - 6, top: sy - 3, opacity: vis, transform: `scale(${esc})`, transformOrigin: "6px 3px",
+      position: "absolute", left: sx - 6, top: sy - 3, opacity: vis * fade, transform: `scale(${esc})`, transformOrigin: "6px 3px",
       filter: "drop-shadow(0 2px 3px rgba(0,0,23,0.35))",
     }}>
       <path d="M4 2.5 L4 19.5 L8.6 15.4 L11.6 21.8 L14.4 20.5 L11.5 14.3 L17.6 14 Z" fill="#fff" stroke="#1A1A1A" strokeWidth={1.5} strokeLinejoin="round" />
