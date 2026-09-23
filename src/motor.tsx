@@ -142,7 +142,9 @@ export const Escena: React.FC<{ videoId: string; fmtId: "h" | "c"; durs?: number
   const libre = p.ladoR !== "todo";
   const antLibre = ant && !ant.placa ? ant.ladoR !== "todo" : libre;
   const tC = camT(p, f);
-  const a0 = aTransf(p.camIni, antLibre, fmt), a1 = aTransf(p.camF, libre, fmt);
+  const noLim = libre || !!p.sinLimite;
+  const antNoLim = ant && !ant.placa ? antLibre || !!ant.sinLimite : noLim;
+  const a0 = aTransf(p.camIni, antNoLim, fmt), a1 = aTransf(p.camF, noLim, fmt);
   const v0 = visible(a0, fmt), v1 = visible(a1, fmt);
   const vx = v0.x + (v1.x - v0.x) * tC, vy = v0.y + (v1.y - v0.y) * tC, vw = v0.w + (v1.w - v0.w) * tC;
   const sC = fmt.w / vw;

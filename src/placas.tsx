@@ -48,22 +48,24 @@ export const PlacaView: React.FC<{ placa: Placa; f: number; len: number; fmt: Fo
   }
 
   if (placa.tipo === "cierre") {
+    // Jerarquía pedida (23/09): logo arriba y protagonista, frase al centro, llamado
+    // al asesor abajo.
     return (
-      <div style={{ position: "absolute", inset: 0, padding: pad, display: "flex", flexDirection: "column", justifyContent: "center", alignItems: "center", textAlign: "center" }}>
-        <div style={{ ...entra(f, 0), fontSize: sq ? 64 : 88, fontWeight: 300, color: colors.black, lineHeight: 1.08, letterSpacing: "-0.02em" }}>
-          {placa.titulo}
+      <div style={{ position: "absolute", inset: 0, padding: sq ? "110px 80px 130px" : "120px 150px 130px", display: "flex", flexDirection: "column", justifyContent: "space-between", alignItems: "center", textAlign: "center" }}>
+        <div style={{ ...entra(f, 0) }}>
+          <Img src={staticFile("marca/pxsol-logo.svg")} style={{ height: sq ? 96 : 112 }} />
         </div>
-        {placa.enfasis && (
-          <div style={{ ...entra(f, 6), fontSize: sq ? 64 : 88, fontWeight: 300, fontStyle: "italic", color: colors.black, lineHeight: 1.1, letterSpacing: "-0.02em" }}>
-            {placa.enfasis}
+        <div>
+          <div style={{ ...entra(f, 6), fontSize: sq ? 64 : 88, fontWeight: 300, color: colors.black, lineHeight: 1.08, letterSpacing: "-0.02em" }}>
+            {placa.titulo}
           </div>
-        )}
-        <div style={{ marginTop: sq ? 48 : 60 }}>
-          <Resalte f={f} d={18} size={sq ? 36 : 42}>Hablá con tu asesor comercial.</Resalte>
+          {placa.enfasis && (
+            <div style={{ ...entra(f, 12), fontSize: sq ? 64 : 88, fontWeight: 300, fontStyle: "italic", color: colors.black, lineHeight: 1.1, letterSpacing: "-0.02em" }}>
+              {placa.enfasis}
+            </div>
+          )}
         </div>
-        <div style={{ ...entra(f, 30), marginTop: sq ? 70 : 80 }}>
-          <Img src={staticFile("marca/pxsol-logo.svg")} style={{ height: sq ? 52 : 60 }} />
-        </div>
+        <Resalte f={f} d={22} size={sq ? 38 : 44}>Hablá con tu asesor comercial.</Resalte>
       </div>
     );
   }

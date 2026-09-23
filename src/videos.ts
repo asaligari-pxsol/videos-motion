@@ -95,7 +95,7 @@ export const GENERAL: Video = {
     { img: "reservas-omni", cam: { x: 0, y: 0, w: 1120, h: 520 }, camSq: { x: 0, y: 0, w: 760, h: 520 }, dur: s(3), cur: R.reservas.omniImp, click: true },
     { img: "reservas-imp", cam: "full", dur: s(4), sub: "Desde Google Sheets, Excel o un archivo CSV.", cur: [1190, 947], click: true },
     { img: "reservas-impFilas", cam: { x: 190, y: 440, w: 1730, h: 640 }, camSq: { x: 190, y: 480, w: 1100, h: 600 }, dur: s(5), sub: "Revisás cada fila antes de importar.", cur: R.reservas.btnImp, click: true },
-    { img: "reservas-impListo", cam: { x: 480, y: 640, w: 960, h: 420 }, dur: s(3.8), sub: "Y las reservas quedan cargadas en el PMS." },
+    { img: "reservas-impListo", cam: { x: 480, y: 640, w: 960, h: 420 }, sinLimite: true, dur: s(3.8), sub: "Y las reservas quedan cargadas en el PMS." },
     // Estado de habitaciones
     { img: "habitaciones-todas", cam: "full", dur: s(5), seccion: "Estado de habitaciones", sub: "El estado de habitaciones muestra cómo está cada una." },
     { img: "habitaciones-todas", cam: { x: 136, y: 160, w: 760, h: 820 }, dur: s(4.5), sub: "Libre y limpia, sucia, ocupada o fuera de servicio.", cur: R.hab.tabHk, click: true },
@@ -111,7 +111,7 @@ export const GENERAL: Video = {
     // Facturación
     { img: "factura-lista", cam: "full", dur: s(4), seccion: "Integración con facturación", sub: "Desde el PMS emitís tus comprobantes electrónicos.", cur: R.fac.btnNuevo, click: true },
     { img: "factura-form4", trans: { panel: DRAWER_FAC }, cam: { x: 1180, y: 560, w: 740, h: 520 }, dur: s(4.5), sub: "Completás receptor y detalle, y el total se calcula solo.", cur: R.fac.btnEmitir, click: true },
-    { img: "factura-emitida", cam: { x: 130, y: 260, w: 1730, h: 820 }, camSq: { x: 130, y: 260, w: 1000, h: 820 }, dur: s(4), sub: "El comprobante queda emitido y registrado." },
+    { img: "factura-emitida", cam: { x: 130, y: 560, w: 1730, h: 500 }, camSq: { x: 130, y: 560, w: 1000, h: 500 }, sinLimite: true, dur: s(4), sub: "El comprobante queda emitido y registrado." },
     { img: "factura-emitida2", cam: { x: 130, y: 260, w: 1000, h: 500 }, lado: "izq", pieza: "logos", dur: s(5.5), sub: "Integrado con la facturación electrónica de cada mercado." },
     // Inventario y adicionales
     { img: "inventario-lista", cam: { x: 143, y: 100, w: 1746, h: 560 }, camSq: { x: 143, y: 190, w: 1100, h: 460 }, dur: s(5), seccion: "Inventario y adicionales", sub: "Controlás el stock de lo que vende tu hotel." },
@@ -185,8 +185,8 @@ export const FACTURACION: Video = {
     { img: "factura-form", trans: { panel: DRAWER_FAC }, cam: { x: 472, y: 88, w: 1448, h: 880 }, camSq: { x: 516, y: 180, w: 1360, h: 560 }, dur: s(5), sub: "Elegís sucursal, tipo de comprobante y moneda.", cur: R.fac.inReserva, click: true },
     { img: "factura-form2", cam: { x: 516, y: 590, w: 1360, h: 130 }, camSq: { x: 516, y: 590, w: 900, h: 130 }, dur: s(3.5), sub: "Lo asociás a la reserva." },
     { img: "factura-form4", cam: { x: 1180, y: 560, w: 740, h: 520 }, dur: s(5.5), sub: "Cargás receptor y detalle, y el total se calcula solo.", cur: R.fac.btnEmitir, click: true },
-    { img: "factura-emitida", cam: { x: 130, y: 260, w: 1730, h: 820 }, camSq: { x: 130, y: 260, w: 1000, h: 820 }, dur: s(4), sub: "Comprobante emitido." },
-    { img: "factura-emitida", cam: { x: 0, y: 250, w: 1130, h: 420 }, camSq: { x: 130, y: 300, w: 1000, h: 330 }, lado: "der", pieza: "comprobante", dur: s(6.5), sub: "La factura electrónica sale con todos sus datos y su CAE." },
+    { img: "factura-emitida", cam: { x: 130, y: 560, w: 1730, h: 500 }, camSq: { x: 130, y: 560, w: 1000, h: 500 }, sinLimite: true, dur: s(4), sub: "Comprobante emitido." },
+    { img: "factura-emitida2", cam: { x: 0, y: 250, w: 1130, h: 420 }, camSq: { x: 130, y: 300, w: 1000, h: 330 }, lado: "der", pieza: "comprobante", dur: s(6.5), sub: "La factura electrónica sale con todos sus datos y su CAE." },
     { img: "factura-emitida2", cam: { x: 130, y: 300, w: 1730, h: 70 }, camSq: { x: 130, y: 300, w: 1000, h: 120 }, dur: s(4.5), sub: "Y queda registrada, asociada a la reserva." },
     { img: "factura-emitida2", cam: { x: 130, y: 260, w: 1000, h: 500 }, lado: "izq", pieza: "logos", dur: s(6.5), sub: "Integrado con la facturación electrónica de cada mercado." },
     cierre("Facturá sin salir", "del PMS."),

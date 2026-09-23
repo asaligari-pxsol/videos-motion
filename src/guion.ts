@@ -32,6 +32,11 @@ export type Paso = {
   /** Encuadre propio para el cuadrado, si el de 16:9 no entra legible. */
   camSq?: Rect | "full";
   lado?: Lado;
+  /**
+   * La cámara puede dejar ver el borde de la ventana. Para los avisos (toasts) que el PMS muestra
+   * pegados al borde de abajo: sin esto el límite los empuja debajo del subtítulo.
+   */
+  sinLimite?: boolean;
   /** Texto del subtítulo (= la locución). `undefined` mantiene el anterior, `null` lo oculta. */
   sub?: string | null;
   /** Adonde va el cursor en este paso (px de UI). */
