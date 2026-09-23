@@ -1,0 +1,345 @@
+/* Generated from Figma Variables. First mode = :root default.
+   FLOAT tokens are unitless — multiply by 1px in calc() where a length is needed. */
+
+:root {
+  --azul-degrade: rgb(77,118,177); /* @kind color */
+  --background-background0-2: rgb(255,255,255); /* @kind color */
+  --background-background0-3: rgb(255,255,255); /* @kind color */
+  --background-background0-4: rgb(255,255,255); /* @kind color */
+  --background-background0: rgb(255,255,255); /* @kind color */
+  --background-background200: rgb(220,219,219); /* @kind color */
+  --background-background300: rgb(213,212,212); /* @kind color */
+  --background-background50-2: rgb(246,246,246); /* @kind color */
+  --background-background50-3: rgb(246,246,246); /* @kind color */
+  --background-background50: rgb(246,246,246); /* @kind color */
+  --background-background800-2: rgb(65,64,64); /* @kind color */
+  --background-background800-3: rgb(65,64,64); /* @kind color */
+  --background-background800: rgb(65,64,64); /* @kind color */
+  --base-background: var(--colors-base-white); /* @kind color */
+  --base-black: rgb(0,0,0); /* @kind color */
+  --base-foreground: var(--colors-zinc-950); /* @kind color */
+  --base-muted-muted-foreground: var(--colors-zinc-500); /* @kind color */
+  --base-primary-primary: var(--colors-zinc-900); /* @kind color */
+  --base-secondary-secondary: var(--colors-zinc-100); /* @kind color */
+  --base-white: rgb(255,255,255); /* @kind color */
+  --border-border200-2: rgb(221,220,219); /* @kind color */
+  --border-border200: rgb(221,220,219); /* @kind color */
+  --border-border300: rgb(211,211,211); /* @kind color */
+  --border-border400: rgb(165,163,163); /* @kind color */
+  --border-radius-2xl: 16;
+  --border-radius-3xl: 24;
+  --border-radius-lg: 8;
+  --border-radius-md: 6;
+  --border-radius-none: 0;
+  --border-radius-sm: 4;
+  --border-radius-xl: 12;
+  --border-radius-xs: 2;
+  --border-widths-1: 1; /* @kind other */
+  --border: var(--neutral-300); /* @kind color */
+  --color-blanco-px: rgb(249,249,249); /* @kind color */
+  --colors-base-white: rgb(255,255,255); /* @kind color */
+  --colors-slate-100: rgb(241,245,249); /* @kind color */
+  --colors-slate-400: rgb(148,163,184); /* @kind color */
+  --colors-slate-500: rgb(100,116,139); /* @kind color */
+  --colors-slate-50: rgb(248,250,252); /* @kind color */
+  --colors-slate-800: rgb(30,41,59); /* @kind color */
+  --colors-slate-900: rgb(15,23,42); /* @kind color */
+  --colors-slate-950: rgb(2,6,23); /* @kind color */
+  --colors-zinc-100: rgb(244,244,245); /* @kind color */
+  --colors-zinc-400: rgb(161,161,170); /* @kind color */
+  --colors-zinc-500: rgb(113,113,122); /* @kind color */
+  --colors-zinc-50: rgb(250,250,250); /* @kind color */
+  --colors-zinc-800: rgb(39,39,42); /* @kind color */
+  --colors-zinc-900: rgb(24,24,27); /* @kind color */
+  --colors-zinc-950: rgb(9,9,11); /* @kind color */
+  --error-error300-2: rgb(248,113,113); /* @kind color */
+  --error-error300-3: rgb(248,113,113); /* @kind color */
+  --error-error300: rgb(248,113,113); /* @kind color */
+  --error-error400-2: rgb(239,68,68); /* @kind color */
+  --error-error400-3: rgb(239,68,68); /* @kind color */
+  --error-error400: rgb(239,68,68); /* @kind color */
+  --error-error500-2: rgb(230,53,53); /* @kind color */
+  --error-error500-3: rgb(230,53,53); /* @kind color */
+  --error-error500: rgb(230,53,53); /* @kind color */
+  --error-error600-2: rgb(220,38,38); /* @kind color */
+  --error-error600-3: rgb(220,38,38); /* @kind color */
+  --error-error600: rgb(220,38,38); /* @kind color */
+  --error-error700-2: rgb(185,28,28); /* @kind color */
+  --error-error700-3: rgb(185,28,28); /* @kind color */
+  --error-error700: rgb(185,28,28); /* @kind color */
+  --fondo-2: rgb(240,240,240); /* @kind color */
+  --fondo-web: rgb(247,247,247); /* @kind color */
+  --font-family-heading: "Inter";
+  --font-size-text-sm: 14;
+  --font-weight-font-bold: 700;
+  --font-weight-font-medium: 500;
+  --font-weight-font-normal: 400;
+  --gray-0: rgb(255,255,255); /* @kind color */
+  --icon-default: var(--colors-zinc-900); /* @kind color */
+  --indicator-indicator-info-2: rgb(83,153,236); /* @kind color */
+  --indicator-indicator-info: rgb(83,153,236); /* @kind color */
+  --info-info700: rgb(9,115,168); /* @kind color */
+  --muted-foreground: var(--slate-500); /* @kind color */
+  --neutral-300: rgb(212,212,212); /* @kind color */
+  --neutral-700: rgb(64,64,64); /* @kind color */
+  --opacity-0: 0; /* @kind other */
+  --opacity-10: 10; /* @kind other */
+  --opacity-20: 20; /* @kind other */
+  --opacity-30: 30; /* @kind other */
+  --opacity-40-2: 40; /* @kind other */
+  --opacity-40-3: 40; /* @kind other */
+  --opacity-40: 40; /* @kind other */
+  --opacity-5: 5; /* @kind other */
+  --primary-primary300-2: rgb(102,102,102); /* @kind color */
+  --primary-primary300-3: rgb(102,102,102); /* @kind color */
+  --primary-primary300: rgb(41,41,41); /* @kind color */
+  --primary-primary400-2: rgb(82,82,82); /* @kind color */
+  --primary-primary400-3: rgb(82,82,82); /* @kind color */
+  --primary-primary400: rgb(31,31,31); /* @kind color */
+  --primary-primary500-2: rgb(26,26,26); /* @kind color */
+  --primary-primary500-3: rgb(51,51,51); /* @kind color */
+  --primary-primary500-4: rgb(31,31,31); /* @kind color */
+  --primary-primary500: rgb(31,31,31); /* @kind color */
+  --primary-primary600-2: rgb(41,41,41); /* @kind color */
+  --primary-primary600-3: rgb(51,51,51); /* @kind color */
+  --primary-primary600: rgb(20,20,20); /* @kind color */
+  --primary-primary700-2: rgb(31,31,31); /* @kind color */
+  --primary-primary700-3: rgb(41,41,41); /* @kind color */
+  --primary-primary700: rgb(15,15,15); /* @kind color */
+  --radius-tailwindcss-rounded-full: 9999;
+  --secondary-secondary100: rgb(246,246,246); /* @kind color */
+  --secondary-secondary300-2: rgb(237,237,237); /* @kind color */
+  --secondary-secondary300-3: rgb(175,176,176); /* @kind color */
+  --secondary-secondary300: rgb(175,176,176); /* @kind color */
+  --secondary-secondary400-2: rgb(230,230,231); /* @kind color */
+  --secondary-secondary400-3: rgb(39,38,38); /* @kind color */
+  --secondary-secondary400: rgb(39,38,38); /* @kind color */
+  --secondary-secondary500-2: rgb(217,217,219); /* @kind color */
+  --secondary-secondary500-3: rgb(24,23,23); /* @kind color */
+  --secondary-secondary500: rgb(24,23,23); /* @kind color */
+  --secondary-secondary600-2: rgb(198,199,199); /* @kind color */
+  --secondary-secondary600-3: rgb(11,12,12); /* @kind color */
+  --secondary-secondary600: rgb(11,12,12); /* @kind color */
+  --secondary-secondary700-2: rgb(189,189,189); /* @kind color */
+  --secondary-secondary700-3: rgb(0,0,0); /* @kind color */
+  --secondary-secondary700: rgb(0,0,0); /* @kind color */
+  --slate-400: rgb(148,163,184); /* @kind color */
+  --slate-500: rgb(100,116,139); /* @kind color */
+  --spacing-0: 0;
+  --spacing-10: 40;
+  --spacing-11: 44;
+  --spacing-12: 48;
+  --spacing-1point5: 6;
+  --spacing-2: 8;
+  --spacing-3-2: 12;
+  --spacing-3: 12;
+  --spacing-3point5-2: 14;
+  --spacing-3point5: 14;
+  --spacing-4-2: 16;
+  --spacing-4: 16;
+  --spacing-4point5-2: 18;
+  --spacing-4point5: 18;
+  --spacing-5-2: 20;
+  --spacing-5: 20;
+  --spacing-6-2: 24;
+  --spacing-6: 24;
+  --spacing-9: 36;
+  --success-success300-2: rgb(102,181,132); /* @kind color */
+  --success-success300-3: rgb(102,181,132); /* @kind color */
+  --success-success300: rgb(102,181,132); /* @kind color */
+  --success-success400-2: rgb(72,151,102); /* @kind color */
+  --success-success400-3: rgb(72,151,102); /* @kind color */
+  --success-success400: rgb(72,151,102); /* @kind color */
+  --success-success500-2: rgb(52,131,82); /* @kind color */
+  --success-success500-3: rgb(52,131,82); /* @kind color */
+  --success-success500: rgb(52,131,82); /* @kind color */
+  --success-success600-2: rgb(42,121,72); /* @kind color */
+  --success-success600-3: rgb(42,121,72); /* @kind color */
+  --success-success600: rgb(42,121,72); /* @kind color */
+  --success-success700-2: rgb(32,111,62); /* @kind color */
+  --success-success700-3: rgb(32,111,62); /* @kind color */
+  --success-success700: rgb(32,111,62); /* @kind color */
+  --switch-switch-background: rgb(255,255,255); /* @kind color */
+  --switch-textlabel: rgb(255,255,255); /* @kind color */
+  --text-text0: rgb(254,254,255); /* @kind color */
+  --text-text400: rgb(163,163,163); /* @kind color */
+  --text-text500: rgb(140,140,140); /* @kind color */
+  --text-text700: rgb(82,82,82); /* @kind color */
+  --text-text900: rgb(38,38,39); /* @kind color */
+  --typography-typography0: rgb(254,254,255); /* @kind color */
+  --typography-typography800: rgb(64,64,64); /* @kind color */
+  --zinc-400: rgb(161,161,170); /* @kind color */
+  --zinc-500: rgb(113,113,122); /* @kind color */
+}
+
+:root[data-theme="dark"], .dark {
+  --background-background0-2: rgb(18,18,18); /* @kind color */
+  --background-background0-3: rgb(18,18,18); /* @kind color */
+  --background-background0-4: rgb(18,18,18); /* @kind color */
+  --background-background0: rgb(18,18,18); /* @kind color */
+  --background-background200: rgb(83,82,82); /* @kind color */
+  --background-background300: rgb(116,116,116); /* @kind color */
+  --background-background50-2: rgb(39,38,37); /* @kind color */
+  --background-background50-3: rgb(39,38,37); /* @kind color */
+  --background-background50: rgb(39,38,37); /* @kind color */
+  --background-background800-2: rgb(242,241,241); /* @kind color */
+  --background-background800-3: rgb(242,241,241); /* @kind color */
+  --background-background800: rgb(242,241,241); /* @kind color */
+  --base-background: var(--colors-slate-950); /* @kind color */
+  --base-background: var(--colors-zinc-950); /* @kind color */
+  --base-foreground: var(--colors-slate-50); /* @kind color */
+  --base-foreground: var(--colors-zinc-50); /* @kind color */
+  --base-muted-muted-foreground: var(--colors-slate-400); /* @kind color */
+  --base-muted-muted-foreground: var(--colors-zinc-400); /* @kind color */
+  --base-primary-primary: var(--colors-slate-50); /* @kind color */
+  --base-primary-primary: var(--colors-zinc-50); /* @kind color */
+  --base-secondary-secondary: var(--colors-slate-800); /* @kind color */
+  --base-secondary-secondary: var(--colors-zinc-800); /* @kind color */
+  --border-border200-2: rgb(83,82,82); /* @kind color */
+  --border-border200: rgb(83,82,82); /* @kind color */
+  --border-border300: rgb(115,116,116); /* @kind color */
+  --border-border400: rgb(140,141,141); /* @kind color */
+  --border-radius-2xl: 16;
+  --border-radius-3xl: 24;
+  --border-radius-lg: 8;
+  --border-radius-md: 6;
+  --border-radius-none: 0;
+  --border-radius-sm: 4;
+  --border-radius-xl: 12;
+  --border-radius-xs: 2;
+  --border-widths-1: 1; /* @kind other */
+  --border: var(--neutral-700); /* @kind color */
+  --error-error300-2: rgb(220,38,38); /* @kind color */
+  --error-error300-3: rgb(220,38,38); /* @kind color */
+  --error-error300: rgb(220,38,38); /* @kind color */
+  --error-error400-2: rgb(230,53,53); /* @kind color */
+  --error-error400-3: rgb(230,53,53); /* @kind color */
+  --error-error400: rgb(230,53,53); /* @kind color */
+  --error-error500-2: rgb(239,68,68); /* @kind color */
+  --error-error500-3: rgb(239,68,68); /* @kind color */
+  --error-error500: rgb(239,68,68); /* @kind color */
+  --error-error600-2: rgb(249,97,96); /* @kind color */
+  --error-error600-3: rgb(248,113,113); /* @kind color */
+  --error-error600: rgb(248,113,113); /* @kind color */
+  --error-error700-2: rgb(229,91,90); /* @kind color */
+  --error-error700-3: rgb(230,53,52); /* @kind color */
+  --error-error700: rgb(230,53,52); /* @kind color */
+  --icon-default: var(--colors-slate-50); /* @kind color */
+  --icon-default: var(--colors-zinc-50); /* @kind color */
+  --indicator-indicator-info-2: rgb(161,199,245); /* @kind color */
+  --indicator-indicator-info: rgb(161,199,245); /* @kind color */
+  --info-info700: rgb(124,207,248); /* @kind color */
+  --muted-foreground: var(--slate-400); /* @kind color */
+  --muted-foreground: var(--zinc-400); /* @kind color */
+  --opacity-0: 0; /* @kind other */
+  --opacity-10: 10; /* @kind other */
+  --opacity-20: 20; /* @kind other */
+  --opacity-30: 30; /* @kind other */
+  --opacity-40-2: 40; /* @kind other */
+  --opacity-40-3: 40; /* @kind other */
+  --opacity-40: 40; /* @kind other */
+  --opacity-5: 5; /* @kind other */
+  --primary-primary300-2: rgb(212,212,212); /* @kind color */
+  --primary-primary300-3: rgb(199,199,199); /* @kind color */
+  --primary-primary300: rgb(235,235,235); /* @kind color */
+  --primary-primary400-2: rgb(221,221,221); /* @kind color */
+  --primary-primary400-3: rgb(230,230,230); /* @kind color */
+  --primary-primary400: rgb(230,230,230); /* @kind color */
+  --primary-primary500-2: rgb(224,224,224); /* @kind color */
+  --primary-primary500-3: rgb(230,230,230); /* @kind color */
+  --primary-primary500-4: rgb(252,252,252); /* @kind color */
+  --primary-primary500: rgb(252,252,252); /* @kind color */
+  --primary-primary600-2: rgb(240,240,240); /* @kind color */
+  --primary-primary600-3: rgb(240,240,240); /* @kind color */
+  --primary-primary600: rgb(214,214,214); /* @kind color */
+  --primary-primary700-2: rgb(250,250,250); /* @kind color */
+  --primary-primary700-3: rgb(250,250,250); /* @kind color */
+  --primary-primary700: rgb(209,209,209); /* @kind color */
+  --secondary-secondary100: rgb(31,31,31); /* @kind color */
+  --secondary-secondary300-2: rgb(44,44,44); /* @kind color */
+  --secondary-secondary300-3: rgb(81,82,82); /* @kind color */
+  --secondary-secondary300: rgb(81,82,82); /* @kind color */
+  --secondary-secondary400-2: rgb(56,57,57); /* @kind color */
+  --secondary-secondary400-3: rgb(94,95,95); /* @kind color */
+  --secondary-secondary400: rgb(94,95,95); /* @kind color */
+  --secondary-secondary500-2: rgb(63,64,64); /* @kind color */
+  --secondary-secondary500-3: rgb(114,115,115); /* @kind color */
+  --secondary-secondary500: rgb(114,115,115); /* @kind color */
+  --secondary-secondary600-2: rgb(86,86,86); /* @kind color */
+  --secondary-secondary600-3: rgb(175,176,176); /* @kind color */
+  --secondary-secondary600: rgb(175,176,176); /* @kind color */
+  --secondary-secondary700-2: rgb(101,101,101); /* @kind color */
+  --secondary-secondary700-3: rgb(219,219,219); /* @kind color */
+  --secondary-secondary700: rgb(219,219,219); /* @kind color */
+  --spacing-0: 0;
+  --spacing-10: 40;
+  --spacing-11: 44;
+  --spacing-12: 48;
+  --spacing-1point5: 6;
+  --spacing-2: 8;
+  --spacing-3-2: 12;
+  --spacing-3: 12;
+  --spacing-3point5-2: 14;
+  --spacing-3point5: 14;
+  --spacing-4-2: 16;
+  --spacing-4: 16;
+  --spacing-4point5-2: 18;
+  --spacing-4point5: 18;
+  --spacing-5-2: 20;
+  --spacing-5: 20;
+  --spacing-6-2: 24;
+  --spacing-6: 24;
+  --spacing-9: 36;
+  --success-success300-2: rgb(42,121,72); /* @kind color */
+  --success-success300-3: rgb(42,121,72); /* @kind color */
+  --success-success300: rgb(42,121,72); /* @kind color */
+  --success-success400-2: rgb(52,131,82); /* @kind color */
+  --success-success400-3: rgb(52,131,82); /* @kind color */
+  --success-success400: rgb(52,131,82); /* @kind color */
+  --success-success500-2: rgb(72,151,102); /* @kind color */
+  --success-success500-3: rgb(72,151,102); /* @kind color */
+  --success-success500: rgb(72,151,102); /* @kind color */
+  --success-success600-2: rgb(102,181,132); /* @kind color */
+  --success-success600-3: rgb(102,181,132); /* @kind color */
+  --success-success600: rgb(102,181,132); /* @kind color */
+  --success-success700-2: rgb(132,211,162); /* @kind color */
+  --success-success700-3: rgb(132,211,162); /* @kind color */
+  --success-success700: rgb(132,211,162); /* @kind color */
+  --switch-switch-background: rgb(255,255,255); /* @kind color */
+  --switch-textlabel: rgb(255,255,255); /* @kind color */
+  --text-text0: rgb(23,23,23); /* @kind color */
+  --text-text400: rgb(140,140,140); /* @kind color */
+  --text-text500: rgb(163,163,163); /* @kind color */
+  --text-text700: rgb(219,219,220); /* @kind color */
+  --text-text900: rgb(245,245,245); /* @kind color */
+  --typography-typography0: rgb(23,23,23); /* @kind color */
+  --typography-typography800: rgb(229,229,229); /* @kind color */
+}
+
+:root[data-theme="light"], .light {
+  --base-background: var(--colors-base-white); /* @kind color */
+  --base-foreground: var(--colors-slate-950); /* @kind color */
+  --base-muted-muted-foreground: var(--colors-slate-500); /* @kind color */
+  --base-primary-primary: var(--colors-slate-900); /* @kind color */
+  --base-secondary-secondary: var(--colors-slate-100); /* @kind color */
+  --icon-default: var(--colors-slate-900); /* @kind color */
+  --muted-foreground: var(--zinc-500); /* @kind color */
+}
+
+:root[data-mode="font-serif"] {
+  --font-family-heading: "Georgia";
+  --font-size-text-sm: 14;
+  --font-weight-font-bold: 700;
+  --font-weight-font-medium: 500;
+}
+
+:root[data-mode="font-mono"] {
+  --font-family-heading: "Geist Mono";
+  --font-size-text-sm: 14;
+  --font-weight-font-bold: 700;
+  --font-weight-font-medium: 500;
+}
+
+:root[data-mode="mode-2"] {
+  --gray-0: rgb(255,255,255); /* @kind color */
+}

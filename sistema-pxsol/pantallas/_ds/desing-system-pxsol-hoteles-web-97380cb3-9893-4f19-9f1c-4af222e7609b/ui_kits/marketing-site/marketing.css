@@ -1,0 +1,181 @@
+/* ─────────────────────────────────────────────────────────────────
+   Pxsol Marketing — Component styles
+   Used by Logo / TopNav / Hero / FeaturesGrid / DarkBanner / ProductsGrid / FAQ / DemoCTA / Footer
+   ───────────────────────────────────────────────────────────────── */
+
+* { box-sizing: border-box; }
+
+/* ─── BUTTONS ──────────────────────────────────────────────────── */
+.pxs-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  height: 44px; padding: 0 22px; border-radius: 100px;
+  font-family: "Work Sans", sans-serif; font-weight: 500; font-size: 15px;
+  border: 0; cursor: pointer; white-space: nowrap;
+  transition: transform .15s cubic-bezier(.22,.61,.36,1),
+              box-shadow .15s cubic-bezier(.22,.61,.36,1),
+              background-color .15s ease;
+}
+.pxs-btn--lg { height: 52px; padding: 0 28px; font-size: 16px; }
+.pxs-btn--sm { height: 36px; padding: 0 16px; font-size: 14px; }
+
+.pxs-btn--primary { background: #000017; color: #fff; }
+.pxs-btn--primary:hover { transform: scale(1.02); box-shadow: 0 6px 18px rgba(0,0,0,.18); }
+.pxs-btn--primary:active { transform: scale(0.98); }
+
+.pxs-btn--red { background: #D20A11; color: #fff; }
+.pxs-btn--red:hover { background: #B40911; transform: scale(1.02); box-shadow: 0 6px 18px rgba(210,10,17,.30); }
+.pxs-btn--red:active { transform: scale(0.98); }
+
+.pxs-btn--sky { background: #E8F2FF; color: #0E2C57; }
+.pxs-btn--sky:hover { background: #D6E5F8; transform: scale(1.02); box-shadow: 0 6px 18px rgba(46,111,219,.20); }
+.pxs-btn--sky:active { transform: scale(0.98); }
+
+/* Product-accent CTA — fills with the current product's color (--prod-accent).
+   Use on a product marketing page (e.g. the yellow CRM CTA inside dark sections). */
+.pxs-btn--accent { background: var(--prod-accent); color: var(--prod-accent-contrast); }
+.pxs-btn--accent:hover { filter: brightness(1.06); transform: scale(1.02); }
+.pxs-btn--accent:active { transform: scale(0.98); }
+
+/* Deprecated alias — yellow is CRM's product color, not a brand CTA. Prefer --accent/--red/--sky. */
+.pxs-btn--yellow { background: var(--prod-accent); color: var(--prod-accent-contrast); }
+.pxs-btn--yellow:hover { filter: brightness(1.06); transform: scale(1.02); }
+.pxs-btn--yellow:active { transform: scale(0.98); }
+
+.pxs-btn--ghost { background: transparent; color: #000017; }
+.pxs-btn--ghost:hover { background: rgba(0,0,23,.06); }
+
+.pxs-btn--ghost-light { background: rgba(255,255,255,.06); color: #fff; box-shadow: inset 0 0 0 1px rgba(255,255,255,.18); }
+.pxs-btn--ghost-light:hover { background: rgba(255,255,255,.12); }
+
+.pxs-btn--outline { background: transparent; color: #000017; box-shadow: inset 0 0 0 1px #000017; }
+
+/* ─── EYEBROW / TAG ────────────────────────────────────────────── */
+.pxs-eyebrow {
+  font-family: "Work Sans", sans-serif; font-weight: 500;
+  font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: #666;
+}
+
+.pxs-tag {
+  display: inline-flex; align-items: center; gap: 12px;
+  height: 40px; padding: 0 18px 0 4px; border-radius: 100px;
+  background: var(--prod-accent-soft);
+}
+.pxs-tag__chip {
+  width: 32px; height: 32px; border-radius: 50%; background: var(--prod-accent);
+  display: inline-flex; align-items: center; justify-content: center; color: var(--prod-accent-contrast);
+}
+.pxs-tag__label {
+  font-family: "Work Sans", sans-serif; font-size: 14px; font-weight: 500; color: #262728;
+}
+
+/* ─── HERO ─────────────────────────────────────────────────────── */
+/* Clean glass-white card on the #F7F7F7 page (matches the real site's "Fondo").
+   No decorative half-moon shape. */
+.pxs-hero {
+  background: linear-gradient(123deg, rgba(255,255,255,.8) -2%, rgba(255,255,255,.3) 101%);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 3px 23px rgba(34,34,34,.10);
+}
+.pxs-hero__h {
+  font-family: "Work Sans", sans-serif; font-weight: 500;
+  font-size: 56px; line-height: 1.05; letter-spacing: -0.02em;
+  color: #000017; margin: 0;
+}
+.pxs-hero__sub {
+  font-family: "Work Sans", sans-serif; font-weight: 300;
+  font-size: 28px; line-height: 1.18; letter-spacing: -0.01em;
+  color: #000017; margin: 18px 0 0;
+}
+.pxs-hero__body {
+  font-family: "Inter", "Work Sans", sans-serif; font-size: 15.5px; line-height: 1.6;
+  color: #262728; max-width: 460px;
+}
+.pxs-hero__body p { margin: 0; }
+.pxs-glass-frame {
+  background: linear-gradient(rgba(255,255,255,.8) 0%, rgba(255,255,255,.3) 100%);
+  backdrop-filter: blur(10px);
+  padding: 18px; border-radius: 20px;
+  box-shadow: 0 3px 23px rgba(34,34,34,.12);
+}
+
+/* ─── FEATURE CARDS ────────────────────────────────────────────── */
+.pxs-feature {
+  background: #fff; padding: 26px; border-radius: 18px;
+  box-shadow: 0 0 12px rgba(34,34,34,.08);
+  display: grid; gap: 12px;
+  transition: transform .2s cubic-bezier(.22,.61,.36,1), box-shadow .2s ease;
+}
+.pxs-feature:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(34,34,34,.12); }
+/* Neutral line-icon chip — yellow is CRM's product color, not a feature-card accent. */
+.pxs-feature__chip {
+  width: 44px; height: 44px; border-radius: 12px; background: var(--pxs-paper-3, #F4F4F4);
+  display: inline-flex; align-items: center; justify-content: center; color: #000017;
+}
+.pxs-feature__title {
+  font-family: "Work Sans", sans-serif; font-weight: 500;
+  font-size: 19px; line-height: 1.25; letter-spacing: -0.01em;
+  color: #000017; margin: 4px 0 0;
+}
+.pxs-feature__body {
+  font-family: "Inter", "Work Sans", sans-serif; font-size: 14.5px; line-height: 1.55;
+  color: #444; margin: 0;
+}
+
+/* ─── PRODUCT MINI-CARDS ───────────────────────────────────────── */
+.pxs-prod {
+  position: relative;
+  display: grid; gap: 6px; padding: 22px;
+  background: #fff; border-radius: 16px;
+  text-decoration: none;
+  box-shadow: 0 0 0 1px rgba(0,0,0,.04);
+  transition: all .2s cubic-bezier(.22,.61,.36,1);
+}
+.pxs-prod:hover { box-shadow: 0 8px 24px rgba(0,0,0,.10); transform: translateY(-2px); }
+.pxs-prod__chip {
+  width: 40px; height: 40px; border-radius: 12px; background: var(--prod-accent-soft);
+  display: inline-flex; align-items: center; justify-content: center; color: #000017;
+}
+.pxs-prod__name {
+  font-family: "Work Sans", sans-serif; font-weight: 500; font-size: 18px;
+  letter-spacing: -0.01em; color: #000017; margin-top: 6px;
+}
+.pxs-prod__tag {
+  font-family: "Inter", "Work Sans", sans-serif; font-size: 13px; color: #666;
+}
+.pxs-prod__arrow {
+  position: absolute; top: 22px; right: 22px; color: #999;
+  opacity: 0; transition: opacity .15s ease;
+}
+.pxs-prod:hover .pxs-prod__arrow { opacity: 1; color: #D20A11; }
+
+/* ─── FORM FIELD ───────────────────────────────────────────────── */
+.pxs-field {
+  display: flex; align-items: center; gap: 10px;
+  height: 48px; padding: 0 16px;
+  background: #fff; border: 1px solid #D2D2D2; border-radius: 12px;
+  font-family: "Inter", "Work Sans", sans-serif; font-size: 14.5px; color: #000017;
+  transition: border-color .15s, box-shadow .15s;
+}
+.pxs-field:focus-within { border-color: #000017; box-shadow: 0 0 0 3px rgba(0,0,23,.06); }
+.pxs-field input { border: 0; outline: 0; flex: 1; font: inherit; color: inherit; background: transparent; }
+.pxs-field input::placeholder { color: #999; }
+
+/* Yes/no / segmented selector */
+.pxs-yesno { display: inline-flex; background: #F4F9FF; border-radius: 100px; padding: 4px; gap: 4px; }
+.pxs-yesno button {
+  border: 0; cursor: pointer; height: 36px; padding: 0 18px; border-radius: 100px;
+  background: transparent; font: 500 13.5px "Inter", "Work Sans", sans-serif; color: #000017;
+  transition: background .12s ease;
+}
+.pxs-yesno button.active { background: #D20A11; color: #fff; }
+.pxs-yesno button:not(.active):hover { background: #E8F2FF; }
+
+/* ─── SECTION BASE ─────────────────────────────────────────────── */
+.pxs-section { background: #fff; }
+
+@media (max-width: 1100px) {
+  .pxs-nav { padding: 0 24px !important; }
+  .pxs-hero { padding: 40px 28px !important; }
+  .pxs-hero > div { grid-template-columns: 1fr !important; gap: 32px !important; }
+  .pxs-section { padding: 80px 28px !important; }
+}

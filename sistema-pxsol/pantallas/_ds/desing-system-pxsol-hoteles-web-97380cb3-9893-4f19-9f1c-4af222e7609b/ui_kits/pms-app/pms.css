@@ -1,0 +1,127 @@
+/* ─────────────────────────────────────────────────────────────────
+   Pxsol PMS — In-product app styles
+   ───────────────────────────────────────────────────────────────── */
+
+* { box-sizing: border-box; }
+
+html, body { margin: 0; background: #EFEFEF; min-height: 100vh; color: #000017; font-family: "Inter", "Work Sans", sans-serif; }
+
+.pms-shell { display: flex; min-height: 100vh; }
+
+/* ─── SIDEBAR ──────────────────────────────────────────────────── */
+.pms-nav {
+  background: transparent; border: 0; cursor: pointer; position: relative;
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+  padding: 10px 6px; border-radius: 10px; width: 72px;
+  color: rgba(255,255,255,.6); font-family: "Inter", sans-serif;
+  transition: all .12s ease;
+}
+.pms-nav:hover { color: #fff; background: rgba(255,255,255,.06); }
+.pms-nav.is-active { color: #fff; background: rgba(255,255,255,.10); }
+.pms-nav .lbl { font-size: 10.5px; font-weight: 500; }
+.pms-nav .badge {
+  position: absolute; top: 4px; right: 6px;
+  background: #D20A11; color: #fff; font-size: 9.5px; font-weight: 700;
+  padding: 2px 6px; border-radius: 100px;
+}
+
+/* ─── TOP BAR ──────────────────────────────────────────────────── */
+.pms-topbar {
+  height: 64px; background: #fff; padding: 0 18px;
+  display: flex; align-items: center; gap: 10px;
+  border-bottom: 1px solid #ECECEC;
+}
+.pms-ic {
+  width: 32px; height: 32px; border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: transparent; border: 0; color: #666; cursor: pointer;
+}
+.pms-ic:hover { background: #F4F4F4; color: #000017; }
+.pms-search {
+  flex: 1; max-width: 380px;
+  display: flex; align-items: center; gap: 8px;
+  height: 40px; padding: 0 14px; background: #F6F6F6; border-radius: 100px;
+}
+.pms-search input {
+  border: 0; outline: 0; flex: 1; font: 400 13.5px "Inter", sans-serif;
+  color: #000017; background: transparent;
+}
+.pms-search .kbd {
+  font: 500 11px "Inter", sans-serif; color: #999;
+  background: #fff; padding: 2px 6px; border-radius: 4px;
+  box-shadow: 0 0 0 1px #E0E0E0;
+}
+.pms-ctx { display: flex; gap: 22px; margin-left: auto; }
+.pms-ctx__item { display: flex; flex-direction: column; gap: 1px; }
+.pms-ctx__meta { font: 500 9.5px "Inter", sans-serif; letter-spacing: .08em; text-transform: uppercase; color: #999; display: inline-flex; align-items: center; gap: 4px; }
+.pms-ctx__val { font: 500 12.5px "Inter", sans-serif; color: #000017; }
+.pms-avatar {
+  width: 32px; height: 32px; border-radius: 50%;
+  background: #D20A11; color: #fff;
+  display: inline-flex; align-items: center; justify-content: center;
+  font: 600 12px "Inter", sans-serif; border: 0; cursor: pointer; margin-left: 4px;
+}
+
+/* ─── MAIN ─────────────────────────────────────────────────────── */
+.pms-main { flex: 1; padding: 24px 28px 28px; min-width: 0; background: #fff; }
+
+.pms-page-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; margin-bottom: 20px; }
+.pms-page-title { display: flex; align-items: center; gap: 12px; }
+.pms-page-title h1 { font: 500 26px "Work Sans", sans-serif; letter-spacing: -0.02em; margin: 0; color: #000017; }
+.pms-int-badge { background: #D20A11; color: #fff; font: 700 9.5px "Inter", sans-serif; padding: 3px 6px; border-radius: 4px; letter-spacing: .08em; }
+.pms-page-sub { font: 400 13px "Inter", sans-serif; color: #666; margin-top: 2px; margin-left: 36px; }
+.pms-page-actions { display: flex; gap: 10px; align-items: center; flex-shrink: 0; }
+
+.pms-chip {
+  display: inline-flex; align-items: center; gap: 6px; height: 32px;
+  padding: 0 12px; border-radius: 100px; background: #F6F6F6;
+  font: 500 12.5px "Inter", sans-serif; color: #333; border: 0; cursor: pointer;
+  white-space: nowrap;
+}
+.pms-chip:hover { background: #EEE; }
+.pms-chip--ghost { background: transparent; box-shadow: inset 0 0 0 1px #E0E0E0; color: #444; }
+.pms-chip--ai { background: rgba(106,76,255,.10); color: #6A4CFF; }
+.pms-chip--red { background: rgba(210,10,17,.10); color: #D20A11; }
+.pms-chip.is-active { background: #000017; color: #fff; }
+.pms-chip .count { background: rgba(210,10,17,.18); color: #D20A11; padding: 1px 6px; border-radius: 100px; font-size: 11px; }
+.pms-chip--ai .count { background: rgba(106,76,255,.18); color: #6A4CFF; }
+
+.pms-btn { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 16px; border-radius: 100px; border: 0; cursor: pointer; font: 500 13px "Inter", sans-serif; }
+.pms-btn--red { background: #D20A11; color: #fff; }
+.pms-btn--red:hover { background: #B40911; }
+.pms-btn--primary { background: #000017; color: #fff; }
+
+.pms-switch { display: inline-flex; align-items: center; gap: 8px; font: 500 12.5px "Inter", sans-serif; color: #444; cursor: pointer; white-space: nowrap; }
+.pms-switch input { display: none; }
+.pms-switch span { width: 32px; height: 18px; background: #2ECC71; border-radius: 100px; position: relative; flex: 0 0 32px; }
+.pms-switch span::after { content: ""; position: absolute; right: 2px; top: 2px; width: 14px; height: 14px; background: #fff; border-radius: 50%; }
+
+.pms-toolbar { display: flex; gap: 8px; padding: 14px 0; flex-wrap: wrap; align-items: center; }
+
+/* ─── TABLE ────────────────────────────────────────────────────── */
+.pms-table-wrap { overflow: auto; border-top: 1px solid #ECECEC; }
+.pms-table { width: 100%; border-collapse: collapse; font: 400 13px "Inter", sans-serif; min-width: 1000px; }
+.pms-table th {
+  text-align: left; padding: 12px 12px; color: #777;
+  font: 500 11.5px "Inter", sans-serif; font-weight: 500;
+  border-bottom: 1px solid #ECECEC; white-space: nowrap;
+}
+.pms-table td { padding: 14px 12px; border-bottom: 1px solid #F4F4F4; color: #000017; vertical-align: middle; white-space: nowrap; }
+.pms-table tbody tr:hover td { background: #FAFAFA; }
+.pms-table td.muted, .pms-table .muted { color: #666; }
+.pms-check { display: inline-block; width: 14px; height: 14px; border: 1.5px solid #CCC; border-radius: 3px; vertical-align: middle; }
+.pms-dot-blue { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: #2A6FDB; margin-left: 6px; vertical-align: middle; box-shadow: 0 0 0 2px #D6EFFF; }
+.px-icon { display: inline-flex; align-items: center; vertical-align: middle; height: 14px; }
+.px-icon img { height: 14px; width: auto; display: block; }
+
+/* ─── PILLS ────────────────────────────────────────────────────── */
+.pms-pill { display: inline-flex; align-items: center; padding: 3px 12px; border-radius: 100px; font: 500 11.5px "Inter", sans-serif; }
+.pms-pill--ok      { background: #E6F8EE; color: #0F8243; box-shadow: inset 0 0 0 1px #B8ECC9; }
+.pms-pill--cancel  { background: #FCE2E3; color: #B40911; box-shadow: inset 0 0 0 1px #F6BFC2; }
+.pms-pill--pending { background: rgba(241,194,0,.20); color: #6E5800; box-shadow: inset 0 0 0 1px rgba(241,194,0,.45); }
+.pms-pill--resp    { background: #FFE7D6; color: #9A4A12; box-shadow: inset 0 0 0 1px #F8CDA6; }
+.pms-pill--wait    { background: #ECECEC; color: #666; box-shadow: inset 0 0 0 1px #DEDEDE; }
+
+/* ─── PAGINATION ───────────────────────────────────────────────── */
+.pms-pagination { display: flex; align-items: center; gap: 10px; padding: 16px 0 0; font: 400 13px "Inter", sans-serif; color: #444; }
+.pms-pagination select { font: inherit; padding: 4px 8px; border: 1px solid #DDD; border-radius: 6px; background: #fff; }

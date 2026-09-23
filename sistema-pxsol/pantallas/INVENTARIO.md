@@ -1,0 +1,217 @@
+# Inventario de pantallas
+
+**Consultá este archivo ANTES de recrear cualquier pantalla de producto.** Si la pantalla está
+acá, existe: se usa la real, no se maqueta una nueva.
+
+Catalogado abriendo cada archivo, el **22 sep 2026**. Origen: export de Claude Design
+`PMS Pxsol Hoteles.zip`.
+
+**Actualizado el 23 sep 2026** con el export nuevo `PMS Pxsol Hoteles (1).zip`, que se pasó como
+*"la nueva con las pantallas actualizadas"*. Qué cambió, verificado por diff y por captura:
+- **`01` a `10`: sólo el marcado de íconos** (`<i data-lucide>` → `<span data-icon>`). Mismas
+  secciones, mismo contenido.
+- **`11 Navegador PMS` casi se duplicó** (202 → 390 KB): dejó de ser sólo el shell y ahora es un
+  **PMS navegable con 25 pantallas internas**, más drawers y modales. Detalle abajo.
+- Entraron `uploads/` (las capturas y docs fuente con que se transcribió en Claude Design),
+  `screenshots/` y `.thumbnail`. `_ds/`, `assets/` y `Standalone/` quedaron idénticos.
+
+**Cómo abrir una:** son apps de React que cargan sus dependencias desde `unpkg`. Abiertas con
+`file://` quedan en blanco. Hay que **servir la carpeta por HTTP** (`python -m http.server` desde
+`/pantallas/`) o interceptar los pedidos al CDN.
+
+---
+
+## Las 12 pantallas
+
+| Archivo | Módulo | Secciones | Canvas nativo |
+|---|---|---|---|
+| `00 Sistema.dc.html` | **Design system** — no es producto | 11 bloques, sin `data-screen-label` | variable |
+| `01 PMS.dc.html` | PMS · Operaciones | `01.A` `01.B` `01.C` | 1920×1000 |
+| `02 Motor de Reservas.dc.html` | Motor de Reservas | `02.A` → `02.H` (8) | 1920×1000 · 1600×818 · 1408×720 |
+| `03 Channel Manager.dc.html` | Channel Manager | `03.A` → `03.G` (7) | 1920×1000 |
+| `04 Agentes de IA.dc.html` | Agentes de IA | `04.A` → `04.E` (5) | sin canvas fijo |
+| `05 RMS.dc.html` | RMS · Revenue | `05.chrome` `05.A` → `05.F` (7) | 1920×1000 |
+| `06 CRM.dc.html` | CRM | `06.A` → `06.D` (4) | 1920×1000 |
+| `07 Huesped Plus.dc.html` | Huésped+ | `07.A` → `07.D` (4) | 1920×1000 |
+| `08 Pagina Web y Publicidad.dc.html` | Página Web + Ads | `08.A` → `08.E` (5) | 1920×1000 |
+| `09 ERP y POS.dc.html` | ERP + Punto de Venta | `09.A` → `09.G` (7) | 1920×1000 |
+| `10 GDS y B2B.dc.html` | GDS + B2B | `10.A` → `10.F` (6) | 1600×704 · 1408×845 · 1408×620 |
+| `11 Navegador PMS.dc.html` | **PMS navegable completo** | sin `data-screen-label`: 25 pantallas por estado `screen` | **1920×1080** |
+
+> Los `1536×800` que aparecen en casi todos son el **contenedor de presentación** (el canvas de
+> 1920×1000 al 80 %), no el canvas real. El nativo es el de la tabla.
+
+---
+
+## Detalle por pantalla
+
+### `00 Sistema` — el design system, no una pantalla de producto
+Tokens de color, acento por producto, tokens de tipografía, radios, sombras, `GlassCard`,
+`AppSidebar`, `AppTopbar`, primitivas, `DataTable`, y un bloque **«Decisiones que tomé y hay que
+confirmar»**.
+**Se ve:** muestrarios de color con su hex, la escala tipográfica, y tarjetas de ejemplo.
+⚠️ **Leer ese bloque de decisiones antes de usar el resto** — ahí están anotados dos conflictos
+abiertos, recogidos en `/sistema/tokens.md`.
+**Datos localizables:** ninguno.
+
+### `01 PMS` — Operaciones
+- `01.A` Pantalla completa · `01.B` Plano de Ocupación · `01.C` Tarjeta módulo
+**Se ve:** el rail oscuro con los módulos, la grilla de habitaciones por día del plano de
+ocupación, y las tarjetas de estado de reserva.
+**Datos localizables:** nombres de huésped ficticios. Sin moneda.
+⚠️ **Bug conocido:** la `01.B` tiene las dos columnas desfasadas 16 px, y un botón rojo mal
+puesto. Se arregla en Claude Design y re-export, no en el consumidor.
+
+### `02 Motor de Reservas`
+- `02.A` Tarifas y Disponibilidad · `02.B` Gráficos del Panel · `02.C` **el motor embebido en el
+  sitio del hotel** · `02.D` Tarjeta módulo · `02.E` Sidebar en sus estados · `02.F` Escenarios ·
+  `02.G` Conversación — Agente de Reservas · `02.H` Flujo
+**Se ve:** la grilla de tarifas por fecha, el buscador del motor embebido, y el hilo del agente
+cotizando.
+**Datos localizables:** **USD**. Tipos de habitación en español.
+
+### `03 Channel Manager`
+- `03.A` Canales de venta · `03.B` Modal de conexión · `03.C` Sincronizar masivamente ·
+  `03.D` Tarjeta módulo · `03.E` Sidebar · `03.F` Mix por canal · `03.G` Flujo
+**Se ve:** la lista de OTAs con su logo y estado de conexión, el modal de conectar un canal, y el
+gráfico de mix por canal.
+**Datos localizables:** las OTAs son **Booking, Expedia, Airbnb, Despegar, RoomCloud, RoomFares** —
+mezcla global + LATAM. ⚠️ **Para Paraguay habría que revisar si el set aplica.**
+
+### `04 Agentes de IA`
+- `04.A` El equipo · `04.B` Conversación con acción · `04.C` Tarjeta módulo · `04.D` Workflow
+  automático · `04.E` Métricas animables
+**Se ve:** los 7 agentes con su chibi y el chip del módulo que opera, el hilo de conversación con
+la acción ejecutada, y los pasos del workflow.
+**Datos localizables:** nombres de huésped. Sin moneda.
+⚠️ Son **6 puestos + Pxsol IA** que orquesta. `AgenteWizardModal` se rotula «04.B» pero **no es**
+la 04.B: está transcrito de una captura, no del `.dc`.
+
+### `05 RMS`
+- `05.chrome` rail y topbar · `05.A` Diario · `05.B` Pace de revenue · `05.C` Tarifa hotel vs
+  sugerida · `05.D` Grilla de decisión · `05.E` Tarjeta módulo · `05.F` Flujo
+**Se ve:** los cuatro KPI (Ocupación, ADR, RevPAR, Revenue) en fila, las barras de pace contra
+STLY con su tabla, y la grilla de decisión con el botón Aceptar por fila.
+**Datos localizables:** **ARS y USD**, con selector de moneda en la topbar.
+
+### `06 CRM`
+- `06.A` Bandeja · `06.B` Plantillas · `06.C` Tarjeta módulo · `06.D` Flujo
+**Se ve:** la bandeja unificada (correo, WhatsApp y OTA en una sola lista), los filtros
+Abiertos/Cerrados/Enviados/Borradores, y el selector de plantillas.
+**Datos localizables:** nombres y direcciones de contacto ficticios.
+
+### `07 Huesped Plus`
+- `07.A` Hotel Directory · `07.B` Tareas · `07.C` Tarjeta módulo · `07.D` Flujo
+**Se ve:** el directorio del huésped con sus secciones (bienvenida, cartas del restó, guía
+local), la lista de tareas con estado y asignado, y las actividades del día.
+**Datos localizables:** ⚠️ **«Guía de Mendoza»** está hardcodeado. Para otro país hay que
+cambiarlo.
+
+### `08 Pagina Web y Publicidad`
+- `08.A` Gestor de sitios · `08.B` Editor de blogs · `08.C` Panel de Analytics — Hotel Ads ·
+  `08.D` Tarjetas módulo · `08.E` Flujo
+**Se ve:** la tabla de sitios publicados con su slug, el editor de blog, y el panel de analytics
+con canales de tráfico y países.
+**Datos localizables:** ⚠️ **el más localizado de todos.** Moneda **ARS**; países
+**Argentina (68 %), United States, Singapore, Brazil, Uruguay, China**; «Mendoza». Canales de
+tráfico incluyen **«Organic Social»**, que es tráfico, **no** el módulo de Redes Sociales.
+
+### `09 ERP y POS`
+- `09.A` Caja Diaria · `09.B` Cuentas de Proveedores · `09.C` Facturación electrónica ·
+  `09.D` Cuentas Recaudadoras · `09.E` POS Inventario · `09.F` Tarjetas módulo · `09.G` Flujo
+**Se ve:** los movimientos de caja del día, las filas de proveedores con saldo en rojo, y las 12
+cuentas recaudadoras con su medio de pago.
+**Datos localizables:** ⚠️ **ARS y USD**, y **facturación electrónica es AFIP/ARCA argentina**.
+Las 12 cuentas son Efectivo, Cheque, LINK, Transferencia, Mercado Pago, Visa (crédito y débito),
+Master (crédito y débito), Amex y Cabal — **set argentino**. No hay PayPal ni Stripe.
+
+### `10 GDS y B2B`
+- `10.A` GDS conexiones · `10.B` El portal del operador · `10.C` Canales y Acuerdos de Venta ·
+  `10.D` La pestaña Activos *(propuesta)* · `10.E` Tarjetas módulo · `10.F` Flujo
+**Se ve:** las conexiones GDS con su estado, el portal del operador con cupo y ADR por canal, y
+los acuerdos de venta con su política de cancelación.
+**Datos localizables:** **USD**; Argentina, Brasil, Chile, Uruguay, Mendoza.
+⚠️ La `10.D` está rotulada **«propuesta»** — no es producto existente.
+
+### `11 Navegador PMS` — **el PMS navegable, y el más útil para video**
+**No tiene `data-screen-label`.** Es una app a **1920×1080** con el **cromo oscuro** (header negro,
+logo, buscador, barra EMPRESA · ESTABLECIMIENTO · PUNTO DE VENTA, Soporte, campana, avatar, rail
+de módulos) y **25 pantallas internas** que se eligen con el estado `screen`. Arranca en `inicio`.
+
+**Cómo abrir una pantalla puntual:** servir `/pantallas/` por HTTP y, **en una copia fuera del
+repo**, cambiar `state = { nav: 'inicio', screen: 'inicio'` por el `screen` que se quiera. Así se
+catalogó: Chrome headless a 1920×1080 sobre cada copia.
+
+#### Pantallas vistas una por una (23 sep 2026)
+
+| `screen` | Qué se ve |
+|---|---|
+| `plano` | **Plano de ocupación**: 30 días, fila de Hab. libres y Categorías libres, reservas por color (GRP, OTA, directas), bloqueos «BAÑOS» a lo ancho, filtros Categorías · Pisos · Limpieza · Ocupación, botón Hoy y rango de fechas |
+| `reservas` | Listado de Reservas: Filtro IA, Instancias, Filtros guardados, «Sin revisar 1473», medio (Airbnb), estado, «Nueva reserva» |
+| `estadohab` | **Estado de habitaciones**: pestañas Todas · Arribos de Hoy · Salidas de Hoy · In House · Housekeeping; estados Libre-Limpia, Libre-Sucia, Ocupada, Fuera de servicio, Por inspeccionar; total, pagado y saldo por habitación |
+| `limpieza` | App del equipo de limpieza (oscura): filtros Urgentes · Sucias · Por inspeccionar · Check-out hoy; tabs Habitaciones · Tareas · Pedidos · Objetos |
+| `cajadiaria` | **Caja Diaria**: saldos (USD, ARS, Cheque), Movimientos, Facturación con «Pago asociado» y reserva vinculada |
+| `recaudadoras` | **Cuentas Recaudadoras**: las 12 (Cheque, Efectivo USD y ARS, LINK, Mercado Pago, Amex, Cabal, Master y Visa crédito/débito, Transferencia) con saldo y último movimiento |
+| `facturacion` | **Facturación**: tabla de comprobantes (Factura A/B/T, estado «Cobrado»), «Nuevo Comprobante» |
+| `posinv` | **Inventario**: producto, categoría, stock, mínimo, estado verde/amarillo/rojo, precio; «Nuevo producto» |
+| `rrss` | **Redes Sociales**: tabs Inicio · Contenido · Calendario · Analítica · Marca · Cuentas; próximas publicaciones «Programada»/«Borrador»; cuentas Instagram y Facebook |
+| `mylinks` | **MyLinks**: tabs Links · Diseño · Métricas; lista de links con clics y toggle; vista previa en celular; «Publicada» |
+| otras | `inicio` · `tarifas` · `canales` · `acuerdos` · `rmsdiario` · `rmsgrilla` · `escenarios` · `bandeja` · `plantillas` · `agentes` · `directory` · `tareas` · `mantenimiento` · `sitios` · `analytics` — existen, **no se miraron todavía** |
+
+#### Drawers y modales vistos
+
+| Cómo se abre | Qué es |
+|---|---|
+| `planSel` + `planDrawer: 'bloqueo'` sobre `plano` | **Crear bloqueo**: fechas, ECI/LCO, noches, estado de la habitación, motivo |
+| `planSel` + `planDrawer: 'reserva'` sobre `plano` | **Cargar reserva** desde una celda del plano; al confirmar la reserva aparece en la grilla |
+| `impOpen: true` | **Importar reservas**: Google Sheet, plantilla XLS, subida CSV/XLS/XLSX, aviso de reservas de grupo |
+| `fcOpen: true` sobre `facturacion` | **Nuevo Comprobante**: sucursal con CUIT, tipo, moneda, reserva asociada, vencimiento, estado → «Emitir comprobante» |
+| `invOpen: true` | **Inventario Hotel** (flyout), con edición de producto, precio, stock y alícuota |
+
+#### Lo que el 11 NO tiene
+
+- **Web Check-In**: sólo el ítem del menú (`o9`, ícono `smartphone`). Sin pantalla.
+- **Ajustes automáticos de reservas**: no aparece en ningún lado.
+- **Registro de pagos** como pantalla propia: no hay. Lo más cercano es la columna «Pago asociado»
+  de Caja y Facturación.
+- **Conciliaciones**: el propio archivo dice *«Conciliaciones todavía no tiene pantalla»*.
+
+#### ⚠️ Cuidados para piezas públicas
+
+- **Datos personales reales:** la pantalla `limpieza` muestra **«nombre real de la usuaria»** como usuaria
+  logueada. No puede quedar legible en una pieza.
+- **Nombre de prueba:** en `plano` la hab. 101 tiene una reserva a nombre de **«Test Demo Pxsol»**.
+- **Facturación es argentina:** CUIT, Factura A/B/T, ARCA/AFIP. No hay SIIGO, TRA ni SII.
+- **El logo viene por URL remota**
+  (`nexus.getpxsol.com/api/marketing-asset/logotipo-px-blanco-rojo-2.svg`) y Lucide por
+  `unpkg@latest`. Para render offline: `/marca/logos/pxsol-logo-white.svg` y `lucide-react` fijo.
+
+**Datos localizables:** ARS/USD, Argentina, Mendoza, «Hotel Internacional», CUIT 30-71234567-8.
+
+---
+
+## Lo que NO está
+
+Verificado por barrido sobre los doce y por captura del `11`, no inferido:
+
+| Falta | Detalle |
+|---|---|
+| **Web Check-In** | sólo la entrada del menú en `11` |
+| **Ajustes automáticos de reservas** | no aparece |
+| **Registro de pagos** (pantalla propia) | sólo la columna «Pago asociado» |
+| **Facturación de otros países** (SIIGO, TRA, SII) | sólo la argentina |
+| ~~Interior de Redes Sociales y MyLinks~~ | ✅ **resuelto el 23/09**: `rrss` y `mylinks` del `11` |
+| **Web Custom / Website Editor** | `sitios` del `11` sin mirar todavía; la `08.A` es el gestor de sitios |
+
+---
+
+## Cómo agregar una pantalla
+
+1. Poner el `.html` en `/pantallas/` **sin editarlo**.
+2. Copiar sus dependencias si trae (`assets/`, `_ds/`, `support.js`).
+3. **Abrirlo y mirarlo** — no inferir por el nombre.
+4. Agregar su fila a la tabla de arriba y su bloque de detalle con: módulo, 2-3 elementos
+   concretos que se ven, canvas nativo y **datos localizables**.
+5. Si no se puede interpretar, entra como **«sin catalogar»**. No se adivina.
+
+**Sin catalogar a hoy:** ninguna.

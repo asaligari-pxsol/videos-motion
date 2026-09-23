@@ -1,0 +1,55 @@
+---
+name: pxsol-diseno
+description: Sistema de diseño, motion y pantallas de Pxsol. Usar SIEMPRE que el pedido involucre un video, una animación, motion graphics, un diseño, una landing, una placa, una pieza gráfica, o mostrar pantallas de producto de Pxsol. Contiene las pantallas reales, los tokens de marca, el logo y los criterios de motion.
+---
+
+# Diseño, motion y pantallas de Pxsol
+
+**No improvises la marca. Todo está en un repo, y hay que leerlo antes de empezar.**
+
+## Dónde está
+
+En este mismo repo, carpeta **`sistema-pxsol/`** (copia del repo de diseño,
+`pxsol-design-system`). Todas las rutas de abajo son relativas a esa carpeta.
+
+Para un **video de producto con pantallas del PMS**, además, cargar la skill
+**`pxsol-video-pantallas`**: tiene la receta aprobada y el proyecto de ejemplo.
+
+## Leer antes de diseñar o animar nada, en este orden
+
+1. **`CLAUDE.md`** — qué es el repo, sus reglas duras y cómo se agrega una pantalla.
+2. **`sistema/tokens.md`** — colores, tipografía, escalas, motion y **PROHIBICIONES**. Su §6
+   marca qué conflictos siguen abiertos: si el trabajo toca uno, **preguntar, no elegir**.
+3. **`pantallas/INVENTARIO.md`** — el catálogo de pantallas reales de producto.
+
+También, según haga falta: `marca/INVENTARIO.md` (qué hay y **qué falta**) y
+`referencias/INVENTARIO.md`.
+
+## Las reglas
+
+- **Si la pantalla existe en el inventario, se usa la real.** No se maquetan pantallas de producto
+  nuevas. Si falta una, el camino es transcribirla en Claude Design y exportar un `.dc`.
+- **Nunca dibujar ni generar el logo de Pxsol, ni íconos de reemplazo.** Si no está el archivo, se
+  pide. Sin el ícono real, **mejor no poner ícono** que poner un placeholder.
+- **Los tokens rigen sobre cualquier decisión estética propia.** Si un valor del repo choca con lo
+  que parece mejor a ojo, gana el token.
+
+## Si el proyecto usa skills externas de técnica
+
+> **La skill externa aporta la TÉCNICA. El sistema de Pxsol decide la ESTÉTICA.**
+
+De una skill de animación o frontend se toma **cómo** ejecutar —timelines, scroll triggers,
+performance, componentes—. **No** se toma qué animar, cuánto, con qué easing, con qué color ni con
+qué peso tipográfico: eso sale de `sistema/tokens.md`.
+
+⚠️ Van a contradecirse: casi toda skill de motion web trae como buena práctica lo que este sistema
+prohíbe —flotación en bucle, glassmorphism, blobs animados, glow generalizado—. **Gana
+`tokens.md`**, y si la técnica no se puede hacer sin romper una prohibición, **avisar**.
+
+Para piezas web hay una sección propia, `sistema/tokens.md` **§4b**, y su **§4b.3** lista lo que
+todavía no está cubierto. Cómo montar un proyecto: `PROYECTOS.md` del repo.
+
+## Si la carpeta no está
+
+**No sigas de memoria ni improvises la marca.** Falta hacer `git pull` de la rama
+`kit-videos-producto`, o estás en otra rama. Avisalo antes de seguir.

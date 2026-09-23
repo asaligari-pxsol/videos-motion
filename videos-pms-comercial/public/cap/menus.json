@@ -1,0 +1,10 @@
+{
+ "escenario": "menus",
+ "shots": [
+  "reservas",
+  "operaciones",
+  "admin",
+  "servicios"
+ ],
+ "rects": {}
+}

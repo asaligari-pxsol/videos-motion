@@ -10,7 +10,6 @@ out
 # Cache de Remotion Studio
 .remotion/
 
-# Skills de agentes (Claude Code / Codex / Cursor): se instalan localmente
-# con `npx skills add remotion-dev/skills`, no van versionadas.
+# Skills de agentes: en la rama kit-videos-producto, `.claude/skills/` SÍ va versionada
+# (copias reales, no symlinks) para que quien haga pull las tenga. `.agents/skills/` no.
 .agents/skills/
-.claude/skills/

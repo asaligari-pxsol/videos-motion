@@ -1,0 +1,11 @@
+{
+ "escenario": "explora",
+ "shots": [
+  "inicio",
+  "hover-reservas",
+  "hover-operaciones",
+  "hover-admin",
+  "hover-servicios"
+ ],
+ "rects": {}
+}

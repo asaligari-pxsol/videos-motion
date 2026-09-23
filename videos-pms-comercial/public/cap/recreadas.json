@@ -1,0 +1,40 @@
+{
+ "escenario": "recreadas",
+ "shots": [
+  "webcheckin",
+  "ajustesOff",
+  "ajustesOn"
+ ],
+ "rects": {
+  "railOper": {
+   "x": 26,
+   "y": 274,
+   "w": 61,
+   "h": 16
+  },
+  "flyCheckin": {
+   "x": 180,
+   "y": 642,
+   "w": 107,
+   "h": 20
+  },
+  "btnEnviar": {
+   "x": 1716,
+   "y": 104,
+   "w": 180,
+   "h": 48
+  },
+  "filaSosa": {
+   "x": 305,
+   "y": 376,
+   "w": 253,
+   "h": 66
+  },
+  "inactivo": {
+   "x": 1421,
+   "y": 511,
+   "w": 110,
+   "h": 23
+  }
+ }
+}

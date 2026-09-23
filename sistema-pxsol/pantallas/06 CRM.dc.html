@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="design_doc_mode" content="canvas">
+<link rel="stylesheet" href="_ds/desing-system-pxsol-hoteles-web-97380cb3-9893-4f19-9f1c-4af222e7609b/colors_and_type.css">
+<link rel="stylesheet" href="_ds/desing-system-pxsol-hoteles-web-97380cb3-9893-4f19-9f1c-4af222e7609b/ui_kits/pms-app/pms.css">
+<link rel="stylesheet" href="_ds/desing-system-pxsol-hoteles-web-97380cb3-9893-4f19-9f1c-4af222e7609b/styles.css">
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<script src="_ds/desing-system-pxsol-hoteles-web-97380cb3-9893-4f19-9f1c-4af222e7609b/_ds_bundle.js"></script>
+<style>
+  body { margin: 0; background: #EDEDF0; }
+  a { color: var(--pxs-red); text-decoration: none; }
+  a:hover { color: var(--pxs-red-600); }
+  @keyframes meshDrift { 0% { transform: translate3d(0,0,0) scale(1.1); } 50% { transform: translate3d(-4%,3%,0) scale(1.25); } 100% { transform: translate3d(0,0,0) scale(1.1); } }
+</style>
+</helmet>
+
+<div style="font-family: var(--font-body); color: var(--fg-1); padding: 56px 64px 120px; display: flex; flex-direction: column; gap: 72px; max-width: 1560px; margin: 0 auto;">
+
+  <header style="display: flex; flex-direction: column; gap: 18px; border-bottom: 1px solid var(--pxs-stroke); padding-bottom: 32px;">
+    <div style="display: flex; align-items: center; gap: 14px;">
+      <span style="width: 12px; height: 12px; border-radius: 50%; background: var(--prod-crm);"></span>
+      <span style="font-size: 12px; font-weight: 600; letter-spacing: .13em; text-transform: uppercase; color: var(--prod-crm-dark);">Video televisor TV Hotelga · acento --prod-crm #EAC300</span>
+    </div>
+    <h1 style="font-family: var(--font-display); font-size: 60px; font-weight: 500; letter-spacing: -0.03em; line-height: 1.02; margin: 0;">06 · CRM</h1>
+    <p style="max-width: 840px; font-size: 16px; line-height: 1.6; color: var(--fg-2); margin: 0;">Todas las conversaciones del hotel en una bandeja: correo, WhatsApp y las consultas de las OTA. Cada hilo es un caso con responsable y estado, y las respuestas frecuentes salen de plantillas que el hotel arma una vez.</p>
+    <p style="max-width: 840px; font-size: 14px; line-height: 1.6; color: var(--fg-3); margin: 0;">Transcrito de dos capturas. El correo real de la captura era spam de inversión: lo reemplacé por una consulta de huésped, que es lo que el video necesita mostrar. Estructura, columnas y estados, sin cambios.</p>
+  </header>
+
+  <section data-component="CrmInbox" data-screen-label="06.A" style="display: flex; flex-direction: column; gap: 20px;">
+    <div style="display: flex; align-items: baseline; gap: 14px;">
+      <h2 style="font-family: var(--font-display); font-size: 34px; font-weight: 500; letter-spacing: -0.02em; margin: 0;">06.A · Pantalla completa — Bandeja</h2>
+      <span style="font-family: var(--font-mono); font-size: 12.5px; color: var(--fg-4);">1920 × 1000 · al 80 %</span>
+    </div>
+    <div style="width: 1536px; height: 800px;">
+      <div style="width: 1920px; height: 1000px; transform: scale(.8); transform-origin: top left; background: #0A0A0A; border-radius: 20px; overflow: hidden; display: grid; grid-template-columns: 112px 1fr; grid-template-rows: 92px 1fr;">
+
+        <div style="grid-column: 1; grid-row: 1; display: flex; align-items: center; justify-content: center;">
+          <img src="_ds/desing-system-pxsol-hoteles-web-97380cb3-9893-4f19-9f1c-4af222e7609b/assets/pxsol-isotipo-white.svg" alt="Pxsol" style="height: 42px; width: auto;">
+        </div>
+
+        <div data-anim="topbar" style="grid-column: 2; grid-row: 1; display: flex; align-items: center; gap: 28px; padding: 0 28px 0 6px;">
+          <div data-anim="omnibox" style="width: 500px; height: 50px; border-radius: 12px; background: #232323; display: flex; align-items: center; gap: 14px; padding: 0 20px;">
+            <span data-icon="search" style="display:inline-flex;width:20px;height:20px;color:#fff;"></span>
+            <span style="font-size: 17px; color: #fff;">CRM</span>
+            <span data-icon="chevron-down" style="display:inline-flex;width:20px;height:20px;color:#fff;margin-left:auto;"></span>
+          </div>
+          <div style="margin-left: auto; display: flex; align-items: center; gap: 30px;">
+            <sc-for list="{{ scope }}" as="s" hint-placeholder-count="3">
+              <div style="display: flex; flex-direction: column; gap: 2px;">
+                <span style="display: flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 500; letter-spacing: .06em; color: #B8B8B8;"><span data-icon="{{ s.icon }}" style="display:inline-flex;width:13px;height:13px;"></span>{{ s.label }}</span>
+                <span style="font-size: 16px; font-weight: 600; color: #fff;">{{ s.value }}</span>
+              </div>
+            </sc-for>
+            <div style="display: flex; align-items: center; gap: 14px;">
+              <span style="position: relative; display: flex;">
+                <span data-icon="bell" style="display:inline-flex;width:24px;height:24px;color:#fff;"></span>
+                <span data-anim="counter" style="position: absolute; top: -9px; right: -13px; background: var(--pxs-red); color: #fff; font-size: 11.5px; font-weight: 700; border-radius: 100px; padding: 2px 7px;">417</span>
+              </span>
+              <span style="width: 42px; height: 42px; border-radius: 50%; background: linear-gradient(160deg,#5E5E68,#2B2B33);"></span>
+            </div>
+          </div>
+        </div>
+
+        <nav data-anim="rail" style="grid-column: 1; grid-row: 2; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 0;">
+          <sc-for list="{{ rail }}" as="r" hint-placeholder-count="9">
+            <div data-anim="rail-item" style="position: relative; width: 100px; padding: 10px 0 9px; border-radius: 12px; display: flex; flex-direction: column; align-items: center; gap: 5px; background: {{ r.bg }};">
+              <span data-icon="{{ r.icon }}" style="display:inline-flex;width:23px;height:23px;color:#fff;"></span>
+              <span style="font-size: 12.5px; font-weight: 500; color: #fff; white-space: nowrap;">{{ r.label }}</span>
+              <sc-if value="{{ r.badge }}" hint-placeholder-val="{{ true }}">
+                <span data-anim="nav-badge" style="position: absolute; top: -3px; right: 12px; background: var(--pxs-red); color: #fff; font-size: 11px; font-weight: 700; border-radius: 100px; padding: 1px 6px;">{{ r.badge }}</span>
+              </sc-if>
+            </div>
+          </sc-for>
+        </nav>
+
+        <main style="grid-column: 2; grid-row: 2; background: #FFFFFF; border-top-left-radius: 22px; display: grid; grid-template-columns: 200px 320px 1fr; overflow: hidden;">
+          <div style="border-right: 1px solid #ECECF1; padding: 20px 16px; display: flex; flex-direction: column; gap: 20px;">
+            <div style="display: flex; flex-direction: column; gap: 2px;">
+              <span style="display: flex; align-items: center; justify-content: space-between; font-size: 17px; color: #2B2B33;">Casillas de correo <span data-icon="chevron-down" style="display:inline-flex;width:17px;height:17px;color:#555;"></span></span>
+              <span style="font-size: 17px; color: #2B2B33;">Todas</span>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 2px;">
+              <span style="display: flex; align-items: center; justify-content: space-between; font-size: 17px; font-weight: 600; color: #0A0A0A; padding-bottom: 8px;">Estado <span data-icon="chevron-up" style="display:inline-flex;width:17px;height:17px;color:#555;"></span></span>
+              <sc-for list="{{ folders }}" as="f" hint-placeholder-count="8">
+                <div data-anim="folder-item" style="display: flex; align-items: center; gap: 12px; padding: 11px 12px; border-radius: 9px; background: {{ f.bg }};">
+                  <span data-icon="{{ f.icon }}" style="display:inline-flex;width:18px;height:18px;color:#2B2B33;flex:none;"></span>
+                  <span style="font-size: 16px; font-weight: {{ f.weight }}; color: #0A0A0A;">{{ f.label }}</span>
+                  <sc-if value="{{ f.count }}" hint-placeholder-val="{{ true }}">
+                    <span style="margin-left: auto; font-size: 13px; font-weight: 600; color: #113D83; background: #E8F2FF; border-radius: 6px; padding: 2px 8px;">{{ f.count }}</span>
+                  </sc-if>
+                </div>
+              </sc-for>
+            </div>
+            <span style="display: flex; align-items: center; justify-content: space-between; font-size: 17px; font-weight: 600; color: #0A0A0A; border-top: 1px solid #ECECF1; padding-top: 16px;">Agentes <span data-icon="chevron-down" style="display:inline-flex;width:17px;height:17px;color:#555;"></span></span>
+          </div>
+
+          <div style="border-right: 1px solid #ECECF1; display: flex; flex-direction: column; overflow: hidden;">
+            <div style="display: flex; align-items: center; gap: 12px; padding: 16px 14px; border-bottom: 1px solid #ECECF1;">
+              <span style="width: 17px; height: 17px; border: 1.5px solid #C4C4CC; border-radius: 3px; display: block;"></span>
+              <span data-icon="chevron-down" style="display:inline-flex;width:16px;height:16px;color:#555;"></span>
+              <span style="margin-left: auto; display: flex; align-items: center; gap: 12px;">
+                <span data-icon="refresh-ccw" style="display:inline-flex;width:19px;height:19px;color:#555;"></span>
+                <span data-anim="compose" style="display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 500; color: #fff; background: var(--pxs-red); border-radius: 8px; padding: 10px 16px;"><span data-icon="pencil" style="display:inline-flex;width:16px;height:16px;"></span>Redactar</span>
+              </span>
+            </div>
+            <sc-for list="{{ threads }}" as="t" hint-placeholder-count="5">
+              <div data-anim="thread-item" style="padding: 14px 14px; border-bottom: 1px solid #F2F2F5; display: flex; flex-direction: column; gap: 6px; background: {{ t.bg }}; border-left: 3px solid {{ t.rule }};">
+                <div style="display: flex; align-items: center; gap: 10px;">
+                  <span style="font-size: 14.5px; color: #555; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">{{ t.mailbox }}</span>
+                  <span style="margin-left: auto; display: flex; align-items: center; gap: 7px; flex: none;">
+                    <span style="font-size: 13.5px; font-weight: 600; color: {{ t.timeFg }};">{{ t.time }}</span>
+                    <sc-if value="{{ t.unread }}" hint-placeholder-val="{{ true }}">
+                      <span style="width: 9px; height: 9px; border-radius: 50%; background: var(--pxs-red); display: block;"></span>
+                    </sc-if>
+                  </span>
+                </div>
+                <div style="display: flex; align-items: center; gap: 10px;">
+                  <span style="width: 17px; height: 17px; border: 1.5px solid #C4C4CC; border-radius: 3px; display: block; flex: none;"></span>
+                  <span style="font-size: 16px; font-weight: 600; color: #0A0A0A; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">{{ t.from }}</span>
+                  <span style="margin-left: auto; font-size: 13px; color: #555; background: #F2F2F5; border-radius: 100px; padding: 4px 11px; white-space: nowrap; flex: none;">{{ t.owner }}</span>
+                </div>
+                <span style="font-size: 15.5px; font-weight: 600; color: #0A0A0A; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">{{ t.subject }}</span>
+                <span style="font-size: 15px; color: #555; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">{{ t.preview }}</span>
+              </div>
+            </sc-for>
+          </div>
+
+          <div style="display: flex; flex-direction: column; overflow: hidden;">
+            <div style="display: flex; align-items: center; gap: 20px; padding: 16px 24px; border-bottom: 1px solid #ECECF1;">
+              <sc-for list="{{ mailActions }}" as="a" hint-placeholder-count="7">
+                <span data-icon="{{ a.icon }}" style="display:inline-flex;width:21px;height:21px;color:#2B2B33;"></span>
+              </sc-for>
+              <span style="margin-left: auto; display: flex; flex-direction: column; align-items: flex-end; gap: 3px;">
+                <span style="font-size: 11.5px; font-weight: 500; letter-spacing: .06em; color: #999;">ESTADO</span>
+                <span data-anim="case-state" style="display: flex; align-items: center; gap: 7px; font-size: 14.5px; font-weight: 600; color: #14603A; background: #E4F4EC; border-radius: 8px; padding: 6px 14px;"><span data-icon="lock-open" style="display:inline-flex;width:15px;height:15px;"></span>Abierto</span>
+              </span>
+            </div>
+            <div style="display: flex; align-items: center; gap: 24px; padding: 18px 24px;">
+              <span style="font-size: 24px; font-weight: 500; color: #0A0A0A;">Consulta por disponibilidad</span>
+              <span style="margin-left: auto; display: flex; align-items: center; gap: 26px; flex: none;">
+                <span style="display: flex; flex-direction: column; gap: 4px; align-items: flex-start;">
+                  <span style="font-size: 11.5px; font-weight: 500; letter-spacing: .06em; color: #999;">RESPONSABLE</span>
+                  <span data-anim="assignee" style="font-size: 13.5px; font-weight: 600; color: #2B2B33; background: #F2F2F5; border-radius: 8px; padding: 6px 12px;">MALEN SORIA</span>
+                </span>
+                <span style="display: flex; flex-direction: column; gap: 4px; align-items: flex-start;">
+                  <span style="font-size: 11.5px; font-weight: 500; letter-spacing: .06em; color: #999;">CASO</span>
+                  <span style="font-size: 13.5px; font-weight: 600; color: #2B2B33; background: #F2F2F5; border-radius: 8px; padding: 6px 12px;">#10804900</span>
+                </span>
+                <span data-icon="printer" style="display:inline-flex;width:20px;height:20px;color:#555;"></span>
+              </span>
+            </div>
+            <div style="padding: 6px 24px 20px; display: flex; align-items: flex-start; gap: 16px;">
+              <span style="width: 46px; height: 46px; border-radius: 50%; background: var(--prod-crm); color: #4A3E00; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 700; flex: none;">CF</span>
+              <div style="display: flex; flex-direction: column; gap: 4px;">
+                <span style="font-size: 24px; font-weight: 700; color: #0A0A0A;">Camila Ferreyra</span>
+                <span style="font-size: 15.5px; color: #555;">camila.ferreyra@example.com</span>
+                <span style="font-size: 15.5px; color: #555;">mar., 11 ago. de 2026 - 08:13:06</span>
+              </div>
+              <span style="margin-left: auto; display: flex; gap: 16px; flex: none;">
+                <span data-icon="reply" style="display:inline-flex;width:21px;height:21px;color:#2B2B33;"></span>
+                <span data-icon="more-vertical" style="display:inline-flex;width:21px;height:21px;color:#2B2B33;"></span>
+              </span>
+            </div>
+            <div data-anim="mail-body" style="margin: 0 24px 24px; border: 1px solid #ECECF1; border-radius: 12px; padding: 24px 26px; display: flex; flex-direction: column; gap: 18px;">
+              <sc-for list="{{ mailBody }}" as="p" hint-placeholder-count="4">
+                <span style="font-size: 17px; line-height: 1.65; color: #2B2B33;">{{ p.text }}</span>
+              </sc-for>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+  </section>
+
+  <section data-component="CrmTemplates" data-screen-label="06.B" style="display: flex; flex-direction: column; gap: 20px;">
+    <div style="display: flex; flex-direction: column; gap: 6px;">
+      <h2 style="font-family: var(--font-display); font-size: 34px; font-weight: 500; letter-spacing: -0.02em; margin: 0;">06.B · Plantillas</h2>
+      <p style="max-width: 900px; font-size: 14px; color: var(--fg-3); margin: 0;">Las respuestas que el hotel arma una vez y reusa siempre, cada una atada a un canal de WhatsApp. Los switches verdes son el detalle animable: se encienden en cascada.</p>
+    </div>
+    <div style="background: #fff; border-radius: 14px; box-shadow: var(--shadow-card); padding: 26px 28px 30px; display: flex; flex-direction: column; gap: 22px;">
+      <div style="display: flex; align-items: center; gap: 16px;">
+        <span style="display: flex; align-items: center; gap: 12px;">
+          <span style="width: 34px; height: 34px; border-radius: 50%; background: var(--pxs-red); display: flex; align-items: center; justify-content: center;"><span data-icon="refresh-ccw" style="display:inline-flex;width:17px;height:17px;color:#fff;"></span></span>
+          <span style="font-size: 26px; font-weight: 600; color: #0A0A0A;">Plantillas</span>
+        </span>
+        <span style="margin-left: auto; display: flex; align-items: center; gap: 16px;">
+          <span style="display: flex; align-items: center; gap: 10px; width: 260px; font-size: 15.5px; color: #999; background: #F2F2F4; border-radius: 8px; padding: 12px 16px;">Buscar</span>
+          <button data-anim="new-template" style="font-family: var(--font-body); display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 600; letter-spacing: .03em; color: #fff; background: var(--pxs-red); border: none; border-radius: 8px; padding: 13px 22px; cursor: pointer;">CREAR PLANTILLA <span data-icon="plus" style="display:inline-flex;width:16px;height:16px;"></span></button>
+        </span>
+      </div>
+
+      <span style="align-self: flex-start; display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 600; color: var(--pxs-red); border-bottom: 2px solid var(--pxs-red); padding: 0 8px 12px;"><span data-icon="message-square" style="display:inline-flex;width:18px;height:18px;"></span>Chat</span>
+
+      <div style="display: flex; flex-direction: column;">
+        <div style="display: grid; grid-template-columns: 110px 1.4fr 1fr 1.1fr 90px 1.1fr 1.6fr 130px; gap: 14px; padding: 0 8px 14px;">
+          <sc-for list="{{ templateCols }}" as="c" hint-placeholder-count="8">
+            <span style="font-size: 14.5px; font-weight: 600; color: #0A0A0A;">{{ c.label }}</span>
+          </sc-for>
+        </div>
+        <sc-for list="{{ templates }}" as="t" hint-placeholder-count="10">
+          <div data-anim="template-row" style="display: grid; grid-template-columns: 110px 1.4fr 1fr 1.1fr 90px 1.1fr 1.6fr 130px; gap: 14px; align-items: center; padding: 12px 8px; border-top: 1px solid #F2F2F5;">
+            <span style="display: flex; align-items: center; gap: 8px; font-size: 15px; color: #2B2B33;"><span data-icon="message-square" style="display:inline-flex;width:16px;height:16px;"></span>Chat</span>
+            <span style="font-size: 15.5px; color: #0A0A0A;">{{ t.name }}</span>
+            <span style="display: flex; align-items: center; gap: 8px; font-size: 15px; color: #2B2B33;"><span style="width: 8px; height: 8px; border-radius: 50%; background: var(--pxs-success);"></span>Español</span>
+            <span style="font-size: 15px; color: #2B2B33;">{{ t.use }}</span>
+            <span data-anim="template-switch" style="width: 48px; height: 26px; border-radius: 100px; background: var(--pxs-success); display: flex; align-items: center; justify-content: flex-end; padding: 0 3px;"><span style="width: 20px; height: 20px; border-radius: 50%; background: #fff; display: block;"></span></span>
+            <span style="font-size: 15px; color: #2B2B33;">{{ t.updated }}</span>
+            <span style="font-size: 15px; color: #2B2B33; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">{{ t.channel }}</span>
+            <span style="display: flex; align-items: center; gap: 7px; font-size: 14.5px; font-weight: 600; color: var(--pxs-red);">ACCIONES <span data-icon="chevron-down" style="display:inline-flex;width:15px;height:15px;"></span></span>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <section data-component="CrmModuleCard" data-screen-label="06.C" style="display: flex; flex-direction: column; gap: 20px;">
+    <div style="display: flex; align-items: baseline; gap: 14px;">
+      <h2 style="font-family: var(--font-display); font-size: 34px; font-weight: 500; letter-spacing: -0.02em; margin: 0;">06.C · Tarjeta módulo</h2>
+      <span style="font-family: var(--font-mono); font-size: 12.5px; color: var(--fg-4);">Retrato 720 · bandeja de consultas</span>
+    </div>
+    <div style="position: relative; border-radius: 26px; overflow: hidden; padding: 56px 64px; background: #0B0B18; display: flex; flex-wrap: wrap; gap: 56px; align-items: center;">
+      <div data-anim="mesh-bg" style="position: absolute; inset: -20%; background: radial-gradient(38% 40% at 22% 26%, rgba(210,10,17,.85) 0%, rgba(210,10,17,0) 68%), radial-gradient(40% 42% at 78% 22%, rgba(124,19,205,.75) 0%, rgba(124,19,205,0) 70%), radial-gradient(46% 46% at 62% 84%, rgba(42,111,219,.8) 0%, rgba(42,111,219,0) 70%), #14001C; animation: meshDrift 20s ease-in-out infinite;"></div>
+
+      <div data-anim="module-card" style="position: relative; width: 720px; flex: none; background: rgba(255,255,255,0.72); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); border-radius: 28px; border: 1px solid rgba(255,255,255,0.6); box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 8px 24px rgba(0,0,0,.08), 0 32px 64px rgba(0,0,0,.10); padding: 36px 38px 38px; display: flex; flex-direction: column; gap: 26px;">
+        <div data-anim="module-header" style="display: flex; align-items: center; gap: 16px;">
+          <span style="width: 56px; height: 56px; border-radius: 16px; background: var(--prod-crm); display: flex; align-items: center; justify-content: center; color: #4A3E00;"><span style="width:28px;height:28px;background:currentColor;-webkit-mask:url(assets/iconos/crm.svg) center/contain no-repeat;mask:url(assets/iconos/crm.svg) center/contain no-repeat;"></span></span>
+          <div style="display: flex; flex-direction: column; gap: 2px;">
+            <span style="font-family: var(--font-display); font-size: 26px; font-weight: 500; letter-spacing: -0.02em; color: #0A0A0A;">CRM</span>
+            <span style="font-size: 16px; color: #555555;">Bandeja del hotel</span>
+          </div>
+          <span style="margin-left: auto; display: flex; align-items: baseline; gap: 4px;">
+            <span data-anim="counter" style="font-family: var(--font-display); font-size: 40px; font-weight: 500; color: var(--prod-crm-dark);">31</span>
+            <span style="font-size: 15px; color: #555;">abiertos</span>
+          </span>
+        </div>
+
+        <div style="display: flex; flex-direction: column;">
+          <sc-for list="{{ cardThreads }}" as="c" hint-placeholder-count="5">
+            <div data-anim="module-row" style="display: flex; align-items: center; gap: 15px; padding: 15px 2px; border-top: 1px solid rgba(0,0,23,.09);">
+              <span style="width: 40px; height: 40px; border-radius: 50%; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700; flex: none; background: {{ c.avatarBg }};">{{ c.initials }}</span>
+              <div style="display: flex; flex-direction: column; gap: 1px; min-width: 0;">
+                <span style="font-size: 18px; font-weight: 600; color: #0A0A0A; white-space: nowrap;">{{ c.name }}</span>
+                <span style="font-size: 14px; color: #555555;">{{ c.subject }}</span>
+              </div>
+              <span style="margin-left: auto; display: flex; align-items: center; gap: 8px; flex: none;">
+                <span style="display: flex; align-items: center; gap: 7px; font-size: 13.5px; font-weight: 500; border-radius: 100px; padding: 6px 13px; white-space: nowrap; color: {{ c.fg }}; background: {{ c.bg }};"><span data-icon="{{ c.icon }}" style="display:inline-flex;width:14px;height:14px;"></span>{{ c.channel }}</span>
+              </span>
+            </div>
+          </sc-for>
+        </div>
+
+        <div style="display: flex; align-items: center; gap: 16px; padding-top: 4px; border-top: 1px solid rgba(0,0,23,.09);">
+          <span style="font-size: 15.5px; color: #555;">Respondidos con plantilla</span>
+          <span style="margin-left: auto; display: flex; align-items: baseline; gap: 6px;">
+            <span data-anim="counter" style="font-family: var(--font-display); font-size: 30px; font-weight: 500; color: var(--prod-crm-dark);">18</span>
+            <span style="font-size: 15px; color: #555;">de 31</span>
+          </span>
+        </div>
+      </div>
+
+      <div style="position: relative; flex: 1; min-width: 280px; display: flex; flex-direction: column; gap: 14px;">
+        <span style="font-size: 12px; font-weight: 600; letter-spacing: .13em; text-transform: uppercase; color: rgba(255,255,255,.66);">En el video</span>
+        <p style="font-size: 15px; line-height: 1.7; color: rgba(255,255,255,.82); margin: 0;">Los hilos entran de arriba hacia abajo y los pills de canal aparecen después, uno por uno: correo, WhatsApp, Booking. Es el plano que muestra que todo llega al mismo lugar.</p>
+      </div>
+    </div>
+  </section>
+
+  <section data-component="CrmFlow" data-screen-label="06.D" style="display: flex; flex-direction: column; gap: 20px;">
+    <div style="display: flex; flex-direction: column; gap: 6px;">
+      <h2 style="font-family: var(--font-display); font-size: 34px; font-weight: 500; letter-spacing: -0.02em; margin: 0;">06.D · Flujo de tareas</h2>
+      <p style="max-width: 900px; font-size: 14px; color: var(--fg-3); margin: 0;">De la consulta al caso cerrado. El paso 02 es donde entra el Agente de Marketing de la página 04, y el 05 alimenta al GRO.</p>
+    </div>
+    <div data-anim="flow" style="background: #fff; border: 1px solid var(--pxs-stroke); border-radius: 18px; padding: 40px 38px;">
+      <div style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px;">
+        <sc-for list="{{ flow }}" as="f" hint-placeholder-count="5">
+          <div data-anim="flow-step" style="display: flex; flex-direction: column; gap: 12px;">
+            <span style="display: flex; align-items: center; gap: 10px;">
+              <span style="width: 40px; height: 40px; border-radius: 12px; display: flex; align-items: center; justify-content: center; background: {{ f.chipBg }}; color: {{ f.chipFg }};"><span data-icon="{{ f.icon }}" style="display:inline-flex;width:20px;height:20px;"></span></span>
+              <span style="font-family: var(--font-mono); font-size: 12px; color: var(--fg-4);">{{ f.step }}</span>
+            </span>
+            <span style="font-size: 17px; font-weight: 600; color: #0A0A0A; line-height: 1.3;">{{ f.title }}</span>
+            <span style="font-size: 14px; line-height: 1.55; color: var(--fg-2);">{{ f.body }}</span>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <section data-component="CrmAnimHooks" style="display: flex; flex-direction: column; gap: 20px;">
+    <h2 style="font-family: var(--font-display); font-size: 26px; font-weight: 500; letter-spacing: -0.02em; margin: 0;">Ganchos <code style="font-family: var(--font-mono); font-size: 22px;">data-anim</code> de la página 06</h2>
+    <div style="background: #fff; border: 1px solid var(--pxs-stroke); border-radius: 16px; overflow: hidden;">
+      <sc-for list="{{ hooks }}" as="h" hint-placeholder-count="14">
+        <div style="display: grid; grid-template-columns: 220px 230px 1fr; gap: 20px; padding: 12px 20px; border-bottom: 1px solid var(--pxs-stroke-3); align-items: center;">
+          <span style="font-family: var(--font-mono); font-size: 12.5px; color: var(--prod-crm-dark);">{{ h.hook }}</span>
+          <span style="font-family: var(--font-mono); font-size: 12px; color: var(--fg-3);">{{ h.owner }}</span>
+          <span style="font-size: 13px; color: var(--fg-2);">{{ h.note }}</span>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <section style="display: flex; flex-direction: column; gap: 16px; border-top: 1px solid var(--pxs-stroke); padding-top: 32px;">
+    <h2 style="font-family: var(--font-display); font-size: 26px; font-weight: 500; letter-spacing: -0.02em; margin: 0;">Lo que necesito para cerrar esta página</h2>
+    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;">
+      <sc-for list="{{ pending }}" as="p" hint-placeholder-count="3">
+        <div style="background: #fff; border: 1px solid var(--pxs-stroke); border-radius: 14px; padding: 18px 20px; display: flex; flex-direction: column; gap: 6px;">
+          <span style="font-size: 13.5px; font-weight: 600; color: var(--fg-1);">{{ p.title }}</span>
+          <span style="font-size: 13px; line-height: 1.55; color: var(--fg-2);">{{ p.body }}</span>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  componentDidMount() { this.paintIcons(); }
+  componentDidUpdate() { this.paintIcons(); }
+  paintIcons() {
+    const paint = () => {
+      const L = window.lucide;
+      if (!L || !L.icons) return;
+      document.querySelectorAll('span[data-icon]').forEach(el => {
+        const name = el.getAttribute('data-icon');
+        if (!name || el.__icon === name) return;
+        const key = name.replace(/(^|-)([a-z0-9])/g, (m, a, c) => c.toUpperCase());
+        const node = L.icons[key] || L.icons[name];
+        if (!node) return;
+        const svg = L.createElement(node);
+        svg.setAttribute('width', '100%');
+        svg.setAttribute('height', '100%');
+        svg.style.display = 'block';
+        el.innerHTML = '';
+        el.appendChild(svg);
+        el.__icon = name;
+      });
+    };
+    if (!this._iconObs) {
+      let t = null;
+      this._iconObs = new MutationObserver(() => { clearTimeout(t); t = setTimeout(paint, 30); });
+      this._iconObs.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['data-icon'] });
+    }
+    paint(); setTimeout(paint, 300); setTimeout(paint, 1200);
+  }
+  componentWillUnmount() { if (this._iconObs) this._iconObs.disconnect(); }
+  renderVals() {
+    return {
+      scope: [
+        { icon: 'building-2', label: 'EMPRESA',         value: 'Hotel Demo Pxsol' },
+        { icon: 'hotel',      label: 'ESTABLECIMIENTO', value: 'Hotel Demo Pxsol' },
+        { icon: 'store',      label: 'PUNTO DE VENTA',  value: 'Hotel Demo Pxsol' }
+      ],
+      rail: [
+        { label: 'CRM',         icon: 'message-square',  badge: '41', active: true },
+        { label: 'Reservas',    icon: 'calendar-days',   badge: '4',  active: false },
+        { label: 'Operaciones', icon: 'cloud',           badge: '',   active: false },
+        { label: 'Marketing',   icon: 'megaphone',       badge: '',   active: false },
+        { label: 'Administra…', icon: 'landmark',        badge: '',   active: false },
+        { label: 'Servicios',   icon: 'martini',         badge: '',   active: false },
+        { label: 'RMS',         icon: 'activity',        badge: '',   active: false },
+        { label: 'Huesped+',    icon: 'user-round-plus', badge: '',   active: false },
+        { label: 'Pxsol IA',    icon: 'sparkles',        badge: '',   active: false }
+      ].map(r => ({ ...r, bg: r.active ? 'rgba(255,255,255,.12)' : 'transparent' })),
+      folders: [
+        { label: 'Recibidos',  icon: 'inbox',       count: '31',  active: true },
+        { label: 'Sin asignar',icon: 'user-x',      count: '31',  active: false },
+        { label: 'Abiertos',   icon: 'mail-open',   count: '31',  active: false },
+        { label: 'Cerrados',   icon: 'mail-check',  count: '',    active: false },
+        { label: 'Borradores', icon: 'file-text',   count: '',    active: false },
+        { label: 'Enviados',   icon: 'send',        count: '',    active: false },
+        { label: 'Spam',       icon: 'alert-octagon', count: '224', active: false },
+        { label: 'Papelera',   icon: 'trash-2',     count: '',    active: false }
+      ].map(f => ({ ...f, bg: f.active ? '#E8F2FF' : 'transparent', weight: f.active ? 600 : 400 })),
+      threads: [
+        { mailbox: 'reservas@hoteldemo.com.ar', from: 'Camila Ferreyra',  owner: 'Sin res…',        subject: 'Consulta por disponibilidad', preview: 'Hola, quería saber si tienen doble con desayuno del 14 al…', time: 'hoy 08:13', unread: false, selected: true },
+        { mailbox: 'reservas@hoteldemo.com.ar', from: 'Tomás Bidegain',   owner: 'Sin responsable', subject: 'Cambio de fechas',            preview: 'Necesito mover mi reserva del 12 al 19 de agosto, ¿es posible?', time: 'hoy 07:50', unread: true,  selected: false },
+        { mailbox: 'reservas@hoteldemo.com.ar', from: 'Booking.com',      owner: 'Sin responsable', subject: 'Resumen mensual de tu bandeja de entrada', preview: 'Revisá tu bandeja de entrada para no perder…', time: 'hoy 03:16', unread: true, selected: false },
+        { mailbox: 'hoteldemo@reservas.com',    from: 'Renata Ovalle',    owner: 'Sin respo…',      subject: 'Factura de la estadía',       preview: 'Buenas tardes, necesito la factura A de la reserva #10804…', time: 'hoy 03:15', unread: true, selected: false },
+        { mailbox: 'reservas@hoteldemo.com.ar', from: 'Ignacio Peralta',  owner: 'Sin responsable', subject: 'Traslado desde el aeropuerto', preview: 'Llegamos a las 23:40, ¿tienen servicio de traslado?', time: 'hoy 02:51', unread: true, selected: false }
+      ].map(t => ({ ...t,
+        bg: t.selected ? '#F4F8FD' : '#fff',
+        rule: t.selected ? '#2A6FDB' : 'transparent',
+        timeFg: t.unread ? 'var(--pxs-red)' : '#999' })),
+      mailActions: ['arrow-left','trash-2','mail','alert-circle','corner-up-left','corner-up-right','folder-plus'].map(icon => ({ icon })),
+      mailBody: [
+        { text: 'Hola, buenos días.' },
+        { text: 'Quería saber si tienen una habitación doble con desayuno del 14 al 16 de agosto. Somos dos adultos y llegaríamos el viernes cerca del mediodía.' },
+        { text: 'También me interesa saber si tienen algún paquete que incluya spa o alguna experiencia en la zona, y si el check-out del domingo puede ser más tarde de las 10.' },
+        { text: 'Quedo atenta al presupuesto. Gracias.' }
+      ],
+      templateCols: ['Tipo','Nombre','Idioma','Uso','Estado','Ultima Actualizacion','Channel','Acciones'].map(label => ({ label })),
+      templates: [
+        { name: 'WEB CHECK IN CON LINK', use: 'Primer contacto', updated: '11/08/2026' },
+        { name: 'cambio wssp',           use: 'Primer contacto', updated: '10/08/2026' },
+        { name: 'RESERVA DATOS',         use: 'Respuesta',       updated: '07/08/2026' },
+        { name: 'WEB CHECK IN',          use: 'Respuesta',       updated: '07/08/2026' },
+        { name: 'FACTURA',               use: 'Respuesta',       updated: '07/08/2026' },
+        { name: 'COMPROBANTE',           use: 'Respuesta',       updated: '07/08/2026' },
+        { name: 'CUOTAS',                use: 'Respuesta',       updated: '07/08/2026' },
+        { name: 'MEDIOS DE PAGO',        use: 'Respuesta',       updated: '07/08/2026' },
+        { name: 'DATOS BANCARIOS',       use: 'Respuesta',       updated: '07/08/2026' },
+        { name: 'Primer contacto',       use: 'Primer contacto', updated: '06/08/2026' }
+      ].map(t => ({ ...t, channel: 'Hotel Demo Pxsol-+54 9 261 515' })),
+      cardThreads: [
+        { name: 'Camila Ferreyra', initials: 'CF', subject: 'Consulta por disponibilidad', channel: 'Correo',   icon: 'mail',           fg: '#113D83', bg: '#E8F2FF', avatarBg: '#2A6FDB' },
+        { name: 'Tomás Bidegain',  initials: 'TB', subject: 'Cambio de fechas',            channel: 'WhatsApp', icon: 'message-circle', fg: '#176A46', bg: '#E4F4EC', avatarBg: '#67B09D' },
+        { name: 'Renata Ovalle',   initials: 'RO', subject: 'Factura de la estadía',        channel: 'Correo',   icon: 'mail',           fg: '#113D83', bg: '#E8F2FF', avatarBg: '#C03676' },
+        { name: 'Ignacio Peralta', initials: 'IP', subject: 'Traslado desde el aeropuerto', channel: 'WhatsApp', icon: 'message-circle', fg: '#176A46', bg: '#E4F4EC', avatarBg: '#8519D9' },
+        { name: 'Booking.com',     initials: 'B',  subject: 'Consulta del huésped',         channel: 'Booking',  icon: 'plane',          fg: '#7A6600', bg: 'rgba(241,194,0,.22)', avatarBg: '#113D83' }
+      ],
+      flow: [
+        { step: '01', icon: 'inbox',          title: 'Entra la consulta',       body: 'Correo, WhatsApp o mensaje de una OTA. Todo cae en la misma bandeja.' },
+        { step: '02', icon: 'user-check',     title: 'Se asigna responsable',   body: 'El caso pasa de Sin responsable a una persona del equipo, o al agente de IA.' },
+        { step: '03', icon: 'file-text',      title: 'Se responde con plantilla', body: 'Web check-in, medios de pago, factura: la respuesta ya está escrita.' },
+        { step: '04', icon: 'calendar-plus',  title: 'Se convierte en reserva',  body: 'Si la consulta cierra, entra al PMS como reserva directa.' },
+        { step: '05', icon: 'star',           title: 'Se cierra el caso',        body: 'El estado pasa a Cerrado y el seguimiento posterior queda en el GRO.' }
+      ].map((f, i) => ({ ...f,
+        chipBg: i === 3 ? 'var(--prod-motor-light)' : 'var(--prod-crm-light)',
+        chipFg: i === 3 ? 'var(--prod-motor-dark)'  : 'var(--prod-crm-dark)' })),
+      hooks: [
+        { hook: 'rail',            owner: 'CrmRail',       note: 'Rail oscuro con badges de conteo' },
+        { hook: 'rail-item',       owner: 'CrmRail',       note: 'Ítems, entrada escalonada' },
+        { hook: 'nav-badge',       owner: 'CrmRail',       note: 'Contadores rojos, animables con counter' },
+        { hook: 'omnibox',         owner: 'CrmTopbar',     note: 'Buscador con "CRM" escrito' },
+        { hook: 'folder-item',     owner: 'CrmInbox',      note: 'Carpetas de estado, resaltado que salta' },
+        { hook: 'thread-item',     owner: 'CrmInbox',      note: 'Hilos, entrada escalonada; el punto rojo desaparece al leer' },
+        { hook: 'compose',         owner: 'CrmInbox',      note: 'Redactar — CTA rojo' },
+        { hook: 'mail-body',       owner: 'CrmInbox',      note: 'Cuerpo del correo, párrafos uno por uno' },
+        { hook: 'case-state',      owner: 'CrmInbox',      note: 'Abierto → Cerrado' },
+        { hook: 'assignee',        owner: 'CrmInbox',      note: 'Sin responsable → persona asignada' },
+        { hook: 'template-row',    owner: 'CrmTemplates',  note: 'Filas de plantilla' },
+        { hook: 'template-switch', owner: 'CrmTemplates',  note: 'Switches que se encienden en cascada' },
+        { hook: 'module-card',     owner: 'CrmModuleCard', note: 'Frame B: deriva y rotación 3D' },
+        { hook: 'module-row',      owner: 'CrmModuleCard', note: 'Hilos de la tarjeta' },
+        { hook: 'flow-step',       owner: 'CrmFlow',       note: 'Pasos que se encienden por turno' },
+        { hook: 'counter',         owner: 'varios',        note: 'Toda cifra animable de 0 al valor final' }
+      ],
+      pending: [
+        { title: 'Ficha del huésped', body: 'El CRM tiene la vista de contacto con el historial de estadías (el "Guest 360"), que es el mejor argumento del producto. No tengo captura: pedime una de la ficha de un contacto y la agrego como pieza 06.E.' },
+        { title: 'Marketing y campañas', body: 'En el rail hay un módulo Marketing aparte. Si el email marketing va en esta página, mandame la captura del armado de campaña; si va en su propia página, decímelo y la separo.' },
+        { title: 'Banner de saldo pendiente', body: 'Las dos capturas tienen arriba el aviso de factura impaga de la cuenta. No lo transcribí a propósito: es estado de esa cuenta, no del producto. Si querés que aparezca, lo agrego.' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+{
+ "escenario": "habitaciones",
+ "shots": [
+  "fly",
+  "todas",
+  "arribos",
+  "hk",
+  "checkin"
+ ],
+ "rects": {
+  "railOper": {
+   "x": 26,
+   "y": 274,
+   "w": 61,
+   "h": 16
+  },
+  "flyEstado": {
+   "x": 180,
+   "y": 347,
+   "w": 176,
+   "h": 20
+  },
+  "tabArribos": {
+   "x": 328,
+   "y": 178,
+   "w": 128,
+   "h": 27
+  },
+  "tabHk": {
+   "x": 923,
+   "y": 178,
+   "w": 122,
+   "h": 27
+  },
+  "railOper2": {
+   "x": 26,
+   "y": 274,
+   "w": 61,
+   "h": 16
+  },
+  "flyCheckin": {
+   "x": 180,
+   "y": 642,
+   "w": 107,
+   "h": 20
+  }
+ }
+}

@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="design_doc_mode" content="canvas">
+<link rel="stylesheet" href="_ds/desing-system-pxsol-hoteles-web-97380cb3-9893-4f19-9f1c-4af222e7609b/colors_and_type.css">
+<link rel="stylesheet" href="_ds/desing-system-pxsol-hoteles-web-97380cb3-9893-4f19-9f1c-4af222e7609b/ui_kits/pms-app/pms.css">
+<link rel="stylesheet" href="_ds/desing-system-pxsol-hoteles-web-97380cb3-9893-4f19-9f1c-4af222e7609b/styles.css">
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<script src="_ds/desing-system-pxsol-hoteles-web-97380cb3-9893-4f19-9f1c-4af222e7609b/_ds_bundle.js"></script>
+<style>
+  body { margin: 0; background: #EDEDF0; }
+  a { color: var(--pxs-red); text-decoration: none; }
+  a:hover { color: var(--pxs-red-600); }
+  @keyframes meshDrift { 0% { transform: translate3d(0,0,0) scale(1.1); } 50% { transform: translate3d(-4%,3%,0) scale(1.25); } 100% { transform: translate3d(0,0,0) scale(1.1); } }
+</style>
+</helmet>
+
+<div style="font-family: var(--font-body); color: var(--fg-1); padding: 56px 64px 120px; display: flex; flex-direction: column; gap: 72px; max-width: 1560px; margin: 0 auto;">
+
+  <header style="display: flex; flex-direction: column; gap: 18px; border-bottom: 1px solid var(--pxs-stroke); padding-bottom: 32px;">
+    <div style="display: flex; align-items: center; gap: 14px;">
+      <span style="width: 12px; height: 12px; border-radius: 50%; background: var(--prod-gds);"></span>
+      <span style="width: 12px; height: 12px; border-radius: 50%; background: var(--prod-b2b);"></span>
+      <span style="font-size: 12px; font-weight: 600; letter-spacing: .13em; text-transform: uppercase; color: var(--prod-gds-dark);">Video televisor TV Hotelga · acentos --prod-gds #492598 + --prod-b2b #827F7F</span>
+    </div>
+    <h1 style="font-family: var(--font-display); font-size: 60px; font-weight: 500; letter-spacing: -0.03em; line-height: 1.02; margin: 0;">10 · GDS y Pxsol B2B</h1>
+    <p style="max-width: 840px; font-size: 16px; line-height: 1.6; color: var(--fg-2); margin: 0;">Los dos canales que no son OTA ni motor directo. El GDS conecta el hotel a los sistemas globales que usan las agencias de viaje corporativas; el B2B le da a cada operador su propio portal con tarifas negociadas.</p>
+    <div data-anim="warning-banner" style="display: flex; gap: 16px; align-items: flex-start; max-width: 900px; background: #FDF9F0; border-radius: 12px; padding: 20px 24px;">
+      <span data-icon="alert-triangle" style="display:inline-flex;width:22px;height:22px;color:#B39100;flex:none;margin-top:2px;"></span>
+      <div style="display: flex; flex-direction: column; gap: 8px;">
+        <span style="font-size: 15.5px; font-weight: 600; color: #0A0A0A;">Esta página es una propuesta, no una transcripción</span>
+        <span style="font-size: 14.5px; line-height: 1.6; color: #2B2B33;">No hay capturas de estos dos módulos: no aparecen en la cuenta a la que tenemos acceso, así que probablemente no estén contratados. La estructura de abajo la armé con el catálogo público de pxsol.com y las convenciones que ya sacamos de las otras nueve páginas — el chrome, la tabla de canales, los pills de estado y los ganchos son reales y consistentes. Los nombres de conexión y los números <strong>no</strong> están verificados. Todo esto se reemplaza en cuanto haya acceso a una cuenta con GDS y B2B activos.</span>
+      </div>
+    </div>
+  </header>
+
+  <section data-component="GdsConnections" data-screen-label="10.A" style="display: flex; flex-direction: column; gap: 20px;">
+    <div style="display: flex; align-items: baseline; gap: 14px;">
+      <h2 style="font-family: var(--font-display); font-size: 34px; font-weight: 500; letter-spacing: -0.02em; margin: 0;">10.A · GDS — conexiones</h2>
+      <span style="font-family: var(--font-mono); font-size: 12.5px; color: var(--fg-4);">1920 × 1000 · al 80 % · propuesta</span>
+    </div>
+    <p style="max-width: 900px; font-size: 14px; color: var(--fg-3); margin: 0;">Reusa exactamente la estructura de Canales de venta de la página 03, porque el GDS <em>es</em> un canal de distribución: misma tabla, mismos pills de estado, otra lista. Si el módulo real se ve distinto, esto cambia; si se ve parecido, ya está resuelto.</p>
+    <div style="width: 1536px; height: 800px;">
+      <div style="width: 1920px; height: 1000px; transform: scale(.8); transform-origin: top left; background: #0A0A0A; border-radius: 20px; overflow: hidden; display: grid; grid-template-columns: 112px 1fr; grid-template-rows: 92px 1fr;">
+
+        <div style="grid-column: 1; grid-row: 1; display: flex; align-items: center; justify-content: center;">
+          <img src="_ds/desing-system-pxsol-hoteles-web-97380cb3-9893-4f19-9f1c-4af222e7609b/assets/pxsol-isotipo-white.svg" alt="Pxsol" style="height: 42px; width: auto;">
+        </div>
+
+        <div data-anim="topbar" style="grid-column: 2; grid-row: 1; display: flex; align-items: center; gap: 28px; padding: 0 28px 0 6px;">
+          <div data-anim="omnibox" style="width: 500px; height: 50px; border-radius: 12px; background: #232323; display: flex; align-items: center; gap: 14px; padding: 0 20px;">
+            <span data-icon="search" style="display:inline-flex;width:20px;height:20px;color:#fff;"></span>
+            <span style="font-size: 17px; color: #B8B8B8;">Buscar</span>
+            <span data-icon="chevron-down" style="display:inline-flex;width:20px;height:20px;color:#fff;margin-left:auto;"></span>
+          </div>
+          <div style="margin-left: auto; display: flex; align-items: center; gap: 30px;">
+            <sc-for list="{{ scope }}" as="s" hint-placeholder-count="3">
+              <div style="display: flex; flex-direction: column; gap: 2px;">
+                <span style="display: flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 500; letter-spacing: .06em; color: #B8B8B8;"><span data-icon="{{ s.icon }}" style="display:inline-flex;width:13px;height:13px;"></span>{{ s.label }}</span>
+                <span style="font-size: 16px; font-weight: 600; color: #fff;">{{ s.value }}</span>
+              </div>
+            </sc-for>
+            <span style="width: 42px; height: 42px; border-radius: 50%; background: linear-gradient(160deg,#5E5E68,#2B2B33);"></span>
+          </div>
+        </div>
+
+        <nav data-anim="rail" style="grid-column: 1; grid-row: 2; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 0;">
+          <sc-for list="{{ rail }}" as="r" hint-placeholder-count="9">
+            <div data-anim="rail-item" style="position: relative; width: 100px; padding: 10px 0 9px; border-radius: 12px; display: flex; flex-direction: column; align-items: center; gap: 5px; background: {{ r.bg }};">
+              <span data-icon="{{ r.icon }}" style="display:inline-flex;width:23px;height:23px;color:#fff;"></span>
+              <span style="font-size: 12.5px; font-weight: 500; color: #fff; white-space: nowrap;">{{ r.label }}</span>
+            </div>
+          </sc-for>
+        </nav>
+
+        <main style="grid-column: 2; grid-row: 2; background: #FFFFFF; border-top-left-radius: 22px; padding: 26px 32px; display: flex; flex-direction: column; gap: 24px; overflow: hidden;">
+          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px;">
+            <span data-icon="globe" style="display:inline-flex;width:24px;height:24px;color:#555;"></span>
+            <h3 style="font-family: var(--font-body); font-size: 30px; font-weight: 700; color: #0A0A0A; margin: 0;">Sistemas de Distribución Global</h3>
+            <span style="margin-left: auto; display: flex; align-items: center; gap: 14px; flex: none;">
+              <span style="display: flex; align-items: center; gap: 10px; font-size: 16px; color: #0A0A0A; border: 1px solid #D2D2D2; border-radius: 10px; padding: 13px 20px;"><span data-icon="refresh-ccw" style="display:inline-flex;width:18px;height:18px;"></span>Actualizar</span>
+              <button data-anim="new-connection" style="font-family: var(--font-body); display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 600; color: #fff; background: var(--pxs-red); border: none; border-radius: 10px; padding: 14px 24px; cursor: pointer;"><span data-icon="plus" style="display:inline-flex;width:18px;height:18px;"></span>Nueva Conexión</button>
+            </span>
+          </div>
+
+          <div data-anim="gds-summary" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px;">
+            <sc-for list="{{ gdsKpis }}" as="k" hint-placeholder-count="4">
+              <div data-anim="kpi-card" style="border: 1px solid #E4E4E7; border-radius: 12px; padding: 22px 24px; display: flex; flex-direction: column; gap: 6px;">
+                <span style="font-size: 13.5px; font-weight: 500; letter-spacing: .04em; color: #777;">{{ k.label }}</span>
+                <span data-anim="counter" style="font-size: 34px; font-weight: 600; color: #0A0A0A; letter-spacing: -0.01em;">{{ k.value }}</span>
+                <span style="font-size: 13.5px; color: #777;">{{ k.note }}</span>
+              </div>
+            </sc-for>
+          </div>
+
+          <div data-anim="gds-table" style="display: flex; flex-direction: column;">
+            <div style="display: grid; grid-template-columns: 1.9fr .8fr .9fr .8fr .7fr 60px; gap: 16px; padding: 0 8px 12px; border-bottom: 1px solid #ECECF1;">
+              <sc-for list="{{ gdsCols }}" as="c" hint-placeholder-count="6">
+                <span style="font-size: 13px; font-weight: 600; letter-spacing: .05em; color: #999999;">{{ c.label }}</span>
+              </sc-for>
+            </div>
+            <sc-for list="{{ gdsRows }}" as="g" hint-placeholder-count="6">
+              <div data-anim="gds-row" style="display: grid; grid-template-columns: 1.9fr .8fr .9fr .8fr .7fr 60px; gap: 16px; align-items: center; padding: 14px 8px; border-bottom: 1px solid #F2F2F5;">
+                <div style="display: flex; align-items: center; gap: 16px;">
+                  <span data-anim="gds-logo" style="width: 46px; height: 46px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 700; flex: none; background: {{ g.logoBg }}; color: {{ g.logoFg }};">{{ g.mark }}</span>
+                  <div style="display: flex; flex-direction: column; gap: 1px;">
+                    <span style="font-size: 20px; font-weight: 500; color: #0A0A0A;">{{ g.name }}</span>
+                    <span style="font-size: 14px; color: #999999;">{{ g.detail }}</span>
+                  </div>
+                </div>
+                <span style="font-family: var(--font-mono); font-size: 15px; color: #2B2B33;">{{ g.code }}</span>
+                <span style="justify-self: start; font-size: 14.5px; color: #2B2B33; background: #F1F1F4; border-radius: 8px; padding: 7px 14px;">{{ g.protocol }}</span>
+                <span data-anim="gds-status" style="justify-self: start; display: flex; align-items: center; gap: 8px; font-size: 14.5px; font-weight: 500; border-radius: 8px; padding: 7px 14px; color: {{ g.statusFg }}; background: {{ g.statusBg }};"><span data-icon="{{ g.statusIcon }}" style="display:inline-flex;width:15px;height:15px;"></span>{{ g.status }}</span>
+                <span data-anim="counter" style="font-size: 16px; font-weight: 600; color: #0A0A0A;">{{ g.bookings }}</span>
+                <span data-icon="more-vertical" style="display:inline-flex;width:20px;height:20px;color:#555;justify-self:end;"></span>
+              </div>
+            </sc-for>
+          </div>
+        </main>
+      </div>
+    </div>
+  </section>
+
+  <section data-component="B2bPortal" data-screen-label="10.B" style="display: flex; flex-direction: column; gap: 20px;">
+    <div style="display: flex; flex-direction: column; gap: 6px;">
+      <h2 style="font-family: var(--font-display); font-size: 34px; font-weight: 500; letter-spacing: -0.02em; margin: 0;">10.B · B2B — el portal del operador</h2>
+      <p style="max-width: 900px; font-size: 14px; color: var(--fg-3); margin: 0;">El único plano de todo el video que no muestra el PMS: es lo que ve el operador cuando entra a comprar. Modelado sobre el motor público de la página 02, con la diferencia que define al producto — el operador está logueado, ve su tarifa neta y su margen.</p>
+    </div>
+    <div style="width: 1408px; height: 845px;">
+      <div style="width: 1600px; height: 960px; transform: scale(.88); transform-origin: top left; background: #fff; border-radius: 18px; overflow: hidden; border: 1px solid var(--pxs-stroke); display: flex; flex-direction: column;">
+        <div data-anim="b2b-header" style="height: 78px; flex: none; background: #1F315F; display: flex; align-items: center; gap: 20px; padding: 0 28px;">
+          <img src="_ds/desing-system-pxsol-hoteles-web-97380cb3-9893-4f19-9f1c-4af222e7609b/assets/pxsol-logo-white.svg" alt="Pxsol" style="height: 26px; width: auto;">
+          <span style="width: 1px; height: 30px; background: rgba(255,255,255,.24);"></span>
+          <span style="font-size: 19px; font-weight: 500; color: #fff;">Portal de Operadores</span>
+          <span style="margin-left: auto; display: flex; align-items: center; gap: 20px; flex: none;">
+            <span style="display: flex; flex-direction: column; align-items: flex-end; gap: 1px;">
+              <span style="font-size: 12px; letter-spacing: .06em; color: rgba(255,255,255,.66);">OPERADOR</span>
+              <span style="font-size: 16px; font-weight: 600; color: #fff;">Viajes Demo S.A.</span>
+            </span>
+            <span style="display: flex; align-items: center; gap: 9px; font-size: 15px; color: #fff; background: rgba(255,255,255,.12); border-radius: 100px; padding: 9px 16px;"><span data-icon="wallet" style="display:inline-flex;width:16px;height:16px;"></span>Crédito USD 12.000</span>
+            <span style="width: 40px; height: 40px; border-radius: 50%; background: rgba(255,255,255,.18); display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700; color: #fff;">VD</span>
+          </span>
+        </div>
+
+        <div style="flex: none; padding: 24px 28px; background: #F6F7FB; display: flex; flex-wrap: wrap; align-items: flex-end; gap: 14px;">
+          <sc-for list="{{ b2bSearch }}" as="f" hint-placeholder-count="4">
+            <div data-anim="b2b-field" style="display: flex; flex-direction: column; gap: 6px; flex: 1; min-width: 190px;">
+              <span style="font-size: 13px; font-weight: 500; letter-spacing: .04em; color: #777;">{{ f.label }}</span>
+              <span style="display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 16px; font-weight: 600; color: #0A0A0A; background: #fff; border: 1px solid #E4E4E7; border-radius: 10px; padding: 13px 16px;">{{ f.value }}<span data-icon="{{ f.icon }}" style="display:inline-flex;width:18px;height:18px;color:#777;"></span></span>
+            </div>
+          </sc-for>
+          <button data-anim="b2b-search" style="font-family: var(--font-body); flex: none; display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 600; color: #fff; background: var(--prod-gds); border: none; border-radius: 10px; padding: 15px 30px; cursor: pointer;">Buscar <span data-icon="search" style="display:inline-flex;width:18px;height:18px;"></span></button>
+        </div>
+
+        <div style="flex: 1; padding: 24px 28px; display: flex; flex-direction: column; gap: 16px; overflow: hidden;">
+          <div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 14px;">
+            <span style="font-size: 22px; font-weight: 600; color: #0A0A0A;">Hotel Demo Pxsol</span>
+            <span style="font-size: 15.5px; color: #777; white-space: nowrap;">3 categorías · 14 → 16 ago · 2 adultos</span>
+            <span style="margin-left: auto; display: flex; align-items: center; gap: 9px; font-size: 14px; font-weight: 600; color: var(--prod-gds-dark); background: var(--prod-gds-light); border-radius: 100px; padding: 7px 16px; flex: none;"><span data-icon="tag" style="display:inline-flex;width:15px;height:15px;"></span>Acuerdo corporativo aplicado</span>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 14px;">
+            <sc-for list="{{ b2bRooms }}" as="r" hint-placeholder-count="3">
+              <div data-anim="b2b-room" style="display: grid; grid-template-columns: 170px 1fr auto; gap: 22px; align-items: center; border: 1px solid #E4E4E7; border-radius: 14px; padding: 18px 20px;">
+                <span style="height: 96px; border-radius: 10px; display: block; background: {{ r.tone }};"></span>
+                <div style="display: flex; flex-direction: column; gap: 6px;">
+                  <span style="font-size: 20px; font-weight: 600; color: #0A0A0A;">{{ r.name }}</span>
+                  <span style="font-size: 15.5px; color: #555;">{{ r.detail }}</span>
+                  <span style="display: flex; flex-wrap: wrap; gap: 8px; padding-top: 2px;">
+                    <sc-for list="{{ r.tags }}" as="t" hint-placeholder-count="3">
+                      <span style="font-size: 13px; color: #2B2B33; background: #F2F2F4; border-radius: 100px; padding: 5px 12px;">{{ t.label }}</span>
+                    </sc-for>
+                  </span>
+                </div>
+                <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 8px;">
+                  <span style="font-size: 14.5px; color: #999; text-decoration: line-through;">Público {{ r.public }}</span>
+                  <span style="display: flex; align-items: baseline; gap: 6px;">
+                    <span style="font-size: 13px; font-weight: 500; color: #777;">NETO</span>
+                    <span data-anim="counter" style="font-family: var(--font-display); font-size: 30px; font-weight: 500; color: var(--prod-gds-dark);">{{ r.net }}</span>
+                  </span>
+                  <span data-anim="b2b-margin" style="font-size: 13.5px; font-weight: 600; color: #176A46; background: #E4F4EC; border-radius: 100px; padding: 5px 13px;">Tu margen {{ r.margin }}</span>
+                  <span style="font-size: 15px; font-weight: 600; color: #fff; background: #0A0A0A; border-radius: 100px; padding: 11px 26px;">Reservar</span>
+                </div>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section data-component="B2bAgreements" data-screen-label="10.C" style="display: flex; flex-direction: column; gap: 20px;">
+    <div style="display: flex; flex-direction: column; gap: 6px;">
+      <h2 style="font-family: var(--font-display); font-size: 34px; font-weight: 500; letter-spacing: -0.02em; margin: 0;">10.C · Canales y Acuerdos de Venta</h2>
+      <p style="max-width: 900px; font-size: 14px; color: var(--fg-3); margin: 0;"><strong>Esta parte sí es transcripción.</strong> La pantalla real, con sus cinco pestañas: Canales Disponibles, Activos, Atención Requerida, Pendientes y Solicitudes para aceptar. Los canales se ofrecen como tarjetas con logo y un CONECTAR, no como filas — es un patrón distinto al de la tabla de la 03, y en el video da un plano más limpio: las tarjetas entran y el CONECTAR pulsa.</p>
+    </div>
+    <div style="width: 1408px; height: 620px;">
+      <div style="width: 1600px; height: 704px; transform: scale(.88); transform-origin: top left; background: #fff; border-radius: 18px; overflow: hidden; border: 1px solid var(--pxs-stroke); display: flex; flex-direction: column;">
+        <div data-anim="channels-header" style="flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: 20px; padding: 26px 30px 0;">
+          <span style="font-size: 38px; font-weight: 400; color: #0A0A0A; letter-spacing: -0.01em;">Canales y Acuerdos de Venta</span>
+          <button data-anim="new-channel" style="font-family: var(--font-body); margin-left: auto; flex: none; display: flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 600; letter-spacing: .03em; color: #fff; background: var(--pxs-red); border: none; border-radius: 100px; padding: 15px 26px; cursor: pointer;">NUEVO CANAL O ACUERDO <span data-icon="plus" style="display:inline-flex;width:18px;height:18px;"></span></button>
+        </div>
+
+        <div style="flex: none; display: flex; flex-wrap: wrap; align-items: flex-end; gap: 30px; padding: 22px 30px 0; border-bottom: 1px solid #ECECF1;">
+          <sc-for list="{{ channelTabs }}" as="t" hint-placeholder-count="5">
+            <span data-anim="channel-tab" style="display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: {{ t.weight }}; color: {{ t.fg }}; background: {{ t.bg }}; border-bottom: 3px solid {{ t.rule }}; border-radius: 8px 8px 0 0; padding: 14px 18px;">
+              <span data-icon="{{ t.icon }}" style="display:inline-flex;width:18px;height:18px;color:{{ t.iconFg }};"></span>{{ t.label }}
+            </span>
+          </sc-for>
+          <span style="margin-left: auto; display: flex; align-items: center; gap: 12px; margin-bottom: 12px; flex: none;">
+            <span style="display: flex; align-items: center; gap: 10px; width: 160px; font-size: 15.5px; color: #999; border: 1px solid #D2D2D2; border-radius: 6px; padding: 9px 14px;">Buscar</span>
+            <span data-icon="search" style="display:inline-flex;width:19px;height:19px;color:#555;"></span>
+          </span>
+        </div>
+
+        <div style="flex: 1; padding: 28px 30px; display: flex; flex-wrap: wrap; gap: 24px; align-content: flex-start; overflow: hidden;">
+          <sc-for list="{{ availableChannels }}" as="c" hint-placeholder-count="2">
+            <div data-anim="channel-card" style="width: 300px; flex: none; border: 1px solid #E4E4E7; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
+              <div style="height: 100px; flex: none; display: flex; align-items: flex-end; padding-left: 22px; background: {{ c.bannerBg }};">
+                <span style="width: 78px; height: 78px; border-radius: 50%; background: #fff; display: flex; align-items: center; justify-content: center; margin-bottom: -39px; box-shadow: 0 1px 3px rgba(0,0,23,.12);">
+                  <span style="width: 62px; height: 62px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 700; background-repeat: no-repeat; background-position: center; background-size: 42px 42px; background-color: {{ c.markBg }}; color: {{ c.markFg }}; background-image: url({{ c.img }});">{{ c.mark }}</span>
+                </span>
+              </div>
+              <div style="flex: 1; padding: 56px 22px 20px;">
+                <span style="font-size: 25px; font-weight: 400; color: #0A0A0A; letter-spacing: -0.01em;">{{ c.name }}</span>
+              </div>
+              <span data-anim="channel-connect" style="display: flex; align-items: center; justify-content: flex-end; gap: 9px; font-size: 16px; font-weight: 500; letter-spacing: .03em; color: var(--pxs-red); border-top: 1px solid #ECECF1; padding: 16px 22px;"><span data-icon="link" style="display:inline-flex;width:16px;height:16px;"></span>CONECTAR</span>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section data-component="B2bAgreements" data-screen-label="10.D" style="display: flex; flex-direction: column; gap: 20px;">
+    <div style="display: flex; flex-direction: column; gap: 6px;">
+      <h2 style="font-family: var(--font-display); font-size: 34px; font-weight: 500; letter-spacing: -0.02em; margin: 0;">10.D · La pestaña Activos — propuesta</h2>
+      <p style="max-width: 900px; font-size: 14px; color: var(--fg-3); margin: 0;">En la captura la cuenta solo tiene dos canales disponibles y ningún acuerdo activo, así que la pestaña <em>Canales y Acuerdos Activos</em> está vacía. Esto es lo que iría ahí con acuerdos cargados: cada operador con su descuento, su cupo y su vigencia. <strong>Los operadores y los números son inventados.</strong></p>
+    </div>
+    <div style="background: #fff; border-radius: 14px; box-shadow: var(--shadow-card); padding: 26px 28px 28px; display: flex; flex-direction: column; gap: 22px;">
+      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 18px;">
+        <span style="font-size: 28px; font-weight: 500; color: #0A0A0A;">Canales y Acuerdos Activos</span>
+        <span data-anim="counter" style="font-size: 16px; font-weight: 600; color: #2B2B33; background: #F2F2F4; border-radius: 100px; padding: 5px 15px;">14</span>
+        <span style="margin-left: auto; display: flex; align-items: center; gap: 14px; flex: none;">
+          <span style="display: flex; align-items: center; gap: 10px; width: 250px; font-size: 15.5px; color: #999; border: 1px solid #E4E4E7; border-radius: 8px; padding: 12px 16px;"><span data-icon="search" style="display:inline-flex;width:17px;height:17px;"></span>Buscar operador</span>
+          <button data-anim="new-agreement" style="font-family: var(--font-body); display: flex; align-items: center; gap: 9px; font-size: 15.5px; font-weight: 500; color: #fff; background: var(--pxs-red); border: none; border-radius: 8px; padding: 13px 20px; cursor: pointer;"><span data-icon="plus" style="display:inline-flex;width:17px;height:17px;"></span>Nuevo acuerdo</button>
+        </span>
+      </div>
+
+      <div style="display: flex; flex-direction: column;">
+        <div style="display: grid; grid-template-columns: 1.6fr 1fr .9fr .9fr 1fr .9fr 130px; gap: 14px; padding: 0 8px 16px; border-bottom: 1px solid #ECECF1;">
+          <sc-for list="{{ agreementCols }}" as="c" hint-placeholder-count="7">
+            <span style="font-size: 14px; font-weight: 600; letter-spacing: .04em; color: #777; text-align: {{ c.align }};">{{ c.label }}</span>
+          </sc-for>
+        </div>
+        <sc-for list="{{ agreements }}" as="a" hint-placeholder-count="7">
+          <div data-anim="agreement-row" style="display: grid; grid-template-columns: 1.6fr 1fr .9fr .9fr 1fr .9fr 130px; gap: 14px; align-items: center; padding: 15px 8px; border-bottom: 1px solid #F2F2F5;">
+            <div style="display: flex; align-items: center; gap: 14px;">
+              <span style="width: 38px; height: 38px; border-radius: 50%; background: var(--prod-b2b); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; flex: none;">{{ a.initials }}</span>
+              <div style="display: flex; flex-direction: column; gap: 1px;">
+                <span style="font-size: 17px; color: #0A0A0A;">{{ a.name }}</span>
+                <span style="font-size: 13.5px; color: #999;">{{ a.country }}</span>
+              </div>
+            </div>
+            <span style="font-size: 16px; color: #2B2B33;">{{ a.type }}</span>
+            <span data-anim="agreement-discount" style="justify-self: start; font-size: 15.5px; font-weight: 600; color: var(--prod-gds-dark); background: var(--prod-gds-light); border-radius: 100px; padding: 5px 14px;">{{ a.discount }}</span>
+            <span style="font-size: 16px; color: #2B2B33;">{{ a.allotment }}</span>
+            <span style="font-size: 16px; color: #2B2B33;">{{ a.validity }}</span>
+            <span data-anim="agreement-status" style="justify-self: start; font-size: 14.5px; font-weight: 500; border-radius: 8px; padding: 6px 14px; color: {{ a.statusFg }}; background: {{ a.statusBg }};">{{ a.status }}</span>
+            <span style="display: flex; align-items: center; gap: 7px; justify-self: end; font-size: 15px; font-weight: 600; color: var(--pxs-red);">ACCIONES <span data-icon="chevron-down" style="display:inline-flex;width:15px;height:15px;"></span></span>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <section data-component="GdsB2bModuleCards" data-screen-label="10.E" style="display: flex; flex-direction: column; gap: 20px;">
+    <div style="display: flex; align-items: baseline; gap: 14px;">
+      <h2 style="font-family: var(--font-display); font-size: 34px; font-weight: 500; letter-spacing: -0.02em; margin: 0;">10.E · Tarjetas módulo</h2>
+      <span style="font-family: var(--font-mono); font-size: 12.5px; color: var(--fg-4);">Dos tarjetas · una por producto</span>
+    </div>
+    <div style="position: relative; border-radius: 26px; overflow: hidden; padding: 56px 60px; background: #0B0B18; display: flex; flex-wrap: wrap; gap: 40px; align-items: center; justify-content: center;">
+      <div data-anim="mesh-bg" style="position: absolute; inset: -20%; background: radial-gradient(38% 40% at 22% 26%, rgba(210,10,17,.85) 0%, rgba(210,10,17,0) 68%), radial-gradient(40% 42% at 78% 22%, rgba(124,19,205,.75) 0%, rgba(124,19,205,0) 70%), radial-gradient(46% 46% at 62% 84%, rgba(42,111,219,.8) 0%, rgba(42,111,219,0) 70%), #14001C; animation: meshDrift 20s ease-in-out infinite;"></div>
+
+      <div data-anim="module-card" style="position: relative; width: 640px; flex: none; background: rgba(255,255,255,0.72); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); border-radius: 28px; border: 1px solid rgba(255,255,255,0.6); box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 8px 24px rgba(0,0,0,.08), 0 32px 64px rgba(0,0,0,.10); padding: 34px 36px 36px; display: flex; flex-direction: column; gap: 24px;">
+        <div data-anim="module-header" style="display: flex; align-items: center; gap: 16px;">
+          <span style="width: 54px; height: 54px; border-radius: 16px; background: var(--prod-gds); display: flex; align-items: center; justify-content: center; color: #fff;"><span style="width:27px;height:27px;background:currentColor;-webkit-mask:url(assets/iconos/gds.svg) center/contain no-repeat;mask:url(assets/iconos/gds.svg) center/contain no-repeat;"></span></span>
+          <div style="display: flex; flex-direction: column; gap: 2px;">
+            <span style="font-family: var(--font-display); font-size: 25px; font-weight: 500; letter-spacing: -0.02em; color: #0A0A0A;">GDS</span>
+            <span style="font-size: 15.5px; color: #555555;">Distribución global</span>
+          </div>
+          <span style="margin-left: auto; display: flex; align-items: baseline; gap: 4px;">
+            <span data-anim="counter" style="font-family: var(--font-display); font-size: 34px; font-weight: 500; color: var(--prod-gds-dark);">4</span>
+            <span style="font-size: 15px; color: #555;">sistemas</span>
+          </span>
+        </div>
+        <div style="display: flex; flex-direction: column;">
+          <sc-for list="{{ cardGds }}" as="c" hint-placeholder-count="4">
+            <div data-anim="module-row" style="display: flex; align-items: center; gap: 14px; padding: 14px 2px; border-top: 1px solid rgba(0,0,23,.09);">
+              <span style="width: 40px; height: 40px; border-radius: 11px; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700; flex: none; background: {{ c.logoBg }}; color: {{ c.logoFg }};">{{ c.mark }}</span>
+              <div style="display: flex; flex-direction: column; gap: 1px;">
+                <span style="font-size: 17.5px; font-weight: 600; color: #0A0A0A;">{{ c.name }}</span>
+                <span style="font-family: var(--font-mono); font-size: 13.5px; color: #777;">{{ c.code }}</span>
+              </div>
+              <span data-anim="gds-status" style="margin-left: auto; display: flex; align-items: center; gap: 7px; font-size: 13.5px; font-weight: 500; border-radius: 100px; padding: 6px 13px; white-space: nowrap; color: {{ c.fg }}; background: {{ c.bg }};"><span data-icon="{{ c.icon }}" style="display:inline-flex;width:14px;height:14px;"></span>{{ c.state }}</span>
+            </div>
+          </sc-for>
+        </div>
+        <div style="display: flex; align-items: center; gap: 16px; padding-top: 4px; border-top: 1px solid rgba(0,0,23,.09);">
+          <span style="font-size: 15px; color: #555;">Agencias con acceso</span>
+          <span style="margin-left: auto; display: flex; align-items: baseline; gap: 6px;">
+            <span data-anim="counter" style="font-family: var(--font-display); font-size: 26px; font-weight: 500; color: var(--prod-gds-dark);">+400.000</span>
+          </span>
+        </div>
+      </div>
+
+      <div data-anim="module-card" style="position: relative; width: 640px; flex: none; background: rgba(255,255,255,0.72); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); border-radius: 28px; border: 1px solid rgba(255,255,255,0.6); box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 8px 24px rgba(0,0,0,.08), 0 32px 64px rgba(0,0,0,.10); padding: 34px 36px 36px; display: flex; flex-direction: column; gap: 24px;">
+        <div data-anim="module-header" style="display: flex; align-items: center; gap: 16px;">
+          <span style="width: 54px; height: 54px; border-radius: 16px; background: var(--prod-b2b); display: flex; align-items: center; justify-content: center; color: #fff;"><span style="width:27px;height:27px;background:currentColor;-webkit-mask:url(assets/iconos/b2b.svg) center/contain no-repeat;mask:url(assets/iconos/b2b.svg) center/contain no-repeat;"></span></span>
+          <div style="display: flex; flex-direction: column; gap: 2px;">
+            <span style="font-family: var(--font-display); font-size: 25px; font-weight: 500; letter-spacing: -0.02em; color: #0A0A0A;">Pxsol B2B</span>
+            <span style="font-size: 15.5px; color: #555555;">Operadores con tarifa neta</span>
+          </div>
+          <span style="margin-left: auto; display: flex; align-items: baseline; gap: 4px;">
+            <span data-anim="counter" style="font-family: var(--font-display); font-size: 34px; font-weight: 500; color: #4E4C4C;">14</span>
+            <span style="font-size: 15px; color: #555;">acuerdos</span>
+          </span>
+        </div>
+        <div style="display: flex; flex-direction: column;">
+          <sc-for list="{{ cardB2b }}" as="c" hint-placeholder-count="4">
+            <div data-anim="module-row" style="display: flex; align-items: center; gap: 14px; padding: 14px 2px; border-top: 1px solid rgba(0,0,23,.09);">
+              <span style="width: 40px; height: 40px; border-radius: 50%; background: var(--prod-b2b); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; flex: none;">{{ c.initials }}</span>
+              <div style="display: flex; flex-direction: column; gap: 1px;">
+                <span style="font-size: 17.5px; font-weight: 600; color: #0A0A0A;">{{ c.name }}</span>
+                <span style="font-size: 13.5px; color: #777;">{{ c.detail }}</span>
+              </div>
+              <span data-anim="agreement-discount" style="margin-left: auto; font-size: 15px; font-weight: 700; color: var(--prod-gds-dark); white-space: nowrap;">{{ c.discount }}</span>
+            </div>
+          </sc-for>
+        </div>
+        <div style="display: flex; align-items: center; gap: 16px; padding-top: 4px; border-top: 1px solid rgba(0,0,23,.09);">
+          <span style="font-size: 15px; color: #555;">Reservas del mes por B2B</span>
+          <span style="margin-left: auto; display: flex; align-items: baseline; gap: 6px;">
+            <span data-anim="counter" style="font-family: var(--font-display); font-size: 26px; font-weight: 500; color: #4E4C4C;">62</span>
+          </span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section data-component="GdsB2bFlow" data-screen-label="10.F" style="display: flex; flex-direction: column; gap: 20px;">
+    <div style="display: flex; flex-direction: column; gap: 6px;">
+      <h2 style="font-family: var(--font-display); font-size: 34px; font-weight: 500; letter-spacing: -0.02em; margin: 0;">10.F · Flujo de tareas</h2>
+      <p style="max-width: 900px; font-size: 14px; color: var(--fg-3); margin: 0;">El mismo inventario, otro público. Termina en el PMS y en el Channel Manager, igual que todos los demás canales: es lo que cierra el argumento del ecosistema.</p>
+    </div>
+    <div data-anim="flow" style="background: #fff; border: 1px solid var(--pxs-stroke); border-radius: 18px; padding: 40px 38px;">
+      <div style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px;">
+        <sc-for list="{{ flow }}" as="f" hint-placeholder-count="5">
+          <div data-anim="flow-step" style="display: flex; flex-direction: column; gap: 12px;">
+            <span style="display: flex; align-items: center; gap: 10px;">
+              <span style="width: 40px; height: 40px; border-radius: 12px; display: flex; align-items: center; justify-content: center; background: {{ f.chipBg }}; color: {{ f.chipFg }};"><span data-icon="{{ f.icon }}" style="display:inline-flex;width:20px;height:20px;"></span></span>
+              <span style="font-family: var(--font-mono); font-size: 12px; color: var(--fg-4);">{{ f.step }}</span>
+            </span>
+            <span style="font-size: 17px; font-weight: 600; color: #0A0A0A; line-height: 1.3;">{{ f.title }}</span>
+            <span style="font-size: 14px; line-height: 1.55; color: var(--fg-2);">{{ f.body }}</span>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <section data-component="GdsB2bAnimHooks" style="display: flex; flex-direction: column; gap: 20px;">
+    <h2 style="font-family: var(--font-display); font-size: 26px; font-weight: 500; letter-spacing: -0.02em; margin: 0;">Ganchos <code style="font-family: var(--font-mono); font-size: 22px;">data-anim</code> de la página 10</h2>
+    <div style="background: #fff; border: 1px solid var(--pxs-stroke); border-radius: 16px; overflow: hidden;">
+      <sc-for list="{{ hooks }}" as="h" hint-placeholder-count="16">
+        <div style="display: grid; grid-template-columns: 220px 230px 1fr; gap: 20px; padding: 12px 20px; border-bottom: 1px solid var(--pxs-stroke-3); align-items: center;">
+          <span style="font-family: var(--font-mono); font-size: 12.5px; color: {{ h.color }};">{{ h.hook }}</span>
+          <span style="font-family: var(--font-mono); font-size: 12px; color: var(--fg-3);">{{ h.owner }}</span>
+          <span style="font-size: 13px; color: var(--fg-2);">{{ h.note }}</span>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <section style="display: flex; flex-direction: column; gap: 16px; border-top: 1px solid var(--pxs-stroke); padding-top: 32px;">
+    <h2 style="font-family: var(--font-display); font-size: 26px; font-weight: 500; letter-spacing: -0.02em; margin: 0;">Lo que necesito para cerrar esta página</h2>
+    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;">
+      <sc-for list="{{ pending }}" as="p" hint-placeholder-count="3">
+        <div style="background: #fff; border: 1px solid var(--pxs-stroke); border-radius: 14px; padding: 18px 20px; display: flex; flex-direction: column; gap: 6px;">
+          <span style="font-size: 13.5px; font-weight: 600; color: var(--fg-1);">{{ p.title }}</span>
+          <span style="font-size: 13px; line-height: 1.55; color: var(--fg-2);">{{ p.body }}</span>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1680,&quot;height&quot;:1100}}">
+class Component extends DCLogic {
+  componentDidMount() { this.paintIcons(); }
+  componentDidUpdate() { this.paintIcons(); }
+  paintIcons() {
+    const paint = () => {
+      const L = window.lucide;
+      if (!L || !L.icons) return;
+      document.querySelectorAll('span[data-icon]').forEach(el => {
+        const name = el.getAttribute('data-icon');
+        if (!name || el.__icon === name) return;
+        const key = name.replace(/(^|-)([a-z0-9])/g, (m, a, c) => c.toUpperCase());
+        const node = L.icons[key] || L.icons[name];
+        if (!node) return;
+        const svg = L.createElement(node);
+        svg.setAttribute('width', '100%');
+        svg.setAttribute('height', '100%');
+        svg.style.display = 'block';
+        el.innerHTML = '';
+        el.appendChild(svg);
+        el.__icon = name;
+      });
+    };
+    if (!this._iconObs) {
+      let t = null;
+      this._iconObs = new MutationObserver(() => { clearTimeout(t); t = setTimeout(paint, 30); });
+      this._iconObs.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['data-icon'] });
+    }
+    paint(); setTimeout(paint, 300); setTimeout(paint, 1200);
+  }
+  componentWillUnmount() { if (this._iconObs) this._iconObs.disconnect(); }
+  renderVals() {
+    const ok    = { status: 'Activo',     statusFg: '#176A46', statusBg: '#E4F4EC', statusIcon: 'check-circle-2' };
+    const pend  = { status: 'Pendiente',  statusFg: '#7A6600', statusBg: 'rgba(241,194,0,.22)', statusIcon: 'clock' };
+    const okS   = { state: 'Conectado',   fg: '#176A46', bg: '#E4F4EC', icon: 'check-circle-2' };
+    const pendS = { state: 'En proceso',  fg: '#7A6600', bg: 'rgba(241,194,0,.22)', icon: 'clock' };
+
+    const brands = {
+      amadeus:   { mark: 'A',  logoBg: '#E8F2FF', logoFg: '#113D83' },
+      sabre:     { mark: 'S',  logoBg: '#FCE2E3', logoFg: '#B3090F' },
+      travelport:{ mark: 'T',  logoBg: '#EAE4F1', logoFg: '#492598' },
+      hotelbeds: { mark: 'HB', logoBg: '#E4F4EC', logoFg: '#176A46' }
+    };
+
+    return {
+      scope: [
+        { icon: 'building-2', label: 'EMPRESA',         value: 'Hotel Demo Pxsol' },
+        { icon: 'hotel',      label: 'ESTABLECIMIENTO', value: 'Hotel Demo Pxsol' },
+        { icon: 'store',      label: 'PUNTO DE VENTA',  value: 'Hotel Demo Pxsol' }
+      ],
+      rail: [
+        { label: 'CRM',         icon: 'message-square',  active: false },
+        { label: 'Reservas',    icon: 'calendar-days',   active: true },
+        { label: 'Operaciones', icon: 'cloud',           active: false },
+        { label: 'Marketing',   icon: 'megaphone',       active: false },
+        { label: 'Administra…', icon: 'landmark',        active: false },
+        { label: 'Servicios',   icon: 'martini',         active: false },
+        { label: 'RMS',         icon: 'activity',        active: false },
+        { label: 'Huesped+',    icon: 'user-round-plus', active: false },
+        { label: 'Pxsol IA',    icon: 'sparkles',        active: false }
+      ].map(r => ({ ...r, bg: r.active ? 'rgba(255,255,255,.12)' : 'transparent' })),
+      gdsKpis: [
+        { label: 'SISTEMAS CONECTADOS', value: '4',        note: 'Amadeus, Sabre, Travelport, Hotelbeds' },
+        { label: 'AGENCIAS CON ACCESO', value: '+400.000', note: 'Alcance de los GDS conectados' },
+        { label: 'RESERVAS DEL MES',    value: '38',       note: 'Entradas por canal GDS' },
+        { label: 'ADR CANAL GDS',       value: 'USD 112',  note: 'Por encima del promedio del hotel' }
+      ],
+      gdsCols: ['SISTEMA','CÓDIGO','PROTOCOLO','ESTADO','RESERVAS','ACCIONES'].map(label => ({ label })),
+      gdsRows: [
+        { name: 'Amadeus',    detail: 'Amadeus Hospitality',  code: 'DEMO01', protocol: 'OTA 2.0', bookings: '17', ...brands.amadeus,    ...ok },
+        { name: 'Sabre',      detail: 'SynXis Distribution',  code: 'DEMO02', protocol: 'OTA 2.0', bookings: '12', ...brands.sabre,      ...ok },
+        { name: 'Travelport', detail: 'Galileo · Worldspan',  code: 'DEMO03', protocol: 'OTA 2.0', bookings: '6',  ...brands.travelport, ...ok },
+        { name: 'Hotelbeds',  detail: 'Bedbank mayorista',    code: 'DEMO04', protocol: 'API',     bookings: '3',  ...brands.hotelbeds,  ...ok },
+        { name: 'Worldspan',  detail: 'Alta en curso',        code: '—',      protocol: 'OTA 2.0', bookings: '0',  ...brands.travelport, ...pend }
+      ],
+      b2bSearch: [
+        { label: 'DESTINO',   value: 'Mendoza, AR', icon: 'map-pin' },
+        { label: 'LLEGADA',   value: '14/08/2026',  icon: 'calendar' },
+        { label: 'SALIDA',    value: '16/08/2026',  icon: 'calendar' },
+        { label: 'HUÉSPEDES', value: '2 adultos',   icon: 'users' }
+      ],
+      b2bRooms: [
+        { name: 'Doble Superior',  detail: 'Cama queen · vista a la ciudad · 24 m²', public: 'USD 234', net: 'USD 187', margin: '20 %', tone: '#C9CFD4',
+          tags: [{ label: 'Desayuno incluido' }, { label: 'Cancelación 48 h' }, { label: 'Wi-Fi' }] },
+        { name: 'Doble Ejecutiva', detail: 'Cama king · escritorio · 28 m²',         public: 'USD 268', net: 'USD 214', margin: '20 %', tone: '#BCC6CE',
+          tags: [{ label: 'Desayuno incluido' }, { label: 'No reembolsable' }] },
+        { name: 'Suite Junior',    detail: 'Living separado · balcón · 42 m²',       public: 'USD 304', net: 'USD 228', margin: '25 %', tone: '#C6BCC9',
+          tags: [{ label: 'Media pensión' }, { label: 'Cancelación 48 h' }, { label: 'Late check-out' }] }
+      ],
+      channelTabs: [
+        { label: 'Canales Disponibles',        icon: 'plus-square',   active: true },
+        { label: 'Canales y Acuerdos Activos', icon: 'check-square',  active: false },
+        { label: 'Atención Requerida',         icon: 'alert-octagon', active: false },
+        { label: 'Pendientes',                 icon: 'hourglass',     active: false },
+        { label: 'Solicitudes para aceptar',   icon: 'inbox',         active: false }
+      ].map(t => ({ ...t,
+        weight: t.active ? 600 : 400,
+        fg: t.active ? 'var(--pxs-red)' : '#2B2B33',
+        iconFg: t.active ? 'var(--pxs-red)' : '#555555',
+        bg: t.active ? '#FDF2F2' : 'transparent',
+        rule: t.active ? 'var(--pxs-red)' : 'transparent' })),
+      availableChannels: [
+        { name: 'PMS Externo vía Parity',  mark: 'P', img: '',                          bannerBg: '#0A0A0A', markBg: '#F07423', markFg: '#fff' },
+        { name: 'PMS Externo via RoomC…',  mark: '',  img: 'assets/otas/roomcloud.png', bannerBg: '#25C8F0', markBg: '#fff',    markFg: '#0C73A6' }
+      ],
+      agreementCols: [
+        { label: 'OPERADOR',  align: 'left' },
+        { label: 'TIPO',      align: 'left' },
+        { label: 'DESCUENTO', align: 'left' },
+        { label: 'CUPO',      align: 'left' },
+        { label: 'VIGENCIA',  align: 'left' },
+        { label: 'ESTADO',    align: 'left' },
+        { label: 'ACCIONES',  align: 'right' }
+      ],
+      agreements: [
+        { name: 'Viajes Demo S.A.',      initials: 'VD', country: 'Argentina', type: 'Tour operador', discount: '-20 %', allotment: '8 hab.',  validity: 'Hasta 12/2026', ...ok },
+        { name: 'Andes Travel Group',    initials: 'AT', country: 'Chile',     type: 'Mayorista',     discount: '-25 %', allotment: '12 hab.', validity: 'Hasta 03/2027', ...ok },
+        { name: 'Corporativo Demo',      initials: 'CD', country: 'Argentina', type: 'Corporativo',   discount: '-15 %', allotment: 'Sin cupo', validity: 'Hasta 12/2026', ...ok },
+        { name: 'Receptivo Cuyo',        initials: 'RC', country: 'Argentina', type: 'Receptivo',     discount: '-18 %', allotment: '6 hab.',  validity: 'Hasta 09/2026', ...ok },
+        { name: 'Brasil Turismo Ltda.',  initials: 'BT', country: 'Brasil',    type: 'Mayorista',     discount: '-22 %', allotment: '10 hab.', validity: 'Hasta 06/2027', ...ok },
+        { name: 'Uruguay Viajes',        initials: 'UV', country: 'Uruguay',   type: 'Tour operador', discount: '-20 %', allotment: '4 hab.',  validity: 'Hasta 12/2026', ...pend },
+        { name: 'Congresos Demo',        initials: 'CG', country: 'Argentina', type: 'Eventos',       discount: '-12 %', allotment: '20 hab.', validity: 'Solo 11/2026',  ...ok }
+      ],
+      cardGds: [
+        { name: 'Amadeus',    code: 'DEMO01', ...brands.amadeus,    ...okS },
+        { name: 'Sabre',      code: 'DEMO02', ...brands.sabre,      ...okS },
+        { name: 'Travelport', code: 'DEMO03', ...brands.travelport, ...okS },
+        { name: 'Worldspan',  code: '—',      ...brands.travelport, ...pendS }
+      ],
+      cardB2b: [
+        { name: 'Viajes Demo S.A.',     initials: 'VD', detail: 'Tour operador · Argentina', discount: '-20 %' },
+        { name: 'Andes Travel Group',   initials: 'AT', detail: 'Mayorista · Chile',         discount: '-25 %' },
+        { name: 'Brasil Turismo Ltda.', initials: 'BT', detail: 'Mayorista · Brasil',        discount: '-22 %' },
+        { name: 'Corporativo Demo',     initials: 'CD', detail: 'Corporativo · Argentina',   discount: '-15 %' }
+      ],
+      flow: [
+        { step: '01', icon: 'file-signature', title: 'Cargás el acuerdo',        body: 'Un operador, su descuento y su cupo. Vive en Acuerdos de Venta, dentro de Reservas.', gds: false },
+        { step: '02', icon: 'key-round',      title: 'El operador entra al portal', body: 'Con su usuario ve la tarifa neta y su margen, no el precio público.', gds: false },
+        { step: '03', icon: 'globe',          title: 'O te encuentra por GDS',    body: 'Amadeus, Sabre o Travelport: la agencia corporativa te ve desde su terminal.', gds: true },
+        { step: '04', icon: 'calendar-plus',  title: 'La reserva entra al PMS',   body: 'Con el canal identificado, igual que una del motor o de una OTA.', gds: true },
+        { step: '05', icon: 'refresh-ccw',    title: 'Baja el cupo y se propaga', body: 'Un solo inventario: el Channel Manager avisa al resto de los canales.', gds: true }
+      ].map(f => ({ ...f,
+        chipBg: f.gds ? 'var(--prod-gds-light)' : '#E4E4E4',
+        chipFg: f.gds ? 'var(--prod-gds-dark)'  : '#4E4C4C' })),
+      hooks: [
+        { hook: 'warning-banner',      owner: 'header',            note: 'Aviso de propuesta — se borra cuando lleguen las capturas', gds: true },
+        { hook: 'rail',                owner: 'GdsRail',           note: 'Rail oscuro, activo en Reservas', gds: true },
+        { hook: 'omnibox',             owner: 'GdsTopbar',         note: 'Buscador del sistema', gds: true },
+        { hook: 'kpi-card',            owner: 'GdsConnections',    note: 'Los cuatro KPI del canal', gds: true },
+        { hook: 'gds-table',           owner: 'GdsConnections',    note: 'Tabla de sistemas: entrada y escala', gds: true },
+        { hook: 'gds-row',             owner: 'GdsConnections',    note: 'Filas escalonadas', gds: true },
+        { hook: 'gds-logo',            owner: 'GdsConnections',    note: 'Marca de letra: Amadeus, Sabre y Travelport no están en el banco', gds: true },
+        { hook: 'gds-status',          owner: 'GdsConnections',    note: 'Pendiente → Activo', gds: true },
+        { hook: 'b2b-header',          owner: 'B2bPortal',         note: 'Barra navy del portal, entra desde arriba', gds: false },
+        { hook: 'b2b-field',           owner: 'B2bPortal',         note: 'Campos del buscador, entrada escalonada', gds: false },
+        { hook: 'b2b-search',          owner: 'B2bPortal',         note: 'Buscar — dispara los resultados', gds: false },
+        { hook: 'b2b-room',            owner: 'B2bPortal',         note: 'Categorías, una por una', gds: false },
+        { hook: 'b2b-margin',          owner: 'B2bPortal',         note: 'El margen del operador: el remate del plano', gds: false },
+        { hook: 'channels-header',     owner: 'SalesChannels',     note: 'Título y CTA de la pantalla real', gds: false },
+        { hook: 'channel-tab',         owner: 'SalesChannels',     note: 'Las cinco pestañas; el subrayado rojo salta', gds: false },
+        { hook: 'channel-card',        owner: 'SalesChannels',     note: 'Tarjetas de canal disponible, entrada escalonada', gds: false },
+        { hook: 'channel-connect',     owner: 'SalesChannels',     note: 'CONECTAR — pulsa antes de pasar a Activos', gds: false },
+        { hook: 'agreement-row',       owner: 'B2bAgreements',     note: 'Filas de acuerdo', gds: false },
+        { hook: 'agreement-discount',  owner: 'B2bAgreements',     note: 'Pill de descuento, cuenta hacia el valor', gds: false },
+        { hook: 'agreement-status',    owner: 'B2bAgreements',     note: 'Pendiente → Activo', gds: false },
+        { hook: 'module-card',         owner: 'GdsB2bModuleCards', note: 'Dos tarjetas: entran una tras otra', gds: true },
+        { hook: 'flow-step',           owner: 'GdsB2bFlow',        note: 'Pasos que se encienden por turno', gds: true },
+        { hook: 'counter',             owner: 'varios',            note: 'Toda cifra animable de 0 al valor final', gds: true }
+      ].map(h => ({ ...h, color: h.gds ? 'var(--prod-gds-dark)' : '#4E4C4C' })),
+      pending: [
+        { title: 'Acceso a una cuenta con los módulos', body: 'Es lo único que hace falta. Si en el establecimiento de prueba no están contratados, alcanza con una cuenta demo interna que los tenga activos, o capturas de un hotel cliente con los datos tapados.' },
+        { title: 'Acuerdos de Venta ya llegó', body: 'La pantalla real está transcrita en la 10.C. En esa cuenta solo hay dos canales disponibles (Parity y RoomCloud, los dos conectores de PMS externo) y ninguno activo, lo que confirma que GDS y B2B no están contratados ahí. Falta ver las pestañas Activos, Pendientes y Solicitudes con contenido.' },
+        { title: 'Los nombres son inventados', body: 'Amadeus, Sabre, Travelport y Hotelbeds son los sistemas que Pxsol menciona públicamente, pero los códigos, los operadores y los números de acá son ficticios. No usar estas cifras en el video sin confirmar.' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

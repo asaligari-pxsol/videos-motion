@@ -1,0 +1,100 @@
+{
+ "escenario": "plano",
+ "shots": [
+  "inicio",
+  "fly",
+  "base",
+  "menuRes",
+  "drawerRes",
+  "drawerResLleno",
+  "drawerResAbajo",
+  "drawerRes2n",
+  "conRes",
+  "conRes2",
+  "menuBq",
+  "drawerBq",
+  "drawerBqLleno",
+  "conBq",
+  "conBq2"
+ ],
+ "rects": {
+  "railReservas": {
+   "x": 27,
+   "y": 204,
+   "w": 58,
+   "h": 16
+  },
+  "flyPlano": {
+   "x": 180,
+   "y": 587,
+   "w": 152,
+   "h": 20
+  },
+  "cellRes": {
+   "x": 404,
+   "y": 519,
+   "w": 8,
+   "h": 8
+  },
+  "miRes": {
+   "x": 521,
+   "y": 686,
+   "w": 119,
+   "h": 20
+  },
+  "inNom": {
+   "x": 1040,
+   "y": 466,
+   "w": 420,
+   "h": 50
+  },
+  "inApe": {
+   "x": 1476,
+   "y": 466,
+   "w": 420,
+   "h": 50
+  },
+  "resMas": {
+   "x": 1280,
+   "y": 818,
+   "w": 8,
+   "h": 8
+  },
+  "btnRes": {
+   "x": 1721,
+   "y": 1009,
+   "w": 175,
+   "h": 56
+  },
+  "cellBq": {
+   "x": 404,
+   "y": 629,
+   "w": 8,
+   "h": 8
+  },
+  "miBq": {
+   "x": 521,
+   "y": 689,
+   "w": 124,
+   "h": 20
+  },
+  "bqMas": {
+   "x": 1876,
+   "y": 441,
+   "w": 8,
+   "h": 8
+  },
+  "inMotivo": {
+   "x": 1040,
+   "y": 638,
+   "w": 856,
+   "h": 96
+  },
+  "btnBq": {
+   "x": 1727,
+   "y": 1009,
+   "w": 169,
+   "h": 56
+  }
+ }
+}

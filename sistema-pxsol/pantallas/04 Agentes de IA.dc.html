@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="design_doc_mode" content="canvas">
+<link rel="stylesheet" href="_ds/desing-system-pxsol-hoteles-web-97380cb3-9893-4f19-9f1c-4af222e7609b/colors_and_type.css">
+<link rel="stylesheet" href="_ds/desing-system-pxsol-hoteles-web-97380cb3-9893-4f19-9f1c-4af222e7609b/ui_kits/pms-app/pms.css">
+<link rel="stylesheet" href="_ds/desing-system-pxsol-hoteles-web-97380cb3-9893-4f19-9f1c-4af222e7609b/styles.css">
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<script src="_ds/desing-system-pxsol-hoteles-web-97380cb3-9893-4f19-9f1c-4af222e7609b/_ds_bundle.js"></script>
+<style>
+  body { margin: 0; background: #EDEDF0; }
+  a { color: var(--pxs-red); text-decoration: none; }
+  a:hover { color: var(--pxs-red-600); }
+  @keyframes meshDrift { 0% { transform: translate3d(0,0,0) scale(1.1); } 50% { transform: translate3d(-4%,3%,0) scale(1.25); } 100% { transform: translate3d(0,0,0) scale(1.1); } }
+</style>
+</helmet>
+
+<div style="font-family: var(--font-body); color: var(--fg-1); padding: 56px 64px 120px; display: flex; flex-direction: column; gap: 72px; max-width: 1560px; margin: 0 auto;">
+
+  <header style="display: flex; flex-direction: column; gap: 18px; border-bottom: 1px solid var(--pxs-stroke); padding-bottom: 32px;">
+    <div style="display: flex; align-items: center; gap: 14px;">
+      <span style="width: 12px; height: 12px; border-radius: 50%; background: var(--prod-agentes);"></span>
+      <span style="font-size: 12px; font-weight: 600; letter-spacing: .13em; text-transform: uppercase; color: var(--prod-agentes-dark);">Video televisor TV Hotelga · acento --prod-agentes #C3D100</span>
+    </div>
+    <h1 style="font-family: var(--font-display); font-size: 60px; font-weight: 500; letter-spacing: -0.03em; line-height: 1.02; margin: 0;">04 · Agentes de IA</h1>
+    <p style="max-width: 840px; font-size: 16px; line-height: 1.6; color: var(--fg-2); margin: 0;">Siete agentes que trabajan sobre el mismo PMS. No son chatbots: leen el inventario, las tarifas y el historial del huésped, y ejecutan la tarea. El de Reservas es el que cierra el flujo del Motor; el de Revenue es el que alimenta al RMS.</p>
+    <p style="max-width: 840px; font-size: 14px; line-height: 1.6; color: var(--fg-3); margin: 0;">Los avatares son los oficiales del banco de imágenes. Las pantallas del módulo Pxsol IA todavía no las tengo — está anotado abajo qué capturas faltan.</p>
+  </header>
+
+  <section data-component="AgentRoster" data-screen-label="04.A" style="display: flex; flex-direction: column; gap: 20px;">
+    <div style="display: flex; flex-direction: column; gap: 6px;">
+      <h2 style="font-family: var(--font-display); font-size: 34px; font-weight: 500; letter-spacing: -0.02em; margin: 0;">04.A · El equipo</h2>
+      <p style="max-width: 900px; font-size: 14px; color: var(--fg-3); margin: 0;">Los siete, cada uno con lo que hace y el producto sobre el que trabaja. En el video entran de a uno en círculo, con el color del producto que operan; Pxsol IA queda en el centro.</p>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px;">
+      <sc-for list="{{ agents }}" as="a" hint-placeholder-count="7">
+        <div data-anim="agent-card" style="background: #fff; border-radius: 18px; box-shadow: var(--shadow-card); padding: 26px 24px 24px; display: flex; flex-direction: column; gap: 16px; align-items: flex-start;">
+          <span data-anim="agent-avatar" style="width: 116px; height: 116px; background-repeat: no-repeat; background-position: center; background-size: contain; background-image: url({{ a.img }});"></span>
+          <div style="display: flex; flex-direction: column; gap: 5px;">
+            <span style="font-family: var(--font-display); font-size: 21px; font-weight: 500; letter-spacing: -0.01em; color: #0A0A0A;">{{ a.name }}</span>
+            <span style="font-size: 13.5px; line-height: 1.5; color: var(--fg-2);">{{ a.role }}</span>
+          </div>
+          <span style="margin-top: auto; display: flex; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 600; color: {{ a.chipFg }}; background: {{ a.chipBg }}; border-radius: 100px; padding: 6px 13px;"><span data-icon="{{ a.icon }}" style="display:inline-flex;width:14px;height:14px;"></span>{{ a.product }}</span>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <section data-component="AgentConversation" data-screen-label="04.B" style="display: flex; flex-direction: column; gap: 20px;">
+    <div style="display: flex; flex-direction: column; gap: 6px;">
+      <h2 style="font-family: var(--font-display); font-size: 34px; font-weight: 500; letter-spacing: -0.02em; margin: 0;">04.B · Conversación con acción</h2>
+      <p style="max-width: 900px; font-size: 14px; color: var(--fg-3); margin: 0;">La diferencia con un chatbot está en la columna derecha: mientras responde, el agente ejecuta. Cada burbuja tiene su acción correspondiente en el PMS, y las dos columnas se animan en paralelo.</p>
+    </div>
+    <div style="display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start;">
+      <div data-anim="chat-panel" style="width: 560px; flex: none; background: #fff; border: 1px solid var(--pxs-stroke); border-radius: 20px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="display: flex; align-items: center; gap: 14px; padding: 16px 22px; border-bottom: 1px solid var(--pxs-stroke-3);">
+          <img src="assets/agentes/reservas.png" alt="Agente de Reservas" style="width: 46px; height: 46px; object-fit: contain;">
+          <div style="display: flex; flex-direction: column;">
+            <span style="font-size: 16px; font-weight: 600; color: #0A0A0A;">Agente de Reservas</span>
+            <span style="display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--pxs-success);"><span style="width: 7px; height: 7px; border-radius: 50%; background: var(--pxs-success);"></span>Activo · responde en 4 s</span>
+          </div>
+          <span style="margin-left: auto; display: flex; align-items: center; gap: 7px; font-size: 12.5px; color: #555;"><span data-icon="message-circle" style="display:inline-flex;width:15px;height:15px;"></span>WhatsApp</span>
+        </div>
+        <div style="padding: 20px 22px 24px; display: flex; flex-direction: column; gap: 13px; background: var(--pxs-paper-3);">
+          <sc-for list="{{ chat }}" as="m" hint-placeholder-count="6">
+            <div data-anim="chat-bubble" style="align-self: {{ m.align }}; max-width: 84%; border-radius: {{ m.radius }}; padding: 13px 17px; font-size: 15px; line-height: 1.5; box-shadow: 0 1px 2px rgba(0,0,23,.06); background: {{ m.bg }}; color: {{ m.fg }};">{{ m.text }}</div>
+          </sc-for>
+          <div data-anim="chat-typing" style="align-self: flex-start; display: flex; gap: 5px; background: #fff; border-radius: 16px 16px 16px 4px; padding: 14px 18px;">
+            <span style="width: 7px; height: 7px; border-radius: 50%; background: #C4C4CC;"></span>
+            <span style="width: 7px; height: 7px; border-radius: 50%; background: #C4C4CC;"></span>
+            <span style="width: 7px; height: 7px; border-radius: 50%; background: #C4C4CC;"></span>
+          </div>
+        </div>
+      </div>
+
+      <div data-anim="action-rail" style="flex: 1; min-width: 380px; background: #fff; border: 1px solid var(--pxs-stroke); border-radius: 20px; padding: 24px 26px 26px; display: flex; flex-direction: column; gap: 18px;">
+        <span style="display: flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 600; color: #0A0A0A;"><span data-icon="zap" style="display:inline-flex;width:18px;height:18px;color:var(--prod-agentes-dark);"></span>Lo que hizo en el sistema</span>
+        <div style="display: flex; flex-direction: column;">
+          <sc-for list="{{ actions }}" as="a" hint-placeholder-count="5">
+            <div data-anim="agent-action" style="display: flex; gap: 14px; padding: 14px 0; border-top: 1px solid var(--pxs-stroke-3);">
+              <span style="width: 32px; height: 32px; border-radius: 9px; background: {{ a.bg }}; color: {{ a.fg }}; display: flex; align-items: center; justify-content: center; flex: none;"><span data-icon="{{ a.icon }}" style="display:inline-flex;width:16px;height:16px;"></span></span>
+              <div style="display: flex; flex-direction: column; gap: 2px;">
+                <span style="font-size: 14.5px; font-weight: 600; color: #0A0A0A;">{{ a.title }}</span>
+                <span style="font-size: 13.5px; line-height: 1.5; color: var(--fg-2);">{{ a.detail }}</span>
+              </div>
+              <span style="margin-left: auto; font-family: var(--font-mono); font-size: 11.5px; color: var(--fg-4); white-space: nowrap;">{{ a.at }}</span>
+            </div>
+          </sc-for>
+        </div>
+        <span style="align-self: flex-start; font-size: 13px; font-weight: 600; color: var(--prod-agentes-dark); background: var(--prod-agentes-light); border-radius: 100px; padding: 7px 14px;">Sin intervención humana</span>
+      </div>
+    </div>
+  </section>
+
+  <section data-component="AgentModuleCard" data-screen-label="04.C" style="display: flex; flex-direction: column; gap: 20px;">
+    <div style="display: flex; align-items: baseline; gap: 14px;">
+      <h2 style="font-family: var(--font-display); font-size: 34px; font-weight: 500; letter-spacing: -0.02em; margin: 0;">04.C · Tarjeta módulo</h2>
+      <span style="font-family: var(--font-mono); font-size: 12.5px; color: var(--fg-4);">Retrato 720 · agentes en turno</span>
+    </div>
+    <div style="position: relative; border-radius: 26px; overflow: hidden; padding: 56px 64px; background: #0B0B18; display: flex; flex-wrap: wrap; gap: 56px; align-items: center;">
+      <div data-anim="mesh-bg" style="position: absolute; inset: -20%; background: radial-gradient(38% 40% at 22% 26%, rgba(210,10,17,.85) 0%, rgba(210,10,17,0) 68%), radial-gradient(40% 42% at 78% 22%, rgba(124,19,205,.75) 0%, rgba(124,19,205,0) 70%), radial-gradient(46% 46% at 62% 84%, rgba(42,111,219,.8) 0%, rgba(42,111,219,0) 70%), #14001C; animation: meshDrift 20s ease-in-out infinite;"></div>
+
+      <div data-anim="module-card" style="position: relative; width: 720px; flex: none; background: rgba(255,255,255,0.72); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); border-radius: 28px; border: 1px solid rgba(255,255,255,0.6); box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 8px 24px rgba(0,0,0,.08), 0 32px 64px rgba(0,0,0,.10); padding: 36px 38px 38px; display: flex; flex-direction: column; gap: 26px;">
+        <div data-anim="module-header" style="display: flex; align-items: center; gap: 16px;">
+          <span style="width: 56px; height: 56px; border-radius: 16px; background: var(--prod-agentes); display: flex; align-items: center; justify-content: center; color: var(--prod-agentes-dark);"><span data-icon="sparkles" style="display:inline-flex;width:28px;height:28px;"></span></span>
+          <div style="display: flex; flex-direction: column; gap: 2px;">
+            <span style="font-family: var(--font-display); font-size: 26px; font-weight: 500; letter-spacing: -0.02em; color: #0A0A0A;">Agentes de IA</span>
+            <span style="font-size: 16px; color: #555555;">Trabajando ahora</span>
+          </div>
+          <span style="margin-left: auto; display: flex; align-items: baseline; gap: 4px;">
+            <span data-anim="counter" style="font-family: var(--font-display); font-size: 40px; font-weight: 500; color: var(--prod-agentes-dark);">7</span>
+            <span style="font-size: 15px; color: #555;">agentes</span>
+          </span>
+        </div>
+
+        <div style="display: flex; flex-direction: column;">
+          <sc-for list="{{ cardAgents }}" as="c" hint-placeholder-count="5">
+            <div data-anim="module-row" style="display: flex; align-items: center; gap: 15px; padding: 14px 2px; border-top: 1px solid rgba(0,0,23,.09);">
+              <span style="width: 44px; height: 44px; flex: none; background-repeat: no-repeat; background-position: center; background-size: contain; background-image: url({{ c.img }});"></span>
+              <div style="display: flex; flex-direction: column; gap: 1px; min-width: 0;">
+                <span style="font-size: 18px; font-weight: 600; color: #0A0A0A; white-space: nowrap;">{{ c.name }}</span>
+                <span style="font-size: 14px; color: #555555;">{{ c.task }}</span>
+              </div>
+              <span style="margin-left: auto; display: flex; align-items: center; gap: 7px; font-size: 13.5px; font-weight: 500; border-radius: 100px; padding: 6px 13px; white-space: nowrap; color: {{ c.fg }}; background: {{ c.bg }};"><span data-icon="{{ c.icon }}" style="display:inline-flex;width:14px;height:14px;"></span>{{ c.state }}</span>
+            </div>
+          </sc-for>
+        </div>
+
+        <div style="display: flex; align-items: center; gap: 16px; padding-top: 4px; border-top: 1px solid rgba(0,0,23,.09);">
+          <span style="font-size: 15.5px; color: #555;">Tareas resueltas hoy</span>
+          <span style="margin-left: auto; display: flex; align-items: baseline; gap: 6px;">
+            <span data-anim="counter" style="font-family: var(--font-display); font-size: 30px; font-weight: 500; color: var(--prod-agentes-dark);">248</span>
+            <span style="font-size: 15px; color: #555;">sin recepción</span>
+          </span>
+        </div>
+      </div>
+
+      <div style="position: relative; flex: 1; min-width: 280px; display: flex; flex-direction: column; gap: 14px;">
+        <span style="font-size: 12px; font-weight: 600; letter-spacing: .13em; text-transform: uppercase; color: rgba(255,255,255,.66);">En el video</span>
+        <p style="font-size: 15px; line-height: 1.7; color: rgba(255,255,255,.82); margin: 0;">Los avatares entran uno por uno con un rebote corto, y los estados pasan a resuelto en cascada. El "248" cuenta al final: es la cifra que resume el producto.</p>
+      </div>
+    </div>
+  </section>
+
+  <section data-component="AgentWorkflow" data-screen-label="04.D" style="display: flex; flex-direction: column; gap: 20px;">
+    <div style="display: flex; flex-direction: column; gap: 6px;">
+      <h2 style="font-family: var(--font-display); font-size: 34px; font-weight: 500; letter-spacing: -0.02em; margin: 0;">04.D · Workflow automático</h2>
+      <p style="max-width: 900px; font-size: 14px; color: var(--fg-3); margin: 0;">El disparador, las condiciones y las acciones. Es la pieza que explica que los agentes no improvisan: siguen un workflow que el hotel configura. Cada nodo se enciende por turno y la línea se dibuja entre ellos.</p>
+    </div>
+    <div data-anim="workflow" style="background: #fff; border: 1px solid var(--pxs-stroke); border-radius: 18px; padding: 34px 36px 38px; display: flex; flex-direction: column; gap: 20px;">
+      <sc-for list="{{ workflow }}" as="w" hint-placeholder-count="5">
+        <div data-anim="workflow-node" style="display: grid; grid-template-columns: 130px 1fr; gap: 24px; align-items: start; padding: 20px 0; border-top: 1px solid var(--pxs-stroke-3);">
+          <span style="display: flex; align-items: center; gap: 10px; font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: {{ w.kindFg }}; background: {{ w.kindBg }}; border-radius: 100px; padding: 7px 14px; justify-self: start;">{{ w.kind }}</span>
+          <div style="display: flex; align-items: flex-start; gap: 16px;">
+            <span style="width: 40px; height: 40px; border-radius: 12px; background: var(--pxs-paper-3); color: #0A0A0A; display: flex; align-items: center; justify-content: center; flex: none;"><span data-icon="{{ w.icon }}" style="display:inline-flex;width:20px;height:20px;"></span></span>
+            <div style="display: flex; flex-direction: column; gap: 4px;">
+              <span style="font-size: 18px; font-weight: 600; color: #0A0A0A;">{{ w.title }}</span>
+              <span style="font-size: 14.5px; line-height: 1.55; color: var(--fg-2);">{{ w.body }}</span>
+            </div>
+            <span style="margin-left: auto; display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--fg-3); white-space: nowrap;"><span style="width: 30px; height: 30px; background-repeat: no-repeat; background-position: center; background-size: contain; background-image: url({{ w.img }});"></span>{{ w.owner }}</span>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <section data-component="AgentMetrics" data-screen-label="04.E" style="display: flex; flex-direction: column; gap: 20px;">
+    <div style="display: flex; flex-direction: column; gap: 6px;">
+      <h2 style="font-family: var(--font-display); font-size: 34px; font-weight: 500; letter-spacing: -0.02em; margin: 0;">04.E · Métricas animables</h2>
+      <p style="max-width: 900px; font-size: 14px; color: var(--fg-3); margin: 0;">Cifras provisorias: son de un hotel demo, no datos reales de Pxsol. Si tenés números publicables del producto, decímelos y los reemplazo.</p>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px;">
+      <sc-for list="{{ metrics }}" as="m" hint-placeholder-count="4">
+        <div style="background: #fff; border-radius: 16px; box-shadow: var(--shadow-card); padding: 26px 24px; display: flex; flex-direction: column; gap: 8px;">
+          <span style="font-size: 13px; color: var(--fg-3);">{{ m.label }}</span>
+          <span style="display: flex; align-items: baseline; gap: 3px;">
+            <span data-anim="counter" style="font-family: var(--font-display); font-size: 46px; font-weight: 500; letter-spacing: -0.02em; color: #0A0A0A; line-height: 1;">{{ m.value }}</span>
+            <span style="font-family: var(--font-display); font-size: 22px; font-weight: 500; color: var(--fg-3);">{{ m.suffix }}</span>
+          </span>
+          <span style="font-size: 13px; color: var(--fg-2);">{{ m.note }}</span>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <section data-component="AgentAnimHooks" style="display: flex; flex-direction: column; gap: 20px;">
+    <h2 style="font-family: var(--font-display); font-size: 26px; font-weight: 500; letter-spacing: -0.02em; margin: 0;">Ganchos <code style="font-family: var(--font-mono); font-size: 22px;">data-anim</code> de la página 04</h2>
+    <div style="background: #fff; border: 1px solid var(--pxs-stroke); border-radius: 16px; overflow: hidden;">
+      <sc-for list="{{ hooks }}" as="h" hint-placeholder-count="12">
+        <div style="display: grid; grid-template-columns: 220px 230px 1fr; gap: 20px; padding: 12px 20px; border-bottom: 1px solid var(--pxs-stroke-3); align-items: center;">
+          <span style="font-family: var(--font-mono); font-size: 12.5px; color: var(--prod-agentes-dark);">{{ h.hook }}</span>
+          <span style="font-family: var(--font-mono); font-size: 12px; color: var(--fg-3);">{{ h.owner }}</span>
+          <span style="font-size: 13px; color: var(--fg-2);">{{ h.note }}</span>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <section style="display: flex; flex-direction: column; gap: 16px; border-top: 1px solid var(--pxs-stroke); padding-top: 32px;">
+    <h2 style="font-family: var(--font-display); font-size: 26px; font-weight: 500; letter-spacing: -0.02em; margin: 0;">Lo que necesito para cerrar esta página</h2>
+    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;">
+      <sc-for list="{{ pending }}" as="p" hint-placeholder-count="3">
+        <div style="background: #fff; border: 1px solid var(--pxs-stroke); border-radius: 14px; padding: 18px 20px; display: flex; flex-direction: column; gap: 6px;">
+          <span style="font-size: 13.5px; font-weight: 600; color: var(--fg-1);">{{ p.title }}</span>
+          <span style="font-size: 13px; line-height: 1.55; color: var(--fg-2);">{{ p.body }}</span>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1680,&quot;height&quot;:1100}}">
+class Component extends DCLogic {
+  componentDidMount() { this.paintIcons(); }
+  componentDidUpdate() { this.paintIcons(); }
+  paintIcons() {
+    const paint = () => {
+      const L = window.lucide;
+      if (!L || !L.icons) return;
+      document.querySelectorAll('span[data-icon]').forEach(el => {
+        const name = el.getAttribute('data-icon');
+        if (!name || el.__icon === name) return;
+        const key = name.replace(/(^|-)([a-z0-9])/g, (m, a, c) => c.toUpperCase());
+        const node = L.icons[key] || L.icons[name];
+        if (!node) return;
+        const svg = L.createElement(node);
+        svg.setAttribute('width', '100%');
+        svg.setAttribute('height', '100%');
+        svg.style.display = 'block';
+        el.innerHTML = '';
+        el.appendChild(svg);
+        el.__icon = name;
+      });
+    };
+    if (!this._iconObs) {
+      let t = null;
+      this._iconObs = new MutationObserver(() => { clearTimeout(t); t = setTimeout(paint, 30); });
+      this._iconObs.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['data-icon'] });
+    }
+    paint(); setTimeout(paint, 300); setTimeout(paint, 1200);
+  }
+  componentWillUnmount() { if (this._iconObs) this._iconObs.disconnect(); }
+  renderVals() {
+    const done = { fg: '#176A46', bg: '#E4F4EC' };
+    const live = { fg: '#5A6100', bg: '#E8F07A' };
+    const A = p => `assets/agentes/${p}.png`;
+
+    return {
+      agents: [
+        { name: 'Pxsol IA',   img: A('pxsol-ia'), role: 'Coordina a los demás agentes y responde lo que no entra en ninguna especialidad.', product: 'Todo el sistema', icon: 'sparkles',        chipFg: 'var(--prod-agentes-dark)', chipBg: 'var(--prod-agentes-light)' },
+        { name: 'Reservas',   img: A('reservas'), role: 'Cotiza, responde consultas de disponibilidad y cierra reservas directas.', product: 'Motor de Reservas', icon: 'calendar-search', chipFg: 'var(--prod-motor-dark)',   chipBg: 'var(--prod-motor-light)' },
+        { name: 'Recepción',  img: A('recepcion'), role: 'Check-in, check-out y pedidos del huésped durante la estadía.', product: 'PMS', icon: 'building-2',      chipFg: 'var(--prod-pms-dark)',     chipBg: 'var(--prod-pms-light)' },
+        { name: 'Revenue',    img: A('revenue'), role: 'Vigila la demanda y propone ajustes de tarifa por fecha.', product: 'RMS', icon: 'trending-up',     chipFg: 'var(--prod-rms-dark)',     chipBg: 'var(--prod-rms-light)' },
+        { name: 'Customer Experience', img: A('customer-experience'), role: 'Reseñas, encuestas y seguimiento posterior a la estadía.', product: 'GRO', icon: 'star', chipFg: '#113D83', chipBg: '#E8F2FF' },
+        { name: 'Marketing',  img: A('marketing'), role: 'Campañas, segmentación y envíos automáticos a la base de huéspedes.', product: 'CRM', icon: 'mail',            chipFg: 'var(--prod-crm-dark)',     chipBg: 'var(--prod-crm-light)' },
+        { name: 'Operaciones',img: A('operaciones'), role: 'Limpieza, mantenimiento y tareas del equipo, asignadas y seguidas.', product: 'PMS · Operaciones', icon: 'clipboard-check', chipFg: 'var(--prod-pms-dark)', chipBg: 'var(--prod-pms-light)' }
+      ],
+      chat: [
+        { who: 'guest', text: 'Hola, quiero algo para el finde largo. Somos dos.' },
+        { who: 'agent', text: 'Hola Camila. Para el 14 al 16 de agosto tengo Doble Superior con desayuno a US$ 234 la noche.' },
+        { who: 'agent', text: 'Ese fin de semana el hotel está al 87 %, así que la tarifa sube el lunes. Te puedo tomar la reserva ahora al valor de hoy.' },
+        { who: 'guest', text: '¿Incluye el spa?' },
+        { who: 'agent', text: 'No, pero tengo el pack Spa & Relax: las dos noches más circuito de spa para dos, US$ 412 en total.' },
+        { who: 'guest', text: 'Ese me interesa. Reservalo.' }
+      ].map(m => m.who === 'guest'
+        ? { ...m, align: 'flex-end',   bg: 'var(--prod-agentes)', fg: '#2D3000', radius: '16px 16px 4px 16px' }
+        : { ...m, align: 'flex-start', bg: '#fff',                fg: '#2B2B33', radius: '16px 16px 16px 4px' }),
+      actions: [
+        { title: 'Consultó disponibilidad',   detail: 'Tarifas y Disponibilidad · 14 → 16 ago',        icon: 'search',           at: '0:02', ...done },
+        { title: 'Leyó el escenario activo',  detail: 'FIN DE SEMANA (+15 %) aplicado al intervalo',   icon: 'badge-dollar-sign', at: '0:03', ...done },
+        { title: 'Ofreció el pack',           detail: 'Spa & Relax · Promociones y Vouchers',          icon: 'gift',             at: '0:11', ...done },
+        { title: 'Creó la reserva',           detail: 'Motor directo · Camila Ferreyra · US$ 412',     icon: 'calendar-plus',     at: '0:14', ...done },
+        { title: 'Bajó el cupo',              detail: 'Channel Manager propagando a 18 canales',       icon: 'refresh-ccw',       at: '0:14', ...live }
+      ],
+      cardAgents: [
+        { name: 'Reservas',   img: A('reservas'),   task: 'Cotizó y cerró 6 consultas',      state: 'Resuelto',  icon: 'check-circle-2', ...done },
+        { name: 'Recepción',  img: A('recepcion'),  task: 'Check-in de 12 huéspedes',        state: 'Resuelto',  icon: 'check-circle-2', ...done },
+        { name: 'Revenue',    img: A('revenue'),    task: 'Propuso 4 ajustes de tarifa',     state: 'A revisar', icon: 'clock',          ...live },
+        { name: 'Marketing',  img: A('marketing'),  task: 'Envió la campaña de temporada',   state: 'Resuelto',  icon: 'check-circle-2', ...done },
+        { name: 'Operaciones',img: A('operaciones'),task: 'Asignó 41 tareas de limpieza',    state: 'En curso',  icon: 'refresh-ccw',    ...live }
+      ],
+      workflow: [
+        { kind: 'Disparador', icon: 'message-circle',  title: 'Entra un mensaje por WhatsApp',       body: 'Cualquier consulta al número del hotel, a cualquier hora.', owner: 'Reservas',   img: A('reservas'),   kindFg: 'var(--prod-agentes-dark)', kindBg: 'var(--prod-agentes-light)' },
+        { kind: 'Condición',  icon: 'git-branch',      title: 'Si pregunta por disponibilidad',      body: 'El agente clasifica la intención antes de responder. Si es un reclamo, deriva a Customer Experience.', owner: 'Pxsol IA', img: A('pxsol-ia'), kindFg: '#113D83', kindBg: '#E8F2FF' },
+        { kind: 'Acción',     icon: 'search',          title: 'Lee tarifas y disponibilidad reales', body: 'Consulta el PMS en vivo, con el escenario del intervalo ya aplicado. No inventa precios.', owner: 'Reservas', img: A('reservas'), kindFg: 'var(--prod-motor-dark)', kindBg: 'var(--prod-motor-light)' },
+        { kind: 'Acción',     icon: 'calendar-plus',   title: 'Crea la reserva directa',             body: 'Entra al PMS como reserva de motor directo. Cero comisión de OTA.', owner: 'Reservas', img: A('reservas'), kindFg: 'var(--prod-motor-dark)', kindBg: 'var(--prod-motor-light)' },
+        { kind: 'Acción',     icon: 'clipboard-check', title: 'Avisa a Operaciones',                 body: 'La habitación entra en la planilla de limpieza para la fecha de llegada.', owner: 'Operaciones', img: A('operaciones'), kindFg: 'var(--prod-pms-dark)', kindBg: 'var(--prod-pms-light)' }
+      ],
+      metrics: [
+        { label: 'Consultas resueltas hoy',   value: '248', suffix: '',  note: 'Sin pasar por recepción' },
+        { label: 'Tiempo medio de respuesta', value: '4',   suffix: 's', note: 'A cualquier hora del día' },
+        { label: 'Cobertura',                 value: '24',  suffix: '/7', note: 'Incluye feriados y madrugada' },
+        { label: 'Agentes en turno',          value: '7',   suffix: '',  note: 'Uno por área del hotel' }
+      ],
+      hooks: [
+        { hook: 'agent-card',    owner: 'AgentRoster',       note: 'Tarjetas del equipo, entrada escalonada' },
+        { hook: 'agent-avatar',  owner: 'AgentRoster',       note: 'Avatar oficial, rebote corto al entrar' },
+        { hook: 'chat-panel',    owner: 'AgentConversation', note: 'Panel del chat' },
+        { hook: 'chat-bubble',   owner: 'AgentConversation', note: 'Burbujas, una por una' },
+        { hook: 'chat-typing',   owner: 'AgentConversation', note: 'Puntos de tipeo entre burbujas' },
+        { hook: 'action-rail',   owner: 'AgentConversation', note: 'Columna de acciones, en paralelo al chat' },
+        { hook: 'agent-action',  owner: 'AgentConversation', note: 'Cada acción se encienden con su burbuja' },
+        { hook: 'module-card',   owner: 'AgentModuleCard',   note: 'Frame B: deriva y rotación 3D' },
+        { hook: 'module-row',    owner: 'AgentModuleCard',   note: 'Filas de agente, estados en cascada' },
+        { hook: 'workflow-node', owner: 'AgentWorkflow',     note: 'Nodos que se encienden por turno' },
+        { hook: 'counter',       owner: 'varios',            note: 'Toda cifra animable de 0 al valor final' },
+        { hook: 'mesh-bg',       owner: 'fondo',             note: 'Deriva del mesh, ciclo de 20 s' }
+      ],
+      pending: [
+        { title: 'El módulo Pxsol IA', body: 'No tengo ninguna captura del módulo real. En el sidebar del PMS aparece con candado. Necesito: la pantalla del módulo, un hilo de Conversaciones con un agente, y la configuración de un workflow. Sin eso, la 04.B y la 04.D son estructura propuesta, no transcripción.' },
+        { title: 'El archivo de marketing', body: 'El link de Claude design que me pasaste pide sesión, no puedo abrirlo. Si me pegás el texto o lo subís al proyecto, alineo los nombres de los agentes, la copia y el orden con esa versión.' },
+        { title: 'Cifras publicables', body: 'Las métricas de la 04.E son de un hotel demo. Si Pxsol tiene números oficiales de tiempo de respuesta o consultas resueltas, los reemplazo.' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

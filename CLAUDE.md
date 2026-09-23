@@ -4,6 +4,12 @@ Proyecto de Remotion para el video vertical del televisor del stand de Pxsol en 
 
 **Usá siempre la skill `/remotion-best-practices` al trabajar en este repo.**
 
+> **¿Es un video de producto con pantallas de Pxsol (PMS, módulos) y no el televisor de
+> Hotelga?** Leé **`KIT-VIDEOS.md`**: el sistema de diseño está en `sistema-pxsol/`, el proyecto
+> de referencia en `videos-pms-comercial/` y la receta aprobada en
+> `videos-pms-comercial/APRENDIZAJES.md`. Cargá las skills `pxsol-diseno` y
+> `pxsol-video-pantallas`.
+
 ## Qué es esto
 
 Video en loop, 1080×1920, 30 fps, ~55 segundos, que se proyecta en un televisor vertical del stand.
