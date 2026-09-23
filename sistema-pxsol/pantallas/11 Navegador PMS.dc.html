@@ -731,7 +731,7 @@
               <div style="display: flex; flex-direction: column; gap: 14px;">
                 <div style="display: flex; align-items: center; gap: 16px;">
                   <span style="font-size: 20px; font-weight: 600; color: #0A0A0A;">Novedades</span>
-                  <span style="margin-left: auto; display: flex; align-items: center; gap: 10px; font-size: 16px; color: #0A0A0A; border: 1px solid #D2D2D2; border-radius: 8px; padding: 11px 18px;">Nueva novedad (interno) <span data-icon="plus" style="display:inline-flex;width:17px;height:17px;"></span></span>
+                  <span style="margin-left: auto; display: flex; align-items: center; gap: 10px; font-size: 16px; color: #0A0A0A; border: 1px solid #D2D2D2; border-radius: 8px; padding: 11px 18px; white-space: nowrap;">Nueva novedad <span data-icon="plus" style="display:inline-flex;width:17px;height:17px;"></span></span>
                 </div>
                 <sc-for list="{{ news }}" as="n" hint-placeholder-count="2">
                   <div style="border: 1px solid #ECECF1; border-radius: 12px; padding: 20px 22px; display: flex; flex-direction: column; gap: 10px;">
@@ -764,7 +764,7 @@
               <div style="display: flex; flex-direction: column; gap: 14px;">
                 <div style="display: flex; align-items: center; gap: 16px;">
                   <span style="font-size: 20px; font-weight: 600; color: #0A0A0A;">Avisos del sistema</span>
-                  <span style="margin-left: auto; display: flex; align-items: center; gap: 10px; font-size: 16px; color: #0A0A0A; border: 1px solid #D2D2D2; border-radius: 8px; padding: 11px 18px;">Nuevo aviso (interno) <span data-icon="plus" style="display:inline-flex;width:17px;height:17px;"></span></span>
+                  <span style="margin-left: auto; display: flex; align-items: center; gap: 10px; font-size: 16px; color: #0A0A0A; border: 1px solid #D2D2D2; border-radius: 8px; padding: 11px 18px; white-space: nowrap;">Nuevo aviso <span data-icon="plus" style="display:inline-flex;width:17px;height:17px;"></span></span>
                 </div>
                 <div style="border: 1px solid #ECECF1; border-radius: 12px; padding: 40px 30px; display: flex; flex-direction: column; align-items: center; gap: 22px;">
                   <span data-icon="flag" style="display:inline-flex;width:64px;height:64px;color:#C4C4CC;"></span>
@@ -1444,7 +1444,7 @@
           </div>
           <div style="display: flex; align-items: center; gap: 16px; background: #EDEDF0; border-radius: 12px; padding: 20px 24px;">
             <span style="width: 40px; height: 40px; border-radius: 10px; background: #fff; display: flex; align-items: center; justify-content: center; flex: none;"><span data-icon="info" style="display:inline-flex;width:20px;height:20px;color:#555;"></span></span>
-            <span style="font-size: 16.5px; color: #2B2B33;"><strong style="color: #0A0A0A;">RMS en beta</strong> · al aplicar un escenario, la tarifa se escribe en tu PMS y se sincroniza a tus canales conectados.</span>
+            <span style="font-size: 16.5px; color: #2B2B33;"><strong style="color: #0A0A0A;">Tarifas sincronizadas</strong> · al aplicar un escenario, la tarifa se escribe en tu PMS y se sincroniza a tus canales conectados.</span>
           </div>
           <div style="display: flex; flex-wrap: wrap; gap: 22px; align-items: stretch;">
             <div style="width: 380px; flex: none; background: #F2F2F4; border-radius: 12px; padding: 24px; display: flex; flex-direction: column; align-items: center; gap: 12px;">
@@ -1671,6 +1671,115 @@
               </div>
             </sc-for>
           </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ isMod }}" hint-placeholder-val="{{ false }}">
+        <div style="flex: 1; overflow: auto; padding: 30px 40px 40px; display: flex; flex-direction: column; gap: 24px; background: #F6F7FB;">
+          <div style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: 20px;">
+            <div style="display: flex; flex-direction: column; gap: 8px; flex: 1; min-width: 520px;">
+              <span style="display: flex; align-items: center; gap: 14px;">
+                <span style="font-size: 30px; font-weight: 500; color: #0A0A0A;">{{ mod.title }}</span>
+                <sc-if value="{{ mod.hasCount }}" hint-placeholder-val="{{ false }}"><span style="font-size: 16px; color: #2A6FDB; border: 1px solid #B7C9E6; border-radius: 100px; padding: 3px 12px;">{{ mod.count }}</span></sc-if>
+              </span>
+              <span style="max-width: 900px; font-size: 18px; line-height: 1.55; color: #6B6B75;">{{ mod.sub }}</span>
+            </div>
+            <span style="display: flex; flex-wrap: wrap; gap: 12px; flex: none;">
+              <sc-for list="{{ mod.actions }}" as="a" hint-placeholder-count="3">
+                <span onClick="{{ a.onClick }}" style="display: flex; align-items: center; gap: 9px; font-size: 16.5px; font-weight: 600; border: 1.5px solid #D20A11; border-radius: 8px; padding: 12px 18px; cursor: pointer; color: {{ a.fg }}; background: {{ a.bg }};"><span data-icon="{{ a.icon }}" style="display:inline-flex;width:17px;height:17px;"></span>{{ a.label }}</span>
+              </sc-for>
+            </span>
+          </div>
+
+          <sc-if value="{{ mod.hasDark }}" hint-placeholder-val="{{ false }}">
+            <div style="position: relative; overflow: hidden; background: #00001A; border-radius: 16px; padding: 34px 34px 30px; display: grid; grid-template-columns: 1fr 1fr; gap: 40px;">
+              <span style="position: absolute; right: -80px; top: -110px; width: 360px; height: 360px; border-radius: 50%; background: #0B1A4A;"></span>
+              <sc-for list="{{ mod.dark }}" as="d" hint-placeholder-count="2">
+                <div style="position: relative; display: flex; flex-direction: column; gap: 14px;">
+                  <span style="font-size: 14.5px; font-weight: 600; letter-spacing: .08em; color: #C7CDD4;">{{ d.label }}</span>
+                  <span style="display: flex; align-items: center; gap: 18px;"><span style="font-size: 52px; font-weight: 600; color: #fff; letter-spacing: -0.02em;">{{ d.value }}</span><sc-if value="{{ d.badge }}" hint-placeholder-val="{{ false }}"><span style="font-size: 16px; color: #fff; background: rgba(255,255,255,.12); border-radius: 100px; padding: 8px 16px;">{{ d.badge }}</span></sc-if></span>
+                  <span style="height: 1px; background: rgba(255,255,255,.14); display: block;"></span>
+                  <sc-for list="{{ d.rows }}" as="r" hint-placeholder-count="4">
+                    <span style="display: flex; justify-content: space-between; gap: 20px; font-size: 16.5px; color: #E6EAEF;">{{ r.k }}<span style="font-weight: 600; color: #fff;">{{ r.v }}</span></span>
+                  </sc-for>
+                </div>
+              </sc-for>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ mod.hasKpis }}" hint-placeholder-val="{{ false }}">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 18px;">
+              <sc-for list="{{ mod.kpis }}" as="k" hint-placeholder-count="5">
+                <div style="border-radius: 12px; padding: 20px 22px; display: flex; flex-direction: column; gap: 8px; border: 1.5px solid {{ k.border }}; background: {{ k.bg }};">
+                  <span style="display: flex; align-items: center; justify-content: space-between; font-size: 16.5px; color: #555;">{{ k.label }}<span data-icon="{{ k.icon }}" style="display:inline-flex;width:21px;height:21px;color:{{ k.fg }};"></span></span>
+                  <span style="font-size: 30px; font-weight: 600; letter-spacing: -0.01em; color: {{ k.fg }};">{{ k.value }}</span>
+                  <span style="font-size: 14.5px; color: #777;">{{ k.note }}</span>
+                </div>
+              </sc-for>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ mod.hasTabs }}" hint-placeholder-val="{{ false }}">
+            <span style="align-self: flex-start; display: flex; flex-wrap: wrap; gap: 6px; background: #fff; border: 1px solid #ECECF1; border-radius: 100px; padding: 5px;">
+              <sc-for list="{{ mod.tabs }}" as="t" hint-placeholder-count="5">
+                <span onClick="{{ t.onClick }}" style="font-size: 16px; font-weight: 500; border-radius: 100px; padding: 9px 18px; cursor: pointer; color: {{ t.fg }}; background: {{ t.bg }};">{{ t.label }}</span>
+              </sc-for>
+            </span>
+          </sc-if>
+
+          <sc-if value="{{ mod.hasSteps }}" hint-placeholder-val="{{ false }}">
+            <div style="background: #fff; border: 1px solid #ECECF1; border-radius: 14px; padding: 24px 22px 18px; display: flex; flex-direction: column; gap: 12px;">
+              <span style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px;"><span style="font-size: 19px; font-weight: 600; color: #0A0A0A;">{{ mod.stepsTitle }}</span><span style="font-size: 16px; color: #6B6B75;">{{ mod.stepsProgress }}</span></span>
+              <span style="width: 260px; height: 5px; border-radius: 100px; background: #ECECF1; overflow: hidden; display: block;"><span style="display: block; height: 100%; background: #D20A11; width: {{ mod.stepsPct }};"></span></span>
+              <sc-for list="{{ mod.steps }}" as="st" hint-placeholder-count="6">
+                <div style="display: flex; align-items: center; gap: 16px; padding: 12px; border-radius: 6px; background: {{ st.rowBg }};">
+                  <span style="width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex: none; font-size: 14px; font-weight: 600; background: {{ st.dotBg }}; color: {{ st.dotFg }};">{{ st.mark }}</span>
+                  <div style="display: flex; flex-direction: column; gap: 4px; flex: 1; min-width: 0;">
+                    <span style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px;"><span style="font-size: 17.5px; color: #0A0A0A;">{{ st.title }}</span><span style="font-size: 14.5px; border-radius: 100px; padding: 2px 11px; color: {{ st.pillFg }}; background: {{ st.pillBg }};">{{ st.pill }}</span><span style="font-size: 15px; color: #777;">{{ st.who }}</span></span>
+                    <span style="font-size: 15.5px; color: #6B6B75;">{{ st.body }}</span>
+                  </div>
+                  <sc-if value="{{ st.cta }}" hint-placeholder-val="{{ false }}"><span onClick="{{ st.onClick }}" style="flex: none; font-size: 15.5px; color: #0A0A0A; border: 1px solid #D2D2D2; border-radius: 6px; padding: 10px 14px; cursor: pointer;">{{ st.cta }}</span></sc-if>
+                </div>
+              </sc-for>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ mod.hasCards }}" hint-placeholder-val="{{ false }}">
+            <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 20px;">
+              <sc-for list="{{ mod.cards }}" as="c" hint-placeholder-count="6">
+                <div onClick="{{ c.onClick }}" style="background: #fff; border: 1px solid #ECECF1; border-radius: 14px; padding: 22px 24px; display: flex; flex-direction: column; gap: 14px; cursor: pointer;">
+                  <span style="display: flex; align-items: center; gap: 10px;"><span style="font-size: 22px; font-weight: 500; color: #0A0A0A; flex: 1; min-width: 0;">{{ c.title }}</span><span data-icon="more-horizontal" style="display:inline-flex;width:20px;height:20px;color:#555;"></span></span>
+                  <span style="display: flex; flex-wrap: wrap; gap: 8px;">
+                    <sc-for list="{{ c.tags }}" as="t" hint-placeholder-count="2"><span style="font-size: 14.5px; border-radius: 100px; padding: 4px 12px; color: {{ t.fg }}; background: {{ t.bg }};">{{ t.label }}</span></sc-for>
+                  </span>
+                  <span style="height: 150px; border: 1px solid #ECECF1; border-radius: 10px; background: #FAFAFB; display: flex; align-items: center; justify-content: center;"><span data-icon="{{ c.icon }}" style="display:inline-flex;width:84px;height:84px;color:{{ c.iconFg }};"></span></span>
+                  <sc-for list="{{ c.lines }}" as="l" hint-placeholder-count="3">
+                    <span style="display: flex; justify-content: space-between; gap: 14px; font-size: 16px; color: #6B6B75;">{{ l.k }}<span style="font-weight: 500; color: #0A0A0A;">{{ l.v }}</span></span>
+                  </sc-for>
+                </div>
+              </sc-for>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ mod.hasTable }}" hint-placeholder-val="{{ false }}">
+            <div style="background: #fff; border: 1px solid #ECECF1; border-radius: 14px; padding: 20px 20px 8px; display: flex; flex-direction: column; gap: 16px;">
+              <sc-if value="{{ mod.hasTableTitle }}" hint-placeholder-val="{{ false }}">
+                <span style="display: flex; flex-direction: column; gap: 4px; padding: 4px 4px 0;"><span style="font-size: 21px; font-weight: 500; color: #0A0A0A;">{{ mod.tableTitle }}</span><span style="font-size: 16px; color: #6B6B75;">{{ mod.tableSub }}</span></span>
+              </sc-if>
+              <div style="border: 1px solid #ECECF1; border-radius: 10px; overflow: hidden;">
+                <div style="display: grid; gap: 14px; align-items: center; padding: 15px 20px; background: #FAFAFB; grid-template-columns: {{ mod.grid }};">
+                  <sc-for list="{{ mod.cols }}" as="c" hint-placeholder-count="6"><span style="font-size: 14px; font-weight: 500; letter-spacing: .05em; color: #555;">{{ c.label }}</span></sc-for>
+                </div>
+                <sc-for list="{{ mod.rows }}" as="r" hint-placeholder-count="7">
+                  <div onClick="{{ r.onClick }}" style="display: grid; gap: 14px; align-items: center; padding: 15px 20px; border-top: 1px solid #F2F2F5; cursor: pointer; grid-template-columns: {{ mod.grid }};">
+                    <sc-for list="{{ r.cells }}" as="x" hint-placeholder-count="6">
+                      <span style="justify-self: start; font-size: 16.5px; border-radius: 100px; padding: {{ x.pad }}; font-weight: {{ x.w }}; color: {{ x.fg }}; background: {{ x.bg }};">{{ x.v }}</span>
+                    </sc-for>
+                  </div>
+                </sc-for>
+              </div>
+            </div>
+          </sc-if>
         </div>
       </sc-if>
 
@@ -3024,7 +3133,7 @@ class Component extends DCLogic {
       { id: 'marketing',   label: 'Marketing', icon: 'megaphone',
         tip: 'Campañas, promociones y comunicación con tus huéspedes.',
         items: [
-          { id: 'm0',        label: 'Panel de Marketing',    icon: 'layout-grid', tag: 'BETA' },
+          { id: 'm0',        label: 'Panel de Marketing',    icon: 'layout-grid' },
           { id: 'm4',        label: 'Email Marketing',       icon: 'mail' },
           { id: 'm5',        label: 'Plantillas de correo',  icon: 'file-text' },
           { id: 'm6',        label: 'Plantillas',            icon: 'file-text' },
@@ -3055,21 +3164,37 @@ class Component extends DCLogic {
       { id: 'servicios',   label: 'Servicios', icon: 'martini',
         tip: 'Punto de venta, restó y servicios del hotel.',
         items: [
-          { id: 'posinv', label: 'Inventario',       icon: 'package' },
-          { id: 's2',     label: 'Punto de Venta',   icon: 'store' },
-          { id: 's3',     label: 'Cartas',           icon: 'utensils' }
+          { id: 'posmenu',     label: 'Carta / Menú',      icon: 'utensils' },
+          { id: 'posmesas',    label: 'Plano de mesas',    icon: 'layout-grid' },
+          { id: 'posqr',       label: 'QRs',               icon: 'qr-code' },
+          { id: 'insumos',     label: 'Inventario',        icon: 'package' },
+          { id: 'posdespacho', label: 'Puntos de despacho',icon: 'chef-hat' },
+          { id: 'posroom',     label: 'Room Service',      icon: 'concierge-bell' },
+          { id: 'mozos',       label: 'Mozos',             icon: 'users' }
         ] },
       { id: 'rms',         label: 'RMS',       icon: 'activity',
         tip: 'Revenue management: tarifas sugeridas y pace.',
         items: [
-          { id: 'rmsdiario', label: 'Diario',              icon: 'layout-dashboard' },
-          { id: 'rmsgrilla', label: 'Grilla de decisión',  icon: 'table' }
+          { id: 'rmspuesta', label: 'Puesta en marcha',    icon: 'check-circle-2' },
+          { id: 'rmsdiario', label: 'Diario',              icon: 'book-open' },
+          { id: 'rmsgrilla', label: 'Grilla de decisión',  icon: 'table' },
+          { id: 'rmsreglas', label: 'Reglas',              icon: 'git-branch' },
+          { id: 'rmspresu',  label: 'Presupuesto',         icon: 'target' },
+          { id: 'rmsagente', label: 'Agente IA',           icon: 'bot' },
+          { id: 'rmscomp',   label: 'Set competitivo',     icon: 'bar-chart-3' },
+          { id: 'rmsconfig', label: 'Configuración',       icon: 'settings', group: true },
+          { id: 'rmsplanes', label: 'Planes',              icon: 'file-text' }
         ] },
       { id: 'huesped',     label: 'Huesped+',  icon: 'user-round-plus',
         tip: 'La guía digital del hotel y las tareas que genera.',
         items: [
-          { id: 'directory', label: 'Hotel Directory', icon: 'book-open' },
-          { id: 'tareas',    label: 'Tareas',          icon: 'clipboard-list', badge: '48' }
+          { id: 'directory',     label: 'Hotel Directory', icon: 'book-open' },
+          { id: 'encuestas',     label: 'Encuestas',       icon: 'message-square-quote', tag: 'PRÓXIMAMENTE' },
+          { id: 'mensajes',      label: 'Mensajes',        icon: 'message-square' },
+          { id: 'hptareas',      label: 'Tareas',          icon: 'square-check' },
+          { id: 'limpieza',      label: 'Housekeeping',    icon: 'brush', tag: 'APP', group: true },
+          { id: 'mantenimiento', label: 'Mantenimiento',   icon: 'wrench', tag: 'APP' },
+          { id: 'llave',         label: 'Llave digital',   icon: 'key-round' }
         ] },
       { id: 'ia',          label: 'Pxsol IA',  icon: 'sparkles',
         tip: 'Los agentes de IA que trabajan sobre tu operación.',
@@ -3080,8 +3205,10 @@ class Component extends DCLogic {
       { id: 'ads',         label: 'Hotel Ads', icon: 'bar-chart-3',
         tip: 'Campañas de publicidad y panel de analytics.',
         items: [
-          { id: 'analytics', label: 'Panel de Analytics', icon: 'activity' },
-          { id: 'a2',        label: 'Campañas',           icon: 'send' }
+          { id: 'analytics', label: 'Tráfico',     icon: 'activity' },
+          { id: 'adsdist',   label: 'Ads',         icon: 'megaphone' },
+          { id: 'adsinv',    label: 'Inversión',   icon: 'hand-coins', group: true },
+          { id: 'adsfact',   label: 'Facturación', icon: 'receipt' }
         ] }
     ];
   }
@@ -3654,11 +3781,147 @@ class Component extends DCLogic {
       inicio: 1, reservas: 1, plano: 1, tarifas: 1, escenarios: 1, canales: 1, acuerdos: 1,
       bandeja: 1, plantillas: 1, rmsdiario: 1, rmsgrilla: 1, directory: 1, tareas: 1,
       posinv: 1, caja: 1, proveedores: 1, facturacion: 1, recaudadoras: 1, analytics: 1,
-      agentes: 1, sitios: 1, limpieza: 1, mantenimiento: 1, rrss: 1, mylinks: 1, cajadiaria: 1, estadohab: 1
+      agentes: 1, sitios: 1, limpieza: 1, mantenimiento: 1, rrss: 1, mylinks: 1, cajadiaria: 1, estadohab: 1,
+      posmenu: 1, posmesas: 1, posqr: 1, insumos: 1, posdespacho: 1, posroom: 1, mozos: 1,
+      rmspuesta: 1, rmsreglas: 1, rmspresu: 1, rmsagente: 1, rmscomp: 1, rmsconfig: 1, rmsplanes: 1,
+      adsdist: 1, adsinv: 1, adsfact: 1, mensajes: 1, hptareas: 1, llave: 1
+    };
+    const T = { ok: ['#176A46', '#E4F4EC'], warn: ['#7A6600', 'rgba(241,194,0,.22)'], bad: ['#B3090F', '#FCE2E3'], info: ['#113D83', '#E8F2FF'], mute: ['#555555', '#F2F2F4'] };
+    const K = { blue: ['#2A6FDB', '#F1F6FE', '#CFE0FA'], vio: ['#7C13CD', '#F8F1FE', '#E7D2FA'], ora: ['#E26A00', '#FFF6EE', '#FAD9BC'], amb: ['#B37A00', '#FFFBEA', '#F5E3A3'], red: ['#D20A11', '#FEF3F3', '#F8CFD1'], grn: ['#1F8A5B', '#F1FAF5', '#CBEBD9'] };
+    const mods = {
+      posmenu: { title: 'Carta / Menú', count: '4', sub: 'Menús activos del hotel con categorías, platos y precios. Los huéspedes los ven desde la habitación, la web o la app.',
+        actions: [['QR del punto de venta', 'qr-code'], ['Importar del PMS', 'download'], ['Nuevo menú', 'plus', 1]],
+        kpis: [['Menús activos', '4', 'Restó, room service, bar y desayuno', 'blue', 'book-open'], ['Ítems publicados', '86', '12 con foto nueva este mes', 'vio', 'utensils'], ['Categorías', '14', 'Entradas a postres', 'ora', 'folder-open'], ['Más pedido', 'Milanesa', '214 pedidos en 30 días', 'amb', 'star'], ['Sin stock', '3', 'Se ocultan solos de la carta', 'red', 'alert-triangle']],
+        tabs: ['Todos', 'Restaurante', 'Room service', 'Bar', 'Desayuno'],
+        cols: ['ÍTEM', 'CATEGORÍA', 'MENÚ', 'PRECIO', 'ESTADO', 'PEDIDOS 30 D'], grid: '2fr 1fr 1fr 1fr 1fr 1fr',
+        rows: [['Milanesa napolitana con papas', 'Principales', 'Restaurante', '$ 14.900', ['Activo', 'ok'], '214'], ['Ojo de bife con vegetales', 'Parrilla', 'Restaurante', '$ 22.400', ['Activo', 'ok'], '168'], ['Sorrentinos de calabaza', 'Pastas', 'Room service', '$ 12.800', ['Activo', 'ok'], '131'], ['Tostado de jamón y queso', 'Snacks', 'Room service', '$ 7.600', ['Activo', 'ok'], '122'], ['Malbec reserva copa', 'Vinos', 'Bar', '$ 6.200', ['Activo', 'ok'], '96'], ['Tabla de quesos regionales', 'Entradas', 'Bar', '$ 11.500', ['Sin stock', 'warn'], '74'], ['Medialunas x3', 'Panadería', 'Desayuno', '$ 3.900', ['Activo', 'ok'], '288']] },
+      posmesas: { title: 'Plano de mesas', sub: 'Diseñá tus salones y la disposición de las mesas. En modo Operar ves quién atiende cada mesa y cuánto lleva consumido.',
+        actions: [['Cocina', 'chef-hat'], ['Historial', 'history'], ['Carga a la habitación', 'bed-double'], ['Nuevo salón', 'plus', 1]],
+        kpis: [['Mesas', '24', 'En 3 salones', 'blue', 'layout-grid'], ['Ocupadas', '11', '46 % del salón', 'ora', 'users'], ['Cubiertos hoy', '138', 'Almuerzo y cena', 'vio', 'utensils'], ['Ticket promedio', '$ 18.400', 'Por mesa', 'amb', 'receipt'], ['Por cobrar', '3', 'Mesas pidiendo la cuenta', 'red', 'wallet']],
+        tabs: ['Salón principal', 'Terraza', 'Barra'],
+        cards: [['Mesa 1', 'utensils', [['Ocupada', 'warn']], [['Mozo', 'Lucas R.'], ['Cubiertos', '4'], ['Consumo', '$ 41.200']]], ['Mesa 2', 'utensils', [['Libre', 'ok']], [['Mozo', 'Lucas R.'], ['Capacidad', '2'], ['Última', '13:40']]], ['Mesa 3', 'utensils', [['Pide la cuenta', 'bad']], [['Mozo', 'Sofía M.'], ['Cubiertos', '3'], ['Consumo', '$ 36.900']]], ['Mesa 4', 'utensils', [['Reservada', 'info']], [['Huésped', 'Hab. 402'], ['Hora', '21:00'], ['Cubiertos', '2']]], ['Mesa 5', 'utensils', [['Ocupada', 'warn']], [['Mozo', 'Sofía M.'], ['Cubiertos', '6'], ['Consumo', '$ 58.300']]], ['Mesa 6', 'utensils', [['Libre', 'ok']], [['Mozo', 'Martín G.'], ['Capacidad', '4'], ['Última', '14:10']]]] },
+      posqr: { title: 'QRs', count: '6', sub: 'Generador y administración de QRs dinámicos con estadísticas de escaneos, categorías y trazabilidad.',
+        actions: [['Ver dashboard', 'bar-chart-3'], ['Creación automática', 'sparkles'], ['Crear QR', 'plus', 1]],
+        kpis: [['Total de QRs', '6', 'En uso en el hotel', 'blue', 'qr-code'], ['Escaneos', '1.284', 'Últimos 30 días', 'vio', 'mouse-pointer-click'], ['Categorías', '3', 'Página Web, Carta y Otro', 'ora', 'folder-open'], ['Categoría popular', 'Página Web', '612 escaneos', 'amb', 'star'], ['Anulados', '1', 'Reemplazado por uno nuevo', 'red', 'x-circle']],
+        cards: [['guest app', 'qr-code', [['Página Web', 'info'], ['Activo', 'ok']], [['Escaneos', '418'], ['Último escaneo', 'Hace 12 min']]], ['Web Check in', 'qr-code', [['Otro', 'mute'], ['Activo', 'ok']], [['Escaneos', '296'], ['Último escaneo', 'Hace 1 h']]], ['guestapp Hotel Internacional', 'qr-code', [['Página Web', 'info'], ['Activo', 'ok']], [['Escaneos', '194'], ['Último escaneo', 'Hoy 09:20']]], ['Carta del restaurante', 'qr-code', [['Carta', 'warn'], ['Activo', 'ok']], [['Escaneos', '211'], ['Último escaneo', 'Hace 25 min']]], ['Wi-Fi del lobby', 'qr-code', [['Otro', 'mute'], ['Activo', 'ok']], [['Escaneos', '137'], ['Último escaneo', 'Hace 3 h']]], ['Room service', 'qr-code', [['Carta', 'warn'], ['Activo', 'ok']], [['Escaneos', '28'], ['Último escaneo', 'Ayer']]]] },
+      insumos: { title: 'Inventario', count: '12', sub: 'Insumos consumibles con su stock y movimientos. El stock se descuenta por receta al vender y se ajusta a mano con recuentos.',
+        actions: [['Depósitos', 'warehouse'], ['Importar del PMS', 'download'], ['Importar Excel', 'file-spreadsheet'], ['Nuevo insumo', 'plus', 1]],
+        kpis: [['Insumos', '12', '11 activos', 'blue', 'package'], ['Movimientos del mes', '342', 'Ventas, recuentos y compras', 'vio', 'arrow-left-right'], ['Bajo mínimo', '2', 'Pedir esta semana', 'red', 'alert-triangle'], ['Stock valorizado', '$ 4,8 M', 'A costo de reposición', 'grn', 'banknote']],
+        cols: ['INSUMO', 'CATEGORÍA', 'DEPÓSITO', 'UNIDAD', 'STOCK', 'ALERTA', 'ÚLTIMO MOVIMIENTO'], grid: '2fr 1fr 1fr .8fr 1fr .9fr 1.2fr',
+        rows: [['ALOJAMIENTO · 0006', 'Servicio', 'General', 'UNI', '1.284 UNI', ['OK', 'ok'], '23 sep 2026'], ['DESAYUNO · 0014', 'Extra', 'Cocina', 'UNI', '412 UNI', ['OK', 'ok'], '23 sep 2026'], ['EARLY CHECK IN · 0003', 'Extra', 'General', 'UNI', '38 UNI', ['OK', 'ok'], '21 sep 2026'], ['FRIGOBAR · 0001', 'Consumo', 'Pisos', 'UNI', '96 UNI', ['Bajo mínimo', 'bad'], '22 sep 2026'], ['LATE CHECK OUT · 0005', 'Extra', 'General', 'UNI', '52 UNI', ['OK', 'ok'], '22 sep 2026'], ['LAVANDERÍA · 0004', 'Extra', 'Lavadero', 'UNI', '187 UNI', ['OK', 'ok'], '23 sep 2026'], ['AMENITIES · 0008', 'Consumo', 'Pisos', 'UNI', '64 UNI', ['Bajo mínimo', 'bad'], '20 sep 2026'], ['VARIOS · 0012', 'Otros', 'General', 'UNI', '145 UNI', ['OK', 'ok'], '19 sep 2026']] },
+      posdespacho: { title: 'Puntos de despacho', count: '4', sub: 'Estaciones de preparación (cocina, barra, pastelería). Asignás cada categoría o ítem del menú a su estación y cada comanda viaja con su punto de despacho.',
+        actions: [['Nueva estación', 'plus', 1]],
+        kpis: [['Estaciones', '4', 'Todas activas', 'blue', 'chef-hat'], ['Comandas hoy', '212', 'Salón y room service', 'vio', 'receipt'], ['En preparación', '9', 'Ahora mismo', 'ora', 'flame'], ['Demora promedio', '11 min', 'Objetivo: 15 min', 'grn', 'timer']],
+        cards: [['Cocina caliente', 'flame', [['Activa', 'ok']], [['Categorías', 'Principales, Pastas'], ['Comandas hoy', '118'], ['Demora promedio', '13 min']]], ['Barra', 'wine', [['Activa', 'ok']], [['Categorías', 'Vinos, Tragos, Cafés'], ['Comandas hoy', '54'], ['Demora promedio', '6 min']]], ['Pastelería', 'cake-slice', [['Activa', 'ok']], [['Categorías', 'Postres, Panadería'], ['Comandas hoy', '27'], ['Demora promedio', '8 min']]], ['Parrilla', 'beef', [['Pausada', 'warn']], [['Categorías', 'Parrilla'], ['Comandas hoy', '13'], ['Demora promedio', '17 min']]]] },
+      posroom: { title: 'Room Service', sub: 'Todos los pedidos que hacen los huéspedes desde la app llegan acá con habitación, reserva y hora. Aceptalos, seguí el despacho y confirmá la entrega.',
+        actions: [['Ver cocina (KDS)', 'chef-hat'], ['Carta de room service', 'utensils'], ['Configuración', 'settings'], ['Actualizar', 'refresh-ccw']],
+        kpis: [['Nuevos sin aceptar', '3', 'Entran desde la app del huésped', 'red', 'bell'], ['En cocina', '5', 'Despachándose por estación', 'ora', 'chef-hat'], ['En camino', '2', 'Subiendo a la habitación', 'blue', 'bike'], ['Fuera de tiempo', '1', 'Prometido: 30 min', 'amb', 'timer'], ['Entregados hoy', '37', 'Ticket promedio $ 16.200', 'grn', 'check-circle-2']],
+        tabs: ['Activos 10', 'Nuevos 3', 'En cocina 5', 'En camino 2', 'Entregados 37', 'Todos 47'],
+        cols: ['COMANDA', 'HABITACIÓN', 'HUÉSPED', 'PEDIDO', 'HORA', 'TOTAL', 'ESTADO'], grid: '.9fr .9fr 1.4fr 2fr .7fr 1fr 1.1fr',
+        rows: [['#R-2291', '402', 'Camila Ferreyra', 'Sorrentinos + agua sin gas', '20:42', '$ 15.100', ['Nuevo', 'bad']], ['#R-2290', '218', 'Tomás Bidegain', 'Tostado + café con leche', '20:38', '$ 11.300', ['Nuevo', 'bad']], ['#R-2289', '310', 'Familia Toledo', 'Milanesa x2 + papas + gaseosa', '20:31', '$ 36.400', ['En cocina', 'warn']], ['#R-2288', '105', 'Hernán Luna', 'Ojo de bife + copa Malbec', '20:25', '$ 28.600', ['En cocina', 'warn']], ['#R-2287', '221', 'Renata Ovalle', 'Tabla de quesos + vino', '20:12', '$ 24.900', ['En camino', 'info']], ['#R-2286', '401', 'Malena Ruiz Díaz', 'Ensalada César', '19:58', '$ 10.800', ['Fuera de tiempo', 'bad']], ['#R-2285', '316', 'Julieta Arce', 'Medialunas x3 + jugo', '19:40', '$ 8.700', ['Entregado', 'ok']]] },
+      mozos: { title: 'Mozos', count: '6', sub: 'El equipo de salón, con sus mesas asignadas y lo que vendió en el turno.',
+        actions: [['Nuevo mozo', 'plus', 1]],
+        kpis: [['En turno', '4', 'Cena', 'blue', 'users'], ['Mesas atendidas', '31', 'Hoy', 'vio', 'layout-grid'], ['Ventas del turno', '$ 562.800', 'Salón y terraza', 'grn', 'banknote'], ['Propinas', '$ 48.300', 'A repartir', 'amb', 'hand-coins']],
+        cols: ['MOZO', 'TURNO', 'SALÓN', 'MESAS', 'COMANDAS', 'VENTAS', 'ESTADO'], grid: '1.5fr 1fr 1.2fr .7fr .9fr 1fr 1fr',
+        rows: [['Lucas Romero', 'Cena', 'Salón principal', '9', '24', '$ 182.400', ['En turno', 'ok']], ['Sofía Medina', 'Cena', 'Salón principal', '8', '21', '$ 164.900', ['En turno', 'ok']], ['Martín Giménez', 'Cena', 'Terraza', '7', '17', '$ 121.300', ['En turno', 'ok']], ['Paula Ríos', 'Cena', 'Barra', '7', '19', '$ 94.200', ['En turno', 'ok']], ['Diego Ferro', 'Almuerzo', 'Salón principal', '11', '28', '$ 203.700', ['Fuera de turno', 'mute']], ['Ana Quiroga', 'Almuerzo', 'Terraza', '6', '14', '$ 88.500', ['Fuera de turno', 'mute']]] },
+      rmspuesta: { title: 'Puesta en marcha', sub: 'Los pasos para que el RMS empiece a sugerirte tarifas con tus datos.',
+        steps: [['Conectá tu PMS', 'ok', 'Lo hacemos nosotros', 'Ocupación, tarifas y reservas se leen en vivo.'], ['Cargá tu set competitivo', 'ok', '', '5 hoteles cargados para comparar.', 'Ver set'], ['Definí tus categorías', 'ok', '', 'Las 6 categorías del hotel, con su tarifa base.'], ['Cargá tu presupuesto', 'ok', '', 'Metas de revenue de julio a diciembre.', 'Ver presupuesto'], ['Revisá tus reglas', 'rev', '', 'Tienen valores por defecto: revisalas antes de activar el agente.', 'Revisar reglas'], ['Activá el agente', 'pend', 'Último paso', 'Cuando esté todo lo de arriba, lo prendés desde Agente IA.', 'Ir al agente']] },
+      rmsagente: { title: 'Agente IA', sub: 'Modo sugerido · decide con tus reglas',
+        actions: [['Configurar agente', 'settings', 1]],
+        kpis: [['Sugerencias esta semana', '46', 'Sobre 180 noches revisadas', 'blue', 'sparkles'], ['Aceptadas', '38', '83 % de las sugerencias', 'grn', 'thumbs-up'], ['Corregidas', '5', 'Ajustaste el monto', 'amb', 'pencil'], ['Revenue incremental', 'USD 4,2k', 'Últimos 30 días', 'vio', 'trending-up']],
+        steps: [['Tu plan incluye el Agente IA', 'ok', 'Lo hacemos nosotros', 'El agente es parte de tu plan Profesional.'], ['Tu plan tiene el RMS activo', 'ok', 'Lo hacemos nosotros', 'Habilitado con tu contrato.'], ['Cargá tus límites de tarifa', 'ok', '', 'El piso y el techo por categoría: son el borde dentro del cual el agente puede moverse.', 'Definir mis límites'], ['Elegí con qué decide', 'ok', '', 'Decide con tus reglas.', 'Revisar el criterio'], ['Decidí cuánto puede hacer y cuándo', 'ok', '', 'Nivel Sugerido, de lunes a domingo de 7 a 23 h.', 'Revisar autonomía'], ['Le creamos su credencial en tu PMS', 'ok', 'Lo hacemos nosotros', 'Se creó al activar el agente.']] },
+      rmsreglas: { title: 'Reglas', count: '6', sub: 'Condiciones que ajustan tu tarifa sola: ocupación, anticipación, días de semana y eventos.',
+        actions: [['Nueva regla', 'plus', 1]],
+        cols: ['REGLA', 'CONDICIÓN', 'AJUSTE', 'CATEGORÍAS', 'VIGENCIA', 'ESTADO'], grid: '1.6fr 1.8fr .8fr 1.2fr 1.1fr 1fr',
+        rows: [['Alta ocupación', 'Ocupación mayor a 80 %', '+12 %', 'Todas', 'Siempre', ['Activa', 'ok']], ['Última hora', 'Faltan menos de 3 días y ocupación menor a 50 %', '-10 %', 'Dobles', 'Siempre', ['Activa', 'ok']], ['Fin de semana', 'Viernes y sábado', '+15 %', 'Todas', 'Siempre', ['Activa', 'ok']], ['Vendimia', 'Evento en la ciudad', '+25 %', 'Todas', 'Mar 2027', ['Programada', 'info']], ['Temporada baja', 'Junio y julio, entre semana', '-8 %', 'Suites', 'Jun a jul', ['Pausada', 'warn']], ['Pickup fuerte', 'Más de 10 reservas en 24 h', '+6 %', 'Todas', 'Siempre', ['Activa', 'ok']]] },
+      rmspresu: { title: 'Presupuesto', sub: 'Tus metas de revenue por mes y cómo venís contra ellas con lo que ya está reservado.',
+        kpis: [['Meta anual', 'USD 720k', '2026', 'blue', 'target'], ['Acumulado', 'USD 512k', 'Enero a septiembre', 'vio', 'bar-chart-3'], ['Cumplimiento', '94 %', 'Contra la meta a la fecha', 'grn', 'check-circle-2'], ['Proyección de cierre', 'USD 731k', 'Con el pace actual', 'amb', 'trending-up']],
+        cols: ['MES', 'META', 'ON THE BOOKS', 'CUMPLIMIENTO', 'OCUPACIÓN', 'ADR'], grid: '1fr 1fr 1fr 1fr 1fr 1fr',
+        rows: [['Julio', 'USD 78k', 'USD 81k', ['104 %', 'ok'], '71 %', 'USD 36'], ['Agosto', 'USD 64k', 'USD 60k', ['94 %', 'warn'], '58 %', 'USD 33'], ['Septiembre', 'USD 58k', 'USD 55k', ['95 %', 'warn'], '53 %', 'USD 33'], ['Octubre', 'USD 66k', 'USD 41k', ['62 %', 'info'], '39 %', 'USD 35'], ['Noviembre', 'USD 70k', 'USD 28k', ['40 %', 'info'], '27 %', 'USD 37'], ['Diciembre', 'USD 82k', 'USD 19k', ['23 %', 'info'], '18 %', 'USD 41']] },
+      rmscomp: { title: 'Set competitivo', count: '5', sub: 'Los hoteles contra los que comparás tu tarifa todos los días.',
+        actions: [['Agregar competidor', 'plus', 1]],
+        cols: ['HOTEL', 'CATEGORÍA', 'DISTANCIA', 'TARIFA HOY', 'VS TU TARIFA', 'ÚLTIMA LECTURA'], grid: '1.8fr 1fr .9fr 1fr 1fr 1fr',
+        rows: [['Hotel Andino Plaza', '4 estrellas', '0,4 km', 'USD 76', ['+18 %', 'bad'], 'Hoy 07:00'], ['Gran Hotel del Parque', '4 estrellas', '1,1 km', 'USD 65', ['+2 %', 'warn'], 'Hoy 07:00'], ['Posada Los Olivos', 'Boutique', '2,3 km', 'USD 90', ['+41 %', 'bad'], 'Hoy 07:00'], ['Hotel Vista Cordillera', '3 estrellas', '0,8 km', 'USD 54', ['-16 %', 'ok'], 'Hoy 07:00'], ['Apart Centro', 'Apart', '0,6 km', 'USD 49', ['-23 %', 'ok'], 'Hoy 07:00']] },
+      rmsconfig: { title: 'Configuración', sub: 'Moneda, categorías que maneja el RMS y límites de tarifa por categoría.',
+        actions: [['Guardar cambios', 'check', 1]],
+        cols: ['CATEGORÍA', 'TARIFA BASE', 'PISO', 'TECHO', 'PASO DE AJUSTE', 'ESTADO'], grid: '1.6fr 1fr 1fr 1fr 1fr 1fr',
+        rows: [['Single', 'USD 34', 'USD 28', 'USD 52', '5 %', ['En el RMS', 'ok']], ['Doble Superior', 'USD 42', 'USD 34', 'USD 68', '5 %', ['En el RMS', 'ok']], ['Doble Ejecutiva', 'USD 48', 'USD 40', 'USD 76', '5 %', ['En el RMS', 'ok']], ['Triple', 'USD 55', 'USD 46', 'USD 84', '5 %', ['En el RMS', 'ok']], ['Suite Junior', 'USD 72', 'USD 60', 'USD 118', '8 %', ['En el RMS', 'ok']], ['Suite', 'USD 96', 'USD 80', 'USD 150', '8 %', ['Manual', 'mute']]] },
+      rmsplanes: { title: 'Planes', sub: 'Lo que incluye cada plan del RMS. El tuyo es Profesional.',
+        cards: [['Esencial', 'trending-up', [['Disponible', 'mute']], [['Diario y pace', 'Sí'], ['Set competitivo', '3 hoteles'], ['Agente IA', 'No']]], ['Profesional', 'trending-up', [['Tu plan', 'ok']], [['Diario y pace', 'Sí'], ['Set competitivo', '5 hoteles'], ['Agente IA', 'Modo sugerido']]], ['Enterprise', 'trending-up', [['Disponible', 'mute']], [['Diario y pace', 'Sí'], ['Set competitivo', '10 hoteles'], ['Agente IA', 'Autónomo']]]] },
+      mensajes: { title: 'Mensajes', sub: 'Avisos a los huéspedes alojados. Las respuestas se atienden en Conversaciones.',
+        actions: [['Nuevo aviso', 'plus', 1]],
+        kpis: [['Avisos enviados', '28', 'Este mes', 'blue', 'send'], ['Huéspedes alcanzados', '1.146', 'Alojados al momento del envío', 'vio', 'users'], ['Leídos', '81 %', 'Promedio por aviso', 'grn', 'eye'], ['Respuestas', '64', 'Derivadas a Conversaciones', 'amb', 'message-circle']],
+        dark: [['CANAL DE CONVERSACIONES', 'Activo', 'Nombre visible: Hotel Internacional', [['Canal', 'Guía digital del hotel'], ['Hotel', 'Hotel Internacional'], ['Equipo', 'Recepción · 4 canales activos'], ['Canales', 'Guía, WhatsApp y widget web']]], ['PRÓXIMO AVISO PROGRAMADO', 'Hoy 18:00', '', [['Mensaje', 'Happy hour en la terraza'], ['Destinatarios', '96 huéspedes alojados'], ['Idiomas', 'Español e inglés'], ['Canal', 'Guía y WhatsApp']]]],
+        tableTitle: 'Avisos enviados', tableSub: 'Los últimos avisos a huéspedes alojados, con lectura y respuestas.',
+        cols: ['AVISO', 'DESTINATARIOS', 'ENVIADO', 'LEÍDOS', 'RESPUESTAS', 'ESTADO'], grid: '2.2fr 1.1fr 1fr .8fr .9fr 1fr',
+        rows: [['Happy hour en la terraza de 18 a 20 h', '96 alojados', 'Hoy 18:00', '—', '—', ['Programado', 'info']], ['Corte de agua caliente de 10 a 11 h en el piso 4', 'Piso 4 · 22', 'Hoy 08:15', '20', '6', ['Enviado', 'ok']], ['Desayuno extendido hasta las 11 h el domingo', '104 alojados', 'Ayer 19:30', '88', '9', ['Enviado', 'ok']], ['Traslado al aeropuerto: reservá con 24 h', 'Check-out mañana · 31', 'Ayer 12:00', '27', '14', ['Enviado', 'ok']], ['Clase de yoga en el jardín a las 8 h', '98 alojados', '21/09 20:00', '71', '11', ['Enviado', 'ok']], ['Recordatorio de check-out a las 10 h', 'Check-out hoy · 18', '21/09 21:00', '17', '3', ['Enviado', 'ok']]] },
+      hptareas: { title: 'Tareas', count: '60', sub: 'Órdenes de trabajo operativas: mantenimiento, limpieza, room service y más. Se asignan a personas, equipos, habitaciones y reservas.',
+        actions: [['Columnas', 'columns-3'], ['Nueva tarea', 'plus', 1]],
+        kpis: [['Abiertas', '14', 'Sobre las 60 de esta vista', 'blue', 'clipboard-list'], ['Alta prioridad', '4', 'Resolver hoy', 'red', 'alert-triangle'], ['A Housekeeping', '6', 'Pedidos de huéspedes', 'vio', 'brush'], ['A Mantenimiento', '8', '3 en curso', 'ora', 'wrench']],
+        tabs: ['Abiertas 14', 'En curso 5', 'Resueltas 46', 'Todas 60'],
+        cols: ['TAREA', 'TIPO', 'EJECUTA', 'PRIORIDAD', 'ESTADO', 'HABITACIÓN'], grid: '2.4fr 1.1fr 1.1fr .9fr 1fr .8fr',
+        rows: [['El agua caliente sale con poca presión', ['Mantenimiento', 'mute'], 'Sandra Peña', ['Alta', 'bad'], ['En curso', 'info'], '204'], ['Pierde agua por la canilla del lavatorio', ['Mantenimiento', 'mute'], 'Sandra Peña', ['Media', 'warn'], ['Pendiente', 'warn'], '204'], ['Almohada extra', ['Housekeeping', 'mute'], 'Verónica Soto', ['Media', 'warn'], ['Resuelto', 'ok'], '101'], ['Se salió el riel de la cortina', ['Mantenimiento', 'mute'], 'Sandra Peña', ['Baja', 'ok'], ['Resuelto', 'ok'], '406'], ['No funciona el ventilador', ['Mantenimiento', 'mute'], 'Martín Ríos', ['Alta', 'bad'], ['Pendiente', 'warn'], '505'], ['Toallas extra para 2 huéspedes', ['Housekeeping', 'mute'], 'Verónica Soto', ['Baja', 'ok'], ['En curso', 'info'], '318'], ['Pierde agua debajo del lavamanos', ['Mantenimiento', 'mute'], 'Sandra Peña', ['Media', 'warn'], ['Resuelto', 'ok'], '603'], ['Cambiar sábanas por alergia', ['Housekeeping', 'mute'], 'Laura Díaz', ['Alta', 'bad'], ['Pendiente', 'warn'], '212']] },
+      llave: { title: 'Llave digital', sub: 'Cuenta de cerraduras: Hotel Internacional · Última sincronización: hoy 07:42',
+        actions: [['Probar conexión', 'plug'], ['Actualizar credenciales', 'key-round'], ['Sincronizar cerraduras', 'refresh-ccw', 1]],
+        kpis: [['Cerraduras', '48', 'Todas vinculadas', 'blue', 'lock'], ['Llaves activas', '71', 'Huéspedes alojados', 'grn', 'key-round'], ['Aperturas hoy', '386', 'PIN y apertura remota', 'vio', 'door-open'], ['Batería baja', '3', 'Cambiar esta semana', 'red', 'battery-low']],
+        cols: ['CERRADURA', 'HABITACIÓN', 'BATERÍA', 'CAPACIDAD', 'LLAVE ACTIVA', 'ÚLTIMA APERTURA'], grid: '.8fr .9fr .8fr 1.5fr 1.3fr 1fr',
+        rows: [['101', '101', '92 %', ['PIN + apertura remota', 'info'], 'Laura Méndez', 'Hoy 07:31'], ['102', '102', '88 %', ['PIN + apertura remota', 'info'], 'Hernán Luna', 'Hoy 06:58'], ['103', '103', '14 %', ['PIN + apertura remota', 'info'], ['Batería baja', 'bad'], 'Ayer 23:12'], ['104', '104', '76 %', ['PIN + apertura remota', 'info'], 'Julieta Arce', 'Hoy 07:40'], ['105', '105', '81 %', ['PIN + apertura remota', 'info'], ['Libre', 'mute'], 'Ayer 11:05'], ['106', '106', '95 %', ['PIN + apertura remota', 'info'], 'Federico Molina', 'Hoy 07:12'], ['201', '201', '67 %', ['PIN + apertura remota', 'info'], 'Valeria Castro', 'Hoy 05:49'], ['202', '202', '9 %', ['PIN + apertura remota', 'info'], ['Batería baja', 'bad'], 'Hoy 07:02']] },
+      adsdist: { title: 'Hotel Internacional', sub: 'HOTEL ADS · 25/08/2026 al 23/09/2026',
+        actions: [['Hablar con un asesor', 'message-circle', 1], ['Descargar', 'download']],
+        dark: [['COSTO DE DISTRIBUCIÓN · HOTELADS', '8,4 %', '', [['Ingresos atribuidos a HotelAds', '$ 3.482.000'], ['Comisión facturada', '$ 292.500'], ['Noches de Ads', '41'], ['ADR de Ads', '$ 84.900']]], ['COSTO DE DISTRIBUCIÓN TOTAL · MOTOR DE RESERVAS', '0,4 %', 'Retorno 268x', [['Ingresos totales del motor', '$ 48.320.000'], ['Costo total del canal', '$ 180.300'], ['Noches del motor', '512'], ['ADR del motor', '$ 94.370']]]],
+        tableTitle: 'Reservas por canal', tableSub: 'Cantidad de reservas, noches y tarifa promedio (ADR) de cada canal en el período.',
+        cols: ['CANAL', 'RESERVAS', 'NOCHES', 'ADR'], grid: '2fr 1fr 1fr 1fr',
+        rows: [['Directo', '204', '512', '$ 94.370'], ['OTA', '118', '402', '$ 101.250'], ['HotelAds', '17', '41', '$ 84.900'], ['Otro', '22', '61', '$ 88.600']] },
+      adsinv: { title: 'Inversión', sub: 'Lo que invertiste en publicidad y lo que volvió en reservas.',
+        actions: [['Hablar con un asesor', 'message-circle', 1], ['Descargar', 'download']],
+        kpis: [['Inversión del mes', '$ 420.000', 'Google y Meta', 'blue', 'hand-coins'], ['Clics', '6.180', 'CPC $ 68', 'vio', 'mouse-pointer-click'], ['Reservas atribuidas', '17', '41 noches', 'grn', 'calendar-check'], ['ROAS', '8,3x', 'Ingresos sobre inversión', 'amb', 'trending-up']],
+        cols: ['CAMPAÑA', 'CANAL', 'INVERSIÓN', 'CLICS', 'RESERVAS', 'INGRESOS', 'ROAS'], grid: '2fr 1fr 1fr .8fr .8fr 1fr .7fr',
+        rows: [['Búsqueda marca', 'Google', '$ 96.000', '1.940', '8', '$ 1.612.000', ['16,8x', 'ok']], ['Hotel Ads metabuscador', 'Google', '$ 148.000', '2.210', '6', '$ 1.204.000', ['8,1x', 'ok']], ['Escapada fin de semana', 'Meta', '$ 88.000', '1.120', '2', '$ 418.000', ['4,8x', 'warn']], ['Remarketing web', 'Meta', '$ 52.000', '640', '1', '$ 248.000', ['4,8x', 'warn']], ['Vendimia 2027', 'Google', '$ 36.000', '270', '0', 'En curso', ['Nueva', 'info']]] },
+      adsfact: { title: 'Facturación', sub: 'Respaldo de lo que se te factura por tu pauta · septiembre 2026',
+        actions: [['Hablar con un asesor', 'message-circle', 1], ['Descargar', 'download']],
+        dark: [['TOTAL FACTURADO', 'ARS 318.450', '', [['Comisión', 'ARS 292.500'], ['Impuestos', 'ARS 38.250'], ['Notas de crédito', 'ARS -12.300']]], ['RESERVAS DEL MES', '17', '', [['Noches', '41'], ['Ingresos atribuidos', 'ARS 3.482.000'], ['Comisión promedio', '8,4 %']]]],
+        tableTitle: 'Reservas del mes', tableSub: '17 reservas en el universo del mes',
+        cols: ['RESERVA', 'HUÉSPED', 'CHECK-IN', 'NOCHES', 'MONTO', 'COMISIÓN', 'ESTADO'], grid: '1fr 1.5fr 1fr .7fr 1fr 1fr 1fr',
+        rows: [['#11946476', 'Federico Molina', '25/09/2026', '2', 'ARS 189.800', 'ARS 15.900', ['Facturada', 'ok']], ['#11944653', 'Valeria Castro', '28/09/2026', '2', 'ARS 204.600', 'ARS 17.200', ['Facturada', 'ok']], ['#11941208', 'Hernán Luna', '14/09/2026', '3', 'ARS 254.700', 'ARS 21.400', ['Facturada', 'ok']], ['#11939870', 'Laura Méndez', '11/09/2026', '4', 'ARS 377.600', 'ARS 31.700', ['Facturada', 'ok']], ['#11937415', 'Julieta Arce', '06/09/2026', '1', 'ARS 84.900', 'ARS 7.100', ['Nota de crédito', 'warn']], ['#11935002', 'Ignacio Peralta', '02/09/2026', '2', 'ARS 169.800', 'ARS 14.300', ['Facturada', 'ok']]] }
+    };
+    const mRaw = mods[screen];
+    const cellOf = (c, i) => Array.isArray(c)
+      ? { v: c[0], fg: T[c[1]][0], bg: T[c[1]][1], w: 500, pad: '5px 12px' }
+      : { v: c, fg: i === 0 ? '#0A0A0A' : '#2B2B33', bg: 'transparent', w: i === 0 ? 500 : 400, pad: '0' };
+    const stepOf = (x, i) => {
+      const st = x[1];
+      return { title: x[0], who: x[2] || '', body: x[3], cta: x[4] || '', onClick: () => this.flash(x[4] || x[0]),
+        mark: st === 'ok' ? '✓' : String(i + 1),
+        pill: st === 'ok' ? 'Listo' : st === 'rev' ? 'Revisalo' : 'Pendiente',
+        pillFg: st === 'ok' ? '#176A46' : st === 'rev' ? '#555555' : '#7A6600',
+        pillBg: st === 'ok' ? '#E4F4EC' : st === 'rev' ? '#F2F2F4' : 'rgba(241,194,0,.22)',
+        dotBg: st === 'ok' ? '#E4F4EC' : '#F2F2F4', dotFg: st === 'ok' ? '#1F8A5B' : '#555555',
+        rowBg: st === 'pend' ? '#FDF2F2' : 'transparent' };
+    };
+    const modTab = this.state.modTab || 0;
+    const mod = !mRaw ? null : {
+      title: mRaw.title, sub: mRaw.sub, count: mRaw.count || '', hasCount: !!mRaw.count,
+      actions: (mRaw.actions || []).map(a => ({ label: a[0], icon: a[1], fg: a[2] ? '#fff' : '#D20A11', bg: a[2] ? '#D20A11' : '#fff', onClick: () => this.flash(a[0]) })),
+      kpis: (mRaw.kpis || []).map(k => ({ label: k[0], value: k[1], note: k[2], icon: k[4], fg: K[k[3]][0], bg: K[k[3]][1], border: K[k[3]][2] })),
+      hasKpis: !!(mRaw.kpis && mRaw.kpis.length),
+      tabs: (mRaw.tabs || []).map((t, i) => ({ label: t, fg: i === modTab ? '#fff' : '#2B2B33', bg: i === modTab ? '#0A0A17' : 'transparent', onClick: () => this.setState({ modTab: i }) })),
+      hasTabs: !!(mRaw.tabs && mRaw.tabs.length),
+      dark: (mRaw.dark || []).map(d => ({ label: d[0], value: d[1], badge: d[2], rows: d[3].map(r => ({ k: r[0], v: r[1] })) })),
+      hasDark: !!mRaw.dark,
+      steps: (mRaw.steps || []).map(stepOf), hasSteps: !!mRaw.steps,
+      stepsTitle: 'Para que funcione, primero configuralo',
+      stepsProgress: mRaw.steps ? (mRaw.steps.filter(x => x[1] === 'ok').length + ' de ' + mRaw.steps.length + ' pasos listos') : '',
+      stepsPct: mRaw.steps ? Math.round(100 * mRaw.steps.filter(x => x[1] === 'ok').length / mRaw.steps.length) + '%' : '0%',
+      cards: (mRaw.cards || []).map(c => ({ title: c[0], icon: c[1], iconFg: c[1] === 'qr-code' ? '#0A0A0A' : '#D20A11', tags: c[2].map(t => ({ label: t[0], fg: T[t[1]][0], bg: T[t[1]][1] })), lines: c[3].map(l => ({ k: l[0], v: l[1] })), onClick: () => this.flash(c[0]) })),
+      hasCards: !!mRaw.cards,
+      cols: (mRaw.cols || []).map(label => ({ label })), grid: mRaw.grid || '1fr',
+      rows: (mRaw.rows || []).map(r => ({ cells: r.map(cellOf), onClick: () => this.flash('Abriendo ' + (Array.isArray(r[0]) ? r[0][0] : r[0])) })),
+      hasTable: !!(mRaw.rows && mRaw.rows.length),
+      tableTitle: mRaw.tableTitle || '', tableSub: mRaw.tableSub || '', hasTableTitle: !!mRaw.tableTitle
     };
     const emptyCopy = {
       operaciones: { icon: 'cloud',           title: 'Operaciones',      body: 'Elegí una aplicación del submenú: Tareas dentro del PMS, o las apps de Limpieza y Mantenimiento, que abren en su propia ventana.' },
-      marketing:   { icon: 'megaphone',       title: 'Panel de Marketing', body: 'Está en Open Beta según el inicio del PMS y no tengo captura. Página Web y el Panel de Analytics sí están, en el submenú.' },
+      marketing:   { icon: 'megaphone',       title: 'Panel de Marketing', body: 'Campañas, promociones y comunicación con tus huéspedes. Página Web y el Panel de Analytics sí están, en el submenú.' },
       servicios:   { icon: 'martini',         title: 'Punto de Venta',   body: 'Tengo el Inventario, en el submenú. La comanda abierta y la carta de productos siguen pendientes de captura.' },
       ia:          { icon: 'sparkles',        title: 'Workflows',        body: 'Los agentes están en el submenú, armados con el material de marketing. El módulo real dentro del PMS sigue pendiente.' },
       ads:         { icon: 'bar-chart-3',     title: 'Campañas',         body: 'La pestaña Ads del panel no la tengo capturada. El Panel de Analytics sí está, en el submenú.' }
@@ -3677,7 +3940,7 @@ class Component extends DCLogic {
 
     const appShell = {
       limpieza: {
-        title: 'Limpieza', person: 'Laura Méndez', initials: 'AS', search: 'Buscar habitación o estado...',
+        title: 'Housekeeping', person: 'Equipo de pisos', initials: 'AS', search: 'Buscar habitación o estado...',
         filters: ['Todas','Urgentes','Sucias','Por inspeccionar','Check-out hoy','Ocupadas'].map((l, i) => ({ label: l, fg: i === 0 ? '#06222C' : '#C7CDD4', bg: i === 0 ? cy : 'rgba(255,255,255,.055)' })),
         cta: '',
         tabs: [
@@ -3781,11 +4044,13 @@ class Component extends DCLogic {
         gap: i.group ? '10px' : '0px',
         weight: screen === i.id ? 600 : 400,
         bg: screen === i.id ? 'rgba(255,255,255,.14)' : 'transparent',
-        onClick: () => i.id === 'y3'
+        onClick: () => i.id === 'encuestas'
+          ? this.flash('Encuestas estará disponible próximamente')
+          : i.id === 'y3'
           ? this.openCarga()
           : i.id === 'invhotel'
           ? this.setState({ flyout: null, invOpen: true, invBuscar: '', invMenu: null, invEdit: null })
-          : this.setState({ screen: builtScreens[i.id] ? i.id : current.id, flyout: null, tab: 0 })
+          : this.setState({ screen: builtScreens[i.id] ? i.id : current.id, flyout: null, tab: 0, modTab: 0 })
       })) : [],
       closeFlyout: () => this.setState({ flyout: null }),
       goInicio: () => this.setState({ nav: 'inicio', screen: 'inicio', flyout: null }),
@@ -3817,6 +4082,8 @@ class Component extends DCLogic {
       erpRows: (erpKeys[screen] || {}).rows || [],
       erpGrid: (erpKeys[screen] || {}).grid,
       isAnalytics: screen === 'analytics',
+      isMod: !!mod,
+      mod: mod || { actions: [], kpis: [], tabs: [], dark: [], steps: [], cards: [], cols: [], rows: [] },
       isAgentes: screen === 'agentes',
       isSitios: screen === 'sitios',
 
@@ -3964,7 +4231,7 @@ class Component extends DCLogic {
       apps: [
         { label: 'Pxsol IA',                          icon: 'sparkles' },
         { label: 'Email Marketing NEW',               icon: 'message-square' },
-        { label: 'Panel de Marketing (Open Beta)',    icon: 'layout-grid' },
+        { label: 'Panel de Marketing',    icon: 'layout-grid' },
         { label: 'Email Marketing',                   icon: 'box' }
       ],
       tasks: [

@@ -6,6 +6,10 @@ acá, existe: se usa la real, no se maqueta una nueva.
 Catalogado abriendo cada archivo, el **22 sep 2026**. Origen: export de Claude Design
 `PMS Pxsol Hoteles.zip`.
 
+**Actualizado otra vez el 23 sep 2026 (tarde)** con `PMS Pxsol Hoteles (2)`: sólo cambió el `11`
+(390 → 430 KB), que suma **20 pantallas de módulo** más (ver «Pantallas nuevas del 23/09 tarde»).
+El resto del export es idéntico al anterior, salvo `uploads/` (23 capturas fuente nuevas).
+
 **Actualizado el 23 sep 2026** con el export nuevo `PMS Pxsol Hoteles (1).zip`, que se pasó como
 *"la nueva con las pantallas actualizadas"*. Qué cambió, verificado por diff y por captura:
 - **`01` a `10`: sólo el marcado de íconos** (`<i data-lucide>` → `<span data-icon>`). Mismas
@@ -157,6 +161,38 @@ catalogó: Chrome headless a 1920×1080 sobre cada copia.
 | `rrss` | **Redes Sociales**: tabs Inicio · Contenido · Calendario · Analítica · Marca · Cuentas; próximas publicaciones «Programada»/«Borrador»; cuentas Instagram y Facebook |
 | `mylinks` | **MyLinks**: tabs Links · Diseño · Métricas; lista de links con clics y toggle; vista previa en celular; «Publicada» |
 | otras | `inicio` · `tarifas` · `canales` · `acuerdos` · `rmsdiario` · `rmsgrilla` · `escenarios` · `bandeja` · `plantillas` · `agentes` · `directory` · `tareas` · `mantenimiento` · `sitios` · `analytics` — existen, **no se miraron todavía** |
+
+#### Pantallas nuevas del 23/09 tarde — plantilla de módulo
+
+Usan una **plantilla común** (título con contador, bajada, botones rojos, fila de KPIs de color,
+pestañas, tarjetas o tabla, y a veces un **panel oscuro** con dos cifras grandes). Se abren igual
+que las otras: `state.screen = '<clave>'`. Vistas una por una por captura:
+
+| `screen` | Qué se ve |
+|---|---|
+| `posmenu` | **Carta / Menú**: 4 menús, 86 ítems, pestañas Restaurante · Room service · Bar · Desayuno, tabla con precio, estado y pedidos 30 d |
+| `posmesas` | **Plano de mesas**: 24 mesas, 11 ocupadas, tarjetas por mesa con estado (Ocupada, Libre, Pide la cuenta, Reservada), mozo y consumo |
+| `posqr` | **QRs**: 6 QRs dinámicos (guest app, Web Check-in, Carta del restaurante, Wi-Fi, Room service) con escaneos |
+| `insumos` | **Inventario de insumos**: 12 insumos, 342 movimientos, 2 bajo mínimo, stock valorizado; tabla con alerta «Bajo mínimo» |
+| `posdespacho` | **Puntos de despacho**: Cocina caliente, Barra, Pastelería, Parrilla con comandas y demora |
+| `posroom` | **Room Service**: pedidos por estado (Nuevo, En cocina, En camino, Fuera de tiempo, Entregado) con habitación y total |
+| `mozos` | **Mozos**: equipo en turno con mesas, comandas, ventas y propinas |
+| `rmspuesta` | **RMS · Puesta en marcha**: checklist de 6 pasos para activar el RMS |
+| `rmsagente` | **RMS · Agente IA**: sugerencias, aceptadas, corregidas, revenue incremental + checklist |
+| `rmsreglas` | **RMS · Reglas**: reglas de ajuste de tarifa (ocupación, última hora, fin de semana, eventos) |
+| `rmspresu` | **RMS · Presupuesto**: meta anual, acumulado, cumplimiento y proyección; tabla mensual |
+| `rmscomp` | **RMS · Set competitivo**: 5 hoteles competidores con tarifa y diferencia |
+| `rmsconfig` | **RMS · Configuración**: tarifa base, piso y techo por categoría |
+| `rmsplanes` | **RMS · Planes**: Esencial · Profesional (el del hotel) · Enterprise |
+| `mensajes` | **Mensajes**: avisos a huéspedes alojados, alcance, leídos y respuestas |
+| `hptareas` | **Huésped+ · Tareas**: órdenes de trabajo por tipo, prioridad y estado |
+| `llave` | **Llave digital**: 48 cerraduras, llaves activas, aperturas, batería baja |
+| `adsdist` | **Hotel Ads · Distribución**: panel oscuro con costo de distribución HotelAds vs motor, reservas por canal |
+| `adsinv` | **Hotel Ads · Inversión**: inversión, clics, reservas atribuidas, ROAS por campaña |
+| `adsfact` | **Hotel Ads · Facturación**: total facturado y reservas del mes con comisión |
+
+**Datos localizables:** ARS y USD; nombres de huésped ficticios. Sin datos personales reales a la
+vista en estas 20.
 
 #### Drawers y modales vistos
 
