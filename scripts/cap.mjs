@@ -4,14 +4,18 @@
 // video va exactamente adonde está el botón, sin medir a ojo.
 //
 // Uso: node scripts/cap.mjs <escenario>   (los escenarios están en scripts/escenarios.mjs)
-// Requiere /pantallas del repo de diseño servido en http://127.0.0.1:8766
+// Requiere las pantallas servidas en http://127.0.0.1:8766 — desde la carpeta `pantallas/` del
+// sistema de diseño: `python -m http.server 8766 --bind 127.0.0.1`
 
 import { spawn } from "node:child_process";
 import { mkdirSync, writeFileSync, rmSync } from "node:fs";
 import { join } from "node:path";
 import { ESCENARIOS } from "./escenarios.mjs";
 
-const CHROME = "C:/Program Files/Google/Chrome/Application/chrome.exe";
+// Chrome instalado. En otra máquina: variable de entorno CHROME con la ruta al ejecutable.
+const CHROME = process.env.CHROME || (process.platform === "darwin"
+  ? "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+  : "C:/Program Files/Google/Chrome/Application/chrome.exe");
 const BASE = "http://127.0.0.1:8766/";
 const PORT = 9333 + Math.floor(Math.random() * 500);
 const OUT = join(process.cwd(), "public", "cap");

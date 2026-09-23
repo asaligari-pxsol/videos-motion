@@ -29,6 +29,6 @@ for id in $IDS; do
   done
   # Se re-codifica la unión con tiempos continuos: con -c copy quedan huecos de ~50 ms en cada
   # empalme (el audio mudo de cada tramo es más largo que el video) y se ven como micro-pausas.
-  ffmpeg -y -loglevel error -f concat -safe 0 -i "out/tramos/$id/lista.txt" -an -vf "setpts=N/30/TB" -r 30     -c:v libx264 -crf 15 -preset slow -pix_fmt yuv420p -movflags +faststart "$(salida "$id")" && echo "✓ $id ($total frames)"
+  "${FFMPEG:-ffmpeg}" -y -loglevel error -f concat -safe 0 -i "out/tramos/$id/lista.txt" -an -vf "setpts=N/30/TB" -r 30     -c:v libx264 -crf 15 -preset slow -pix_fmt yuv420p -movflags +faststart "$(salida "$id")" && echo "✓ $id ($total frames)"
 done
 echo FIN

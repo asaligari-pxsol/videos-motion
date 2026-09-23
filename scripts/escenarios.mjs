@@ -1,7 +1,10 @@
 // Escenarios de captura: cada uno es una lista de pasos que se ejecutan sobre el PMS real.
 // [op, arg, arg2] — ops: abrir, hover, click, type, key, eval, wait, rect, shot. Ver cap.mjs.
 
+import path from "node:path";
+
 const PMS = "11%20Navegador%20PMS.dc.html";
+const CSV = path.resolve("scripts/reservas-ejemplo.csv");
 
 // Celda del plano de ocupación: fila ri (0 = hab. 101), día di (0 = Mar 22 sept).
 const celda = (ri, di) => [352 + 112 * di + 56, 276 + 55 * ri + 27];
@@ -70,7 +73,7 @@ export const ESCENARIOS = {
     ["shot", "omni"],
     ["click", { text: "Importar Reservas", as: "omniImp" }],
     ["shot", "imp"],
-    ["file", 'input[type="file"]', "C:/Users/aldis/pxsol-pms-comercial/scripts/reservas-ejemplo.csv"],
+    ["file", 'input[type="file"]', CSV],
     ["shot", "impFile"],
     ["wheel", [1000, 700, 900]],
     ["shot", "impFilas"],
@@ -145,7 +148,7 @@ export const ESCENARIOS = {
     ["shot", "resScroll"],
     ["abrir", PMS],
     input("Buscar"), ["type", "importar"], ["click", { text: "Importar Reservas" }],
-    ["file", 'input[type="file"]', "C:/Users/aldis/pxsol-pms-comercial/scripts/reservas-ejemplo.csv"],
+    ["file", 'input[type="file"]', CSV],
     ["wheel", [1000, 700, 900]],
     ["shot", "impScroll"],
     ["abrir", PMS],
