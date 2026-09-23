@@ -7,6 +7,7 @@ import { centro, Lado, PasoResuelto, Rect, resolver, Video } from "./guion";
 import { VIDEOS } from "./videos";
 import { PIEZAS } from "./piezas";
 import { PlacaView } from "./placas";
+import { Foto } from "./fotos";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Formatos
@@ -77,8 +78,8 @@ const tTrans = (p: PasoResuelto, prevImg: string | null) =>
 
 type Resuelto = PasoResuelto & { imgR: string; camF: Cam; camIni: Cam; camDesde: number };
 
-const preparar = (video: Video, fmt: Formato): Resuelto[] => {
-  const rs = resolver(video.pasos);
+const preparar = (video: Video, fmt: Formato, personas: boolean): Resuelto[] => {
+  const rs = resolver(video.pasos, personas);
   let img = rs.find((p) => p.img)?.img ?? "";
   let prev: Cam | null = null;
   let prevPlaca = true;
@@ -122,14 +123,14 @@ const Captura: React.FC<{ nombre: string; style?: React.CSSProperties }> = ({ no
   <Img src={staticFile(`cap/${nombre}.png`)} style={{ position: "absolute", left: 0, top: 0, width: UI_W, height: UI_H, ...style }} />
 );
 
-export const Escena: React.FC<{ videoId: string; fmtId: "h" | "c"; durs?: number[] }> = ({ videoId, fmtId }) => {
+export const Escena: React.FC<{ videoId: string; fmtId: "h" | "c"; personas?: boolean; durs?: number[] }> = ({ videoId, fmtId, personas = false }) => {
   const video = VIDEOS.find((v) => v.id === videoId)!;
   const fmt = fmtId === "h" ? HORIZONTAL : CUADRADO;
   const f = useCurrentFrame();
   const [handle] = useState(() => delayRender("fuentes"));
   useEffect(() => { Promise.resolve(loadFonts()).then(() => continueRender(handle)); }, [handle]);
 
-  const pasos = React.useMemo(() => preparar(video, fmt), [video, fmt]);
+  const pasos = React.useMemo(() => preparar(video, fmt, personas), [video, fmt, personas]);
   const k = Math.max(0, pasos.findIndex((p) => f >= p.desde && f < p.hasta));
   const p = pasos[k] ?? pasos[pasos.length - 1];
   const ant = k > 0 ? pasos[k - 1] : null;
@@ -195,12 +196,30 @@ export const Escena: React.FC<{ videoId: string; fmtId: "h" | "c"; durs?: number
   const pesoCorte = libre ? (antLibre ? 1 : tC) : (antLibre ? 1 - tC : 0);
   const corteMax = fmt.h - (fmt.zona("izq").y + fmt.zona("izq").h + 24);
   const corte = fmt.id === "c" ? corteMax * pesoCorte : 0;
-  const ventanaFinal = corte > 0.5 ? <div style={{ position: "absolute", inset: 0, clipPath: `inset(0 0 ${corte}px 0)` }}>{ventana}</div> : ventana;
+  // En 16:9, con foto al costado, la ventana se recorta en el borde de su zona (esquinas
+  // redondeadas): la foto nunca queda encima de la interfaz. También fundido con el reencuadre.
+  const esFoto = !!p.foto, antFoto = !!ant?.foto && !ant.placa;
+  const pesoFoto = esFoto ? (antFoto ? 1 : tC) : (antFoto ? 1 - tC : 0);
+  const ladoFoto = (esFoto ? p.ladoR : ant?.ladoR) ?? "der";
+  // El corte cae en el borde natural del bloque que el paso muestra (el lado del rectángulo de
+  // cámara): así nunca corta un texto al medio. Nunca invade el panel de la foto.
+  const rectF = (esFoto ? p.camR : ant?.camR) ?? "full";
+  const rF = rectF === "full" ? { x: 0, y: 0, w: UI_W, h: UI_H } : rectF;
+  const zF = fmt.zona(ladoFoto === "izq" ? "izq" : "der");
+  const bordeIzq = Math.max(zF.x - 40, rF.x * sC + tx - 14);
+  const bordeDer = Math.min(zF.x + zF.w + 40, (rF.x + rF.w) * sC + tx + 14);
+  const izq = fmt.id === "h" && ladoFoto === "der" ? Math.max(0, bordeIzq) * pesoFoto : 0;
+  const der = fmt.id === "h" && ladoFoto === "izq" ? Math.max(0, fmt.w - bordeDer) * pesoFoto : 0;
+  const recorta = corte > 0.5 || izq > 0.5 || der > 0.5;
+  const ventanaFinal = recorta
+    ? <div style={{ position: "absolute", inset: 0, clipPath: `inset(0 ${der}px ${corte}px ${izq}px round ${izq > 0.5 || der > 0.5 ? 18 : 0}px)` }}>{ventana}</div>
+    : ventana;
 
   return (
     <AbsoluteFill style={{ background: `linear-gradient(180deg, ${colors.lightBlue} 0%, ${colors.white} 70%)`, fontFamily: FONT, overflow: "hidden" }}>
       {ventanaFinal}
       <Piezas pasos={pasos} f={f} fmt={fmt} proj={proj} s={sC} />
+      <Fotos pasos={pasos} f={f} fmt={fmt} />
       <Cursor pasos={pasos} f={f} proj={proj} />
       <Seccion pasos={pasos} f={f} fmt={fmt} />
       <Subtitulo pasos={pasos} f={f} fmt={fmt} />
@@ -225,7 +244,7 @@ const Cursor: React.FC<{ pasos: Resuelto[]; f: number; proj: (x: number, y: numb
   if (!kf.length || !actual || actual.placa) return null;
   // Durante una pieza complementaria sin acción el cursor se va (fundido de 8 frames) para no
   // posarse sobre la pieza, y vuelve igual al paso siguiente.
-  const oculto = (q: Resuelto | undefined) => !!q && !!q.pieza && !q.cur;
+  const oculto = (q: Resuelto | undefined) => !!q && (!!q.pieza || !!q.foto) && !q.cur;
   const ia = pasos.indexOf(actual);
   let fade = 1;
   if (oculto(actual)) fade = oculto(pasos[ia - 1]) ? 0 : interpolate(f - actual.desde, [0, 8], [1, 0], { extrapolateRight: "clamp" });
@@ -330,6 +349,14 @@ const Piezas: React.FC<{ pasos: Resuelto[]; f: number; fmt: Formato; proj: (x: n
   const P = PIEZAS[t.v];
   if (!P) throw new Error(`No existe la pieza «${t.v}»`);
   return <P f={f - t.desde} len={t.hasta - t.desde} fmt={fmt} proj={proj} s={s} />;
+};
+
+const Fotos: React.FC<{ pasos: Resuelto[]; f: number; fmt: Formato }> = ({ pasos, f, fmt }) => {
+  const ts = React.useMemo(() => tramos(pasos, (p) => p.foto ? `${p.foto.k}|${p.ladoR}` : null), [pasos]);
+  const t = ts.find((x) => f >= x.desde && f < x.hasta);
+  if (!t) return null;
+  const [k, lado] = t.v.split("|");
+  return <Foto k={k} ladoUI={lado as "izq" | "der"} f={f - t.desde} len={t.hasta - t.desde} fmt={fmt} />;
 };
 
 const Placas: React.FC<{ pasos: Resuelto[]; f: number; fmt: Formato }> = ({ pasos, f, fmt }) => {

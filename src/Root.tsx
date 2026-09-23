@@ -7,21 +7,21 @@ import { FPS } from "./tokens";
 
 export const RemotionRoot: React.FC = () => (
   <>
-    {[HORIZONTAL, CUADRADO].map((fmt) => (
-      <Folder key={fmt.id} name={fmt.id === "h" ? "Horizontal-16x9" : "Cuadrado-1x1"}>
+    {[false, true].map((personas) => [HORIZONTAL, CUADRADO].map((fmt) => (
+      <Folder key={`${fmt.id}${personas}`} name={`${fmt.id === "h" ? "Horizontal-16x9" : "Cuadrado-1x1"}${personas ? "-personas" : ""}`}>
         {VIDEOS.map((v) => (
           <Composition
             key={v.id}
-            id={`${v.id}-${fmt.id === "h" ? "16x9" : "1x1"}`}
+            id={`${v.id}-${fmt.id === "h" ? "16x9" : "1x1"}${personas ? "-P" : ""}`}
             component={Escena}
             durationInFrames={duracion(v.pasos)}
             fps={FPS}
             width={fmt.w}
             height={fmt.h}
-            defaultProps={{ videoId: v.id, fmtId: fmt.id, durs: v.pasos.map((p) => p.dur) }}
+            defaultProps={{ videoId: v.id, fmtId: fmt.id, personas, durs: v.pasos.map((p) => p.dur) }}
           />
         ))}
       </Folder>
-    ))}
+    )))}
   </>
 );

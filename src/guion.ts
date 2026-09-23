@@ -46,6 +46,12 @@ export type Paso = {
   /** Si clickea al llegar. */
   click?: boolean;
   trans?: Transicion;
+  /**
+   * Foto de la situación real que la pantalla resuelve (sólo en la versión «situaciones y
+   * personas»). La interfaz se corre a `lado` (por defecto «der») y la foto va en tarjeta del
+   * otro lado. `cam`/`camSq` reemplazan el encuadre SÓLO en ese paso y sólo en esa versión.
+   */
+  foto?: { k: string; lado?: "izq" | "der"; cam?: Rect; camSq?: Rect };
   /** Pieza complementaria activa durante el paso (ver `piezas.tsx`). */
   pieza?: string;
   /** Rótulo de sección arriba a la izquierda. `null` lo oculta. */
@@ -78,7 +84,7 @@ export type PasoResuelto = Paso & {
   ladoR: Lado;
 };
 
-export const resolver = (pasos: Paso[]): PasoResuelto[] => {
+export const resolver = (pasos: Paso[], personas = false): PasoResuelto[] => {
   let t = 0;
   let cam: Rect | "full" = "full";
   let camSq: Rect | "full" = "full";
@@ -89,9 +95,12 @@ export const resolver = (pasos: Paso[]): PasoResuelto[] => {
     else if (p.camSq !== undefined) camSq = p.camSq;
     if (p.sub !== undefined) sub = p.sub;
     if (p.seccion !== undefined) sec = p.seccion;
+    const foto = personas ? p.foto : undefined;
     const r: PasoResuelto = {
-      ...p, i, desde: t, hasta: t + p.dur, camR: cam, camSqR: camSq, subR: p.placa ? null : sub,
-      seccionR: p.placa ? null : sec, ladoR: p.lado ?? "todo",
+      ...p, i, desde: t, hasta: t + p.dur, subR: p.placa ? null : sub,
+      camR: foto?.cam ?? cam, camSqR: foto?.camSq ?? foto?.cam ?? camSq,
+      seccionR: p.placa ? null : sec, ladoR: foto ? foto.lado ?? "der" : p.lado ?? "todo",
+      foto,
     };
     t += p.dur;
     return r;
