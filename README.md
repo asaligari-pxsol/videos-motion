@@ -8,7 +8,8 @@ diaria, Inventario y productos adicionales, y Facturación. Cada uno en **16:9 (
   manejándolo con clics: `node scripts/cap.mjs <escenario>` (servir `/pantallas` en :8766).
 - **Guiones:** `src/videos.ts`. Motor de cámara, cursor, subtítulos y placas: `src/motor.tsx`.
 - **Piezas complementarias:** `src/piezas.tsx` (medios de pago, cobro, productos, comprobante, logos).
-- **Locución con tiempos:** `docs/LOCUCION.md` y `out/<Video>.srt`.
+- **Locución con tiempos:** `docs/LOCUCION.md` y `out/PXSOL PMS <Video>.srt`.
+- **Nombres de entrega:** `out/PXSOL PMS <Video>-16x9.mp4` y `-1x1.mp4` (los genera así `render.sh`).
 - **Render:** `bash scripts/render.sh` — por tramos con checkpoint, resumible.
 - **Revisión:** `node scripts/stills.mjs <compId> pasos` saca un still por paso.
 

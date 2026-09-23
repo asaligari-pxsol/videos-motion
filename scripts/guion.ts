@@ -31,7 +31,7 @@ for (const v of VIDEOS) {
   tramos.sort((a, b) => a.d - b.d);
   for (const t of tramos) md += `| ${tc(t.d)} | ${tc(t.h)} | ${t.t} |\n`;
   const srt = tramos.filter((t) => !t.t.startsWith("[placa]")).map((t, i) => `${i + 1}\n${tc(t.d, true)} --> ${tc(t.h, true)}\n${t.t}\n`).join("\n");
-  writeFileSync(`out/${v.id}.srt`, srt, "utf8");
+  writeFileSync(`out/PXSOL PMS ${v.id}.srt`, srt, "utf8");
 }
 writeFileSync("docs/LOCUCION.md", md, "utf8");
 console.log("ok");
