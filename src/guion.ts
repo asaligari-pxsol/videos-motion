@@ -1,0 +1,96 @@
+/**
+ * El lenguaje de guion de la serie. Un video es una lista de **pasos**; cada paso es un estado
+ * real del PMS (una captura de `public/cap/`) que se sostiene quieto mientras se lee.
+ *
+ * Reglas de movimiento que este modelo impone (y por las que existe):
+ * - **La cámara sólo se mueve al empezar un paso**, y sólo si el encuadre cambió. Después queda
+ *   absolutamente quieta hasta el paso siguiente: los holds son estáticos.
+ * - **El cambio de estado es consecuencia de un clic.** El cursor llega, clickea al final del
+ *   paso, y el paso siguiente arranca con la transición de la interfaz.
+ * - Nunca dos efectos en el mismo instante: transición de UI → cámara → cursor, en ese orden.
+ */
+
+export type Rect = { x: number; y: number; w: number; h: number };
+export type Punto = [number, number];
+
+export type Transicion =
+  | "fade"
+  | "corte"
+  /** Un panel que entra deslizando desde la derecha (drawers del PMS). `rect` en px de UI. */
+  | { panel: Rect };
+
+/** Qué parte del cuadro ocupa la interfaz. «der»/«izq» deja lugar para una pieza complementaria. */
+export type Lado = "todo" | "izq" | "der";
+
+export type Paso = {
+  /** Nombre de la captura sin extensión, p. ej. `plano-base`. `null` = sólo placa. */
+  img: string | null;
+  /** Duración en frames. */
+  dur: number;
+  /** Encuadre en px de UI (1920×1080). `"full"` = la ventana entera. Si falta, se mantiene. */
+  cam?: Rect | "full";
+  /** Encuadre propio para el cuadrado, si el de 16:9 no entra legible. */
+  camSq?: Rect | "full";
+  lado?: Lado;
+  /** Texto del subtítulo (= la locución). `undefined` mantiene el anterior, `null` lo oculta. */
+  sub?: string | null;
+  /** Adonde va el cursor en este paso (px de UI). */
+  cur?: Punto | Rect;
+  /** Frame del paso en que el cursor llega. Por defecto, 8 frames antes del final. */
+  curAt?: number;
+  /** Si clickea al llegar. */
+  click?: boolean;
+  trans?: Transicion;
+  /** Pieza complementaria activa durante el paso (ver `piezas.tsx`). */
+  pieza?: string;
+  /** Rótulo de sección arriba a la izquierda. `null` lo oculta. */
+  seccion?: string | null;
+  /** Placa de marca a cuadro completo. */
+  placa?: Placa;
+};
+
+export type Placa =
+  | { tipo: "intro"; titulo: string; enfasis: string; kicker?: string }
+  | { tipo: "cierre"; titulo: string; enfasis?: string }
+  | { tipo: "ademas"; titulo: string; items: { t: string; d: string }[] };
+
+export type Video = { id: string; titulo: string; pasos: Paso[] };
+
+export const s = (seg: number) => Math.round(seg * 30);
+
+export const centro = (r: Punto | Rect): Punto =>
+  Array.isArray(r) ? r : [r.x + r.w / 2, r.y + r.h / 2];
+
+/** Resuelve el guion a frames absolutos, arrastrando lo que se mantiene de un paso al otro. */
+export type PasoResuelto = Paso & {
+  i: number;
+  desde: number;
+  hasta: number;
+  camR: Rect | "full";
+  camSqR: Rect | "full";
+  subR: string | null;
+  seccionR: string | null;
+  ladoR: Lado;
+};
+
+export const resolver = (pasos: Paso[]): PasoResuelto[] => {
+  let t = 0;
+  let cam: Rect | "full" = "full";
+  let camSq: Rect | "full" = "full";
+  let sub: string | null = null;
+  let sec: string | null = null;
+  return pasos.map((p, i) => {
+    if (p.cam !== undefined) { cam = p.cam; camSq = p.camSq ?? p.cam; }
+    else if (p.camSq !== undefined) camSq = p.camSq;
+    if (p.sub !== undefined) sub = p.sub;
+    if (p.seccion !== undefined) sec = p.seccion;
+    const r: PasoResuelto = {
+      ...p, i, desde: t, hasta: t + p.dur, camR: cam, camSqR: camSq, subR: p.placa ? null : sub,
+      seccionR: p.placa ? null : sec, ladoR: p.lado ?? "todo",
+    };
+    t += p.dur;
+    return r;
+  });
+};
+
+export const duracion = (pasos: Paso[]) => pasos.reduce((a, p) => a + p.dur, 0);

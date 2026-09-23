@@ -1,0 +1,9 @@
+{
+ "escenario": "probe3",
+ "shots": [
+  "resScroll",
+  "impScroll",
+  "serv"
+ ],
+ "rects": {}
+}

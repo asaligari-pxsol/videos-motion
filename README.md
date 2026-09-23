@@ -1,0 +1,16 @@
+# PMS Pxsol · 5 videos comerciales
+
+Videos para que Comercial comparta con hoteleros: General del PMS, Plano de ocupación, Caja
+diaria, Inventario y productos adicionales, y Facturación. Cada uno en **16:9 (1920×1080)** y
+**1:1 (1080×1080)**, 30 fps, **sin audio** (voz y música: Edición).
+
+- **Pantallas:** capturas del PMS real (`11 Navegador PMS.dc.html` del repo de diseño) tomadas
+  manejándolo con clics: `node scripts/cap.mjs <escenario>` (servir `/pantallas` en :8766).
+- **Guiones:** `src/videos.ts`. Motor de cámara, cursor, subtítulos y placas: `src/motor.tsx`.
+- **Piezas complementarias:** `src/piezas.tsx` (medios de pago, cobro, productos, comprobante, logos).
+- **Locución con tiempos:** `docs/LOCUCION.md` y `out/<Video>.srt`.
+- **Render:** `bash scripts/render.sh` — por tramos con checkpoint, resumible.
+- **Revisión:** `node scripts/stills.mjs <compId> pasos` saca un still por paso.
+
+Sistema de diseño: `C:\Users\aldis\pxsol-design-system`. node_modules es un junction al de
+`pxsol-hotelga-tv`.

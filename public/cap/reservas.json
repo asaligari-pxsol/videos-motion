@@ -1,0 +1,43 @@
+{
+ "escenario": "reservas",
+ "shots": [
+  "lista",
+  "omni",
+  "imp",
+  "impFile",
+  "impFilas",
+  "impListo"
+ ],
+ "rects": {
+  "railReservas": {
+   "x": 27,
+   "y": 204,
+   "w": 58,
+   "h": 16
+  },
+  "flyTodas": {
+   "x": 180,
+   "y": 412,
+   "w": 146,
+   "h": 20
+  },
+  "omni": {
+   "x": 183,
+   "y": 32,
+   "w": 382,
+   "h": 25
+  },
+  "omniImp": {
+   "x": 141,
+   "y": 213,
+   "w": 165,
+   "h": 23
+  },
+  "btnImp": {
+   "x": 1638,
+   "y": 980,
+   "w": 203,
+   "h": 26
+  }
+ }
+}

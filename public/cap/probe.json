@@ -1,0 +1,8 @@
+{
+ "escenario": "probe",
+ "shots": [
+  "plano",
+  "menu"
+ ],
+ "rects": {}
+}

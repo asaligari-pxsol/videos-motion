@@ -1,0 +1,8 @@
+{
+ "escenario": "probe2",
+ "shots": [
+  "drawer",
+  "cat"
+ ],
+ "rects": {}
+}
