@@ -70,6 +70,349 @@
     </div>
   </sc-if>
 
+  <sc-if value="{{ peOpen }}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; inset: 0; z-index: 48; display: flex; align-items: center; justify-content: center;">
+      <div onClick="{{ closePe }}" style="position: absolute; inset: 0; background: rgba(10,10,23,.45);"></div>
+      <div style="position: relative; width: 560px; background: #fff; border-radius: 12px; box-shadow: 0 22px 50px rgba(0,0,23,.28); padding: 30px 30px 26px; display: flex; flex-direction: column; gap: 20px;">
+        <span onClick="{{ closePe }}" style="position: absolute; top: 20px; right: 22px; display: flex; cursor: pointer;"><span data-icon="x" style="display:inline-flex;width:22px;height:22px;color:#555;"></span></span>
+        <div style="display: flex; flex-direction: column; gap: 6px;">
+          <span style="font-size: 25px; font-weight: 500; color: #0A0A0A;">Editar habitación <span style="color: #6B6B75;">{{ peNumber }}</span></span>
+          <span style="font-size: 16px; letter-spacing: .06em; color: #555;">{{ peCategory }}</span>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 10px;">
+          <span style="font-size: 18px; color: #0A0A0A;">Estado de housekeeping</span>
+          <div style="position: relative;">
+            <div onClick="{{ togglePeHk }}" style="display: flex; align-items: center; gap: 14px; border: 1px solid #D2D2D2; border-radius: 8px; padding: 12px 16px; cursor: pointer;">
+              <span style="width: 28px; height: 28px; border-radius: 6px; display: flex; align-items: center; justify-content: center; flex: none; background: {{ peHk.color }};"><span data-icon="{{ peHk.icon }}" style="display:inline-flex;width:16px;height:16px;color:#fff;"></span></span>
+              <span style="font-size: 18px; color: #0A0A0A;">{{ peHk.label }}</span>
+              <span data-icon="chevron-down" style="display:inline-flex;width:18px;height:18px;color:#555;margin-left:auto;"></span>
+            </div>
+            <sc-if value="{{ peHkOpen }}" hint-placeholder-val="{{ false }}">
+              <div style="position: absolute; left: 0; right: 0; top: 58px; z-index: 3; background: #fff; border-radius: 10px; box-shadow: 0 1px 2px rgba(0,0,23,.06), 0 18px 44px rgba(0,0,23,.2); padding: 6px 0;">
+                <sc-for list="{{ peHkOptions }}" as="o" hint-placeholder-count="6">
+                  <div onClick="{{ o.onClick }}" style="display: flex; align-items: center; gap: 14px; padding: 11px 16px; cursor: pointer; background: {{ o.bg }};" style-hover="background: #F6F7FB;">
+                    <span style="width: 26px; height: 26px; border-radius: 6px; display: flex; align-items: center; justify-content: center; flex: none; background: {{ o.color }};"><span data-icon="{{ o.icon }}" style="display:inline-flex;width:15px;height:15px;color:#fff;"></span></span>
+                    <span style="font-size: 17px; color: #0A0A0A;">{{ o.label }}</span>
+                  </div>
+                </sc-for>
+              </div>
+            </sc-if>
+          </div>
+        </div>
+        <div style="border: 1px solid #ECECF1; border-radius: 10px; padding: 18px 18px; display: flex; flex-direction: column; gap: 14px;">
+          <span style="font-size: 17px; color: #555;">Cambio de sábanas pendiente: <span style="color: {{ peSabFg }};">{{ peSabLabel }}</span></span>
+          <span onClick="{{ togglePeSab }}" style="display: flex; align-items: center; gap: 14px; cursor: pointer;">
+            <span style="width: 20px; height: 20px; border-radius: 4px; display: flex; align-items: center; justify-content: center; flex: none; border: 1.5px solid {{ peSabBd }}; background: {{ peSabBg }};"><span data-icon="check" style="display:inline-flex;width:13px;height:13px;color:#fff;"></span></span>
+            <span style="font-size: 17px; color: #0A0A0A;">Se realizó el cambio de sábanas / blancos</span>
+          </span>
+        </div>
+        <div style="border: 1px solid #ECECF1; border-radius: 10px; padding: 18px 18px 8px; display: flex; flex-direction: column;">
+          <span style="display: flex; justify-content: space-between; font-size: 17px; color: #0A0A0A; padding-bottom: 8px;">Distribución de camas configurada<span style="color: #6B6B75;">{{ peBedsNote }}</span></span>
+          <sc-for list="{{ peBeds }}" as="bd" hint-placeholder-count="3">
+            <div style="display: flex; align-items: center; gap: 12px; padding: 10px 0;">
+              <span style="font-size: 17px; color: #0A0A0A; flex: 1;">{{ bd.label }}</span>
+              <span onClick="{{ bd.onMinus }}" style="width: 34px; height: 34px; border: 1px solid #D2D2D2; border-radius: 6px; display: flex; align-items: center; justify-content: center; cursor: pointer;"><span data-icon="minus" style="display:inline-flex;width:15px;height:15px;color:#555;"></span></span>
+              <span style="width: 28px; text-align: center; font-size: 18px; color: #0A0A0A;">{{ bd.n }}</span>
+              <span onClick="{{ bd.onPlus }}" style="width: 34px; height: 34px; border: 1px solid #D2D2D2; border-radius: 6px; display: flex; align-items: center; justify-content: center; cursor: pointer;"><span data-icon="plus" style="display:inline-flex;width:15px;height:15px;color:#0A0A0A;"></span></span>
+            </div>
+          </sc-for>
+        </div>
+        <label style="display: flex; flex-direction: column; gap: 10px;">
+          <span style="font-size: 18px; color: #0A0A0A;">Observaciones</span>
+          <textarea value="{{ peObs }}" onChange="{{ onPeObs }}" placeholder="Escribí una observación para el equipo" style="font-family: var(--font-body); min-height: 62px; resize: vertical; font-size: 17px; color: #0A0A0A; border: 1px solid #D2D2D2; border-radius: 8px; padding: 14px 16px; outline: none;"></textarea>
+        </label>
+        <div style="display: flex; justify-content: flex-end; gap: 14px;">
+          <span onClick="{{ closePe }}" style="font-size: 17px; color: #0A0A0A; border: 1px solid #D2D2D2; border-radius: 8px; padding: 13px 22px; cursor: pointer;">Cancelar</span>
+          <span onClick="{{ savePe }}" style="font-size: 17px; font-weight: 600; color: #fff; background: #D20A11; border-radius: 8px; padding: 13px 24px; cursor: pointer;">Guardar</span>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ cfgOpen }}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; inset: 0; z-index: 48; display: flex; align-items: center; justify-content: center;">
+      <div onClick="{{ closeCfg }}" style="position: absolute; inset: 0; background: rgba(10,10,23,.45);"></div>
+      <div style="position: relative; width: 950px; max-height: 900px; background: #fff; border-radius: 12px; box-shadow: 0 22px 50px rgba(0,0,23,.28); display: flex; flex-direction: column; overflow: hidden;">
+        <div style="flex: none; display: flex; align-items: center; padding: 20px 22px 18px; border-bottom: 1px solid #ECECF1;">
+          <span style="font-size: 24px; font-weight: 500; color: #0A0A0A;">Configuración</span>
+          <span onClick="{{ closeCfg }}" style="margin-left: auto; width: 40px; height: 40px; border: 1px solid #E4E4E7; border-radius: 8px; display: flex; align-items: center; justify-content: center; cursor: pointer;"><span data-icon="x" style="display:inline-flex;width:19px;height:19px;color:#0A0A0A;"></span></span>
+        </div>
+        <div style="flex: 1; min-height: 0; overflow-y: auto; padding: 20px 22px; display: flex; flex-direction: column; gap: 18px;">
+          <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; background: #F2F2F4; border-radius: 8px; padding: 5px;">
+            <sc-for list="{{ cfgTabs }}" as="t" hint-placeholder-count="4">
+              <span onClick="{{ t.onClick }}" style="text-align: center; font-size: 17px; border-radius: 6px; padding: 11px 0; cursor: pointer; color: {{ t.fg }}; background: {{ t.bg }}; box-shadow: {{ t.sh }};">{{ t.label }}</span>
+            </sc-for>
+          </div>
+          <span style="align-self: flex-start; display: flex; align-items: center; gap: 9px; font-size: 15.5px; font-weight: 500; color: #2C6ED8; background: #E8F2FF; border-radius: 100px; padding: 7px 14px;"><span data-icon="{{ cfgScopeIcon }}" style="display:inline-flex;width:15px;height:15px;"></span>{{ cfgScope }}</span>
+
+          <sc-if value="{{ cfgIsGeneral }}" hint-placeholder-val="{{ false }}">
+            <span style="font-size: 17px; color: #555;">Colores de cada instancia y color del texto de la pastilla.</span>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; column-gap: 30px;">
+              <sc-for list="{{ cfgColors }}" as="c" hint-placeholder-count="10">
+                <div style="display: flex; align-items: center; gap: 16px; padding: 10px 0; border-top: 1px solid #ECECF1;">
+                  <span style="width: 34px; height: 34px; border-radius: 4px; flex: none; background: {{ c.color }};"></span>
+                  <span style="font-size: 18px; color: #0A0A0A; flex: 1;">{{ c.name }}</span>
+                  <sc-if value="{{ c.hasAa }}" hint-placeholder-val="{{ true }}">
+                    <span style="display: flex; border: 1px solid #E4E4E7; border-radius: 6px; padding: 3px; gap: 3px;">
+                      <span onClick="{{ c.onDark }}" style="font-size: 14px; font-weight: 600; border-radius: 4px; padding: 3px 7px; cursor: pointer; color: {{ c.darkFg }}; background: {{ c.darkBg }};">Aa</span>
+                      <span onClick="{{ c.onLight }}" style="font-size: 14px; font-weight: 600; border-radius: 4px; padding: 3px 7px; cursor: pointer; color: {{ c.lightFg }}; background: {{ c.lightBg }};">Aa</span>
+                    </span>
+                  </sc-if>
+                </div>
+              </sc-for>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ cfgIsDatos }}" hint-placeholder-val="{{ false }}">
+            <span style="font-size: 17px; color: #555;">Qué filas muestra «Ver» cuando desplegás los datos del día.</span>
+            <div style="display: flex; flex-direction: column;">
+              <sc-for list="{{ cfgRowsList }}" as="x" hint-placeholder-count="6">
+                <div style="display: flex; align-items: center; gap: 16px; padding: 12px 0; border-top: 1px solid #ECECF1;">
+                  <span style="font-size: 18px; color: #0A0A0A; flex: 1;">{{ x.label }}</span>
+                  <span onClick="{{ x.onClick }}" style="width: 52px; height: 30px; border-radius: 100px; display: flex; align-items: center; padding: 0 3px; cursor: pointer; flex: none; background: {{ x.swBg }}; justify-content: {{ x.swJc }};"><span style="width: 24px; height: 24px; border-radius: 50%; background: #fff; display: block;"></span></span>
+                </div>
+              </sc-for>
+            </div>
+            <div style="display: flex; align-items: center; gap: 16px; padding-top: 6px;">
+              <span style="font-size: 18px; color: #0A0A0A; flex: 1;">Días que muestra el plano al abrir</span>
+              <span style="display: flex; background: #F2F2F4; border-radius: 8px; padding: 4px; gap: 4px;">
+                <sc-for list="{{ cfgDaysOpts }}" as="o" hint-placeholder-count="3">
+                  <span onClick="{{ o.onClick }}" style="font-size: 16px; border-radius: 6px; padding: 8px 16px; cursor: pointer; color: {{ o.fg }}; background: {{ o.bg }};">{{ o.label }}</span>
+                </sc-for>
+              </span>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ cfgIsDetalles }}" hint-placeholder-val="{{ false }}">
+            <sc-for list="{{ cfgDetalles }}" as="g" hint-placeholder-count="4">
+              <div style="display: flex; align-items: center; gap: 20px; padding: 14px 0; border-top: 1px solid #ECECF1;">
+                <span style="display: flex; flex-direction: column; gap: 3px; flex: 1;">
+                  <span style="font-size: 18px; color: #0A0A0A;">{{ g.title }}</span>
+                  <span style="font-size: 15px; color: #6B6B75;">{{ g.sub }}</span>
+                </span>
+                <span style="display: flex; background: #F2F2F4; border-radius: 8px; padding: 4px; gap: 4px;">
+                  <sc-for list="{{ g.opts }}" as="o" hint-placeholder-count="2">
+                    <span onClick="{{ o.onClick }}" style="font-size: 16px; border-radius: 6px; padding: 8px 16px; cursor: pointer; white-space: nowrap; color: {{ o.fg }}; background: {{ o.bg }};">{{ o.label }}</span>
+                  </sc-for>
+                </span>
+              </div>
+            </sc-for>
+          </sc-if>
+
+          <sc-if value="{{ cfgIsFestivos }}" hint-placeholder-val="{{ false }}">
+            <div style="display: flex; align-items: center; gap: 12px;">
+              <span style="display: flex; align-items: center; gap: 26px; font-size: 17px; color: #0A0A0A; border: 1px solid #D2D2D2; border-radius: 8px; padding: 11px 14px;">2026 <span data-icon="chevron-down" style="display:inline-flex;width:16px;height:16px;"></span></span>
+              <span style="display: flex; align-items: center; gap: 26px; font-size: 17px; color: #0A0A0A; border: 1px solid #D2D2D2; border-radius: 8px; padding: 11px 14px;">Todos <span data-icon="chevron-down" style="display:inline-flex;width:16px;height:16px;"></span></span>
+              <span onClick="{{ syncYear }}" style="font-size: 17px; color: #0A0A0A; border: 1px solid #D2D2D2; border-radius: 8px; padding: 11px 14px; cursor: pointer;">Sincronizar año</span>
+              <span onClick="{{ addFestivo }}" style="margin-left: auto; font-size: 17px; font-weight: 600; color: #fff; background: #D20A11; border-radius: 8px; padding: 12px 18px; cursor: pointer;">Agregar festivo</span>
+            </div>
+            <div style="border: 1px solid #ECECF1; border-radius: 8px; overflow: hidden;">
+              <div style="display: grid; grid-template-columns: 60px 190px 1fr 140px 100px; gap: 10px; align-items: center; padding: 16px 20px; background: #FAFAFB;">
+                <span style="width: 20px; height: 20px; border: 1.5px solid #C4C4CC; border-radius: 4px; display: block;"></span>
+                <span style="font-size: 17px; color: #555;">Fecha</span><span style="font-size: 17px; color: #555;">Nombre</span><span style="font-size: 17px; color: #555;">Tipo</span><span style="font-size: 17px; color: #555; text-align: right;">Acciones</span>
+              </div>
+              <sc-for list="{{ festivos }}" as="x" hint-placeholder-count="4">
+                <div style="display: grid; grid-template-columns: 60px 190px 1fr 140px 100px; gap: 10px; align-items: center; padding: 14px 20px; border-top: 1px solid #ECECF1; background: {{ x.rowBg }};">
+                  <span onClick="{{ x.onToggle }}" style="width: 26px; height: 26px; border-radius: 5px; display: flex; align-items: center; justify-content: center; cursor: pointer; background: {{ x.box }};"><span data-icon="check" style="display:inline-flex;width:15px;height:15px;color:{{ x.check }};"></span></span>
+                  <span style="font-size: 17px; line-height: 1.4; color: #0A0A0A;">{{ x.fecha }}</span>
+                  <span style="font-size: 17px; color: #0A0A0A;">{{ x.nombre }}</span>
+                  <span style="justify-self: start; font-size: 15px; color: #2B2B33; background: #F2F2F4; border-radius: 6px; padding: 5px 11px;">{{ x.tipo }}</span>
+                  <span onClick="{{ x.onEdit }}" style="justify-self: end; display: flex; cursor: pointer;"><span data-icon="pencil" style="display:inline-flex;width:19px;height:19px;color:#0A0A0A;"></span></span>
+                </div>
+              </sc-for>
+            </div>
+          </sc-if>
+        </div>
+        <div style="flex: none; display: flex; justify-content: flex-end; padding: 16px 22px 18px; border-top: 1px solid #ECECF1;">
+          <span onClick="{{ closeCfg }}" style="font-size: 17px; font-weight: 600; color: #fff; background: #D20A11; border-radius: 8px; padding: 13px 20px; cursor: pointer;">{{ cfgCta }}</span>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ rpOpen }}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; inset: 0; z-index: 43; display: flex;">
+      <div onClick="{{ closeRp }}" style="flex: 1; background: rgba(10,10,23,.42); cursor: pointer;"></div>
+      <div style="width: 560px; flex: none; background: #fff; display: flex; flex-direction: column; box-shadow: -18px 0 40px rgba(0,0,23,.22);">
+        <div style="flex: none; display: flex; align-items: center; gap: 18px; padding: 20px 22px 14px;">
+          <span onClick="{{ closeRp }}" style="width: 50px; height: 50px; border: 1px solid #E4E4E7; border-radius: 8px; display: flex; align-items: center; justify-content: center; cursor: pointer;"><span data-icon="x" style="display:inline-flex;width:21px;height:21px;color:#0A0A0A;"></span></span>
+          <span style="font-size: 26px; color: #0A0A0A;">Reserva #{{ rp.id }}</span>
+        </div>
+        <div style="flex: none; padding: 0 20px 18px; display: flex; flex-direction: column; gap: 14px; border-bottom: 1px solid #ECECF1;">
+          <span onClick="{{ openFichaFromRp }}" style="display: flex; align-items: center; justify-content: center; gap: 12px; font-size: 19px; font-weight: 600; color: #fff; background: #D20A11; border-radius: 6px; padding: 16px; cursor: pointer;"><span data-icon="external-link" style="display:inline-flex;width:19px;height:19px;"></span>Ir a la reserva</span>
+          <span style="display: flex; align-items: center; gap: 10px; font-size: 16px; color: #555;"><span data-icon="lightbulb" style="display:inline-flex;width:16px;height:16px;color:#E6B800;"></span>Atajo: doble click sobre la reserva en el plano para abrirla.</span>
+        </div>
+        <div style="flex: 1; min-height: 0; overflow-y: auto; padding: 22px 22px; display: flex; flex-direction: column; gap: 6px;">
+          <span style="font-size: 20px; font-weight: 600; color: #0A0A0A; padding-bottom: 6px;">Titular</span>
+          <span style="display: flex; justify-content: space-between; font-size: 18px; color: #555; padding: 12px 0;">Nombre y apellido<span style="color: #0A0A0A;">{{ rp.nombre }}</span></span>
+          <span style="display: flex; justify-content: space-between; align-items: center; font-size: 18px; color: #555; padding: 12px 0 20px; border-bottom: 1px solid #ECECF1;">Nacionalidad<span style="display: flex; align-items: center; gap: 10px; color: #0A0A0A;"><span style="width: 26px; height: 17px; border-radius: 2px; background: linear-gradient(#74ACDF 33%, #fff 33% 66%, #74ACDF 66%);"></span>Argentina</span></span>
+          <span style="font-size: 20px; font-weight: 600; color: #0A0A0A; padding: 16px 0 6px;">Reserva</span>
+          <sc-for list="{{ rp.rows }}" as="r" hint-placeholder-count="8">
+            <span style="display: flex; justify-content: space-between; font-size: 18px; color: #555; padding: 12px 0;">{{ r.k }}<span style="color: {{ r.fg }};">{{ r.v }}</span></span>
+          </sc-for>
+          <span style="font-size: 20px; font-weight: 600; color: #0A0A0A; padding: 16px 0 10px; border-top: 1px solid #ECECF1; margin-top: 8px;">Notas</span>
+          <span style="font-size: 17px; line-height: 1.5; color: #2B2B33; background: #F6F7FB; border-radius: 8px; padding: 14px 16px;">{{ rp.nota }}</span>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ wcOpen }}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; inset: 0; z-index: 44; display: flex;">
+      <div onClick="{{ closeWc }}" style="width: 200px; flex: none; background: rgba(10,10,23,.42); cursor: pointer;"></div>
+      <div style="flex: 1; min-width: 0; background: #F4F4F6; display: flex; flex-direction: column; box-shadow: -18px 0 40px rgba(0,0,23,.22);">
+        <div style="flex: none; display: flex; align-items: center; gap: 18px; padding: 14px 26px; background: #fff;">
+          <span onClick="{{ closeWc }}" style="width: 44px; height: 44px; border-radius: 50%; background: #F4F4F6; display: flex; align-items: center; justify-content: center; cursor: pointer; flex: none;"><span data-icon="x" style="display:inline-flex;width:21px;height:21px;color:#0A0A0A;"></span></span>
+          <sc-if value="{{ wcCfg }}" hint-placeholder-val="{{ false }}"><span onClick="{{ wcBack }}" style="display: flex; align-items: center; gap: 8px; font-size: 16px; color: #555; cursor: pointer;"><span data-icon="arrow-left" style="display:inline-flex;width:17px;height:17px;"></span>Webcheckin</span></sc-if>
+          <span style="font-size: 29px; color: #0A0A0A;">{{ wcTitle }}</span>
+        </div>
+        <div style="flex: 1; min-height: 0; overflow-y: auto; padding: 22px 26px 30px; display: flex; flex-direction: column; gap: 22px;">
+          <sc-if value="{{ wcHome }}" hint-placeholder-val="{{ true }}">
+            <div style="background: #fff; border-radius: 6px; padding: 24px; display: grid; grid-template-columns: 1fr 1fr; gap: 24px;">
+              <sc-for list="{{ wcLists }}" as="l" hint-placeholder-count="2">
+                <div style="border: 1px solid #E4E4E7; border-radius: 6px; padding: 26px 26px 16px; display: flex; flex-direction: column;">
+                  <span style="display: flex; align-items: center; gap: 12px; padding-bottom: 8px;"><span style="font-size: 21px; font-weight: 500; color: #0A0A0A;">Web Check-In de Hoy</span><span style="font-size: 13.5px; font-weight: 600; letter-spacing: .04em; border-radius: 4px; padding: 4px 8px; color: {{ l.fg }}; background: {{ l.bg }};">{{ l.tag }}</span></span>
+                  <sc-for list="{{ l.items }}" as="it" hint-placeholder-count="3">
+                    <div onClick="{{ it.onClick }}" style="display: flex; align-items: center; gap: 12px; padding: 14px 0; border-bottom: 1px solid #ECECF1; cursor: pointer;">
+                      <span style="display: flex; flex-direction: column; gap: 6px; flex: 1;">
+                        <span style="display: flex; align-items: center; gap: 10px; font-size: 18px; font-weight: 500; color: #0A0A0A;"><span style="width: 7px; height: 7px; border-radius: 50%; background: #0A0A0A;"></span>{{ it.name }}</span>
+                        <span style="font-size: 16.5px; color: #555;">{{ it.dates }}</span>
+                      </span>
+                      <span data-icon="chevron-right" style="display:inline-flex;width:18px;height:18px;color:#555;"></span>
+                    </div>
+                  </sc-for>
+                  <span onClick="{{ wcVerTodo }}" style="align-self: flex-end; display: flex; align-items: center; gap: 8px; font-size: 17px; font-weight: 600; color: #D20A11; padding-top: 18px; cursor: pointer;">VER TODO <span data-icon="arrow-right" style="display:inline-flex;width:16px;height:16px;"></span></span>
+                </div>
+              </sc-for>
+            </div>
+            <span style="font-size: 19px; font-weight: 500; color: #0A0A0A;">Configuración Avanzada</span>
+            <div onClick="{{ wcOpenCfg }}" style="background: #fff; border-radius: 6px; padding: 24px 26px; display: flex; align-items: center; gap: 20px; cursor: pointer;">
+              <span data-icon="settings" style="display:inline-flex;width:23px;height:23px;color:#0A0A0A;"></span>
+              <span style="font-size: 24px; color: #0A0A0A; flex: 1;">Configuración</span>
+              <span data-icon="chevron-right" style="display:inline-flex;width:22px;height:22px;color:#0A0A0A;"></span>
+            </div>
+          </sc-if>
+          <sc-if value="{{ wcCfg }}" hint-placeholder-val="{{ false }}">
+            <span style="align-self: flex-start; display: flex; gap: 6px; background: #fff; border: 1px solid #ECECF1; border-radius: 100px; padding: 5px;">
+              <sc-for list="{{ wcTabs }}" as="t" hint-placeholder-count="3">
+                <span onClick="{{ t.onClick }}" style="font-size: 16.5px; font-weight: 500; border-radius: 100px; padding: 10px 20px; cursor: pointer; color: {{ t.fg }}; background: {{ t.bg }};">{{ t.label }}</span>
+              </sc-for>
+            </span>
+            <span style="font-size: 17px; color: #6B6B75;">{{ wcTabSub }}</span>
+            <sc-for list="{{ wcSections }}" as="sec" hint-placeholder-count="4">
+              <div style="background: #fff; border-radius: 8px; padding: 22px 24px 10px; display: flex; flex-direction: column;">
+                <span style="display: flex; align-items: center; gap: 12px; padding-bottom: 10px;">
+                  <span style="font-size: 20px; font-weight: 500; color: #0A0A0A; flex: 1;">{{ sec.title }}</span>
+                  <sc-for list="{{ sec.heads }}" as="h" hint-placeholder-count="2"><span style="width: 110px; text-align: center; font-size: 14px; font-weight: 500; letter-spacing: .05em; color: #777;">{{ h.label }}</span></sc-for>
+                </span>
+                <sc-for list="{{ sec.rows }}" as="r" hint-placeholder-count="4">
+                  <div style="display: flex; align-items: center; gap: 12px; padding: 13px 0; border-top: 1px solid #ECECF1;">
+                    <span style="display: flex; flex-direction: column; gap: 3px; flex: 1;">
+                      <span style="font-size: 17.5px; color: #0A0A0A;">{{ r.label }}</span>
+                      <sc-if value="{{ r.sub }}" hint-placeholder-val="{{ false }}"><span style="font-size: 15px; color: #6B6B75;">{{ r.sub }}</span></sc-if>
+                    </span>
+                    <sc-for list="{{ r.sws }}" as="x" hint-placeholder-count="2">
+                      <span style="width: 110px; display: flex; justify-content: center;"><span onClick="{{ x.onClick }}" style="width: 52px; height: 30px; border-radius: 100px; display: flex; align-items: center; padding: 0 3px; cursor: pointer; flex: none; background: {{ x.swBg }}; justify-content: {{ x.swJc }};"><span style="width: 24px; height: 24px; border-radius: 50%; background: #fff; display: block;"></span></span></span>
+                    </sc-for>
+                  </div>
+                </sc-for>
+              </div>
+            </sc-for>
+          </sc-if>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ fichaOpen }}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; inset: 0; z-index: 46; display: flex;">
+      <div onClick="{{ closeFicha }}" style="width: 200px; flex: none; background: rgba(10,10,23,.42); cursor: pointer;"></div>
+      <div style="flex: 1; min-width: 0; background: #fff; display: flex; flex-direction: column; box-shadow: -18px 0 40px rgba(0,0,23,.22);">
+        <div style="flex: none; display: flex; align-items: center; gap: 16px; padding: 14px 26px; border-bottom: 1px solid #ECECF1;">
+          <span onClick="{{ closeFicha }}" style="width: 44px; height: 44px; border-radius: 50%; background: #F4F4F6; display: flex; align-items: center; justify-content: center; cursor: pointer; flex: none;"><span data-icon="x" style="display:inline-flex;width:21px;height:21px;color:#0A0A0A;"></span></span>
+          <span style="font-size: 27px; color: #0A0A0A;">Reserva</span>
+          <span style="margin-left: auto; display: flex; align-items: center; gap: 14px;">
+            <sc-for list="{{ fcActions }}" as="a" hint-placeholder-count="7">
+              <span onClick="{{ a.onClick }}" style="width: 46px; height: 46px; border-radius: 50%; background: #F4F4F6; display: flex; align-items: center; justify-content: center; cursor: pointer;"><span data-icon="{{ a.icon }}" style="display:inline-flex;width:20px;height:20px;color:#0A0A0A;"></span></span>
+            </sc-for>
+            <span style="display: flex; align-items: center; gap: 12px; font-size: 18px; font-weight: 600; color: #0A0A0A; background: #F4F4F6; border-radius: 8px; padding: 13px 18px;"><span data-icon="{{ fc.estadoIcon }}" style="display:inline-flex;width:18px;height:18px;color:#D20A11;"></span>{{ fc.estado }}<span data-icon="chevron-down" style="display:inline-flex;width:17px;height:17px;"></span></span>
+          </span>
+        </div>
+        <div style="flex: 1; min-height: 0; overflow-y: auto; padding: 14px 26px 30px; display: flex; flex-direction: column; gap: 22px;">
+          <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+            <span style="display: flex; align-items: center; gap: 9px; font-size: 17px; color: #0A0A0A; background: #F4F4F6; border-radius: 6px; padding: 9px 14px;"><span data-icon="calendar-days" style="display:inline-flex;width:16px;height:16px;"></span>Confirmadas</span>
+            <span style="display: flex; align-items: center; gap: 9px; font-size: 17px; color: #0A0A0A; background: #F4F4F6; border-radius: 6px; padding: 9px 14px;"><span data-icon="hash" style="display:inline-flex;width:16px;height:16px;"></span>{{ fc.id }}</span>
+            <span style="font-size: 17px; color: #0A0A0A; background: #F4F4F6; border-radius: 6px; padding: 9px 14px;">{{ fc.canal }}</span>
+            <span style="display: flex; align-items: center; gap: 9px; font-size: 17px; border-radius: 6px; padding: 9px 14px; color: {{ fc.wcFg }}; background: {{ fc.wcBg }};"><span data-icon="{{ fc.wcIcon }}" style="display:inline-flex;width:16px;height:16px;"></span>{{ fc.wcLabel }}</span>
+          </div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 26px;">
+            <div style="display: flex; flex-direction: column;">
+              <span style="display: flex; align-items: center; gap: 12px; font-size: 32px; font-weight: 600; color: #0A0A0A;">{{ fc.nombre }}<span style="width: 26px; height: 17px; border-radius: 2px; background: linear-gradient(#74ACDF 33%, #fff 33% 66%, #74ACDF 66%);"></span></span>
+              <span style="font-size: 21px; color: #555; padding: 6px 0 20px;">Reserva <span style="font-weight: 600; color: #0A0A0A;">#{{ fc.id }}</span></span>
+              <span style="font-size: 22px; font-weight: 500; color: #0A0A0A; padding-bottom: 6px;">Datos de la reserva</span>
+              <sc-for list="{{ fc.datos }}" as="d" hint-placeholder-count="7">
+                <span style="display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 18px; color: #555; padding: 12px 0; border-bottom: 1px solid #ECECF1;">{{ d.k }}<span style="display: flex; align-items: center; gap: 10px; font-weight: 600; color: #0A0A0A;"><span data-icon="{{ d.icon }}" style="display:inline-flex;width:17px;height:17px;color:#555;"></span>{{ d.v }}</span></span>
+              </sc-for>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 14px;">
+              <span style="font-size: 22px; font-weight: 500; color: #0A0A0A;">Notas</span>
+              <span style="min-height: 88px; font-size: 18px; line-height: 1.5; color: #2B2B33; background: #F6F7FB; border-radius: 8px; padding: 18px;">{{ fc.nota }}</span>
+              <span style="display: flex; align-items: center; gap: 16px; padding-top: 14px;"><span style="font-size: 22px; font-weight: 500; color: #0A0A0A;">Pago y Facturación</span><span onClick="{{ fcRecalc }}" style="font-size: 17px; font-weight: 500; color: #fff; background: #D20A11; border-radius: 6px; padding: 10px 14px; cursor: pointer;">Recalcular reserva</span></span>
+              <sc-for list="{{ fc.pago }}" as="p" hint-placeholder-count="3">
+                <span style="display: flex; justify-content: space-between; font-size: 18px; padding: 10px 0; border-bottom: 1px solid #ECECF1; color: {{ p.kFg }};">{{ p.k }}<span style="font-weight: {{ p.w }}; color: {{ p.fg }};">{{ p.v }}</span></span>
+              </sc-for>
+              <span style="display: flex; justify-content: flex-end; gap: 12px; padding-top: 8px;">
+                <span onClick="{{ fcSolicitar }}" style="font-size: 17px; color: #0A0A0A; border: 1px solid #D2D2D2; border-radius: 6px; padding: 13px 16px; cursor: pointer;">Solicitar cobro</span>
+                <span onClick="{{ fcCobrar }}" style="font-size: 17px; font-weight: 600; color: #fff; border-radius: 6px; padding: 13px 16px; cursor: pointer; background: {{ fc.cobrarBg }};">{{ fc.cobrarLabel }}</span>
+              </span>
+            </div>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 30px; border-bottom: 1px solid #ECECF1;">
+            <sc-for list="{{ fcTabs }}" as="t" hint-placeholder-count="11">
+              <span onClick="{{ t.onClick }}" style="font-size: 18px; padding: 10px 0 14px; cursor: pointer; white-space: nowrap; color: {{ t.fg }}; border-bottom: 3px solid {{ t.rule }};">{{ t.label }}</span>
+            </sc-for>
+          </div>
+          <sc-if value="{{ fcIsHist }}" hint-placeholder-val="{{ true }}">
+            <sc-if value="{{ fc.wcDone }}" hint-placeholder-val="{{ false }}">
+              <div style="border: 1px solid #ECECF1; border-radius: 8px; overflow: hidden;">
+                <div style="display: flex; align-items: center; gap: 14px; padding: 16px 16px; border-bottom: 1px solid #ECECF1;">
+                  <span style="width: 36px; height: 36px; border-radius: 50%; background: #2ECC71; display: flex; align-items: center; justify-content: center; flex: none;"><span data-icon="smartphone" style="display:inline-flex;width:17px;height:17px;color:#fff;"></span></span>
+                  <span style="display: flex; flex-direction: column; gap: 3px;"><span style="font-size: 19px; color: #0A0A0A;">Web Check In</span><span style="font-size: 15.5px; color: #6B6B75;">lunes, 21 de septiembre de 2026 18:42 · <strong>hace 1 día</strong></span></span>
+                </div>
+                <div style="padding: 20px 18px; display: flex; flex-direction: column; gap: 18px;">
+                  <span style="font-size: 18px; color: #0A0A0A;"><strong>Web Check-In:</strong> El web-checkin fue realizado con éxito.</span>
+                  <div style="display: flex; flex-wrap: wrap; gap: 18px;">
+                    <sc-for list="{{ fc.guests }}" as="g" hint-placeholder-count="2">
+                      <div style="width: 400px; border: 1px solid #ECECF1; border-radius: 8px; padding: 16px 18px;">
+                        <span style="display: flex; justify-content: space-between; font-size: 18px; font-weight: 500; color: #0A0A0A; padding-bottom: 12px; border-bottom: 1px solid #ECECF1; margin-bottom: 10px;">{{ g.title }}<span>Adulto</span></span>
+                        <sc-for list="{{ g.rows }}" as="r" hint-placeholder-count="8">
+                          <span style="display: flex; justify-content: space-between; gap: 14px; font-size: 16px; color: #0A0A0A; padding: 5px 0;"><strong style="font-weight: 600;">{{ r.k }}</strong><span style="text-align: right;">{{ r.v }}</span></span>
+                        </sc-for>
+                      </div>
+                    </sc-for>
+                  </div>
+                </div>
+              </div>
+            </sc-if>
+            <div style="border: 1px solid #ECECF1; border-radius: 8px; padding: 16px 16px; display: flex; align-items: center; gap: 14px;">
+              <span style="width: 36px; height: 36px; border-radius: 50%; background: #2C6ED8; display: flex; align-items: center; justify-content: center; flex: none;"><span data-icon="mail" style="display:inline-flex;width:17px;height:17px;color:#fff;"></span></span>
+              <span style="display: flex; flex-direction: column; gap: 3px;"><span style="font-size: 19px; color: #0A0A0A;">Link de Web Check-in enviado</span><span style="font-size: 15.5px; color: #6B6B75;">lunes, 21 de septiembre de 2026 10:05 · a {{ fc.email }}</span></span>
+            </div>
+          </sc-if>
+          <sc-if value="{{ fcIsOther }}" hint-placeholder-val="{{ false }}">
+            <sc-for list="{{ fcTabRows }}" as="r" hint-placeholder-count="2">
+              <div style="border: 1px solid #ECECF1; border-radius: 8px; padding: 16px 16px; display: flex; align-items: center; gap: 14px;">
+                <span style="width: 36px; height: 36px; border-radius: 50%; background: #F4F4F6; display: flex; align-items: center; justify-content: center; flex: none;"><span data-icon="{{ r.icon }}" style="display:inline-flex;width:17px;height:17px;color:#0A0A0A;"></span></span>
+                <span style="display: flex; flex-direction: column; gap: 3px; flex: 1;"><span style="font-size: 18px; color: #0A0A0A;">{{ r.title }}</span><span style="font-size: 15.5px; color: #6B6B75;">{{ r.sub }}</span></span>
+                <sc-if value="{{ r.tag }}" hint-placeholder-val="{{ false }}"><span style="font-size: 14.5px; font-weight: 500; border-radius: 100px; padding: 5px 12px; color: {{ r.tagFg }}; background: {{ r.tagBg }};">{{ r.tag }}</span></sc-if>
+              </div>
+            </sc-for>
+          </sc-if>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
   <sc-if value="{{ impOpen }}" hint-placeholder-val="{{ false }}">
     <div style="position: absolute; inset: 0; z-index: 42; display: flex;">
       <div onClick="{{ closeImp }}" style="width: 190px; flex: none; background: rgba(10,10,23,.42); cursor: pointer;"></div>
@@ -1039,13 +1382,32 @@
               </div>
             </div>
           </sc-if>
-          <div style="flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 14px 18px 10px;">
+          <div style="position: relative; z-index: 6; flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 14px 18px 10px;">
             <span style="display: flex; align-items: center; gap: 12px; width: 280px; height: 42px; border-radius: 8px; background: #F4F4F6; padding: 0 16px; color: #777;"><span data-icon="search" style="display:inline-flex;width:18px;height:18px;"></span><span style="font-size: 16px;">Buscar en plano</span></span>
-            <sc-for list="{{ planFilters }}" as="f" hint-placeholder-count="4">
-              <span style="display: flex; align-items: center; gap: 9px; height: 42px; border: 1px solid #E4E4E7; border-radius: 8px; padding: 0 16px; font-size: 15.5px; font-weight: 600; color: #0A0A0A;"><span data-icon="{{ f.icon }}" style="display:inline-flex;width:17px;height:17px;"></span>{{ f.label }}<span data-icon="chevron-down" style="display:inline-flex;width:15px;height:15px;color:#555;"></span></span>
+            <sc-for list="{{ pxFilters }}" as="f" hint-placeholder-count="4">
+              <div style="position: relative;">
+                <span onClick="{{ f.onToggle }}" style="display: flex; align-items: center; gap: 9px; height: 42px; border-radius: 8px; padding: 0 16px; font-size: 15.5px; font-weight: 600; color: #0A0A0A; cursor: pointer; border: 1px solid {{ f.border }}; background: {{ f.bg }};">
+                  <span data-icon="{{ f.icon }}" style="display:inline-flex;width:17px;height:17px;"></span>{{ f.label }}
+                  <sc-if value="{{ f.hasCount }}" hint-placeholder-val="{{ false }}"><span style="font-size: 12.5px; font-weight: 600; color: #fff; background: #0A0A17; border-radius: 100px; padding: 1px 8px;">{{ f.count }}</span></sc-if>
+                  <span data-icon="chevron-down" style="display:inline-flex;width:15px;height:15px;color:#555;"></span>
+                </span>
+                <sc-if value="{{ f.open }}" hint-placeholder-val="{{ false }}">
+                  <div style="position: absolute; top: 50px; left: 0; z-index: 20; min-width: 290px; background: #fff; border-radius: 10px; box-shadow: 0 1px 2px rgba(0,0,23,.06), 0 18px 44px rgba(0,0,23,.18); padding: 8px 0;">
+                    <sc-for list="{{ f.items }}" as="it" hint-placeholder-count="4">
+                      <div onClick="{{ it.onClick }}" style="display: flex; align-items: center; gap: 12px; padding: 11px 18px; cursor: pointer;" style-hover="background: #F6F7FB;">
+                        <span style="width: 18px; height: 18px; border-radius: 4px; display: flex; align-items: center; justify-content: center; flex: none; border: 1.5px solid {{ it.bd }}; background: {{ it.bg }};"><span data-icon="check" style="display:inline-flex;width:12px;height:12px;color:#fff;"></span></span>
+                        <sc-if value="{{ it.hasIcon }}" hint-placeholder-val="{{ false }}"><span style="width: 24px; height: 24px; border-radius: 6px; display: flex; align-items: center; justify-content: center; flex: none; background: {{ it.color }};"><span data-icon="{{ it.icon }}" style="display:inline-flex;width:14px;height:14px;color:#fff;"></span></span></sc-if>
+                        <span style="font-size: 16px; color: #0A0A0A; white-space: nowrap;">{{ it.label }}</span>
+                      </div>
+                    </sc-for>
+                    <div style="height: 1px; background: #ECECF1; margin: 6px 0;"></div>
+                    <div onClick="{{ f.onClear }}" style="padding: 10px 18px; font-size: 15px; font-weight: 600; color: #D20A11; cursor: pointer;">Limpiar filtro</div>
+                  </div>
+                </sc-if>
+              </div>
             </sc-for>
             <span style="margin-left: auto; display: flex; align-items: center; gap: 10px; flex: none;">
-              <span style="width: 42px; height: 42px; border: 1px solid #E4E4E7; border-radius: 8px; display: flex; align-items: center; justify-content: center;"><span data-icon="settings" style="display:inline-flex;width:18px;height:18px;color:#2B2B33;"></span></span>
+              <span onClick="{{ openCfg }}" style="width: 42px; height: 42px; border: 1px solid #E4E4E7; border-radius: 8px; display: flex; align-items: center; justify-content: center; cursor: pointer;"><span data-icon="settings" style="display:inline-flex;width:18px;height:18px;color:#2B2B33;"></span></span>
               <span style="display: flex; align-items: center; height: 42px; font-size: 16px; font-weight: 600; color: #fff; background: var(--pxs-red); border-radius: 8px; padding: 0 20px;">Hoy</span>
               <span style="width: 42px; height: 42px; border: 1px solid #E4E4E7; border-radius: 8px; display: flex; align-items: center; justify-content: center;"><span data-icon="plus" style="display:inline-flex;width:19px;height:19px;color:#2B2B33;"></span></span>
               <span style="display: flex; align-items: center; gap: 14px; height: 42px; font-size: 18px; font-weight: 500; color: #0A0A0A; background: #E8F2FF; border: 1px solid #B7C9E6; border-radius: 8px; padding: 0 18px;"><span data-icon="calendar" style="display:inline-flex;width:19px;height:19px;color:#2C6ED8;"></span>22 sep 2026 - 22 oct 2026<span data-icon="chevron-down" style="display:inline-flex;width:17px;height:17px;color:#2C6ED8;"></span></span>
@@ -1053,12 +1415,15 @@
           </div>
           <div style="flex: 1; min-height: 0; overflow: auto; display: grid; grid-template-columns: 240px 1fr; border-top: 1px solid #E4E4E7;">
             <div style="border-right: 1px solid #E4E4E7;">
-              <span style="display: flex; align-items: center; justify-content: space-between; height: 44px; font-size: 17px; font-weight: 600; color: #fff; background: var(--pxs-red); border-radius: 6px; margin: 8px 8px 6px; padding: 0 16px;">Ver <span data-icon="eye-off" style="display:inline-flex;width:19px;height:19px;"></span></span>
+              <span onClick="{{ toggleVer }}" style="display: flex; align-items: center; justify-content: space-between; height: 44px; font-size: 17px; font-weight: 600; color: #fff; background: var(--pxs-red); border-radius: 6px; margin: 8px 8px 6px; padding: 0 16px; cursor: pointer;">{{ verLabel }} <span data-icon="{{ verIcon }}" style="display:inline-flex;width:19px;height:19px;"></span></span>
               <sc-for list="{{ planV2Summary }}" as="s" hint-placeholder-count="2">
-                <span style="display: flex; align-items: center; justify-content: space-between; height: 31px; padding: 0 12px 0 14px; font-size: 15px; font-weight: 500; color: #0A0A0A; border-top: 1px solid #ECECF1;">{{ s.label }}<span style="width: 18px; height: 18px; border-radius: 4px; background: var(--pxs-red); display: flex; align-items: center; justify-content: center;"><span data-icon="bed" style="display:inline-flex;width:11px;height:11px;color:#fff;"></span></span></span>
+                <span style="display: flex; align-items: center; justify-content: space-between; height: 31px; padding: 0 12px 0 14px; font-size: 15px; font-weight: 500; border-top: 1px solid #ECECF1; color: {{ s.labelFg }};">{{ s.label }}
+                  <sc-if value="{{ s.bed }}" hint-placeholder-val="{{ true }}"><span style="width: 18px; height: 18px; border-radius: 4px; background: var(--pxs-red); display: flex; align-items: center; justify-content: center;"><span data-icon="bed" style="display:inline-flex;width:11px;height:11px;color:#fff;"></span></span></sc-if>
+                  <sc-if value="{{ s.pin }}" hint-placeholder-val="{{ false }}"><span data-icon="pin" style="display:inline-flex;width:14px;height:14px;color:#A0A0A8;"></span></sc-if>
+                </span>
               </sc-for>
               <sc-for list="{{ planV2Rooms }}" as="r" hint-placeholder-count="12">
-                <div style="display: flex; align-items: center; gap: 10px; height: 55px; padding: 0 14px; border-top: 1px solid #E4E4E7;">
+                <div style="display: flex; align-items: center; gap: 10px; padding: 0 14px; border-top: 1px solid #E4E4E7; height: {{ r.h }};">
                   <span style="width: 11px; height: 11px; border-radius: 50%; flex: none; background: {{ r.dot }};"></span>
                   <span style="display: flex; flex-direction: column; line-height: 1.15;">
                     <span style="font-size: 15px; font-weight: 500; color: #0A0A0A;">{{ r.number }}</span>
@@ -1066,7 +1431,7 @@
                   </span>
                   <span style="margin-left: auto; display: flex; gap: 14px;">
                     <span data-icon="file" style="display:inline-flex;width:15px;height:15px;color:var(--pxs-red);"></span>
-                    <span data-icon="brush" style="display:inline-flex;width:15px;height:15px;color:#555;"></span>
+                    <span onClick="{{ r.onEdit }}" style="display: flex; cursor: pointer;"><span data-icon="brush" style="display:inline-flex;width:15px;height:15px;color:#555;"></span></span>
                   </span>
                 </div>
               </sc-for>
@@ -1108,26 +1473,28 @@
                 </div>
               </sc-for>
               <sc-for list="{{ planV2Rooms }}" as="r" hint-placeholder-count="12">
-                <div style="position: relative; height: 55px; border-top: 1px solid #E4E4E7;">
+                <div onDragOver="{{ r.onDragOver }}" onDrop="{{ r.onDrop }}" style="position: relative; border-top: 1px solid #E4E4E7; height: {{ r.h }}; background: {{ r.dropBg }};">
                   <div style="position: absolute; inset: 0; display: grid; grid-template-columns: repeat(14, 1fr);">
                     <sc-for list="{{ r.cells }}" as="c" hint-placeholder-count="14">
                       <span onClick="{{ c.onClick }}" style="cursor: pointer; background: {{ c.bg }}; border: {{ c.bd }};"></span>
                     </sc-for>
                   </div>
                   <sc-for list="{{ r.bars }}" as="b" hint-placeholder-count="2">
-                    <div data-anim="plan-bar" style="position: absolute; top: 3px; bottom: 3px; left: {{ b.left }}; width: {{ b.width }}; margin-left: 3px; border-radius: 6px; overflow: hidden; padding: 4px 9px; display: flex; flex-direction: column; justify-content: center; gap: 4px; background: {{ b.bg }}; color: {{ b.fg }};">
+                    <div data-anim="plan-bar" draggable="{{ b.drag }}" onDragStart="{{ b.onDragStart }}" onDragEnd="{{ b.onDragEnd }}" onClick="{{ b.onClick }}" onDoubleClick="{{ b.onDbl }}" style="position: absolute; top: 3px; bottom: 3px; margin-left: 3px; overflow: hidden; padding: 4px 9px; display: flex; flex-direction: column; justify-content: center; gap: 4px; left: {{ b.left }}; width: {{ b.width }}; border-radius: {{ b.radius }}; cursor: {{ b.cursor }}; background: {{ b.bg }}; color: {{ b.fg }}; opacity: {{ b.op }};">
                       <sc-if value="{{ b.block }}" hint-placeholder-val="{{ false }}">
-                        <span style="display: flex; align-items: center; gap: 9px; font-size: 16px; font-weight: 700; letter-spacing: .02em; white-space: nowrap;"><span data-icon="ban" style="display:inline-flex;width:17px;height:17px;"></span>{{ b.label }}</span>
+                        <span style="display: flex; align-items: center; gap: 9px; font-size: 16px; font-weight: 600; letter-spacing: .02em; white-space: nowrap;"><span data-icon="ban" style="display:inline-flex;width:17px;height:17px;"></span>{{ b.label }}</span>
                       </sc-if>
                       <sc-if value="{{ b.pax }}" hint-placeholder-val="{{ true }}">
-                        <span style="display: flex; align-items: center; gap: 7px; font-size: 15px; font-weight: 700; white-space: nowrap; overflow: hidden;">
+                        <span style="display: flex; align-items: center; gap: 7px; font-size: 15px; font-weight: 600; white-space: nowrap; overflow: hidden;">
                           <sc-if value="{{ b.grp }}" hint-placeholder-val="{{ false }}"><span style="margin-right: 4px;">GRP</span></sc-if>
                           <span data-icon="users" style="display:inline-flex;width:14px;height:14px;flex:none;"></span>{{ b.pax }} <span style="overflow: hidden; text-overflow: ellipsis;">{{ b.label }}</span>
                         </span>
-                        <span style="display: flex; align-items: center; gap: 7px;">
-                          <span style="width: 17px; height: 17px; border-radius: 50%; background: #D20A11; display: flex; align-items: center; justify-content: center; flex: none;"><span data-icon="ban" style="display:inline-flex;width:10px;height:10px;color:#fff;"></span></span>
-                          <span style="width: 17px; height: 11px; border-radius: 2px; background: linear-gradient(#74ACDF 33%, #fff 33% 66%, #74ACDF 66%); flex: none;"></span>
-                        </span>
+                        <sc-if value="{{ b.icons }}" hint-placeholder-val="{{ true }}">
+                          <span style="display: flex; align-items: center; gap: 7px;">
+                            <span style="width: 17px; height: 17px; border-radius: 50%; background: #D20A11; display: flex; align-items: center; justify-content: center; flex: none;"><span data-icon="ban" style="display:inline-flex;width:10px;height:10px;color:#fff;"></span></span>
+                            <span style="width: 17px; height: 11px; border-radius: 2px; background: linear-gradient(#74ACDF 33%, #fff 33% 66%, #74ACDF 66%); flex: none;"></span>
+                          </span>
+                        </sc-if>
                       </sc-if>
                     </div>
                   </sc-for>
@@ -1668,6 +2035,30 @@
                 <span style="font-size: 15.5px; color: #777;">{{ p.min }}</span>
                 <span style="justify-self: start; font-size: 14.5px; font-weight: 500; border-radius: 100px; padding: 6px 15px; color: {{ p.fg }}; background: {{ p.bg }};">Stock</span>
                 <span style="font-size: 16.5px; font-weight: 600; color: #0A0A0A;">{{ p.price }}</span>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ isAjustes }}" hint-placeholder-val="{{ false }}">
+        <div style="flex: 1; overflow: auto; padding: 26px 30px 36px; display: flex; flex-direction: column; gap: 18px;">
+          <div style="display: flex; align-items: center; gap: 16px;">
+            <span style="position: relative; width: 50px; height: 50px; border-radius: 50%; background: #F4F4F6; display: flex; align-items: center; justify-content: center; flex: none;"><span data-icon="refresh-ccw" style="display:inline-flex;width:21px;height:21px;color:#0A0A0A;"></span><span style="position: absolute; top: -6px; right: -12px; font-size: 11px; font-weight: 600; color: #fff; background: #D20A11; border-radius: 100px; padding: 2px 7px;">PX</span></span>
+            <span style="font-size: 36px; color: #0A0A0A;">Ajustes automáticos de reservas</span>
+          </div>
+          <span style="font-size: 19px; color: #555; padding-left: 66px;">Reglas que el PMS aplica solo sobre tus reservas, sin cargas manuales.</span>
+          <div style="max-width: 1500px; display: flex; flex-direction: column; gap: 16px; padding-top: 8px;">
+            <sc-for list="{{ ajustes }}" as="x" hint-placeholder-count="4">
+              <div style="border: 1px solid #E4E4E7; border-radius: 12px; padding: 24px 28px; display: flex; align-items: center; gap: 22px;">
+                <span style="width: 56px; height: 56px; border-radius: 10px; background: #F4F4F6; display: flex; align-items: center; justify-content: center; flex: none;"><span data-icon="{{ x.icon }}" style="display:inline-flex;width:24px;height:24px;color:#0A0A0A;"></span></span>
+                <span style="display: flex; flex-direction: column; gap: 6px; flex: 1; min-width: 0;">
+                  <span style="font-size: 22px; font-weight: 500; color: #0A0A0A;">{{ x.title }}</span>
+                  <span style="font-size: 17.5px; color: #555;">{{ x.sub }}</span>
+                </span>
+                <span style="font-size: 16px; color: #555; background: #F4F4F6; border-radius: 100px; padding: 8px 14px; flex: none;">{{ x.chip }}</span>
+                <span style="width: 110px; text-align: right; font-size: 16.5px; flex: none; color: {{ x.stFg }};">{{ x.st }}</span>
+                <span onClick="{{ x.onClick }}" style="width: 52px; height: 30px; border-radius: 100px; display: flex; align-items: center; padding: 0 3px; cursor: pointer; flex: none; background: {{ x.swBg }}; justify-content: {{ x.swJc }};"><span style="width: 24px; height: 24px; border-radius: 50%; background: #fff; display: block;"></span></span>
               </div>
             </sc-for>
           </div>
@@ -3125,7 +3516,8 @@ class Component extends DCLogic {
           { id: 'cajadiaria',    label: 'Caja Diaria',           icon: 'printer',        group: true },
           { id: 'o7',            label: 'Consumos en In House',  icon: 'hand-platter' },
           { id: 'tareas',        label: 'Tareas',                icon: 'list',           group: true },
-          { id: 'o9',            label: 'Web Check-In',          icon: 'smartphone' },
+          { id: 'webcheckin',    label: 'Web Check-In',          icon: 'smartphone' },
+          { id: 'ajustesauto',   label: 'Ajustes automáticos',   icon: 'refresh-ccw' },
           { id: 'invhotel',      label: 'Inventario Hotel',      icon: 'package' },
           { id: 'limpieza',      label: 'Limpieza',              icon: 'bed-double',     tag: 'APP',  group: true },
           { id: 'mantenimiento', label: 'Mantenimiento',         icon: 'wrench',         tag: 'APP' }
@@ -3757,6 +4149,324 @@ class Component extends DCLogic {
       bqSubmit: () => bqOk && addExtra({ kind: 'bloqueo', ri: sel.ri, di: sel.di, days: Math.max(1, nights), label: st.bqMotivo.trim().toUpperCase(), estado: st.bqEstado || 'Reservada' })
     };
   }
+  planXVals() {
+    const st = this.state;
+    const G = '#2ECC71', B = '#2C6ED8', C = '#00D4E8', R = '#E74C3C', Y = '#F1C40F', S = '#8A8A8A';
+    const rowPx = { S: 44, M: 55, L: 68 }[st.cfgSize || 'M'];
+    const radius = (st.cfgShape || 'round') === 'round' ? '6px' : '1px';
+    const nameFirst = st.cfgName === 'nombre';
+    const showIcons = st.cfgIcons !== false;
+    const rs = (l, w, label, pax, bg, grp) => ({ l, w, label, pax, bg, grp: !!grp, block: false });
+    const bk = (l, w, label, bg) => ({ l, w, label, pax: '', bg, grp: false, block: true });
+    const base = [
+      { number: '101', category: 'SUPERIOR', hk: 'sucia', bars: [rs(0, 2.5, 'Test Demo', '2', C), rs(2.55, 3, 'Ferreyra Camila', '2', G, true), bk(8.5, 5.5, 'BAÑO', Y)] },
+      { number: '102', category: 'CLASICA',  hk: 'fds',   bars: [bk(0, 14, 'BAÑOS', R)] },
+      { number: '103', category: 'CLASICA',  hk: 'fds',   bars: [bk(0, 14, 'BAÑOS', R)] },
+      { number: '104', category: 'SUITE',    hk: 'insp',  bars: [rs(2.55, 2, 'Ovalle Renata', '2', G), rs(9.5, 3, 'Saavedra Bruno', '3', G)] },
+      { number: '105', category: 'CLASICA',  hk: 'insp',  bars: [rs(0.5, 2, 'Sosa Martina', '2', G), rs(2.55, 3, 'Bidegain Tomás', '2', G, true), rs(7.5, 6, 'Ruiz Díaz Malena', '2', G)] },
+      { number: '106', category: 'CLASICA',  hk: 'limpia',bars: [rs(2.55, 3, 'Peralta Ignacio', '2', G, true), rs(7.5, 3, 'Toledo Javier', '1', B), rs(10.5, 3, 'Soria Malen', '2', B)] },
+      { number: '107', category: 'CLASICA',  hk: 'mant',  bars: [bk(0, 2, 'PINTURA', Y), rs(2.55, 3, 'Gutiérrez Sofía', '2', G, true), rs(6.5, 2, 'Arce Julieta', '2', G), rs(8.5, 5.5, 'Acosta Lucía', '2', G)] },
+      { number: '108', category: 'SUPERIOR', hk: 'insp',  bars: [rs(0, 0.5, '', '2', S), rs(2.55, 3, 'Molina Federico Andrés', '2', G, true), rs(9.5, 3, 'Saavedra Bruno', '2', G)] },
+      { number: '201', category: 'SUPERIOR', hk: 'insp',  bars: [rs(0, 0.5, '', '2', S), rs(2.55, 3, 'Ibarra Martín', '2', G, true), rs(9.5, 3, 'Saavedra Bruno', '2', G)] },
+      { number: '202', category: 'CLASICA',  hk: 'fds',   bars: [bk(0, 14, 'BAÑOS', R)] },
+      { number: '203', category: 'CLASICA',  hk: 'fds',   bars: [bk(0, 14, 'BAÑOS', R)] },
+      { number: '204', category: 'SUITE',    hk: 'sd',    bars: [rs(2.55, 3, 'Luna Hernán', '2', G, true), rs(8.5, 3, 'Castro Valeria', '2', B)] }
+    ];
+    const HK = [
+      { v: 'sucia',  label: 'Sucia',                        icon: 'x',           color: '#D20A11' },
+      { v: 'limpia', label: 'Limpia',                       icon: 'check',       color: '#1F8A5B' },
+      { v: 'insp',   label: 'Limpia e inspeccionada',       icon: 'check-check', color: '#2C6ED8' },
+      { v: 'mant',   label: 'Bloqueada por mantenimiento',  icon: 'wrench',      color: '#E67E22' },
+      { v: 'fds',    label: 'Fuera de servicio',            icon: 'ban',         color: '#0A0A17' },
+      { v: 'sd',     label: 'Sin definir',                  icon: 'circle-help', color: '#999999' }
+    ];
+    const hkOf = ri => (st.hk || {})[ri] || base[ri].hk;
+    const hkInfo = v => HK.find(h => h.v === v) || HK[5];
+
+    const extra = st.planExtra || [];
+    const blkColor = { Reservada: Y, Bloqueada: R, Mantenimiento: S };
+    let all = [];
+    base.forEach((r, ri) => r.bars.forEach((b, bi) => all.push({ ...b, key: `b${ri}-${bi}`, ri })));
+    extra.forEach((e, i) => all.push(e.kind === 'bloqueo'
+      ? { ...bk(e.di, e.days, e.label, blkColor[e.estado] || Y), key: `x${i}`, ri: e.ri }
+      : { ...rs(e.di + 0.5, e.days, e.label, e.pax, G), key: `x${i}`, ri: e.ri }));
+    const moves = st.planMoves || {};
+    all = all.map(b => ({ ...b, ri: moves[b.key] !== undefined ? moves[b.key] : b.ri }));
+
+    const toName = label => { const t = (label || '').split(' '); return t.length < 2 ? label : t[t.length - 1] + ' ' + t.slice(0, -1).join(' '); };
+    const meses = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+    const dateOf = i => new Date(2026, 8, 22 + i);
+    const dmy = d => `${d.getDate()}/${d.getMonth() + 1}/${d.getFullYear()}`;
+    const dmyS = d => `${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}/${String(d.getFullYear()).slice(2)}`;
+    const larga = d => `${d.getDate()} de ${meses[d.getMonth()]} de ${d.getFullYear()}`;
+    const hash = s => [...(s || 'x')].reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 99991, 7);
+    const ars = n => 'ARS $ ' + Math.round(n).toLocaleString('es-AR');
+    const wcDone = new Set(['Sosa Martina', 'Ferreyra Camila', 'Bidegain Tomás', ...(st.wcExtra || [])]);
+    const companions = ['Tomás Acuña', 'Lucía Paz', 'Diego Ferro', 'Paula Ríos', 'Nicolás Vera', 'Carla Ibáñez'];
+    const provs = [['Mendoza', 'Godoy Cruz', 'Av. San Martín 1240'], ['Córdoba', 'Córdoba', 'Bv. Illia 455'], ['Buenos Aires', 'La Plata', 'Calle 7 N° 1580'], ['Santa Fe', 'Rosario', 'Pellegrini 2210']];
+    const notas = { 'Sosa Martina': 'Cuna para bebé en la habitación. Llegada estimada 15 h.', 'Ferreyra Camila': 'Grupo congreso. Factura a nombre de la empresa.', 'Ovalle Renata': 'Pide habitación alejada del ascensor.' };
+    const canales = ['Mostrador / Teléfono', 'Booking.com', 'Motor de reservas', 'Expedia', 'Despegar'];
+    const info = b => {
+      const idx = Math.floor(b.l), nights = Math.max(1, Math.round(b.w));
+      const h = hash(b.label);
+      const room = base[b.ri];
+      const mult = room.category === 'SUITE' ? 1.4 : room.category === 'SUPERIOR' ? 1.2 : 1;
+      const total = Math.round(nights * 78200 * mult / 100) * 100;
+      const isM = b.label === 'Sosa Martina';
+      const paidRaw = isM ? 0 : [total, Math.round(total / 200) * 100, 0][h % 3];
+      const paid = (st.paidOk || {})[b.key] ? total : paidRaw;
+      const pv = provs[h % provs.length];
+      const nombre = toName(b.label);
+      const cat = room.category.charAt(0) + room.category.slice(1).toLowerCase();
+      const docN = n => `${30 + n % 9}.${100 + n % 900}.${100 + (n * 7) % 900}`;
+      const guest = (title, name, n, born) => ({ title, rows: [['Nombre y Apellido:', name], ['País:', 'Argentina'], ['Provincia:', pv[0]], ['Ciudad:', pv[1]], ['Domicilio:', pv[2]], ['Tipo de Documento:', 'DNI'], ['Número de Documento:', docN(n)], ['Fecha de Nacimiento:', born]].map(r => ({ k: r[0], v: r[1] })) });
+      return {
+        key: b.key, label: b.label, nombre, idx, nights, total, paid, room, cat,
+        id: isM ? '11952310' : String(11940000 + h % 19000),
+        ingreso: dateOf(idx), salida: dateOf(idx + nights),
+        pax: b.pax || '2', canal: isM ? 'Mostrador / Teléfono' : canales[h % canales.length],
+        nota: notas[b.label] || 'Llegada estimada 14 h. Sin pedidos especiales.',
+        wc: wcDone.has(b.label),
+        email: nombre.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ /g, '.') + '@correo.com',
+        guests: [guest('Huésped 1', nombre, h, `${10 + h % 18}/0${1 + h % 9}/19${80 + h % 15}`), guest('Huésped 2', isM ? 'Tomás Acuña' : companions[h % companions.length], h * 3, `0${1 + h % 9}/${10 + h % 3}/19${78 + h % 17}`)]
+      };
+    };
+    const byKey = k => all.find(x => x.key === k);
+    const byLabel = l => all.find(x => x.label === l);
+
+    const cfgRows = { sinasignar: true, huespedes: true, ingresos: true, salidas: true, categorias: true, ocupacion: true, ...(st.cfgRows || {}) };
+    const g0 = n => n === 0 ? '#C4C4CC' : null;
+    const sumRows = [
+      { label: 'Hab. libres',       bed: true, vals: [30,31,0,2,7,39,42,39,30,28,21,23,34,37].map(n => ({ n, fg: g0(n) || '#067D8A' })) },
+      { label: 'Categorías libres', bed: true, vals: [30,31,0,2,7,39,42,39,30,28,21,23,34,37].map(n => ({ n, fg: g0(n) || '#0A0A0A' })) }
+    ];
+    if (st.pvOpen) {
+      if (cfgRows.sinasignar) sumRows.push({ label: 'Sin asignar', vals: Array(14).fill(0).map(n => ({ n, fg: '#C4C4CC' })) });
+      if (cfgRows.huespedes) sumRows.push({ label: 'Huéspedes', vals: [43,41,97,94,85,27,22,27,43,47,59,56,36,31].map(n => ({ n, fg: '#0A0A0A' })) });
+      if (cfgRows.ingresos) sumRows.push({ label: 'Ingresos', vals: [8,34,6,2,3,1,6,8,6,12,4,3,3,2].map(n => ({ n, fg: '#1F8A5B' })) });
+      if (cfgRows.salidas) sumRows.push({ label: 'Salidas', vals: [5,6,7,6,33,4,4,2,4,5,5,15,9,1].map(n => ({ n, fg: '#D20A11' })) });
+      if (cfgRows.categorias) [['CLASICA', 31, [17,18,0,1,4,22,24,22,17,16,12,13,20,21]], ['SUITE', 7, [4,4,0,0,1,5,5,5,4,4,3,3,4,5]], ['SUPERIOR', 16, [9,9,0,1,2,12,13,12,9,8,6,7,10,11]]]
+        .forEach(([c, t, v]) => sumRows.push({ label: c, cat: true, vals: v.map(n => ({ n: `${n}/${t}`, fg: n === 0 ? '#D20A11' : '#0A0A0A' })) }));
+      if (cfgRows.ocupacion) sumRows.push({ label: 'Ocupación', vals: [44,43,100,96,87,28,22,28,44,48,61,57,37,31].map(n => ({ n: `${n}%`, fg: '#0A0A0A' })) });
+    }
+
+    const fCat = st.fCat || [], fPiso = st.fPiso || [], fLimp = st.fLimp || [], fOcc = st.fOcc || [];
+    const barsOf = ri => all.filter(b => b.ri === ri);
+    const occOk = ri => fOcc.some(o => o === 'res' ? barsOf(ri).some(b => !b.block && b.label) : o === 'blk' ? barsOf(ri).some(b => b.block) : !barsOf(ri).some(b => b.l < 1));
+    const vis = base.map((r, ri) => ({ r, ri })).filter(({ r, ri }) =>
+      (!fCat.length || fCat.includes(r.category)) && (!fPiso.length || fPiso.includes('Piso ' + r.number[0])) &&
+      (!fLimp.length || fLimp.includes(hkOf(ri))) && (!fOcc.length || occOk(ri)));
+    const mkF = (id, label, icon, key, opts) => {
+      const sel = st[key] || []; const open = st.pFilter === id;
+      return { label, icon, open, hasCount: sel.length > 0, count: String(sel.length),
+        border: sel.length ? '#0A0A17' : '#E4E4E7', bg: open ? '#F6F7FB' : '#fff',
+        onToggle: () => this.setState({ pFilter: open ? null : id }),
+        onClear: () => this.setState({ [key]: [], pFilter: null }),
+        items: opts.map(o => { const on = sel.includes(o.v); return { label: o.label, hasIcon: !!o.icon, icon: o.icon || '', color: o.color || '',
+          bd: on ? '#0A0A17' : '#C4C4CC', bg: on ? '#0A0A17' : '#fff',
+          onClick: () => this.setState({ [key]: on ? sel.filter(x => x !== o.v) : [...sel, o.v] }) }; }) };
+    };
+    const pxFilters = [
+      mkF('cat', 'Categorías', 'filter', 'fCat', ['CLASICA', 'SUITE', 'SUPERIOR', 'Sin categoría'].map(v => ({ v, label: v }))),
+      mkF('piso', 'Pisos', 'building', 'fPiso', ['PB', 'Piso 1', 'Piso 2', 'Piso 3', 'Piso 4', 'Piso 5', 'Piso 6', 'Piso 7', 'Piso 8'].map(v => ({ v, label: v }))),
+      mkF('limp', 'Limpieza', 'sparkles', 'fLimp', HK),
+      mkF('occ', 'Ocupación', 'calendar-days', 'fOcc', [{ v: 'res', label: 'Con reservas' }, { v: 'blk', label: 'Con bloqueos' }, { v: 'free', label: 'Libres hoy' }])
+    ];
+
+    const festDef = [
+      { fecha: '30 sept – 1 oct 2026', nombre: 'Congreso Nacional de Turismo', tipo: 'Evento', idx: [8, 9] },
+      { fecha: '1 ene 2026', nombre: 'Año Nuevo', tipo: 'Nacional', idx: [] },
+      { fecha: '16 feb 2026', nombre: 'Carnaval', tipo: 'Nacional', idx: [] },
+      { fecha: '17 feb 2026', nombre: 'Carnaval', tipo: 'Nacional', idx: [] }
+    ];
+    const fests = [...festDef, ...(st.festAdd || [])];
+    const festOff = st.festOff || {};
+    const evIdx = new Set();
+    fests.forEach((x, i) => { if (!festOff[i]) x.idx.forEach(d => evIdx.add(d)); });
+    const days = ['Mar 22 sept','Mié 23 sept','Jue 24 sept','Vie 25 sept','Sáb 26 sept','Dom 27 sept','Lun 28 sept','Mar 29 sept','Mié 30 sept','Jue 1 oct','Vie 2 oct','Sáb 3 oct','Dom 4 oct','Lun 5 oct'];
+    const wkd = i => i === 4 || i === 5 || i === 11 || i === 12;
+
+    const dragOver = st.dragOverRi;
+    const rows = vis.map(({ r, ri }) => ({
+      number: r.number, category: r.category, dot: hkInfo(hkOf(ri)).color, h: rowPx + 'px',
+      dropBg: dragOver === ri ? 'rgba(44,110,216,.08)' : 'transparent',
+      onEdit: () => this.setState({ peRi: ri, peHkOpen: false, peHkSel: hkOf(ri), peSab: false, peBeds: (st.peBedsMap || {})[ri] || [1, 0, 0], peObs: (st.peObsMap || {})[ri] || '' }),
+      onDragOver: e => { e.preventDefault(); if (this.state.dragOverRi !== ri) this.setState({ dragOverRi: ri }); },
+      onDrop: e => {
+        e.preventDefault();
+        const k = this.dragKey; this.dragKey = null;
+        this.setState({ dragOverRi: null });
+        const bar = k && byKey(k);
+        if (!bar || bar.ri === ri) return;
+        this.setState(s => ({ planMoves: { ...(s.planMoves || {}), [k]: ri } }));
+        this.flash(`${toName(bar.label)} pasó a la habitación ${r.number}, mismas fechas`);
+      },
+      bars: barsOf(ri).map(b => {
+        const res = !b.block && !!b.label;
+        return {
+          left: `${(b.l / 14 * 100).toFixed(2)}%`, width: `calc(${(b.w / 14 * 100).toFixed(2)}% - ${b.block ? 4 : 6}px)`,
+          label: !b.block && nameFirst ? toName(b.label) : b.label, pax: b.pax, bg: b.bg, fg: b.bg === C ? '#003038' : '#fff',
+          grp: b.grp, block: b.block, radius, icons: showIcons, drag: res, cursor: res ? 'grab' : 'default',
+          op: this.state.dragging === b.key ? '.45' : '1',
+          onClick: e => { if (!res) return; e.stopPropagation(); this.setState({ pRes: b.key, planMenu: false }); },
+          onDbl: () => { if (res) this.setState({ pFicha: b.key, pRes: null, fichaTab: 0 }); },
+          onDragStart: e => { if (!res) return; this.dragKey = b.key; try { e.dataTransfer.setData('text/plain', b.key); e.dataTransfer.effectAllowed = 'move'; } catch (_) {} this.setState({ dragging: b.key }); },
+          onDragEnd: () => this.setState({ dragging: null, dragOverRi: null })
+        };
+      }),
+      cells: Array.from({ length: 14 }, (_, di) => {
+        const on = st.planSel && st.planSel.ri === ri && st.planSel.di === di;
+        return { bg: on ? 'rgba(210,10,17,.16)' : 'transparent', bd: on ? '1px solid rgba(210,10,17,.5)' : '1px solid transparent',
+          onClick: () => this.setState({ planSel: { ri, di }, planMenu: true, planDrawer: null, pFilter: null }) };
+      })
+    }));
+    const selVi = st.planSel ? Math.max(0, vis.findIndex(v => v.ri === st.planSel.ri)) : 0;
+
+    const pe = st.peRi != null ? base[st.peRi] : null;
+    const peBeds = st.peBeds || [1, 0, 0];
+    const setBed = (i, d) => this.setState(s => { const nb = [...(s.peBeds || [1, 0, 0])]; nb[i] = Math.max(0, nb[i] + d); return { peBeds: nb }; });
+
+    const cfgTab = st.cfgTab || 'general';
+    const aa = st.cfgAa || {};
+    const segs = (cur, list, key) => list.map(([v, label]) => ({ label, fg: cur === v ? '#0A0A0A' : '#6B6B75', bg: cur === v ? '#fff' : 'transparent', onClick: () => this.setState({ [key]: v }) }));
+    const sw = (on, fn) => ({ swBg: on ? '#1F8A5B' : '#C4C4CC', swJc: on ? 'flex-end' : 'flex-start', onClick: fn });
+
+    const rp = st.pRes && byKey(st.pRes) ? info(byKey(st.pRes)) : null;
+    const fcB = st.pFicha && byKey(st.pFicha) ? info(byKey(st.pFicha)) : null;
+    const fTab = st.fichaTab || 0;
+    const fTabs = ['Historial', 'Presupuestos', 'Habitaciones y Huéspedes', 'Archivos', 'Pagos', 'Facturación', 'Tareas', 'Programados', 'Fusionar', 'Registro', 'Avanzado'];
+    const tabRows = fcB ? [
+      [],
+      [['file-text', 'Presupuesto #P-20418', `Enviado el 19/09/2026 · ${ars(fcB.total)}`, 'Aceptado', 'ok']],
+      [['bed-double', `Habitación ${fcB.room.number} · ${fcB.cat}`, `${fcB.nights} noches · ${fcB.pax} huéspedes`], ['user', fcB.nombre, 'Titular · Adulto'], ['user', fcB.guests[1].rows[0].v, 'Acompañante · Adulto']],
+      [['file', 'Voucher de reserva.pdf', 'Subido el 19/09/2026 · 84 KB'], ['file', 'Documento del titular.jpg', 'Subido por Web Check-in · 212 KB']],
+      fcB.paid ? [['credit-card', 'Pago con tarjeta', `Cobrado el 20/09/2026 · ${ars(fcB.paid)}`, 'Acreditado', 'ok']] : [['credit-card', 'Sin pagos registrados', `Pendiente ${ars(fcB.total)}`, 'Pendiente', 'warn']],
+      [['receipt', 'Factura B pendiente', 'Se emite al registrar el cobro', 'Pendiente', 'warn']],
+      [['brush', 'Preparar la habitación antes del ingreso', 'Housekeeping · Verónica Soto', 'En curso', 'info']],
+      [['mail', 'Recordatorio de check-in', 'Se envía el día anterior a las 09:00', 'Programado', 'info'], ['star', 'Encuesta de satisfacción', 'Se envía al hacer el check-out', 'Programado', 'info']],
+      [['git-merge', 'No hay reservas para fusionar', 'Se muestran las reservas del mismo titular y fechas']],
+      [['history', 'Reserva creada por Recepción', '19/09/2026 16:42 · Mostrador'], ['history', 'Se asignó la habitación', `19/09/2026 16:43 · Habitación ${fcB.room.number}`]],
+      [['settings', 'Política de cancelación Flexible', 'Sin penalidad hasta 48 h antes del ingreso'], ['globe', 'Idioma de comunicación', 'Español']]
+    ][fTab] : [];
+    const T = { ok: ['#176A46', '#E4F4EC'], warn: ['#7A6600', 'rgba(241,194,0,.22)'], info: ['#113D83', '#E8F2FF'] };
+
+    const wcTab = st.wcTab || 0;
+    const wcF = st.wcF || {};
+    const wcSec = [
+      ['Datos personales', [['nombre', 'Nombre y apellido', 1, 1], ['doc', 'Tipo y número de documento', 1, 1], ['nac', 'Fecha de nacimiento', 1, 1], ['nacio', 'Nacionalidad', 1, 1], ['gen', 'Género', 1, 0]]],
+      ['Dirección y contacto', [['pais', 'País', 1, 1], ['prov', 'Provincia', 1, 0], ['ciudad', 'Ciudad', 1, 0], ['dom', 'Domicilio', 1, 0], ['tel', 'Teléfono', 1, 1], ['mail', 'Email', 1, 1]]],
+      ['Información del viaje', [['hora', 'Hora estimada de llegada', 1, 0], ['motivo', 'Motivo del viaje', 1, 0], ['trans', 'Medio de transporte', 0, 0], ['patente', 'Patente del vehículo', 1, 0]]],
+      ['Avanzado', [['firma', 'Firma digital', 1, 1], ['foto', 'Foto del documento', 1, 0], ['pol', 'Aceptación de políticas del hotel', 1, 1]]]
+    ];
+    const fieldSw = (k, i, def) => { const cur = wcF[k] ? wcF[k][i] : def; return sw(!!cur, () => this.setState(s => { const m = { ...(s.wcF || {}) }; const arr = m[k] ? [...m[k]] : null; const base2 = arr || [wcSec.flatMap(x => x[1]).find(r => r[0] === k)[2], wcSec.flatMap(x => x[1]).find(r => r[0] === k)[3]]; base2[i] = base2[i] ? 0 : 1; m[k] = base2; return { wcF: m }; })); };
+    const tgl = (key, def) => { const cur = (st.wcP || {})[key]; const on = cur === undefined ? def : cur; return sw(on, () => this.setState(s => ({ wcP: { ...(s.wcP || {}), [key]: !on } }))); };
+    const wcSections = wcTab === 0
+      ? wcSec.map(([title, rws]) => ({ title, heads: [{ label: 'VISIBLE' }, { label: 'OBLIGATORIO' }], rows: rws.map(r => ({ label: r[1], sub: '', sws: [fieldSw(r[0], 0, r[2]), fieldSw(r[0], 1, r[3])] })) }))
+      : wcTab === 1
+        ? [{ title: 'Qué ve recepción en la ficha de la reserva', heads: [{ label: 'MOSTRAR' }], rows: [['fDoc', 'Documento y fecha de nacimiento', 'Aparece en el evento Web Check In del Historial'], ['fDir', 'Dirección completa', 'Provincia, ciudad y domicilio'], ['fFoto', 'Foto del documento', 'Se guarda en Archivos'], ['fFirma', 'Firma del huésped', 'Se adjunta al registro de pasajeros']].map(r => ({ label: r[1], sub: r[2], sws: [tgl(r[0], true)] })) }]
+        : [{ title: 'Notificaciones', heads: [{ label: 'ACTIVO' }], rows: [['nLink', 'Enviar el link al confirmar la reserva', 'Por email y WhatsApp'], ['nRec', 'Recordatorio 48 h antes del ingreso', 'Si todavía no lo completó'], ['nAviso', 'Avisar a recepción cuando se completa', 'Notificación en el PMS']].map(r => ({ label: r[1], sub: r[2], sws: [tgl(r[0], true)] })) },
+           { title: 'Políticas', heads: [{ label: 'ACTIVO' }], rows: [['pAcepta', 'Pedir aceptación de políticas del hotel', 'Check-in 14 h · Check-out 10 h · No se admiten mascotas'], ['pMenor', 'Pedir datos de menores', 'Nombre y edad de cada menor']].map(r => ({ label: r[1], sub: r[2], sws: [tgl(r[0], true)] })) }];
+    const wcItem = l => { const b = byLabel(l); const i = b ? info(b) : null; return { name: toName(l), dates: i ? `${dmyS(i.ingreso)} → ${dmyS(i.salida)}` : '', onClick: () => b && this.setState({ pFicha: b.key, fichaTab: 0 }) }; };
+    const pend = ['Luna Hernán', 'Castro Valeria', 'Ovalle Renata'].filter(l => !wcDone.has(l));
+    const done = ['Sosa Martina', 'Ferreyra Camila', 'Bidegain Tomás', ...(st.wcExtra || [])];
+
+    const aj = st.aj || {};
+    const ajDef = [
+      ['noshow', 'user-x', 'No-show automático', 'Marca como no-show las reservas que no hicieron check-in al cierre del día.', 'Al cierre'],
+      ['checkout', 'log-out', 'Check-out automático', 'Cierra las estadías a la hora de salida configurada.', '11:00'],
+      ['cancel', 'calendar-x', 'Cancelación de reservas sin garantía', 'Cancela las reservas no garantizadas pasado el plazo definido.', '48 h'],
+      ['asigna', 'bed-double', 'Asignación automática de habitación', 'Asigna una habitación libre de la categoría al confirmar la reserva.', 'Al confirmar']
+    ];
+
+    return {
+      pxFilters,
+      verLabel: st.pvOpen ? 'Ocultar' : 'Ver', verIcon: st.pvOpen ? 'eye' : 'eye-off',
+      toggleVer: () => this.setState(s => ({ pvOpen: !s.pvOpen })),
+      planV2Summary: sumRows.map(r => ({ label: r.label, bed: !!r.bed, pin: !r.bed, labelFg: r.cat ? '#555' : '#0A0A0A', values: r.vals })),
+      planV2Rooms: rows,
+      planDays: days.map((d, i) => { const p = d.split(' '); return { dow: p[0], date: `${p[1]} ${p[2]}`, bg: i === 0 ? '#CFE5FB' : evIdx.has(i) ? '#FCE9A6' : wkd(i) ? '#F6C9EE' : '#fff' }; }),
+      planColBg: days.map((_, i) => ({ bg: i === 0 ? 'rgba(207,229,251,.55)' : evIdx.has(i) ? 'rgba(252,233,166,.55)' : wkd(i) ? 'rgba(246,201,238,.5)' : 'transparent' })),
+      planMenuTop: st.planSel ? `${58 + sumRows.length * 31 + (selVi + 1) * rowPx}px` : '0px',
+
+      peOpen: !!pe, closePe: () => this.setState({ peRi: null }),
+      peNumber: pe ? pe.number : '', peCategory: pe ? pe.category : '',
+      peHk: hkInfo(st.peHkSel || 'sd'), peHkOpen: !!st.peHkOpen,
+      togglePeHk: () => this.setState(s => ({ peHkOpen: !s.peHkOpen })),
+      peHkOptions: HK.map(o => ({ ...o, bg: o.v === st.peHkSel ? '#F6F7FB' : '#fff', onClick: () => this.setState({ peHkSel: o.v, peHkOpen: false }) })),
+      peSabLabel: st.peSab ? 'No' : 'Sí', peSabFg: st.peSab ? '#1F8A5B' : '#D20A11',
+      peSabBd: st.peSab ? '#2C6ED8' : '#C4C4CC', peSabBg: st.peSab ? '#2C6ED8' : '#fff',
+      togglePeSab: () => this.setState(s => ({ peSab: !s.peSab })),
+      peBedsNote: peBeds.some(n => n > 0) ? 'Configurada' : 'Sin configurar',
+      peBeds: ['Camas dobles', 'Camas individuales', 'Cunas'].map((label, i) => ({ label, n: String(peBeds[i]), onMinus: () => setBed(i, -1), onPlus: () => setBed(i, 1) })),
+      peObs: st.peObs || '', onPeObs: e => this.setState({ peObs: e.target.value }),
+      savePe: () => { const ri = st.peRi; this.setState(s => ({ peRi: null, hk: { ...(s.hk || {}), [ri]: s.peHkSel }, peBedsMap: { ...(s.peBedsMap || {}), [ri]: s.peBeds }, peObsMap: { ...(s.peObsMap || {}), [ri]: s.peObs } })); this.flash(`Habitación ${base[ri].number}: ${hkInfo(st.peHkSel).label}`); },
+
+      openCfg: () => this.setState({ cfgOpen: true, cfgTab: 'general', pFilter: null }),
+      cfgOpen: !!st.cfgOpen, closeCfg: () => this.setState({ cfgOpen: false }),
+      cfgTabs: [['general', 'General'], ['datos', 'Datos'], ['detalles', 'Detalles'], ['festivos', 'Días festivos']].map(([v, label]) => ({ label, fg: cfgTab === v ? '#0A0A0A' : '#6B6B75', bg: cfgTab === v ? '#fff' : 'transparent', sh: cfgTab === v ? '0 1px 2px rgba(0,0,23,.08)' : 'none', onClick: () => this.setState({ cfgTab: v }) })),
+      cfgScope: cfgTab === 'general' || cfgTab === 'festivos' ? 'Afecta a todo el hotel' : 'Solo afecta a tu usuario',
+      cfgScopeIcon: cfgTab === 'general' || cfgTab === 'festivos' ? 'building' : 'user',
+      cfgCta: cfgTab === 'general' ? 'Guardar y cerrar' : 'Cerrar',
+      cfgIsGeneral: cfgTab === 'general', cfgIsDatos: cfgTab === 'datos', cfgIsDetalles: cfgTab === 'detalles', cfgIsFestivos: cfgTab === 'festivos',
+      cfgColors: [['Nueva', '#2C6ED8'], ['Confirmada', '#2ECC71'], ['Arribos', '#00D4E8'], ['In House', '#E3161C'], ['Salidas', '#FFE500'], ['Finalizada', '#8A8A8A'], ['No Shows', '#0A0A0A'], ['Sin asignar', '#FFB26B'], ['Fines de semana', '#F4A6E8', 1], ['Hoy', '#AFD4FB', 1]].map(([name, color, noAa]) => {
+        const dark = (aa[name] || 'dark') === 'dark';
+        return { name, color, hasAa: !noAa, darkBg: dark ? '#0A0A0A' : 'transparent', darkFg: dark ? '#fff' : '#999', lightBg: dark ? 'transparent' : '#0A0A0A', lightFg: dark ? '#999' : '#fff',
+          onDark: () => this.setState(s => ({ cfgAa: { ...(s.cfgAa || {}), [name]: 'dark' } })), onLight: () => this.setState(s => ({ cfgAa: { ...(s.cfgAa || {}), [name]: 'light' } })) };
+      }),
+      cfgRowsList: [['sinasignar', 'Sin asignar'], ['huespedes', 'Huéspedes'], ['ingresos', 'Ingresos del día'], ['salidas', 'Salidas del día'], ['categorias', 'Libres por categoría'], ['ocupacion', 'Ocupación']]
+        .map(([k, label]) => ({ label, ...sw(cfgRows[k], () => this.setState(s => ({ cfgRows: { ...cfgRows, ...(s.cfgRows || {}), [k]: !cfgRows[k] } }))) })),
+      cfgDaysOpts: segs(st.cfgDays || '14', [['7', '7 días'], ['14', '14 días'], ['30', '30 días']], 'cfgDays'),
+      cfgDetalles: [
+        { title: 'Tamaño de celdas', sub: 'Alto de cada fila de habitación', opts: segs(st.cfgSize || 'M', [['S', 'Chico'], ['M', 'Mediano'], ['L', 'Grande']], 'cfgSize') },
+        { title: 'Forma de la pastilla', sub: 'Bordes de cada reserva y bloqueo', opts: segs(st.cfgShape || 'round', [['round', 'Redondeada'], ['square', 'Recta']], 'cfgShape') },
+        { title: 'Orden del nombre', sub: 'Cómo se lee el titular en la pastilla', opts: segs(st.cfgName || 'apellido', [['apellido', 'Apellido y nombre'], ['nombre', 'Nombre y apellido']], 'cfgName') },
+        { title: 'Íconos de la pastilla', sub: 'Garantía y bandera de nacionalidad', opts: segs(showIcons ? 'on' : 'off', [['on', 'Mostrar'], ['off', 'Ocultar']], 'cfgIconsSeg').map((o, i) => ({ ...o, onClick: () => this.setState({ cfgIcons: i === 0 }) })) }
+      ],
+      festivos: fests.map((x, i) => ({ ...x, rowBg: x.tipo === 'Evento' && !festOff[i] ? '#FFFBEA' : '#fff', box: festOff[i] ? '#F2F2F4' : '#F4C400', check: festOff[i] ? '#C4C4CC' : '#fff',
+        onToggle: () => this.setState(s => ({ festOff: { ...(s.festOff || {}), [i]: !(s.festOff || {})[i] } })), onEdit: () => this.flash(`Editando ${x.nombre}`) })),
+      addFestivo: () => { if ((st.festAdd || []).length) return this.flash('La Feria de Vinos ya está cargada'); this.setState({ festAdd: [{ fecha: '3 – 4 oct 2026', nombre: 'Feria de Vinos de Altura', tipo: 'Evento', idx: [11, 12] }] }); this.flash('Se agregó la Feria de Vinos de Altura y se pintó en el plano'); },
+      syncYear: () => this.flash('Feriados nacionales 2026 sincronizados'),
+
+      rpOpen: !!rp, closeRp: () => this.setState({ pRes: null }),
+      openFichaFromRp: () => this.setState({ pFicha: st.pRes, pRes: null, fichaTab: 0 }),
+      rp: rp ? { id: rp.id, nombre: rp.nombre, nota: rp.nota, rows: [
+        ['Habitación', `${rp.room.number} · ${rp.cat}`], ['Ingreso', dmy(rp.ingreso)], ['Salida', dmy(rp.salida)], ['Noches', String(rp.nights)], ['Huéspedes', rp.pax],
+        ['Total', ars(rp.total)], ['Pagado', ars(rp.paid)], ['Impago', ars(rp.total - rp.paid), rp.total - rp.paid > 0 ? '#D20A11' : '#1F8A5B']
+      ].map(r => ({ k: r[0], v: r[1], fg: r[2] || '#0A0A0A' })) } : { rows: [] },
+
+      fichaOpen: !!fcB, closeFicha: () => this.setState({ pFicha: null }),
+      fcActions: [['pencil', 'Editar reserva'], ['mail', 'Enviar email'], ['calculator', 'Presupuesto'], ['file-plus-2', 'Documento'], ['thumbs-up', 'Pedir reseña'], ['message-circle', 'WhatsApp'], ['more-horizontal', 'Más acciones']].map(([icon, t]) => ({ icon, onClick: () => this.flash(t) })),
+      fc: fcB ? {
+        id: fcB.id, nombre: fcB.nombre, canal: fcB.canal, nota: fcB.nota, email: fcB.email, wcDone: fcB.wc, guests: fcB.guests,
+        estado: fcB.wc ? 'Arribos (Check-In)' : 'Confirmada', estadoIcon: fcB.wc ? 'log-in' : 'calendar-days',
+        wcLabel: fcB.wc ? 'Web Check-in completo' : 'Web Check-in pendiente', wcIcon: fcB.wc ? 'check' : 'clock',
+        wcFg: fcB.wc ? '#176A46' : '#8A6A00', wcBg: fcB.wc ? '#E4F4EC' : '#FDF3C4',
+        datos: [['Establecimiento', 'Hotel Internacional', 'building'], ['Fecha de ingreso', larga(fcB.ingreso), 'log-in'], ['Fecha de egreso', larga(fcB.salida), 'log-out'], ['Duración', `${fcB.nights} Noches`, 'moon'], ['Habitaciones', `1 · ${fcB.room.number} ${fcB.cat}`, 'bed-double'], ['Huéspedes', fcB.pax, 'users'], ['Política', 'Flexible', 'shield-check']].map(r => ({ k: r[0], v: r[1], icon: r[2] })),
+        pago: [['Total reserva', ars(fcB.total), '#0A0A0A', '#555'], ['Pagado', ars(fcB.paid) + ',00', '#0A0A0A', '#555'], [fcB.total - fcB.paid > 0 ? 'Pendiente de pagar' : 'Pendiente de facturar', ars(fcB.total - fcB.paid > 0 ? fcB.total - fcB.paid : fcB.total), fcB.total - fcB.paid > 0 ? '#D20A11' : '#0A0A0A', fcB.total - fcB.paid > 0 ? '#D20A11' : '#555']].map(p => ({ k: p[0], v: p[1], fg: p[2], kFg: p[3], w: 600 })),
+        cobrarLabel: fcB.total - fcB.paid > 0 ? 'Cobrar reserva' : 'Cobrada', cobrarBg: fcB.total - fcB.paid > 0 ? '#D20A11' : '#1F8A5B'
+      } : { datos: [], pago: [], guests: [] },
+      fcRecalc: () => this.flash('Reserva recalculada con la tarifa vigente'),
+      fcSolicitar: () => this.flash(`Link de pago enviado a ${fcB ? fcB.email : ''}`),
+      fcCobrar: () => { if (!fcB || fcB.total - fcB.paid <= 0) return; this.setState(s => ({ paidOk: { ...(s.paidOk || {}), [st.pFicha]: true } })); this.flash(`Cobro registrado: ${ars(fcB.total - fcB.paid)}`); },
+      fcTabs: fTabs.map((label, i) => ({ label, fg: i === fTab ? '#0A0A0A' : '#555', rule: i === fTab ? '#D20A11' : 'transparent', onClick: () => this.setState({ fichaTab: i }) })),
+      fcIsHist: fTab === 0, fcIsOther: fTab !== 0,
+      fcTabRows: tabRows.map(r => ({ icon: r[0], title: r[1], sub: r[2], tag: r[3] || '', tagFg: r[4] ? T[r[4]][0] : '', tagBg: r[4] ? T[r[4]][1] : '' })),
+
+      wcOpen: !!st.wcOpen, closeWc: () => this.setState({ wcOpen: false }),
+      wcHome: !st.wcCfg, wcCfg: !!st.wcCfg, wcTitle: st.wcCfg ? 'Configuración' : 'Webcheckin',
+      wcBack: () => this.setState({ wcCfg: false }), wcOpenCfg: () => this.setState({ wcCfg: true, wcTab: 0 }),
+      wcVerTodo: () => this.flash('Mostrando todos los web check-in del día'),
+      wcLists: [
+        { tag: 'PENDIENTES', fg: '#2C6ED8', bg: '#E8F2FF', items: pend.map(wcItem) },
+        { tag: '✓ COMPLETOS', fg: '#1F8A5B', bg: '#E4F4EC', items: done.map(wcItem) }
+      ],
+      wcTabs: ['Campos del formulario', 'Ficha de Web Check-In', 'Políticas y Notificaciones'].map((label, i) => ({ label, fg: i === wcTab ? '#fff' : '#2B2B33', bg: i === wcTab ? '#0A0A17' : 'transparent', onClick: () => this.setState({ wcTab: i }) })),
+      wcTabSub: ['Qué datos le pedís al huésped y cuáles son obligatorios.', 'Qué datos del web check-in ve recepción dentro de la reserva.', 'Cuándo se envía el link y qué políticas acepta el huésped.'][wcTab],
+      wcSections,
+
+      ajustes: ajDef.map(([k, icon, title, sub, chip]) => { const on = aj[k] !== false; return { icon, title, sub, chip, st: on ? 'Activo' : 'Inactivo', stFg: on ? '#1F8A5B' : '#999', ...sw(on, () => { this.setState(s => ({ aj: { ...(s.aj || {}), [k]: !on } })); this.flash(`${title}: ${on ? 'desactivado' : 'activado'}`); }) }; })
+    };
+  }
   renderVals() {
     const { nav, screen, flyout, hover, hoverTop, scale, tab } = this.state;
     const mkTabs = (labels) => labels.map((t, i) => ({
@@ -3781,7 +4491,7 @@ class Component extends DCLogic {
       inicio: 1, reservas: 1, plano: 1, tarifas: 1, escenarios: 1, canales: 1, acuerdos: 1,
       bandeja: 1, plantillas: 1, rmsdiario: 1, rmsgrilla: 1, directory: 1, tareas: 1,
       posinv: 1, caja: 1, proveedores: 1, facturacion: 1, recaudadoras: 1, analytics: 1,
-      agentes: 1, sitios: 1, limpieza: 1, mantenimiento: 1, rrss: 1, mylinks: 1, cajadiaria: 1, estadohab: 1,
+      agentes: 1, sitios: 1, limpieza: 1, mantenimiento: 1, rrss: 1, mylinks: 1, cajadiaria: 1, estadohab: 1, ajustesauto: 1,
       posmenu: 1, posmesas: 1, posqr: 1, insumos: 1, posdespacho: 1, posroom: 1, mozos: 1,
       rmspuesta: 1, rmsreglas: 1, rmspresu: 1, rmsagente: 1, rmscomp: 1, rmsconfig: 1, rmsplanes: 1,
       adsdist: 1, adsinv: 1, adsfact: 1, mensajes: 1, hptareas: 1, llave: 1
@@ -4044,7 +4754,9 @@ class Component extends DCLogic {
         gap: i.group ? '10px' : '0px',
         weight: screen === i.id ? 600 : 400,
         bg: screen === i.id ? 'rgba(255,255,255,.14)' : 'transparent',
-        onClick: () => i.id === 'encuestas'
+        onClick: () => i.id === 'webcheckin'
+          ? this.setState({ flyout: null, wcOpen: true, wcCfg: false })
+          : i.id === 'encuestas'
           ? this.flash('Encuestas estará disponible próximamente')
           : i.id === 'y3'
           ? this.openCarga()
@@ -4083,6 +4795,7 @@ class Component extends DCLogic {
       erpGrid: (erpKeys[screen] || {}).grid,
       isAnalytics: screen === 'analytics',
       isMod: !!mod,
+      isAjustes: screen === 'ajustesauto',
       mod: mod || { actions: [], kpis: [], tabs: [], dark: [], steps: [], cards: [], cols: [], rows: [] },
       isAgentes: screen === 'agentes',
       isSitios: screen === 'sitios',
@@ -4335,6 +5048,7 @@ class Component extends DCLogic {
       closePlanMenu: () => this.setState({ planMenu: false, planSel: null }),
       ...this.planDrawerVals(),
       ...this.extraVals(),
+      ...this.planXVals(),
       planSummary: [
         { label: 'Habitaciones libres totales', values: [18,14,12,11,9,4,6,15,17,16,14,10,5,7].map(n => ({ n })) },
         { label: 'Arribos del día',             values: [6,9,7,8,12,14,3,5,6,7,9,13,15,4].map(n => ({ n })) },

@@ -6,6 +6,18 @@ acá, existe: se usa la real, no se maqueta una nueva.
 Catalogado abriendo cada archivo, el **22 sep 2026**. Origen: export de Claude Design
 `PMS Pxsol Hoteles.zip`.
 
+**Actualizado por tercera vez el 23 sep 2026 (noche)** con `PMS Pxsol Hoteles (3)`: sólo cambió
+el `11` (430 → 505 KB). Suma, **transcrito de los Jams del PMS real** que se pasó, lo que el
+video del Plano había recreado: «Ver» desplegado (Ocultar, Sin asignar, Huéspedes, Ingresos,
+Salidas, disponibilidad por categoría, Ocupación) · modal **Editar habitación** (pincel) ·
+modal **Configuración** del plano (General · Datos · Detalles · **Días festivos**) · días de evento
+pintados · **arrastrar reservas** (drag & drop) · filtros Categorías/Pisos/Limpieza con desplegable ·
+panel lateral **Reserva #** · **ficha completa de la reserva** · evento **Web Check In** en el
+historial · pantalla **Webcheckin** con su configuración · y la pantalla nueva
+**`ajustesauto`** (Ajustes automáticos de reservas). El plano adopta la historia del video
+(Sosa Martina en la 105, PINTURA en la 107, Arce Julieta, eventos 30 sept–1 oct).
+⚠️ **Sigue sin existir la vista del huésped** del Web Check-in (no hay captura real).
+
 **Actualizado otra vez el 23 sep 2026 (tarde)** con `PMS Pxsol Hoteles (2)`: sólo cambió el `11`
 (390 → 430 KB), que suma **20 pantallas de módulo** más (ver «Pantallas nuevas del 23/09 tarde»).
 El resto del export es idéntico al anterior, salvo `uploads/` (23 capturas fuente nuevas).
