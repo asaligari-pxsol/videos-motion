@@ -1,9 +1,10 @@
 import React from "react";
 import { Img, interpolate, staticFile } from "remotion";
-import { Banknote, Bath, Coffee, CreditCard, FileText, GlassWater, Landmark, UtensilsCrossed, Wine } from "lucide-react";
+import { Banknote, Bath, Check, Coffee, CreditCard, FileText, GlassWater, Landmark, UtensilsCrossed, Wine } from "lucide-react";
 import { colors, EASE_CAM, EASE_PXS, SHADOW_CARD } from "./tokens";
 import { entra } from "./placas";
 import type { Formato } from "./motor";
+import { ARRASTRE } from "./constantes";
 
 /**
  * Piezas complementarias: lo que acompaña a la interfaz en Caja, Inventario y Facturación.
@@ -220,7 +221,88 @@ const Logos: React.FC<PiezaProps> = ({ f, len, fmt }) => {
   );
 };
 
+// ── Plano · arrastrar una reserva de la 107 a la 104 ──────────────────────
+/**
+ * La barra «Arce Julieta» se toma de la captura `planoEventos-dndAntes` (fila 107) y viaja pegada al
+ * cursor hasta la fila 104; debajo va `planoEventos-dndSin` (el plano sin esa barra). La trayectoria es
+ * la MISMA que la del cursor (motor.tsx: viaje de 24 frames con EASE_CAM y el mismo arco), así
+ * la barra no se despega de la mano. Al soltar, el paso siguiente es `planoEventos-dndDespues`.
+ */
+const Arrastre: React.FC<PiezaProps> = ({ f, proj, s }) => {
+  const { desde: b, dy, llegada } = ARRASTRE;
+  const t = interpolate(f, [llegada - 24, llegada], [0, 1], { easing: EASE_CAM, extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const arco = Math.sin(Math.PI * t) * Math.min(40, Math.abs(dy) * 0.08);
+  const alzada = interpolate(f, [0, 6, llegada - 2, llegada + 2], [0, 1, 1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const [x, y] = proj(b.x, b.y + dy * t - arco);
+  return (
+    <div style={{ position: "absolute", left: x, top: y, width: b.w * s, height: b.h * s, overflow: "hidden", borderRadius: 6 * s,
+      transform: `scale(${1 + 0.03 * alzada})`, boxShadow: `0 ${10 * alzada}px ${24 * alzada}px rgba(0,0,23,${0.28 * alzada})` }}>
+      <Img src={staticFile("cap/planoEventos-dndAntes.png")} style={{ position: "absolute", left: -b.x * s, top: -b.y * s, width: 1920 * s, height: 1080 * s }} />
+    </div>
+  );
+};
+
+// ── Web Check-in · lo que ve el huésped ────────────────────────────────────
+/**
+ * ⚠️ RECREADA: no hay captura de la vista del huésped («recrealo con toda la info que
+ * tenés»). Los campos son los que el PMS configura en «Ficha de Web Check-In» (Datos personales:
+ * nacimiento, documento, nacionalidad) y los que llegan al historial de la reserva. El
+ * formulario se completa solo, se envía y confirma. Sin logo de hotel inventado.
+ */
+const CAMPOS: [string, string][] = [
+  ["Nombre y apellido", "Martina Sosa"],
+  ["Nacionalidad", "Argentina"],
+  ["Tipo y número de documento", "DNI · 35.123.456"],
+  ["Fecha de nacimiento", "14/03/1991"],
+];
+const Celular: React.FC<PiezaProps> = ({ f, len, fmt }) => {
+  const sq = fmt.id === "c";
+  const W = 380, H = 780, k = sq ? 0.86 : 0.96;
+  const P = sq ? { x: 0, y: 110, w: 1080, h: 720 } : panel(fmt, "izq");
+  const x = P.x + (P.w - W * k) / 2, y = P.y + (P.h - H * k) / 2;
+  const tipeo = (i: number) => interpolate(f, [18 + i * 14, 28 + i * 14], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const envio = 18 + CAMPOS.length * 14 + 8;
+  const exito = interpolate(f, [envio + 6, envio + 16], [0, 1], { easing: EASE_PXS, extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const pulso = f >= envio && f < envio + 6 ? 0.96 : 1;
+  const velo = sq ? interpolate(f, [0, 10], [0, 1], { extrapolateRight: "clamp" }) * sale(f, len) : 0;
+  return (
+    <>
+      {sq && <div style={{ position: "absolute", inset: 0, background: colors.white, opacity: velo * 0.9 }} />}
+      <div style={{ ...entra(f, 2), position: "absolute", left: x, top: y, width: W, height: H, transform: `scale(${k}) translateY(${(1 - (entra(f, 2).opacity as number)) * 24}px)`, transformOrigin: "0 0",
+        opacity: (entra(f, 2).opacity as number) * sale(f, len), background: "#111", borderRadius: 52, padding: 12, boxSizing: "border-box", boxShadow: SHADOW_CARD }}>
+        <div style={{ position: "relative", width: "100%", height: "100%", background: "#fff", borderRadius: 42, overflow: "hidden", fontFamily: "Inter, system-ui, sans-serif" }}>
+          <div style={{ height: 44, display: "flex", justifyContent: "center", alignItems: "center" }}><div style={{ width: 110, height: 28, borderRadius: 20, background: "#111" }} /></div>
+          <div style={{ padding: "8px 26px" }}>
+            <div style={{ fontSize: 15, color: colors.gray }}>Hotel Internacional</div>
+            <div style={{ fontSize: 28, fontWeight: 600, color: colors.black, marginTop: 4 }}>Web Check-in</div>
+            <div style={{ fontSize: 16, color: colors.gray, marginTop: 6, lineHeight: 1.4 }}>Hola Martina, completá tus datos antes de llegar. Reserva #11952310 · 22 → 24 sept.</div>
+            {CAMPOS.map(([l, v], i) => {
+              const t = tipeo(i);
+              const txt = v.slice(0, Math.round(v.length * t));
+              return (
+                <div key={l} style={{ marginTop: 18 }}>
+                  <div style={{ fontSize: 14, color: "#55555C", marginBottom: 6 }}>{l}</div>
+                  <div style={{ border: `1.5px solid ${t > 0 && t < 1 ? colors.black : "#D4D4D8"}`, borderRadius: 10, padding: "0 14px", height: 48, boxSizing: "border-box", display: "flex", alignItems: "center", fontSize: 17, color: colors.black }}>{txt}</div>
+                </div>
+              );
+            })}
+            <div style={{ marginTop: 26, background: colors.red, color: "#fff", borderRadius: 12, padding: "15px 0", textAlign: "center", fontSize: 18, fontWeight: 600, transform: `scale(${pulso})` }}>Enviar check-in</div>
+          </div>
+          {/* Confirmación (verde sólo dentro de la interfaz simulada) */}
+          <div data-nodo="verde-checkin" style={{ position: "absolute", inset: 0, background: "#fff", opacity: exito, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", padding: 30, textAlign: "center" }}>
+            <div style={{ width: 84, height: 84, borderRadius: "50%", background: "#DDF5E6", display: "flex", alignItems: "center", justifyContent: "center", transform: `scale(${0.8 + 0.2 * exito})` }}><Check size={46} color="#176A46" strokeWidth={2.4} /></div>
+            <div style={{ fontSize: 26, fontWeight: 600, color: colors.black, marginTop: 22 }}>¡Check-in listo!</div>
+            <div style={{ fontSize: 17, color: colors.gray, marginTop: 10, lineHeight: 1.45 }}>Te esperamos el martes 22 de septiembre en Hotel Internacional.</div>
+          </div>
+        </div>
+      </div>
+    </>
+  );
+};
+
 export const PIEZAS: Record<string, React.FC<PiezaProps>> = {
+  celular: Celular,
+  arrastre: Arrastre,
   medios: Medios,
   movimiento: Movimiento,
   productos: Productos,

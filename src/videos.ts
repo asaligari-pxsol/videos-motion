@@ -7,6 +7,10 @@ import factura from "../public/cap/factura.json";
 import inventario from "../public/cap/inventario.json";
 // ⚠️ Recreadas (no están en el .dc): ver scripts/recreadas/pantallas.mjs.
 import recreadas from "../public/cap/recreadas.json";
+// ⚠️ Correcciones al Plano: estados recreados de capturas reales (scripts/recreadas/).
+import planoEventos from "../public/cap/planoEventos.json";
+import fichaReserva from "../public/cap/fichaReserva.json";
+import { ARRASTRE } from "./constantes";
 
 /**
  * Los cinco guiones. Cada subtítulo es también la línea de locución.
@@ -18,8 +22,12 @@ type Rects = Record<string, Rect>;
 const R = {
   plano: plano.rects as Rects, reservas: reservas.rects as Rects, hab: habitaciones.rects as Rects,
   caja: caja.rects as Rects, fac: factura.rects as Rects, inv: inventario.rects as Rects,
-  rec: recreadas.rects as Rects,
+  rec: recreadas.rects as Rects, planoEventos: planoEventos.rects as Rects, pab: fichaReserva.rects as Rects,
 };
+// Arrastre: se agarra la barra de Arce Julieta en la 107 y se suelta en la 104, mismas fechas.
+const AGARRE: [number, number] = [ARRASTRE.desde.x + 40, ARRASTRE.desde.y + 24];
+const SUELTA: [number, number] = [AGARRE[0], AGARRE[1] + ARRASTRE.dy];
+const CAM_DND: Rect = { x: 760, y: 400, w: 900, h: 300 };
 /** Toggle de «Cancelación de reservas sin garantía»: a la derecha de su rótulo «Inactivo». */
 const TOGGLE_CANCEL: [number, number] = [R.rec.inactivo.x + R.rec.inactivo.w + 49, R.rec.inactivo.y + 12];
 
@@ -46,8 +54,15 @@ export const PLANO: Video = {
     { img: "plano-base", cam: { x: 112, y: 150, w: 1300, h: 130 }, camSq: { x: 112, y: 150, w: 720, h: 130 }, dur: s(5), sub: "Arriba, cuántas habitaciones quedan libres cada día.", cur: [236, 229] },
     { img: "plano-base", cam: { x: 112, y: 276, w: 900, h: 400 }, camSq: { x: 112, y: 276, w: 640, h: 420 }, dur: s(5.5), sub: "Cada fila es una habitación con su categoría. Cada barra, una reserva.", cur: [800, 512] },
     { img: "plano-base", cam: { x: 352, y: 276, w: 1568, h: 660 }, camSq: { x: 352, y: 276, w: 860, h: 660 }, dur: s(5.5), sub: "Reservas, grupos y bloqueos se distinguen por color." },
+    // Marketing 0:24 — el «Ver» despliega los datos de cada día
+    { img: "plano-base", cam: { x: 112, y: 150, w: 760, h: 140 }, dur: s(3.5), sub: "Con «Ver» sumás los datos de cada día…", cur: R.planoEventos.btnVer, click: true },
+    { img: "planoEventos-ver", cam: { x: 112, y: 150, w: 1300, h: 340 }, camSq: { x: 112, y: 150, w: 760, h: 340 }, dur: s(6), sub: "…ingresos, salidas, huéspedes, disponibilidad por categoría y ocupación.", cur: R.planoEventos.btnOcultar, click: true },
     { img: "plano-base", cam: { x: 112, y: 95, w: 960, h: 60 }, camSq: { x: 112, y: 95, w: 960, h: 60 }, dur: s(4.5), sub: "Filtrás por categoría, piso, limpieza u ocupación.", cur: [506, 122] },
     { img: "plano-base", cam: { x: 1380, y: 95, w: 540, h: 60 }, dur: s(4.5), sub: "Volvés a hoy con un clic, o elegís el rango de fechas.", cur: [1471, 123] },
+    // Marketing 0:46 — el pincel de cada habitación: limpieza y observaciones
+    { img: "plano-base", cam: { x: 112, y: 276, w: 700, h: 400 }, dur: s(3.5), sub: "Desde el pincel de cada habitación…", cur: R.planoEventos.brush104, click: true },
+    { img: "planoEventos-hab1", cam: { x: 660, y: 150, w: 600, h: 780 }, dur: s(3.5), sub: "…cambiás su estado de limpieza…", cur: R.planoEventos.habEstado, click: true },
+    { img: "planoEventos-hab2", dur: s(4.5), sub: "…y dejás observaciones para el equipo.", cur: R.planoEventos.habGuardar, click: true },
     { foto: { k: "llegada" }, img: "plano-base", cam: CELDA_RES, dur: s(4.5), sub: "¿Llega un huésped? Tocás el día libre en su habitación.", cur: R.plano.cellRes, click: true },
     { img: "plano-menuRes", cam: { x: 300, y: 480, w: 560, h: 400 }, dur: s(3.5), sub: "Elegís «Nueva reserva».", cur: R.plano.miRes, click: true },
     { foto: { k: "recepcionista" }, img: "plano-drawerRes", trans: { panel: DRAWER_PLANO }, cam: { x: 1016, y: 88, w: 904, h: 760 }, dur: s(4.5), sub: "Cargás los datos del huésped en el mismo panel.", cur: R.plano.inNom, click: true },
@@ -55,14 +70,30 @@ export const PLANO: Video = {
     { img: "plano-drawerResAbajo", cam: { x: 1016, y: 470, w: 904, h: 610 }, dur: s(4), sub: "Fechas, noches y tarifa, con el total de la estadía.", cur: R.plano.resMas, click: true },
     { img: "plano-drawerRes2n", dur: s(4), cur: R.plano.btnRes, click: true },
     { img: "plano-conRes2", cam: "full", dur: s(4.5), sub: "La reserva aparece en el plano, al instante." },
-    { img: "plano-conRes2", cam: { x: 112, y: 470, w: 900, h: 130 }, camSq: { x: 112, y: 440, w: 700, h: 190 }, dur: s(4.5), sub: "Martina Sosa, habitación 105, dos noches." },
+    { img: "plano-conRes2", cam: { x: 112, y: 470, w: 900, h: 130 }, camSq: { x: 112, y: 440, w: 700, h: 190 }, dur: s(4.5), sub: "Martina Sosa, habitación 105, dos noches.", cur: R.pab.barraSosa, click: true },
+    // Recorrido (PMS): de la reserva a su tarjeta, su ficha y el Web Check-in
+    { img: "fichaReserva-tarjeta", trans: { panel: { x: 1360, y: 0, w: 560, h: 1080 } }, cam: { x: 1020, y: 0, w: 900, h: 640 }, camSq: { x: 1360, y: 0, w: 560, h: 640 }, dur: s(5), sub: "Tocás la reserva y ves su tarjeta: fechas, huéspedes, total y saldo.", cur: R.pab.btnIrReserva, click: true },
+    { img: "fichaReserva-ficha", cam: { x: 200, y: 0, w: 1720, h: 660 }, camSq: { x: 200, y: 0, w: 1000, h: 660 }, dur: s(5), sub: "En su ficha tenés todo: datos, pagos, facturación e historial." },
+    { img: "fichaReserva-ficha", cam: { x: 200, y: 0, w: 1000, h: 660 }, lado: "der", pieza: "celular", dur: s(6.5), sub: "Antes de llegar, Martina hace el Web Check-in desde su celular." },
+    { img: "fichaReserva-fichaCheckin", cam: { x: 200, y: 440, w: 1300, h: 470 }, camSq: { x: 200, y: 440, w: 1000, h: 470 }, dur: s(5), sub: "Sus datos y los de su acompañante quedan cargados en la reserva." },
+    { img: "fichaReserva-wci", cam: { x: 200, y: 0, w: 1720, h: 640 }, camSq: { x: 1070, y: 170, w: 830, h: 420 }, dur: s(5), sub: "Y en Web Check-In ves quién ya lo completó y quién falta.", cur: R.pab.wciSosa },
     { foto: { k: "pintura" }, img: "plano-conRes2", cam: CELDA_BQ, dur: s(4.5), sub: "¿Una habitación fuera de venta? También se resuelve desde el plano.", cur: R.plano.cellBq, click: true },
     { img: "plano-menuBq", cam: { x: 300, y: 590, w: 560, h: 400 }, dur: s(3.2), sub: "Elegís «Nuevo bloqueo».", cur: R.plano.miBq, click: true },
     { img: "plano-drawerBq", trans: { panel: DRAWER_PLANO }, cam: { x: 1016, y: 88, w: 904, h: 760 }, dur: s(4.5), sub: "Definís fechas, estado de la habitación y motivo.", cur: R.plano.inMotivo, click: true },
     { img: "plano-drawerBqLleno", dur: s(3.5), cur: R.plano.btnBq, click: true },
     { img: "plano-conBq2", cam: "full", dur: s(4), sub: "El bloqueo queda a la vista de todo el equipo." },
     { img: "plano-conBq2", cam: { x: 112, y: 580, w: 900, h: 130 }, camSq: { x: 112, y: 560, w: 700, h: 190 }, dur: s(4) },
-    { img: "plano-conBq2", cam: "full", dur: s(5.5), sub: "Ocupación, reservas y bloqueos, en una sola pantalla." },
+    // Marketing 0:24 — mover una reserva de una habitación a otra
+    { img: "planoEventos-dndAntes", cam: CAM_DND, dur: s(4), sub: "¿Un upgrade? Arrastrás la reserva a otra habitación.", cur: AGARRE, click: true },
+    { img: "planoEventos-dndSin", trans: "corte", pieza: "arrastre", dur: ARRASTRE.llegada + 6, cur: SUELTA, curAt: ARRASTRE.llegada, click: true },
+    { img: "planoEventos-dndDespues", trans: "corte", dur: s(4.5), sub: "Arce Julieta pasa de la 107 a la 104, una suite, con las mismas fechas." },
+    // Marketing 1:34 — configuración: días festivos y de eventos
+    { img: "planoEventos-dndDespues", cam: { x: 1300, y: 95, w: 620, h: 60 }, dur: s(3.5), sub: "En la configuración del plano…", cur: R.planoEventos.gear2, click: true },
+    { img: "planoEventos-cfgGeneral", cam: { x: 470, y: 230, w: 980, h: 620 }, dur: s(4.5), sub: "…definís el color de cada estado de reserva…", cur: R.planoEventos.tabFestivos, click: true },
+    { img: "planoEventos-cfgFestivos", cam: { x: 470, y: 170, w: 980, h: 740 }, dur: s(3.5), sub: "…y cargás los días festivos y de eventos.", cur: R.planoEventos.btnAgregarFestivo, click: true },
+    { img: "planoEventos-cfgEvento", dur: s(4), sub: "Por ejemplo, un congreso en la ciudad.", cur: R.planoEventos.btnCerrarCfg, click: true },
+    { img: "planoEventos-evento", cam: "full", dur: s(5), sub: "Esos días quedan pintados en el plano, para subir la tarifa a tiempo." },
+    { img: "planoEventos-evento", cam: "full", dur: s(5), sub: "Ocupación, reservas y bloqueos, en una sola pantalla." },
     cierre("Todo tu hotel,", "en un solo plano."),
   ],
 };

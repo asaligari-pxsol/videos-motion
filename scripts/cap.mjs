@@ -45,6 +45,19 @@ ws.addEventListener("message", (ev) => {
   const m = JSON.parse(ev.data);
   if (m.id && pending.has(m.id)) { pending.get(m.id)(m); pending.delete(m.id); }
 });
+// Parches del .dc al vuelo (scripts/recreadas/parches.mjs): el original en disco no se toca.
+let parchesActivos = [];
+ws.addEventListener("message", async (ev) => {
+  const m = JSON.parse(ev.data);
+  if (m.method !== "Fetch.requestPaused") return;
+  const { requestId, request } = m.params;
+  try {
+    const { aplicar } = await import("./recreadas/parches.mjs");
+    const orig = await (await fetch(request.url)).text();
+    const body = Buffer.from(aplicar(orig, parchesActivos), "utf8").toString("base64");
+    send("Fetch.fulfillRequest", { requestId, responseCode: 200, responseHeaders: [{ name: "Content-Type", value: "text/html; charset=utf-8" }], body });
+  } catch (e) { console.error("parche:", e.message); send("Fetch.continueRequest", { requestId }); }
+});
 const send = (method, params = {}) => new Promise((res, rej) => {
   const id = ++seq;
   pending.set(id, (m) => (m.error ? rej(new Error(`${method}: ${m.error.message}`)) : res(m.result)));
@@ -58,6 +71,7 @@ const evaluate = async (expr) => {
 
 await send("Page.enable");
 await send("Runtime.enable");
+await send("Fetch.enable", { patterns: [{ urlPattern: "*Navegador*", requestStage: "Response" }] });
 await send("Emulation.setDeviceMetricsOverride", { width: 1920, height: 1080, deviceScaleFactor: 2, mobile: false });
 
 // Busca un elemento: {text} exacto (el más chico que lo contiene entero), {contains}, o {sel}.
@@ -108,7 +122,7 @@ const cargar = async (url) => {
 
 for (const paso of esc) {
   const [op, arg, arg2] = paso;
-  if (op === "abrir") await cargar(arg);
+  if (op === "abrir") { parchesActivos = arg2 || []; await cargar(arg); }
   else if (op === "estado") {
     // Arranca la app con un estado inicial distinto, en una copia en memoria del .dc.
     await cargar(arg.url || "11%20Navegador%20PMS.dc.html");
@@ -148,6 +162,10 @@ for (const paso of esc) {
     // Pantallas recreadas (ver scripts/recreadas/pantallas.mjs): contenido dentro del cromo real.
     const P = await import("./recreadas/pantallas.mjs");
     await evaluate(P.INYECTAR(P[arg])); await sleep(600);
+  } else if (op === "modal") {
+    const M = { ...(await import("./recreadas/modales.mjs")), ...(await import("./recreadas/fichaReserva.mjs")) };
+    if (arg) await evaluate(M.MODAL(M[arg])); else await evaluate(`document.getElementById('modal-recreado')?.remove()`);
+    await sleep(500);
   } else if (op === "wait") await sleep(arg);
   else if (op === "shot") {
     const { data } = await send("Page.captureScreenshot", { format: "png" });

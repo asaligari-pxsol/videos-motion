@@ -44,7 +44,7 @@ Español rioplatense, con voseo. Si una línea no entra leída con calma en su t
 | 02:43 | 02:46 | Los activás una vez, y el PMS se ocupa. |
 | 02:46 | 02:52 | [placa] Tu operación diaria, en un solo lugar. · Hablá con tu asesor comercial. |
 
-## Plano de ocupación — 01:49
+## Plano de ocupación — 03:07
 
 | Desde | Hasta | Texto |
 |---|---|---|
@@ -55,20 +55,37 @@ Español rioplatense, con voseo. Si una línea no entra leída con calma en su t
 | 00:17 | 00:22 | Arriba, cuántas habitaciones quedan libres cada día. |
 | 00:22 | 00:28 | Cada fila es una habitación con su categoría. Cada barra, una reserva. |
 | 00:28 | 00:33 | Reservas, grupos y bloqueos se distinguen por color. |
-| 00:33 | 00:38 | Filtrás por categoría, piso, limpieza u ocupación. |
-| 00:38 | 00:42 | Volvés a hoy con un clic, o elegís el rango de fechas. |
-| 00:42 | 00:47 | ¿Llega un huésped? Tocás el día libre en su habitación. |
-| 00:47 | 00:50 | Elegís «Nueva reserva». |
-| 00:50 | 00:58 | Cargás los datos del huésped en el mismo panel. |
-| 00:58 | 01:06 | Fechas, noches y tarifa, con el total de la estadía. |
-| 01:06 | 01:10 | La reserva aparece en el plano, al instante. |
-| 01:10 | 01:15 | Martina Sosa, habitación 105, dos noches. |
-| 01:15 | 01:19 | ¿Una habitación fuera de venta? También se resuelve desde el plano. |
-| 01:19 | 01:22 | Elegís «Nuevo bloqueo». |
-| 01:22 | 01:30 | Definís fechas, estado de la habitación y motivo. |
-| 01:30 | 01:38 | El bloqueo queda a la vista de todo el equipo. |
-| 01:38 | 01:44 | Ocupación, reservas y bloqueos, en una sola pantalla. |
-| 01:44 | 01:49 | [placa] Todo tu hotel, en un solo plano. · Hablá con tu asesor comercial. |
+| 00:33 | 00:37 | Con «Ver» sumás los datos de cada día… |
+| 00:37 | 00:43 | …ingresos, salidas, huéspedes, disponibilidad por categoría y ocupación. |
+| 00:43 | 00:47 | Filtrás por categoría, piso, limpieza u ocupación. |
+| 00:47 | 00:52 | Volvés a hoy con un clic, o elegís el rango de fechas. |
+| 00:52 | 00:55 | Desde el pincel de cada habitación… |
+| 00:55 | 00:59 | …cambiás su estado de limpieza… |
+| 00:59 | 01:03 | …y dejás observaciones para el equipo. |
+| 01:03 | 01:08 | ¿Llega un huésped? Tocás el día libre en su habitación. |
+| 01:08 | 01:11 | Elegís «Nueva reserva». |
+| 01:11 | 01:19 | Cargás los datos del huésped en el mismo panel. |
+| 01:19 | 01:27 | Fechas, noches y tarifa, con el total de la estadía. |
+| 01:27 | 01:31 | La reserva aparece en el plano, al instante. |
+| 01:31 | 01:36 | Martina Sosa, habitación 105, dos noches. |
+| 01:36 | 01:41 | Tocás la reserva y ves su tarjeta: fechas, huéspedes, total y saldo. |
+| 01:41 | 01:46 | En su ficha tenés todo: datos, pagos, facturación e historial. |
+| 01:46 | 01:52 | Antes de llegar, Martina hace el Web Check-in desde su celular. |
+| 01:52 | 01:57 | Sus datos y los de su acompañante quedan cargados en la reserva. |
+| 01:57 | 02:02 | Y en Web Check-In ves quién ya lo completó y quién falta. |
+| 02:02 | 02:07 | ¿Una habitación fuera de venta? También se resuelve desde el plano. |
+| 02:07 | 02:10 | Elegís «Nuevo bloqueo». |
+| 02:10 | 02:18 | Definís fechas, estado de la habitación y motivo. |
+| 02:18 | 02:26 | El bloqueo queda a la vista de todo el equipo. |
+| 02:26 | 02:31 | ¿Un upgrade? Arrastrás la reserva a otra habitación. |
+| 02:31 | 02:36 | Arce Julieta pasa de la 107 a la 104, una suite, con las mismas fechas. |
+| 02:36 | 02:39 | En la configuración del plano… |
+| 02:39 | 02:44 | …definís el color de cada estado de reserva… |
+| 02:44 | 02:47 | …y cargás los días festivos y de eventos. |
+| 02:47 | 02:51 | Por ejemplo, un congreso en la ciudad. |
+| 02:51 | 02:56 | Esos días quedan pintados en el plano, para subir la tarifa a tiempo. |
+| 02:56 | 03:01 | Ocupación, reservas y bloqueos, en una sola pantalla. |
+| 03:01 | 03:07 | [placa] Todo tu hotel, en un solo plano. · Hablá con tu asesor comercial. |
 
 ## Caja diaria — 01:00
 

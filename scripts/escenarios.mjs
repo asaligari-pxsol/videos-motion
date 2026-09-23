@@ -13,7 +13,67 @@ const rail = (t, as) => ["click", { contains: t, maxX: 112, as }];
 const fly = (t, as) => ["click", { text: t, minX: 112, maxX: 440, as }];
 const input = (ph, as) => ["click", { sel: `[placeholder="${ph}"]`, as }];
 
+// Correcciones al video Plano (ver scripts/recreadas/parches.mjs y modales.mjs).
+const alPlano = [rail("Reservas"), fly("Plano de Ocupación")];
+
 export const ESCENARIOS = {
+  // Recorrido de la reserva: la reserva de Martina Sosa → tarjeta → ficha → Web Check-in.
+  fichaReserva: [
+    ["abrir", PMS, ["arrastreAntes", "sosa"]], ...alPlano,
+    ["rect", "barraSosa", { text: "Sosa Martina" }],
+    ["modal", "tarjeta"],
+    ["rect", "btnIrReserva", { text: "Ir a la reserva" }],
+    ["shot", "tarjeta"],
+    ["modal", "fichaAntes"],
+    ["shot", "ficha"],
+    ["modal", "fichaCheckin"],
+    ["rect", "eventoWci", { text: "Web Check In" }],
+    ["shot", "fichaCheckin"],
+    ["modal", "wci"],
+    ["rect", "wciSosa", { text: "Martina Sosa" }],
+    ["shot", "wci"],
+  ],
+  planoEventos: [
+    // «Ver» desplegado (al principio del video: plano sin cambios)
+    ["abrir", PMS, ["arrastreAntes"]], ...alPlano,
+    ["rect", "btnVer", { text: "Ver", maxX: 350 }],
+    ["rect", "gear", { sel: '[data-icon="settings"]', minX: 1300 }],
+    ["rect", "brush104", { sel: '[data-icon="brush"]', nth: 3 }],
+    // Pincel de la habitación 104, sobre el plano sin cambios
+    ["modal", "editarSucia"],
+    ["rect", "habEstado", { text: "Sucia" }],
+    ["shot", "hab1"],
+    ["modal", "editarLimpia"],
+    ["rect", "habGuardar", { text: "Guardar" }],
+    ["shot", "hab2"],
+    ["modal", null],
+    ["abrir", PMS, ["arrastreAntes", "ver"]], ...alPlano,
+    ["rect", "btnOcultar", { text: "Ocultar", maxX: 350 }],
+    ["shot", "ver"],
+    // Arrastre 107 → 104 y eventos: después de la reserva y el bloqueo del video
+    ["abrir", PMS, ["previo", "arrastreAntes"]], ...alPlano,
+    ["rect", "barraArce", { text: "Arce Julieta" }],
+    ["shot", "dndAntes"],
+    ["abrir", PMS, ["previo"]], ...alPlano,
+    ["shot", "dndSin"],
+    ["abrir", PMS, ["previo", "arrastreDespues"]], ...alPlano,
+    ["rect", "barraArce104", { text: "Arce Julieta" }],
+    ["rect", "gear2", { sel: '[data-icon="settings"]', minX: 1300 }],
+    ["shot", "dndDespues"],
+    ["modal", "configGeneral"],
+    ["rect", "tabFestivos", { text: "Días festivos" }],
+    ["shot", "cfgGeneral"],
+    ["modal", "configFestivos"],
+    ["rect", "btnAgregarFestivo", { text: "Agregar festivo" }],
+    ["shot", "cfgFestivos"],
+    ["modal", "configFestivosEvento"],
+    ["rect", "btnCerrarCfg", { text: "Cerrar" }],
+    ["shot", "cfgEvento"],
+    ["modal", null],
+    ["abrir", PMS, ["previo", "arrastreDespues", "evento"]], ...alPlano,
+    ["shot", "evento"],
+  ],
+
   // ⚠️ Recreadas: Web Check-in y Ajustes automáticos no tienen pantalla en el .dc.
   recreadas: [
     ["abrir", PMS],
@@ -30,7 +90,7 @@ export const ESCENARIOS = {
     ["shot", "ajustesOn"],
   ],
   plano: [
-    ["abrir", PMS],
+    ["abrir", PMS, ["arrastreAntes"]],
     ["shot", "inicio"],
     rail("Reservas", "railReservas"),
     ["shot", "fly"],

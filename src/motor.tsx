@@ -198,7 +198,9 @@ export const Escena: React.FC<{ videoId: string; fmtId: "h" | "c"; personas?: bo
   const corte = fmt.id === "c" ? corteMax * pesoCorte : 0;
   // En 16:9, con foto al costado, la ventana se recorta en el borde de su zona (esquinas
   // redondeadas): la foto nunca queda encima de la interfaz. También fundido con el reencuadre.
-  const esFoto = !!p.foto, antFoto = !!ant?.foto && !ant.placa;
+  // Las piezas que ocupan un lado entero (el celular del Web Check-in) recortan la ventana igual que una foto.
+  const recortaLado = (q?: Resuelto | null) => !!q && !q.placa && (!!q.foto || q.pieza === "celular");
+  const esFoto = recortaLado(p), antFoto = recortaLado(ant);
   const pesoFoto = esFoto ? (antFoto ? 1 : tC) : (antFoto ? 1 - tC : 0);
   const ladoFoto = (esFoto ? p.ladoR : ant?.ladoR) ?? "der";
   // El corte cae en el borde natural del bloque que el paso muestra (el lado del rectángulo de
