@@ -4,7 +4,7 @@ Para Edición. Cada línea es el subtítulo que ya está en el video, con el tie
 
 Español rioplatense, con voseo. Si una línea no entra leída con calma en su tramo, avisá y ajusto el tiempo del video — no al revés.
 
-## PMS · Recorrido general — 02:52
+## PMS · Recorrido general — 03:04
 
 | Desde | Hasta | Texto |
 |---|---|---|
@@ -16,33 +16,36 @@ Español rioplatense, con voseo. Si una línea no entra leída con calma en su t
 | 00:27 | 00:31 | Completás los datos del huésped… |
 | 00:31 | 00:36 | …y ves la tarifa y el total de la estadía. |
 | 00:36 | 00:40 | La reserva queda cargada en el plano. |
-| 00:40 | 00:47 | Un bloqueo se crea igual, desde el plano. |
-| 00:47 | 00:51 | Con fechas, estado de la habitación y motivo. |
-| 00:51 | 00:55 | Y queda marcado para todo el equipo. |
-| 00:55 | 01:02 | ¿Venís de otro sistema? Importás tus reservas. |
-| 01:02 | 01:06 | Desde Google Sheets, Excel o un archivo CSV. |
-| 01:06 | 01:11 | Revisás cada fila antes de importar. |
-| 01:11 | 01:15 | Y las reservas quedan cargadas en el PMS. |
-| 01:15 | 01:20 | El estado de habitaciones muestra cómo está cada una. |
-| 01:20 | 01:24 | Libre y limpia, sucia, ocupada o fuera de servicio. |
-| 01:24 | 01:29 | Housekeeping ve de un vistazo qué habitaciones preparar. |
-| 01:29 | 01:34 | Total, pagado y saldo de cada habitación, siempre a la vista. |
-| 01:34 | 01:39 | La caja diaria muestra los saldos y la facturación del día. |
-| 01:39 | 01:43 | Efectivo en dólares, en pesos y cheques, por separado. |
-| 01:43 | 01:48 | Las cuentas recaudadoras ordenan dónde entra cada cobro. |
-| 01:48 | 01:53 | Efectivo, banco, Mercado Pago y cada tarjeta, con su saldo. |
-| 01:53 | 01:57 | Desde el PMS emitís tus comprobantes electrónicos. |
-| 01:57 | 02:01 | Completás receptor y detalle, y el total se calcula solo. |
-| 02:01 | 02:05 | El comprobante queda emitido y registrado. |
-| 02:05 | 02:11 | Integrado con la facturación electrónica de cada mercado. |
-| 02:11 | 02:16 | Controlás el stock de lo que vende tu hotel. |
-| 02:16 | 02:20 | Y ves qué productos quedaron por debajo del mínimo. |
-| 02:20 | 02:25 | Frigobar, lavandería, late check-out o traslados, cada uno con su precio. |
-| 02:25 | 02:33 | Con Web Check-in, tus huéspedes hacen el check-in online antes de llegar. |
-| 02:33 | 02:38 | Ves quién ya lo completó y a quién falta enviarle el link. |
-| 02:38 | 02:43 | Los ajustes automáticos aplican reglas sobre tus reservas, sin cargas manuales. |
-| 02:43 | 02:46 | Los activás una vez, y el PMS se ocupa. |
-| 02:46 | 02:52 | [placa] Tu operación diaria, en un solo lugar. · Hablá con tu asesor comercial. |
+| 00:40 | 00:44 | Tocás la reserva y ves su tarjeta: fechas, huéspedes, total y saldo. |
+| 00:44 | 00:49 | En su ficha tenés todo: datos, pagos, facturación e historial. |
+| 00:49 | 00:55 | Antes de llegar, el huésped hace el Web Check-in desde su celular. |
+| 00:55 | 01:00 | Sus datos quedan cargados en la reserva. |
+| 01:00 | 01:04 | Y ves quién ya lo completó y quién falta. |
+| 01:04 | 01:11 | Un bloqueo se crea igual, desde el plano. |
+| 01:11 | 01:16 | Con fechas, estado de la habitación y motivo. |
+| 01:16 | 01:20 | Y queda marcado para todo el equipo. |
+| 01:20 | 01:27 | ¿Venís de otro sistema? Importás tus reservas. |
+| 01:27 | 01:31 | Desde Google Sheets, Excel o un archivo CSV. |
+| 01:31 | 01:36 | Revisás cada fila antes de importar. |
+| 01:36 | 01:39 | Y las reservas quedan cargadas en el PMS. |
+| 01:39 | 01:44 | El estado de habitaciones muestra cómo está cada una. |
+| 01:44 | 01:49 | Libre y limpia, sucia, ocupada o fuera de servicio. |
+| 01:49 | 01:53 | Housekeeping ve de un vistazo qué habitaciones preparar. |
+| 01:53 | 01:59 | Total, pagado y saldo de cada habitación, siempre a la vista. |
+| 01:59 | 02:03 | La caja diaria muestra los saldos y la facturación del día. |
+| 02:03 | 02:08 | Efectivo en dólares, en pesos y cheques, por separado. |
+| 02:08 | 02:12 | Las cuentas recaudadoras ordenan dónde entra cada cobro. |
+| 02:12 | 02:17 | Efectivo, banco, Mercado Pago y cada tarjeta, con su saldo. |
+| 02:17 | 02:21 | Desde el PMS emitís tus comprobantes electrónicos. |
+| 02:21 | 02:26 | Completás receptor y detalle, y el total se calcula solo. |
+| 02:26 | 02:30 | El comprobante queda emitido y registrado. |
+| 02:30 | 02:35 | Integrado con la facturación electrónica de cada mercado. |
+| 02:35 | 02:40 | Controlás el stock de lo que vende tu hotel. |
+| 02:40 | 02:45 | Y ves qué productos quedaron por debajo del mínimo. |
+| 02:45 | 02:50 | Frigobar, lavandería, late check-out o traslados, cada uno con su precio. |
+| 02:50 | 02:55 | Y los ajustes automáticos aplican reglas sobre tus reservas, sin cargas manuales. |
+| 02:55 | 02:58 | Los activás una vez, y el PMS se ocupa. |
+| 02:58 | 03:04 | [placa] Tu operación diaria, en un solo lugar. · Hablá con tu asesor comercial. |
 
 ## Plano de ocupación — 03:07
 

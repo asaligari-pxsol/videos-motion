@@ -115,7 +115,13 @@ export const GENERAL: Video = {
     { img: "plano-menuRes", cam: { x: 300, y: 480, w: 560, h: 400 }, dur: s(2.8), cur: R.plano.miRes, click: true },
     { img: "plano-drawerResLleno", trans: { panel: DRAWER_PLANO }, cam: { x: 1016, y: 88, w: 904, h: 760 }, dur: s(4.5), sub: "Completás los datos del huésped…", cur: R.plano.inApe },
     { img: "plano-drawerRes2n", cam: { x: 1016, y: 470, w: 904, h: 610 }, dur: s(4.5), sub: "…y ves la tarifa y el total de la estadía.", cur: R.plano.btnRes, click: true },
-    { img: "plano-conRes2", cam: { x: 112, y: 440, w: 900, h: 190 }, camSq: { x: 112, y: 440, w: 700, h: 190 }, dur: s(4), sub: "La reserva queda cargada en el plano." },
+    { img: "plano-conRes2", cam: { x: 112, y: 440, w: 900, h: 190 }, camSq: { x: 112, y: 440, w: 700, h: 190 }, dur: s(4), sub: "La reserva queda cargada en el plano.", cur: R.pab.barraSosa, click: true },
+    // Recorrido (PMS): tarjeta → ficha → Web Check-in, con la misma reserva
+    { img: "fichaReserva-tarjeta", trans: { panel: { x: 1360, y: 0, w: 560, h: 1080 } }, cam: { x: 1020, y: 0, w: 900, h: 640 }, camSq: { x: 1360, y: 0, w: 560, h: 640 }, dur: s(4.5), seccion: "Tarjeta de la reserva", sub: "Tocás la reserva y ves su tarjeta: fechas, huéspedes, total y saldo.", cur: R.pab.btnIrReserva, click: true },
+    { img: "fichaReserva-ficha", cam: { x: 200, y: 0, w: 1720, h: 660 }, camSq: { x: 200, y: 0, w: 1000, h: 660 }, dur: s(4.5), sub: "En su ficha tenés todo: datos, pagos, facturación e historial." },
+    { img: "fichaReserva-ficha", cam: { x: 200, y: 0, w: 1000, h: 660 }, lado: "der", pieza: "celular", dur: s(6.5), seccion: "Web Check-in", sub: "Antes de llegar, el huésped hace el Web Check-in desde su celular." },
+    { img: "fichaReserva-fichaCheckin", cam: { x: 200, y: 440, w: 1300, h: 470 }, camSq: { x: 200, y: 440, w: 1000, h: 470 }, dur: s(4.5), sub: "Sus datos quedan cargados en la reserva." },
+    { img: "fichaReserva-wci", cam: { x: 200, y: 0, w: 1720, h: 640 }, camSq: { x: 1070, y: 170, w: 830, h: 420 }, dur: s(4.5), sub: "Y ves quién ya lo completó y quién falta.", cur: R.pab.wciSosa },
     // Bloqueos
     { img: "plano-conRes2", cam: CELDA_BQ, dur: s(3.8), seccion: "Bloqueos", sub: "Un bloqueo se crea igual, desde el plano.", cur: R.plano.cellBq, click: true },
     { img: "plano-menuBq", cam: { x: 300, y: 590, w: 560, h: 400 }, dur: s(2.8), cur: R.plano.miBq, click: true },
@@ -148,12 +154,8 @@ export const GENERAL: Video = {
     { img: "inventario-lista", cam: { x: 143, y: 100, w: 1746, h: 560 }, camSq: { x: 143, y: 190, w: 1100, h: 460 }, dur: s(5), seccion: "Inventario y adicionales", sub: "Controlás el stock de lo que vende tu hotel." },
     { img: "inventario-lista", pieza: "alerta", dur: s(4.5), sub: "Y ves qué productos quedaron por debajo del mínimo." },
     { foto: { k: "frigobar", cam: { x: 190, y: 220, w: 1000, h: 860 } }, img: "inventario-hotel", cam: { x: 190, y: 220, w: 1730, h: 860 }, camSq: { x: 190, y: 220, w: 1100, h: 860 }, dur: s(5), sub: "Frigobar, lavandería, late check-out o traslados, cada uno con su precio." },
-    // Web Check-in (recreada)
-    { img: "habitaciones-fly", cam: FLY, dur: s(3.5), seccion: "Web Check-in", sub: "Con Web Check-in, tus huéspedes hacen el check-in online antes de llegar.", cur: R.rec.flyCheckin, click: true },
-    { foto: { k: "webcheckin", cam: { x: 112, y: 88, w: 1200, h: 700 } }, img: "recreadas-webcheckin", cam: "full", dur: s(4.5) },
-    { img: "recreadas-webcheckin", cam: { x: 112, y: 88, w: 1808, h: 560 }, camSq: { x: 112, y: 88, w: 1000, h: 560 }, dur: s(4.5), sub: "Ves quién ya lo completó y a quién falta enviarle el link." },
     // Ajustes automáticos (recreada)
-    { img: "recreadas-ajustesOff", cam: { x: 112, y: 88, w: 1700, h: 620 }, camSq: { x: 112, y: 88, w: 1000, h: 620 }, dur: s(5), seccion: "Ajustes automáticos de reservas", sub: "Los ajustes automáticos aplican reglas sobre tus reservas, sin cargas manuales.", cur: TOGGLE_CANCEL, click: true },
+    { img: "recreadas-ajustesOff", cam: { x: 112, y: 88, w: 1700, h: 620 }, camSq: { x: 112, y: 88, w: 1000, h: 620 }, dur: s(5), seccion: "Ajustes automáticos de reservas", sub: "Y los ajustes automáticos aplican reglas sobre tus reservas, sin cargas manuales.", cur: TOGGLE_CANCEL, click: true },
     { img: "recreadas-ajustesOn", dur: s(3.5), sub: "Los activás una vez, y el PMS se ocupa." },
     cierre("Tu operación diaria,", "en un solo lugar."),
   ],
