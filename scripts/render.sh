@@ -25,7 +25,8 @@ for id in $IDS; do
     echo "file '$(basename "$f")'" >> "out/tramos/$id/lista.txt"
     if [ -s "$f" ]; then continue; fi
     npx remotion render .stills/bundle "$id" "$f.tmp.mp4" --frames=$i-$fin --concurrency=2 --log=error >/dev/null 2>&1 && mv "$f.tmp.mp4" "$f" || echo "FALLÓ $id $i"
-    taskkill //F //IM chrome-headless-shell.exe >/dev/null 2>&1
+    # Chrome headless que quedó colgado (NO toca el Chrome del usuario, que es chrome.exe).
+    if command -v taskkill >/dev/null; then taskkill //F //IM chrome-headless-shell.exe >/dev/null 2>&1; else pkill -f chrome-headless-shell 2>/dev/null; fi
   done
   # Se re-codifica la unión con tiempos continuos: con -c copy quedan huecos de ~50 ms en cada
   # empalme (el audio mudo de cada tramo es más largo que el video) y se ven como micro-pausas.
