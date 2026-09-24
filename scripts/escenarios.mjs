@@ -33,6 +33,24 @@ export const ESCENARIOS = {
     ["rect", "wciSosa", { text: "Martina Sosa" }],
     ["shot", "wci"],
   ],
+  // Editar habitación con el check «Agregar una cuna» (pedido, 24/09). Se captura
+  // sobre el export (2) del .dc — commit f22e2b1 de pxsol-design-system —, el mismo de las
+  // capturas «planoEventos»: el (3) ya trae la reserva de Sosa y la pintura en el plano.
+  cuna: [
+    ["abrir", PMS, ["arrastreAntes"]], ...alPlano,
+    ["modal", "editarSucia"],
+    ["rect", "habEstado", { text: "Sucia" }],
+    ["shot", "hab1"],
+    ["modal", "editarCuna"],
+    ["rect", "habCuna", { sel: "#check-cuna" }],
+    ["rect", "filaCuna", { sel: "#fila-cuna" }],
+    ["shot", "habCuna"],
+    ["modal", "editarCunaOn"],
+    ["shot", "habCunaOn"],
+    ["modal", "editarLimpia"],
+    ["rect", "habGuardar", { text: "Guardar" }],
+    ["shot", "hab2"],
+  ],
   planoEventos: [
     // «Ver» desplegado (al principio del video: plano sin cambios)
     ["abrir", PMS, ["arrastreAntes"]], ...alPlano,

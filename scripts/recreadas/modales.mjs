@@ -100,7 +100,7 @@ const contador = (t) => `<div style="display:flex;align-items:center;justify-con
     <span style="width:34px;height:34px;border:1px solid #E4E4E7;border-radius:6px;display:flex;align-items:center;justify-content:center;">${ic("Plus", 16, INK)}</span>
   </span></div>`;
 
-const editarHab = (limpia, obs) => marco(560, `
+const editarHab = (limpia, obs, cuna = false) => marco(560, `
   <div style="position:relative;padding:28px 30px 10px;">
     <span style="position:absolute;top:22px;right:24px;">${ic("X", 20, "#555")}</span>
     <div style="font-size:22px;font-weight:500;">Editar habitación <span style="color:${GRIS};font-weight:400;">104</span></div>
@@ -119,6 +119,10 @@ const editarHab = (limpia, obs) => marco(560, `
     <div style="border:1px solid ${LINEA};border-radius:8px;padding:12px 16px;margin-top:18px;">
       <div style="display:flex;justify-content:space-between;font-size:17px;margin-bottom:4px;"><span>Distribución de camas configurada</span><span style="color:${GRIS};">Sin configurar</span></div>
       ${contador("Camas dobles")}${contador("Camas individuales")}
+      <div id="fila-cuna" style="display:flex;align-items:center;gap:12px;font-size:18px;padding:10px 8px;margin:6px -8px 0;border-radius:6px;${cuna ? "background:#EEF1FD;" : ""}">
+        <span id="check-cuna" style="width:22px;height:22px;border-radius:4px;display:flex;align-items:center;justify-content:center;${cuna ? "background:#1E3FE0;" : "border:1.5px solid #C4C4CC;"}">${cuna ? ic("Check", 15, "#fff", 3) : ""}</span>
+        ${ic("Baby", 18, cuna ? "#1E3FE0" : "#555")}<span>Agregar una cuna</span>
+      </div>
     </div>
     <div style="font-size:18px;margin:20px 0 8px;">Observaciones</div>
     <div style="border:1px solid #D4D4D8;border-radius:8px;padding:12px 14px;min-height:64px;font-size:18px;">${obs}</div>
@@ -127,7 +131,10 @@ const editarHab = (limpia, obs) => marco(560, `
     <span style="background:${obs ? ROJO : "#EF9A9E"};color:#fff;border-radius:8px;padding:12px 20px;font-size:17px;font-weight:600;">Guardar</span></div>`);
 
 export const editarSucia = editarHab(false, "");
-export const editarLimpia = editarHab(true, "Revisar el aire acondicionado antes del ingreso");
+export const editarLimpia = editarHab(true, "Revisar el aire acondicionado antes del ingreso", true);
+// Pedido (24/09): el check «Agregar una cuna» debajo de las camas, con su propio paso.
+export const editarCuna = editarHab(true, "");
+export const editarCunaOn = editarHab(true, "", true);
 
 /** Inyecta un modal sobre la página (reemplaza el anterior si había). */
 export const MODAL = (html) => `(() => { document.getElementById('modal-recreado')?.remove(); document.body.insertAdjacentHTML('beforeend', ${JSON.stringify(html)}); return true; })()`;

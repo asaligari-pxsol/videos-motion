@@ -14,6 +14,8 @@ import fichaReserva from "../public/cap/fichaReserva.json";
 import cajaDet from "../public/cap/cajaDet.json";
 import invDet from "../public/cap/invDet.json";
 import facDet from "../public/cap/facDet.json";
+// ⚠️ Editar habitación con «Agregar una cuna» (pedido, 24/09): scripts/recreadas/modales.mjs.
+import cuna from "../public/cap/cuna.json";
 import { ARRASTRE } from "./constantes";
 
 /**
@@ -27,7 +29,7 @@ const R = {
   plano: plano.rects as Rects, reservas: reservas.rects as Rects, hab: habitaciones.rects as Rects,
   caja: caja.rects as Rects, fac: factura.rects as Rects, inv: inventario.rects as Rects,
   rec: recreadas.rects as Rects, planoEventos: planoEventos.rects as Rects, pab: fichaReserva.rects as Rects,
-  cd: cajaDet.rects as Rects, id: invDet.rects as Rects, fd: facDet.rects as Rects,
+  cd: cajaDet.rects as Rects, id: invDet.rects as Rects, fd: facDet.rects as Rects, cu: cuna.rects as Rects,
 };
 // Cajones de los detalles (px de UI): entran deslizando desde la derecha.
 const CAJON_ANCHO: Rect = { x: 472, y: 0, w: 1448, h: 1080 };
@@ -72,8 +74,11 @@ export const PLANO: Video = {
     { img: "plano-base", cam: { x: 1380, y: 95, w: 540, h: 60 }, dur: s(4.5), sub: "Volvés a hoy con un clic, o elegís el rango de fechas.", cur: [1471, 123] },
     // Marketing 0:46 — el pincel de cada habitación: limpieza y observaciones
     { img: "plano-base", cam: { x: 112, y: 276, w: 700, h: 400 }, dur: s(3.5), sub: "Desde el pincel de cada habitación…", cur: R.planoEventos.brush104, click: true },
-    { img: "planoEventos-hab1", cam: { x: 660, y: 150, w: 600, h: 780 }, dur: s(3.5), sub: "…cambiás su estado de limpieza…", cur: R.planoEventos.habEstado, click: true },
-    { img: "planoEventos-hab2", dur: s(4.5), sub: "…y dejás observaciones para el equipo.", cur: R.planoEventos.habGuardar, click: true },
+    { img: "cuna-hab1", cam: { x: 660, y: 150, w: 600, h: 830 }, dur: s(3.5), sub: "…cambiás su estado de limpieza…", cur: R.cu.habEstado, click: true },
+    // Diseño 24/09: hincapié en el check «Agregar una cuna»
+    { img: "cuna-habCuna", cam: { x: 700, y: 500, w: 540, h: 250 }, dur: s(4), sub: "…podés agregar una cuna a la habitación…", cur: R.cu.habCuna, click: true },
+    { img: "cuna-habCunaOn", trans: "corte", dur: s(3) },
+    { img: "cuna-hab2", cam: { x: 660, y: 150, w: 600, h: 830 }, dur: s(4.5), sub: "…y dejás observaciones para el equipo.", cur: R.cu.habGuardar, click: true },
     { foto: { k: "llegada" }, img: "plano-base", cam: CELDA_RES, dur: s(4.5), sub: "¿Llega un huésped? Tocás el día libre en su habitación.", cur: R.plano.cellRes, click: true },
     { img: "plano-menuRes", cam: { x: 300, y: 480, w: 560, h: 400 }, dur: s(3.5), sub: "Elegís «Nueva reserva».", cur: R.plano.miRes, click: true },
     { foto: { k: "recepcionista" }, img: "plano-drawerRes", trans: { panel: DRAWER_PLANO }, cam: { x: 1016, y: 88, w: 904, h: 760 }, dur: s(4.5), sub: "Cargás los datos del huésped en el mismo panel.", cur: R.plano.inNom, click: true },

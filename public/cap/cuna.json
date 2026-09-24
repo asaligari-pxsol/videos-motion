@@ -1,0 +1,35 @@
+{
+ "escenario": "cuna",
+ "shots": [
+  "hab1",
+  "habCuna",
+  "habCunaOn",
+  "hab2"
+ ],
+ "rects": {
+  "habEstado": {
+   "x": 765,
+   "y": 319,
+   "w": 400,
+   "h": 27
+  },
+  "habCuna": {
+   "x": 727,
+   "y": 652,
+   "w": 22,
+   "h": 22
+  },
+  "filaCuna": {
+   "x": 719,
+   "y": 639,
+   "w": 482,
+   "h": 47
+  },
+  "habGuardar": {
+   "x": 1104,
+   "y": 846,
+   "w": 106,
+   "h": 52
+  }
+ }
+}
