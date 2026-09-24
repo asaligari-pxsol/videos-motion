@@ -1,0 +1,83 @@
+{
+ "escenario": "invDet",
+ "shots": [
+  "menu",
+  "editar",
+  "precio",
+  "guardado",
+  "limpio",
+  "tipos",
+  "nuevoTipo",
+  "tiposNuevo",
+  "dep",
+  "depEditar"
+ ],
+ "rects": {
+  "accFrig": {
+   "x": 1740,
+   "y": 277,
+   "w": 129,
+   "h": 26
+  },
+  "miEditarItem": {
+   "x": 1594,
+   "y": 335,
+   "w": 91,
+   "h": 27
+  },
+  "inPrecio": {
+   "x": 1083,
+   "y": 609,
+   "w": 786,
+   "h": 49
+  },
+  "btnGuardar": {
+   "x": 1701,
+   "y": 993,
+   "w": 193,
+   "h": 57
+  },
+  "fila0001": {
+   "x": 1299,
+   "y": 279,
+   "w": 79,
+   "h": 20
+  },
+  "btnTipos": {
+   "x": 1495,
+   "y": 15,
+   "w": 195,
+   "h": 51
+  },
+  "btnDep": {
+   "x": 1368,
+   "y": 15,
+   "w": 115,
+   "h": 51
+  },
+  "btnNuevoTipo": {
+   "x": 1747,
+   "y": 134,
+   "w": 147,
+   "h": 48
+  },
+  "btnCrearTipo": {
+   "x": 1495,
+   "y": 622,
+   "w": 117,
+   "h": 50
+  },
+  "lapizBodega": {
+   "x": 1809,
+   "y": 259,
+   "w": 19,
+   "h": 19
+  },
+  "btnGuardarDep": {
+   "x": 1701,
+   "y": 340,
+   "w": 193,
+   "h": 57
+  }
+ }
+}

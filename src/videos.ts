@@ -10,6 +10,10 @@ import recreadas from "../public/cap/recreadas.json";
 // ⚠️ Correcciones al Plano: estados recreados de capturas reales (scripts/recreadas/).
 import planoEventos from "../public/cap/planoEventos.json";
 import fichaReserva from "../public/cap/fichaReserva.json";
+// ⚠️ Detalles de los Jams del 24/09 (Acciones, paneles, tipos, depósitos…): scripts/recreadas/detalles.mjs.
+import cajaDet from "../public/cap/cajaDet.json";
+import invDet from "../public/cap/invDet.json";
+import facDet from "../public/cap/facDet.json";
 import { ARRASTRE } from "./constantes";
 
 /**
@@ -23,7 +27,14 @@ const R = {
   plano: plano.rects as Rects, reservas: reservas.rects as Rects, hab: habitaciones.rects as Rects,
   caja: caja.rects as Rects, fac: factura.rects as Rects, inv: inventario.rects as Rects,
   rec: recreadas.rects as Rects, planoEventos: planoEventos.rects as Rects, pab: fichaReserva.rects as Rects,
+  cd: cajaDet.rects as Rects, id: invDet.rects as Rects, fd: facDet.rects as Rects,
 };
+// Cajones de los detalles (px de UI): entran deslizando desde la derecha.
+const CAJON_ANCHO: Rect = { x: 472, y: 0, w: 1448, h: 1080 };
+const CAJON: Rect = { x: 800, y: 0, w: 1120, h: 1080 };
+const CAJON_2: Rect = { x: 920, y: 0, w: 1000, h: 1080 };
+/** El botón «···» (Más acciones) de Facturación, a la izquierda de «Nuevo Comprobante». */
+const BTN_MAS: [number, number] = [R.fd.btnNuevo.x - 34, R.fd.btnNuevo.y + R.fd.btnNuevo.h / 2];
 // Arrastre: se agarra la barra de Arce Julieta en la 107 y se suelta en la 104, mismas fechas.
 const AGARRE: [number, number] = [ARRASTRE.desde.x + 40, ARRASTRE.desde.y + 24];
 const SUELTA: [number, number] = [AGARRE[0], AGARRE[1] + ARRASTRE.dy];
@@ -174,11 +185,25 @@ export const CAJA: Video = {
     { foto: { k: "efectivo" }, img: "caja-caja", cam: { x: 138, y: 195, w: 290, h: 420 }, camSq: { x: 138, y: 195, w: 330, h: 420 }, dur: s(5), sub: "Efectivo en dólares, en pesos y cheques, cada uno con su saldo." },
     { img: "caja-caja", cam: { x: 0, y: 100, w: 1440, h: 900 }, camSq: { x: 456, y: 400, w: 1000, h: 440 }, lado: "der", pieza: "medios", dur: s(6), sub: "Cobrás con el medio que elija tu huésped." },
     { foto: { k: "posnet", cam: { x: 112, y: 88, w: 1350, h: 780 } }, img: "caja-caja", cam: { x: 456, y: 400, w: 1300, h: 420 }, camSq: { x: 1100, y: 400, w: 800, h: 420 }, dur: s(5), sub: "Cada comprobante, con su total y su reserva.", cur: [1624, 550] },
-    { img: "caja-caja", cam: "full", dur: s(3), sub: "Y en Cuentas recaudadoras…", cur: R.caja.railAdmin2, click: true },
+    // Jam 24/09: Acciones → Editar / Borrar comprobante
+    { img: "caja-caja", cam: { x: 440, y: 560, w: 1480, h: 420 }, camSq: { x: 1100, y: 560, w: 820, h: 420 }, dur: s(4), sub: "Desde «Acciones» editás o borrás cada comprobante.", cur: R.cd.accCaja, click: true },
+    { img: "cajaDet-menu", dur: s(2.8), cur: R.cd.edComp, click: true },
+    { img: "cajaDet-editar", trans: { panel: CAJON_ANCHO }, cam: { x: 472, y: 0, w: 1448, h: 1060 }, camSq: { x: 1040, y: 80, w: 880, h: 980 }, dur: s(6), sub: "Corregís sucursal, tipo, fecha, reserva u observaciones, sin rehacerlo." },
+    { img: "caja-caja", trans: "fade", cam: "full", dur: s(3), sub: "Y en Cuentas recaudadoras…", cur: R.caja.railAdmin2, click: true },
     { img: "caja-fly2", cam: FLY, dur: s(2.8), cur: R.caja.flyRec, click: true },
     { img: "caja-rec", cam: "full", dur: s(5), sub: "…cada cobro entra en la cuenta que corresponde." },
     { img: "caja-rec", cam: { x: 0, y: 170, w: 1500, h: 660 }, camSq: { x: 136, y: 170, w: 950, h: 660 }, lado: "der", pieza: "movimiento", dur: s(6), sub: "Un cobro con tarjeta Visa suma en su propia cuenta." },
-    { foto: { k: "celular" }, img: "caja-rec", cam: { x: 136, y: 170, w: 1000, h: 660 }, dur: s(5), sub: "Saldo y último movimiento de cada cuenta, siempre al día." },
+    // Jam 24/09: Acciones de la cuenta → detalle de movimientos y edición
+    { img: "caja-rec", cam: { x: 112, y: 540, w: 1808, h: 380 }, camSq: { x: 1000, y: 480, w: 920, h: 460 }, dur: s(3.5), sub: "Tocás «Acciones» en la cuenta…", cur: R.cd.accVisa, click: true },
+    { img: "cajaDet-recMenu", dur: s(3), sub: "…y al seleccionarla ves su detalle.", cur: R.cd.miSel, click: true },
+    { img: "cajaDet-recDetalle", cam: "full", dur: s(5), sub: "Cada movimiento de la cuenta, con su concepto y su huésped." },
+    { img: "cajaDet-recDetalle", cam: { x: 112, y: 150, w: 1808, h: 560 }, camSq: { x: 1000, y: 150, w: 920, h: 560 }, dur: s(5), sub: "Ingresos, egresos y el saldo después de cada uno." },
+    { img: "cajaDet-recMenu2", trans: "fade", cam: { x: 112, y: 540, w: 1808, h: 380 }, camSq: { x: 1000, y: 480, w: 920, h: 460 }, dur: s(3.5), sub: "Desde el mismo menú editás la cuenta…", cur: R.cd.miEditar, click: true },
+    { img: "cajaDet-recEditar", trans: { panel: CAJON }, cam: { x: 800, y: 0, w: 1120, h: 660 }, camSq: { x: 1000, y: 0, w: 920, h: 900 }, dur: s(5), sub: "…su estado, su tipo y con qué medio se cobra." },
+    { foto: { k: "celular" }, img: "caja-rec", trans: "fade", cam: { x: 136, y: 170, w: 1000, h: 660 }, dur: s(4.5), sub: "Saldo y último movimiento de cada cuenta, siempre al día." },
+    { img: "caja-rec", cam: { x: 900, y: 88, w: 1020, h: 560 }, dur: s(3), sub: "¿Necesitás otra cuenta? La creás en segundos.", cur: R.cd.btnNc, click: true },
+    { img: "cajaDet-ncLleno", trans: { panel: CAJON }, cam: { x: 800, y: 0, w: 1120, h: 620 }, camSq: { x: 1080, y: 0, w: 840, h: 620 }, dur: s(4.5), sub: "Nombre, moneda y soporte.", cur: R.cd.btnGuardarNc, click: true },
+    { img: "cajaDet-ncGuardado", cam: { x: 112, y: 600, w: 1808, h: 480 }, camSq: { x: 112, y: 600, w: 1100, h: 480 }, sinLimite: true, dur: s(4.5), sub: "La «Caja chica» ya está lista para recibir cobros." },
     cierre("Tu caja,", "clara todos los días."),
   ],
 };
@@ -200,6 +225,19 @@ export const INVENTARIO: Video = {
     { img: "inventario-fly", cam: FLY, dur: s(3), cur: R.inv.flyInv, click: true },
     { img: "inventario-hotel", cam: "full", dur: s(5), sub: "…el inventario del hotel reúne también los servicios adicionales." },
     { foto: { k: "desayuno", cam: { x: 190, y: 220, w: 1000, h: 860 } }, img: "inventario-hotel", cam: { x: 190, y: 220, w: 1730, h: 860 }, camSq: { x: 190, y: 220, w: 1100, h: 860 }, dur: s(5.5), sub: "Frigobar, lavandería, desayuno, late check-out o traslados, cada uno con su precio." },
+    // Jam 24/09: Acciones → Editar ítem (real), tipos de productos y depósitos
+    { img: "inventario-hotel", cam: { x: 560, y: 100, w: 1360, h: 440 }, camSq: { x: 1100, y: 100, w: 820, h: 440 }, dur: s(3.5), sub: "Desde «Acciones» editás cualquier ítem.", cur: R.id.accFrig, click: true },
+    { img: "invDet-menu", dur: s(2.8), cur: R.id.miEditarItem, click: true },
+    { img: "invDet-editar", trans: { panel: CAJON }, cam: { x: 800, y: 0, w: 1120, h: 720 }, camSq: { x: 800, y: 0, w: 900, h: 760 }, dur: s(5), sub: "Código, descripción, precio, alícuota, tipo y stock.", cur: R.id.inPrecio, click: true },
+    { img: "invDet-precio", trans: "fade", cam: { x: 800, y: 470, w: 1120, h: 610 }, camSq: { x: 1000, y: 470, w: 920, h: 610 }, dur: s(5), sub: "Cambiás el precio y el total con impuestos se recalcula solo.", cur: R.id.btnGuardar, click: true },
+    { img: "invDet-guardado", cam: "full", sinLimite: true, dur: s(4), sub: "El Frigobar queda actualizado en el inventario." },
+    { img: "invDet-limpio", trans: "fade", cam: { x: 700, y: 0, w: 1220, h: 560 }, dur: s(3), sub: "Además, lo ordenás por tipos de producto…", cur: R.id.btnTipos, click: true },
+    { img: "invDet-tipos", trans: { panel: CAJON }, cam: { x: 800, y: 0, w: 1120, h: 680 }, camSq: { x: 800, y: 0, w: 900, h: 900 }, dur: s(4.5), sub: "…con los que ya trae el sistema…", cur: R.id.btnNuevoTipo, click: true },
+    { img: "invDet-nuevoTipo", cam: { x: 800, y: 180, w: 1120, h: 660 }, camSq: { x: 1000, y: 180, w: 920, h: 700 }, dur: s(3.5), sub: "…y los que crees vos.", cur: R.id.btnCrearTipo, click: true },
+    { img: "invDet-tiposNuevo", cam: { x: 800, y: 0, w: 1120, h: 560 }, camSq: { x: 1000, y: 0, w: 920, h: 560 }, dur: s(4), sub: "Vinoteca, lista para agrupar tus vinos." },
+    { img: "invDet-limpio", trans: "fade", cam: { x: 700, y: 0, w: 1220, h: 560 }, dur: s(3), sub: "En Depósitos definís dónde se guarda la mercadería…", cur: R.id.btnDep, click: true },
+    { img: "invDet-dep", trans: { panel: CAJON }, cam: { x: 800, y: 0, w: 1120, h: 440 }, camSq: { x: 1100, y: 0, w: 820, h: 440 }, dur: s(4), cur: R.id.lapizBodega, click: true },
+    { img: "invDet-depEditar", trans: { panel: CAJON_2 }, cam: { x: 920, y: 0, w: 1000, h: 440 }, camSq: { x: 1100, y: 0, w: 820, h: 440 }, dur: s(4.5), sub: "…y el email que recibe sus notificaciones.", cur: R.id.btnGuardarDep },
     cierre("Lo que vendés,", "bajo control."),
   ],
 };
@@ -214,7 +252,13 @@ export const FACTURACION: Video = {
     { img: "plano-inicio", cam: "full", dur: s(4.5), sub: "Facturás desde el mismo sistema donde gestionás tus reservas.", cur: R.caja.railAdmin, click: true },
     { img: "caja-fly", cam: FLY, dur: s(3), cur: R.fac.flyFact, click: true },
     { foto: { k: "mail", cam: { x: 130, y: 90, w: 1100, h: 760 } }, img: "factura-lista", cam: "full", dur: s(5), sub: "Todos tus comprobantes, con su tipo, su reserva y su estado." },
-    { img: "factura-lista", cam: { x: 1300, y: 90, w: 620, h: 110 }, dur: s(2.8), cur: R.fac.btnNuevo, click: true },
+    // Jam 24/09: filtros, columnas y «Más acciones» (paneles recreados)
+    { img: "factura-lista", cam: { x: 1100, y: 200, w: 820, h: 500 }, dur: s(3.5), sub: "Encontrás cualquier comprobante con los filtros…", cur: R.fd.tabFiltros, click: true },
+    { img: "facDet-filtros", cam: { x: 850, y: 200, w: 1070, h: 600 }, camSq: { x: 1200, y: 200, w: 720, h: 820 }, dur: s(4.5), sub: "…por fecha, reserva, tipo, número o receptor.", cur: R.fd.inFiltro, click: true },
+    { img: "facDet-filtrado", cam: "full", camSq: { x: 112, y: 200, w: 900, h: 520 }, dur: s(4.5), sub: "Buscás una reserva y aparece su comprobante.", cur: R.fd.tabColumnas, click: true },
+    { img: "facDet-columnas", trans: "fade", cam: { x: 850, y: 200, w: 1070, h: 640 }, camSq: { x: 1200, y: 200, w: 720, h: 820 }, dur: s(5), sub: "Elegís qué columnas ver, agrupás filas o pasás a modo pivot.", cur: BTN_MAS, click: true },
+    { img: "facDet-mas", cam: { x: 760, y: 88, w: 1160, h: 820 }, camSq: { x: 1100, y: 88, w: 820, h: 820 }, dur: s(6), sub: "En «Más acciones»: auditoría, el CITI e informes de compras y ventas." },
+    { img: "factura-lista", trans: "fade", cam: { x: 1300, y: 90, w: 620, h: 110 }, dur: s(3), sub: "Para facturar, un clic.", cur: R.fac.btnNuevo, click: true },
     { img: "factura-form", trans: { panel: DRAWER_FAC }, cam: { x: 472, y: 88, w: 1448, h: 880 }, camSq: { x: 516, y: 180, w: 1360, h: 560 }, dur: s(5), sub: "Elegís sucursal, tipo de comprobante y moneda.", cur: R.fac.inReserva, click: true },
     { img: "factura-form2", cam: { x: 516, y: 590, w: 1360, h: 130 }, camSq: { x: 516, y: 590, w: 900, h: 130 }, dur: s(3.5), sub: "Lo asociás a la reserva." },
     { img: "factura-form4", cam: { x: 1180, y: 560, w: 740, h: 520 }, dur: s(5.5), sub: "Cargás receptor y detalle, y el total se calcula solo.", cur: R.fac.btnEmitir, click: true },

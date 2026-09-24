@@ -90,7 +90,7 @@ Español rioplatense, con voseo. Si una línea no entra leída con calma en su t
 | 02:56 | 03:01 | Ocupación, reservas y bloqueos, en una sola pantalla. |
 | 03:01 | 03:07 | [placa] Todo tu hotel, en un solo plano. · Hablá con tu asesor comercial. |
 
-## Caja diaria — 01:00
+## Caja diaria — 01:49
 
 | Desde | Hasta | Texto |
 |---|---|---|
@@ -100,13 +100,24 @@ Español rioplatense, con voseo. Si una línea no entra leída con calma en su t
 | 00:17 | 00:22 | Efectivo en dólares, en pesos y cheques, cada uno con su saldo. |
 | 00:22 | 00:28 | Cobrás con el medio que elija tu huésped. |
 | 00:28 | 00:33 | Cada comprobante, con su total y su reserva. |
-| 00:33 | 00:38 | Y en Cuentas recaudadoras… |
-| 00:38 | 00:43 | …cada cobro entra en la cuenta que corresponde. |
-| 00:43 | 00:49 | Un cobro con tarjeta Visa suma en su propia cuenta. |
-| 00:49 | 00:54 | Saldo y último movimiento de cada cuenta, siempre al día. |
-| 00:54 | 01:00 | [placa] Tu caja, clara todos los días. · Hablá con tu asesor comercial. |
+| 00:33 | 00:39 | Desde «Acciones» editás o borrás cada comprobante. |
+| 00:39 | 00:45 | Corregís sucursal, tipo, fecha, reserva u observaciones, sin rehacerlo. |
+| 00:45 | 00:51 | Y en Cuentas recaudadoras… |
+| 00:51 | 00:56 | …cada cobro entra en la cuenta que corresponde. |
+| 00:56 | 01:02 | Un cobro con tarjeta Visa suma en su propia cuenta. |
+| 01:02 | 01:06 | Tocás «Acciones» en la cuenta… |
+| 01:06 | 01:09 | …y al seleccionarla ves su detalle. |
+| 01:09 | 01:14 | Cada movimiento de la cuenta, con su concepto y su huésped. |
+| 01:14 | 01:19 | Ingresos, egresos y el saldo después de cada uno. |
+| 01:19 | 01:22 | Desde el mismo menú editás la cuenta… |
+| 01:22 | 01:27 | …su estado, su tipo y con qué medio se cobra. |
+| 01:27 | 01:32 | Saldo y último movimiento de cada cuenta, siempre al día. |
+| 01:32 | 01:35 | ¿Necesitás otra cuenta? La creás en segundos. |
+| 01:35 | 01:39 | Nombre, moneda y soporte. |
+| 01:39 | 01:44 | La «Caja chica» ya está lista para recibir cobros. |
+| 01:44 | 01:49 | [placa] Tu caja, clara todos los días. · Hablá con tu asesor comercial. |
 
-## Inventario y productos adicionales — 00:54
+## Inventario y productos adicionales — 01:41
 
 | Desde | Hasta | Texto |
 |---|---|---|
@@ -119,20 +130,36 @@ Español rioplatense, con voseo. Si una línea no entra leída con calma en su t
 | 00:32 | 00:38 | En Administración… |
 | 00:38 | 00:43 | …el inventario del hotel reúne también los servicios adicionales. |
 | 00:43 | 00:49 | Frigobar, lavandería, desayuno, late check-out o traslados, cada uno con su precio. |
-| 00:49 | 00:54 | [placa] Lo que vendés, bajo control. · Hablá con tu asesor comercial. |
+| 00:49 | 00:55 | Desde «Acciones» editás cualquier ítem. |
+| 00:55 | 01:00 | Código, descripción, precio, alícuota, tipo y stock. |
+| 01:00 | 01:05 | Cambiás el precio y el total con impuestos se recalcula solo. |
+| 01:05 | 01:09 | El Frigobar queda actualizado en el inventario. |
+| 01:09 | 01:12 | Además, lo ordenás por tipos de producto… |
+| 01:12 | 01:16 | …con los que ya trae el sistema… |
+| 01:16 | 01:20 | …y los que crees vos. |
+| 01:20 | 01:24 | Vinoteca, lista para agrupar tus vinos. |
+| 01:24 | 01:31 | En Depósitos definís dónde se guarda la mercadería… |
+| 01:31 | 01:35 | …y el email que recibe sus notificaciones. |
+| 01:35 | 01:41 | [placa] Lo que vendés, bajo control. · Hablá con tu asesor comercial. |
 
-## Facturación electrónica — 01:00
+## Facturación electrónica — 01:24
 
 | Desde | Hasta | Texto |
 |---|---|---|
 | 00:00 | 00:04 | [placa] Facturación electrónica, sin salir del PMS. |
 | 00:04 | 00:12 | Facturás desde el mismo sistema donde gestionás tus reservas. |
-| 00:12 | 00:19 | Todos tus comprobantes, con su tipo, su reserva y su estado. |
-| 00:19 | 00:24 | Elegís sucursal, tipo de comprobante y moneda. |
-| 00:24 | 00:28 | Lo asociás a la reserva. |
-| 00:28 | 00:33 | Cargás receptor y detalle, y el total se calcula solo. |
-| 00:33 | 00:37 | Comprobante emitido. |
-| 00:37 | 00:44 | La factura electrónica sale con todos sus datos y su CAE. |
-| 00:44 | 00:48 | Y queda registrada, asociada a la reserva. |
-| 00:48 | 00:55 | Integrado con la facturación electrónica de cada mercado. |
-| 00:55 | 01:00 | [placa] Facturá sin salir del PMS. · Hablá con tu asesor comercial. |
+| 00:12 | 00:17 | Todos tus comprobantes, con su tipo, su reserva y su estado. |
+| 00:17 | 00:20 | Encontrás cualquier comprobante con los filtros… |
+| 00:20 | 00:25 | …por fecha, reserva, tipo, número o receptor. |
+| 00:25 | 00:29 | Buscás una reserva y aparece su comprobante. |
+| 00:29 | 00:34 | Elegís qué columnas ver, agrupás filas o pasás a modo pivot. |
+| 00:34 | 00:40 | En «Más acciones»: auditoría, el CITI e informes de compras y ventas. |
+| 00:40 | 00:43 | Para facturar, un clic. |
+| 00:43 | 00:48 | Elegís sucursal, tipo de comprobante y moneda. |
+| 00:48 | 00:52 | Lo asociás a la reserva. |
+| 00:52 | 00:57 | Cargás receptor y detalle, y el total se calcula solo. |
+| 00:57 | 01:01 | Comprobante emitido. |
+| 01:01 | 01:08 | La factura electrónica sale con todos sus datos y su CAE. |
+| 01:08 | 01:12 | Y queda registrada, asociada a la reserva. |
+| 01:12 | 01:19 | Integrado con la facturación electrónica de cada mercado. |
+| 01:19 | 01:24 | [placa] Facturá sin salir del PMS. · Hablá con tu asesor comercial. |

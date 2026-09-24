@@ -166,6 +166,14 @@ for (const paso of esc) {
     const M = { ...(await import("./recreadas/modales.mjs")), ...(await import("./recreadas/fichaReserva.mjs")) };
     if (arg) await evaluate(M.MODAL(M[arg])); else await evaluate(`document.getElementById('modal-recreado')?.remove()`);
     await sleep(500);
+  } else if (op === "detalle") {
+    // Detalles recreados de los Jams del 24/09 (scripts/recreadas/detalles.mjs): menús y paneles
+    // que en el .dc no abren nada. Cada uno es JS que arma su DOM sobre la pantalla real.
+    const D = await import("./recreadas/detalles.mjs");
+    if (!D[arg]) throw new Error(`No existe el detalle «${arg}»`);
+    await evaluate(D[arg](arg2)); await sleep(600);
+  } else if (op === "dump") {
+    writeFileSync(join(OUT, `${nombre}-${arg}.txt`), String(await evaluate(arg2)));
   } else if (op === "wait") await sleep(arg);
   else if (op === "shot") {
     const { data } = await send("Page.captureScreenshot", { format: "png" });

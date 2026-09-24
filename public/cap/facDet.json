@@ -1,0 +1,41 @@
+{
+ "escenario": "facDet",
+ "shots": [
+  "filtros",
+  "filtrado",
+  "columnas",
+  "mas"
+ ],
+ "rects": {
+  "tabFiltros": {
+   "x": 1871,
+   "y": 445,
+   "w": 21,
+   "h": 41
+  },
+  "tabColumnas": {
+   "x": 1871,
+   "y": 285,
+   "w": 21,
+   "h": 66
+  },
+  "btnNuevo": {
+   "x": 1686,
+   "y": 120,
+   "w": 216,
+   "h": 42
+  },
+  "inFiltro": {
+   "x": 1520,
+   "y": 462,
+   "w": 321,
+   "h": 40
+  },
+  "miCiti": {
+   "x": 1220,
+   "y": 372,
+   "w": 460,
+   "h": 46
+  }
+ }
+}
