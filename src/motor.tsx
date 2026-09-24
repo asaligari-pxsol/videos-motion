@@ -225,7 +225,7 @@ export const Escena: React.FC<{ videoId: string; fmtId: "h" | "c"; personas?: bo
       <Cursor pasos={pasos} f={f} proj={proj} />
       <Seccion pasos={pasos} f={f} fmt={fmt} />
       <Subtitulo pasos={pasos} f={f} fmt={fmt} />
-      <Placas pasos={pasos} f={f} fmt={fmt} />
+      <Placas pasos={pasos} f={f} fmt={fmt} personas={personas} />
     </AbsoluteFill>
   );
 };
@@ -361,7 +361,7 @@ const Fotos: React.FC<{ pasos: Resuelto[]; f: number; fmt: Formato }> = ({ pasos
   return <Foto k={k} ladoUI={lado as "izq" | "der"} f={f - t.desde} len={t.hasta - t.desde} fmt={fmt} />;
 };
 
-const Placas: React.FC<{ pasos: Resuelto[]; f: number; fmt: Formato }> = ({ pasos, f, fmt }) => {
+const Placas: React.FC<{ pasos: Resuelto[]; f: number; fmt: Formato; personas: boolean }> = ({ pasos, f, fmt, personas }) => {
   const i = pasos.findIndex((p) => f >= p.desde && f < p.hasta);
   const p = pasos[i];
   if (!p?.placa) return null;
@@ -373,7 +373,7 @@ const Placas: React.FC<{ pasos: Resuelto[]; f: number; fmt: Formato }> = ({ paso
   const b = esUltimo || sigPlaca ? 1 : interpolate(f, [p.hasta - 12, p.hasta], [1, 0], { extrapolateLeft: "clamp" });
   return (
     <AbsoluteFill style={{ background: colors.white, opacity: Math.min(a, b) }}>
-      <PlacaView placa={p.placa} f={f - p.desde} len={p.dur} fmt={fmt} />
+      <PlacaView placa={p.placa} f={f - p.desde} len={p.dur} fmt={fmt} personas={personas} />
     </AbsoluteFill>
   );
 };

@@ -51,7 +51,17 @@ const DRAWER_FAC: Rect = { x: 472, y: 88, w: 1448, h: 992 };
 const CELDA_RES: Rect = { x: 112, y: 420, w: 900, h: 270 };
 const CELDA_BQ: Rect = { x: 112, y: 540, w: 900, h: 280 };
 
-const intro = (titulo: string, enfasis: string, kicker = "PMS"): Paso => ({ img: null, dur: s(4.5), placa: { tipo: "intro", titulo, enfasis, kicker } });
+type Anim = { img: string; r: Rect }[];
+const intro = (titulo: string, enfasis: string, anim?: Anim, kicker = "PMS"): Paso => ({ img: null, dur: s(4.5), placa: { tipo: "intro", titulo, enfasis, kicker, anim } });
+// Portadas (24/09): estados reales del PMS al costado del título. Recortes 1,45:1 en px de UI.
+const VISTA: Rect = { x: 112, y: 88, w: 1102, h: 760 };
+const ANIM = {
+  general: [{ img: "plano-base", r: VISTA }, { img: "caja-rec", r: VISTA }, { img: "factura-lista", r: VISTA }],
+  plano: [{ img: "plano-base", r: { x: 112, y: 150, w: 1102, h: 760 } }, { img: "plano-conRes2", r: { x: 112, y: 150, w: 1102, h: 760 } }],
+  caja: [{ img: "caja-rec", r: VISTA }, { img: "cajaDet-recDetalle", r: VISTA }],
+  inventario: [{ img: "inventario-hotel", r: { x: 96, y: 0, w: 1102, h: 760 } }, { img: "invDet-tipos", r: { x: 800, y: 0, w: 1102, h: 760 } }],
+  facturacion: [{ img: "factura-lista", r: VISTA }, { img: "factura-emitida2", r: VISTA }],
+} satisfies Record<string, Anim>;
 const cierre = (titulo: string, enfasis?: string): Paso => ({ img: null, dur: s(5.5), placa: { tipo: "cierre", titulo, enfasis } });
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -60,7 +70,7 @@ const cierre = (titulo: string, enfasis?: string): Paso => ({ img: null, dur: s(
 export const PLANO: Video = {
   id: "Plano", titulo: "Plano de ocupación",
   pasos: [
-    intro("Plano de ocupación.", "Tu hotel, de un vistazo."),
+    intro("Plano de ocupación.", "Tu hotel, de un vistazo.", ANIM.plano),
     { img: "plano-inicio", cam: "full", dur: s(4.5), sub: "Así arranca el día en el PMS de Pxsol.", cur: R.plano.railReservas, click: true },
     { img: "plano-fly", cam: FLY, dur: s(3.2), sub: "Entrás a Reservas…", cur: R.plano.flyPlano, click: true },
     { img: "plano-base", cam: "full", dur: s(5.5), sub: "…y abrís el plano de ocupación: todas tus habitaciones, día por día." },
@@ -120,7 +130,7 @@ export const PLANO: Video = {
 export const GENERAL: Video = {
   id: "General", titulo: "PMS · Recorrido general",
   pasos: [
-    intro("Tu operación diaria,", "en un solo lugar."),
+    intro("Tu operación diaria,", "en un solo lugar.", ANIM.general),
     // Plano de ocupación
     { img: "plano-inicio", cam: "full", dur: s(4), seccion: "Plano de ocupación", sub: "El PMS de Pxsol reúne toda la operación de tu hotel.", cur: R.plano.railReservas, click: true },
     { img: "plano-fly", cam: FLY, dur: s(2.8), cur: R.plano.flyPlano, click: true },
@@ -183,7 +193,7 @@ export const GENERAL: Video = {
 export const CAJA: Video = {
   id: "Caja", titulo: "Caja diaria",
   pasos: [
-    intro("Caja diaria.", "Cada cobro, en su lugar."),
+    intro("Caja diaria.", "Cada cobro, en su lugar.", ANIM.caja),
     { img: "plano-inicio", cam: "full", dur: s(4.5), sub: "Cobrar, registrar y cerrar el día, sin planillas aparte.", cur: R.caja.railAdmin, click: true },
     { img: "caja-fly", cam: FLY, dur: s(3), cur: R.caja.flyCaja, click: true },
     { img: "caja-caja", cam: "full", dur: s(5), sub: "La caja diaria reúne los saldos y la facturación del día." },
@@ -219,7 +229,7 @@ export const CAJA: Video = {
 export const INVENTARIO: Video = {
   id: "Inventario", titulo: "Inventario y productos adicionales",
   pasos: [
-    intro("Inventario", "y productos adicionales."),
+    intro("Inventario", "y productos adicionales.", ANIM.inventario),
     { img: "plano-inicio", cam: "full", dur: s(4.5), sub: "Vinos, cafetería, amenities: lo que vende tu hotel, en el PMS.", cur: R.inv.railServ, click: true },
     { img: "inventario-flyServ", cam: FLY, dur: s(3), cur: R.inv.flyInv2, click: true },
     { foto: { k: "frigobar", cam: { x: 143, y: 100, w: 1000, h: 560 } }, img: "inventario-lista", cam: "full", dur: s(5), sub: "El inventario muestra stock, mínimo, estado y precio de cada producto." },
@@ -253,7 +263,7 @@ export const INVENTARIO: Video = {
 export const FACTURACION: Video = {
   id: "Facturacion", titulo: "Facturación electrónica",
   pasos: [
-    intro("Facturación electrónica,", "sin salir del PMS."),
+    intro("Facturación electrónica,", "sin salir del PMS.", ANIM.facturacion),
     { img: "plano-inicio", cam: "full", dur: s(4.5), sub: "Facturás desde el mismo sistema donde gestionás tus reservas.", cur: R.caja.railAdmin, click: true },
     { img: "caja-fly", cam: FLY, dur: s(3), cur: R.fac.flyFact, click: true },
     { foto: { k: "mail", cam: { x: 130, y: 90, w: 1100, h: 760 } }, img: "factura-lista", cam: "full", dur: s(5), sub: "Todos tus comprobantes, con su tipo, su reserva y su estado." },

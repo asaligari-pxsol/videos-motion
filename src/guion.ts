@@ -61,7 +61,14 @@ export type Paso = {
 };
 
 export type Placa =
-  | { tipo: "intro"; titulo: string; enfasis: string; kicker?: string }
+  | {
+      tipo: "intro"; titulo: string; enfasis: string; kicker?: string;
+      /**
+       * Animación al costado de la portada (pedido, 24/09): estados reales del PMS en una
+       * ventana, que se funden uno en otro. `r` en px de UI de la captura. Sólo sin personas.
+       */
+      anim?: { img: string; r: Rect }[];
+    }
   | { tipo: "cierre"; titulo: string; enfasis?: string }
   | { tipo: "ademas"; titulo: string; items: { t: string; d: string }[] };
 

@@ -1,7 +1,7 @@
 import React from "react";
 import { Img, interpolate, staticFile } from "remotion";
-import { colors, EASE_PXS, SHADOW_CARD } from "./tokens";
-import { Placa } from "./guion";
+import { colors, EASE_PXS, SHADOW_CARD, SHADOW_WINDOW } from "./tokens";
+import { Placa, Rect } from "./guion";
 import type { Formato } from "./motor";
 
 /** Entrada de un elemento: 500 ms con `--ease-pxs`, sube 24 px y queda quieto. */
@@ -21,14 +21,50 @@ export const Resalte: React.FC<{ f: number; d: number; children: React.ReactNode
   );
 };
 
-export const PlacaView: React.FC<{ placa: Placa; f: number; len: number; fmt: Formato }> = ({ placa, f, fmt }) => {
+/**
+ * La ventana de la portada: estados reales del PMS que se funden uno en otro, con un acercamiento
+ * lento y continuo. Entra como cualquier elemento y se sale del cuadro por el borde, como la
+ * ventana del resto del video.
+ */
+const VentanaPortada: React.FC<{ anim: { img: string; r: Rect }[]; f: number; len: number; x: number; y: number; w: number }> = ({ anim, f, len, x, y, w }) => {
+  const r0 = anim[0].r;
+  const h = Math.round((w * r0.h) / r0.w);
+  const e = interpolate(f, [12, 30], [0, 1], { easing: EASE_PXS, extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const zoom = interpolate(f, [12, len], [1, 1.05], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  // Cada estado se sostiene y funde al siguiente en 12 frames.
+  const tramo = (len - 34) / anim.length;
+  return (
+    <div style={{
+      position: "absolute", left: x, top: y, width: w, height: h, borderRadius: 18, overflow: "hidden",
+      boxShadow: SHADOW_WINDOW, background: "#fff", opacity: e, transform: `translateY(${(1 - e) * 40}px)`,
+    }}>
+      {anim.map((a, i) => {
+        const k = w / a.r.w;
+        const t0 = 34 + tramo * i;
+        const op = i === 0 ? 1 : interpolate(f, [t0 - 6, t0 + 6], [0, 1], { easing: EASE_PXS, extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+        return (
+          <div key={i} style={{ position: "absolute", inset: 0, opacity: op, transform: `scale(${zoom})`, transformOrigin: "30% 40%" }}>
+            <Img src={staticFile(`cap/${a.img}.png`)} style={{ position: "absolute", width: 1920 * k, left: -a.r.x * k, top: -a.r.y * k }} />
+          </div>
+        );
+      })}
+    </div>
+  );
+};
+
+export const PlacaView: React.FC<{ placa: Placa; f: number; len: number; fmt: Formato; personas?: boolean }> = ({ placa, f, len, fmt, personas = false }) => {
   const sq = fmt.id === "c";
-  const T = sq ? 76 : 104;
+  const conAnim = placa.tipo === "intro" && !!placa.anim && !personas;
+  const T = sq ? (conAnim ? 64 : 76) : conAnim ? 80 : 104;
   const pad = sq ? 80 : 150;
 
   if (placa.tipo === "intro") {
     return (
-      <div style={{ position: "absolute", inset: 0, padding: pad, display: "flex", flexDirection: "column", justifyContent: "center" }}>
+      <>
+      {conAnim && (sq
+        ? <VentanaPortada anim={placa.anim!} f={f} len={len} x={80} y={560} w={1100} />
+        : <VentanaPortada anim={placa.anim!} f={f} len={len} x={1180} y={210} w={980} />)}
+      <div style={{ position: "absolute", inset: 0, padding: pad, display: "flex", flexDirection: "column", justifyContent: conAnim && sq ? "flex-start" : "center", ...(conAnim && sq ? { paddingTop: 110 } : {}), ...(conAnim && !sq ? { paddingRight: 800 } : {}) }}>
         <div style={{ ...entra(f, 0), marginBottom: sq ? 50 : 64 }}>
           <Img src={staticFile("marca/pxsol-logo.svg")} style={{ height: sq ? 44 : 52 }} />
         </div>
@@ -44,6 +80,7 @@ export const PlacaView: React.FC<{ placa: Placa; f: number; len: number; fmt: Fo
           {placa.enfasis}
         </div>
       </div>
+      </>
     );
   }
 
