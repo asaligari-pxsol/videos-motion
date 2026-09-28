@@ -1,0 +1,72 @@
+{
+ "pagos/mercado-pago": {
+  "w": 1802,
+  "h": 455,
+  "ink": 0.3584
+ },
+ "pagos/visa": {
+  "w": 1364,
+  "h": 441,
+  "ink": 0.518
+ },
+ "pagos/mastercard": {
+  "w": 1836,
+  "h": 1134,
+  "ink": 0.8409
+ },
+ "pagos/paypal": {
+  "w": 1686,
+  "h": 409,
+  "ink": 0.3727
+ },
+ "pagos/stripe": {
+  "w": 2400,
+  "h": 999,
+  "ink": 0.4261
+ },
+ "metabuscadores/google-maps": {
+  "w": 1860,
+  "h": 1891,
+  "ink": 0.7561
+ },
+ "metabuscadores/meta": {
+  "w": 2046,
+  "h": 1361,
+  "ink": 0.4524
+ },
+ "metabuscadores/tripadvisor": {
+  "w": 2397,
+  "h": 360,
+  "ink": 0.357
+ },
+ "metabuscadores/trivago": {
+  "w": 2383,
+  "h": 672,
+  "ink": 0.3768
+ },
+ "fiscal/arca": {
+  "w": 2357,
+  "h": 178,
+  "ink": 0.2478
+ },
+ "fiscal/sii": {
+  "w": 2368,
+  "h": 850,
+  "ink": 0.3539
+ },
+ "fiscal/siigo": {
+  "w": 2398,
+  "h": 1481,
+  "ink": 0.3502
+ },
+ "fiscal/tra": {
+  "w": 2505,
+  "h": 604,
+  "ink": 0.1982
+ },
+ "fiscal/factura-lista": {
+  "w": 775,
+  "h": 116,
+  "ink": 0.43
+ }
+}

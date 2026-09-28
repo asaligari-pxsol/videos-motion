@@ -25,6 +25,11 @@ Para un **video de producto con pantallas del PMS**, además, cargar la skill
 También, según haga falta: `marca/INVENTARIO.md` (qué hay y **qué falta**) y
 `referencias/INVENTARIO.md`.
 
+**Si la pieza lleva logos de terceros** (OTAs, pasarelas de pago, metabuscadores, fiscales):
+`sistema/logos-terceros.md` — cuándo puede ir un logo, cómo se prepara y cómo se iguala por tinta.
+Los archivos listos están en `marca/logos-terceros/`. **Si hay que rendir un video largo en 4K:**
+`sistema/render-4k.md`.
+
 ## Las reglas
 
 - **Si la pantalla existe en el inventario, se usa la real.** No se maquetan pantallas de producto

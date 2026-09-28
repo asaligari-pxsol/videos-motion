@@ -50,3 +50,12 @@ npm install
 - Cámara que se mueve mientras hay algo para leer, o que «amaga» antes de acomodarse.
 - Subtítulo encima de un toast.
 - Contar «10 videos» cuando son 5 en dos formatos.
+- Meter un logo de tercero sin respaldo, o agregarlo como fila en una pantalla real. Va en un
+  **tablero de marca** y sólo si Pxsol lo afirma en público: `sistema-pxsol/sistema/logos-terceros.md`.
+- Igualar logos por el tamaño de la caja. Se igualan **por tinta**, con los archivos recortados de
+  `sistema-pxsol/marca/logos-terceros/listos/`.
+- Agrandar un logo chico. Se busca el **vector** (en la web oficial o en Wikimedia Commons) y se
+  compara contra el que pasaron.
+- Separar grupos con una línea divisoria: está prohibido. Se separan con aire.
+- Lanzar un render 4K largo como tarea de fondo de Claude Code: la sesión lo corta por memoria.
+  Va por tramos y como proceso aparte de Windows: `sistema-pxsol/sistema/render-4k.md`.

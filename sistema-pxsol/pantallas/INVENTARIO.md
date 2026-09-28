@@ -247,9 +247,22 @@ Verificado por barrido sobre los doce y por captura del `11`, no inferido:
 | **Web Check-In** | sólo la entrada del menú en `11` |
 | **Ajustes automáticos de reservas** | no aparece |
 | **Registro de pagos** (pantalla propia) | sólo la columna «Pago asociado» |
-| **Facturación de otros países** (SIIGO, TRA, SII) | sólo la argentina |
+| **Facturación de otros países** (SIIGO, TRA, SII) | sólo la argentina. **Los logos ya están** (`/marca/logos-terceros/listos/fiscal/`) desde el 28/09; la pantalla sigue faltando |
 | ~~Interior de Redes Sociales y MyLinks~~ | ✅ **resuelto el 23/09**: `rrss` y `mylinks` del `11` |
 | **Web Custom / Website Editor** | `sitios` del `11` sin mirar todavía; la `08.A` es el gestor de sitios |
+
+---
+
+## Maquetas — no son `.dc` · `/pantallas/maquetas/`
+
+| Archivo | Qué es |
+|---|---|
+| `CM · Canales de venta · Racimo · 1920×1000.png` | Maqueta de Diseño (22/09) de **Canales de venta** con el shell nuevo (rail con «Racimo IA») y **8 OTAs con logo real**: Booking, Expedia, Airbnb, Despegar, Agoda, Tripadvisor, Hotelbeds, HyperGuest. Tabla OTA · Property ID · Conexión · Estado |
+
+⚠️ **Es una imagen, no una pantalla transcripta.** Sirve de referencia de cómo se ven los logos
+dentro del producto. Para animarla como pantalla hay que transcribirla en Claude Design y
+exportar un `.dc`. En FITPAR no se usó: los logos entraron por las tarjetas de
+`/marca/logos-terceros/tarjetas-ota/`.
 
 ---
 

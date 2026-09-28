@@ -97,6 +97,30 @@ porque es la UI del producto, y se carga por `@remotion/google-fonts/Inter` o eq
 
 ---
 
+## ✅ Logos de terceros — `/marca/logos-terceros/` (28 sep 2026)
+
+Los que entraron al video de FITPAR. **La receta —cuándo puede ir un logo, cómo se prepara y
+cómo se iguala— está en `/sistema/logos-terceros.md`.**
+
+| Carpeta | Qué hay |
+|---|---|
+| `tarjetas-ota/` | Las **10 tarjetas de OTA** de Diseño, PNG 732×432 con sombra: Booking, Expedia, Airbnb, Despegar, Agoda, Almundo, Hotelbeds, Hyperguest, Tripadvisor, trivago |
+| `listos/` | PNG **recortados a la tinta** (≥1600 px, salvo Factura-Lista 775) + `logos.json` con aspecto e `ink`. **Pagos:** Mercado Pago, Visa, Mastercard, PayPal, Stripe · **Metabuscadores:** Google Maps, Meta, Tripadvisor, trivago · **Fiscal:** ARCA, SII, Siigo, TRA, Factura-Lista |
+| `originales/` | Lo que llegó, tal cual, más los vectores conseguidos para SII y Siigo. `listos/` se regenera con `python herramientas/prep-logos.py` |
+
+⚠️ **Estado de cada uno que no está completo:**
+
+| Logo | Qué pasa |
+|---|---|
+| **ARCA** | llegó **sólo en blanco**; en `listos/` está pasado a `#1A1A1A`. Falta la versión oficial en color, si existe |
+| **Meta** | el archivo «lockup» trae **sólo el símbolo** (∞), sin la palabra |
+| **SII** | vector de **Wikimedia Commons**: sii.cl sólo publica un JPG de 163 px |
+| **Siigo** | `Logo.svg` de siigo.com, que viene en blanco, **pasado a `#00A3FF`** (el azul medido del PNG oficial) |
+| **Amex, Cabal** | aparecen en la 09.D y **no hay archivo** |
+| `EXPEDIA.png`, `google maps.webp` | el PNG está **roto** y el webp mide 28 px: no se copiaron. Se usan los SVG |
+
+---
+
 ## Fotografía — no hay archivos
 
 No hay banco de imágenes en este repo. Lo que dice el DS sobre el estilo, para cuando haga falta

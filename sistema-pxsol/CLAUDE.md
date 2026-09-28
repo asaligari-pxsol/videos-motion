@@ -39,8 +39,9 @@ hermano.
 | Carpeta | Qué hay | Leer primero |
 |---|---|---|
 | `/pantallas/` | Los 12 `.dc.html` del producto + `_ds/` + `assets/` | **`INVENTARIO.md`** |
-| `/marca/` | Logos, íconos y tipografías | **`INVENTARIO.md`** — dice también qué **falta** |
-| `/sistema/` | El playbook compilado y los tokens derivados | **`tokens.md`** |
+| `/marca/` | Logos, íconos, tipografías y **logos de terceros** (OTAs, pagos, metabuscadores, fiscales) | **`INVENTARIO.md`** — dice también qué **falta** |
+| `/sistema/` | El playbook compilado, los tokens derivados y dos recetas: **`logos-terceros.md`** y **`render-4k.md`** | **`tokens.md`** |
+| `/herramientas/` | `prep-logos.py` (prepara logos de terceros) y `render-4k-por-tramos.sh` | la receta correspondiente en `/sistema/` |
 | `/referencias/` | Videos y links de referencia, con notas | `INVENTARIO.md` |
 
 **`PROYECTOS.md`** — cómo se monta un proyecto sobre este sistema, y cómo se integran skills
