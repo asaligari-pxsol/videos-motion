@@ -7,7 +7,7 @@ import { displayFontFamily } from "../../screens/fonts";
 import { NODE_REGIONS } from "./regions";
 import { REGION_WINDOWS, regionArrivalFrame } from "../cameraPath";
 import { RailPlane, panelItemCount } from "../../screens/shared/RailPlane";
-import { ChannelLogoPlane } from "./channelPlanes";
+import { AdsBoardPlane, ChannelOtaGridPlane, InvoicingBoardPlane, PaymentsBoardPlane } from "./logoBoards";
 import { ErpAccountsPlane, ErpRowsPlane, ErpSalePlane } from "./erpPlanes";
 import { WebMosaicPlane } from "./webPlanes";
 import { KPIS_W, PACE_W, RmsDecisionPlane } from "./rmsPlanes";
@@ -202,6 +202,9 @@ export const ProductRegion: React.FC<{
       return (
         <MotorChatTile bubblesIn={rampCount(t, 8, 4, 18)} showOutcome={t > 86} />
       );
+    // Los tres tableros de logos (28 sep 2026). Estáticos, como la grilla de OTAs.
+    case "p2-motor.pagos":
+      return <PaymentsBoardPlane />;
 
     // ── Página Web ────────────────────────────────────────────────────
     case "p3-web.mosaico":
@@ -209,6 +212,8 @@ export const ProductRegion: React.FC<{
       return <WebMosaicPlane />;
     case "p3-web.funnel":
       return <WebFunnelTile stepsIn={rampCount(t, 8, 4, 12)} grow={ease(8, 56)} />;
+    case "p3-web.ads":
+      return <AdsBoardPlane />;
 
     // ── Channel Manager ───────────────────────────────────────────────
     //
@@ -217,7 +222,7 @@ export const ProductRegion: React.FC<{
     // se sacó el 20 ago 2026 (ver `regions.ts`).
     case "p4-channel.logos":
       // Push-in. Sin props de animación a propósito: el hold es estático (PASO 5).
-      return <ChannelLogoPlane />;
+      return <ChannelOtaGridPlane />;
     case "p4-channel.bulk":
       return (
         <ChannelBulkSyncTile
@@ -265,6 +270,8 @@ export const ProductRegion: React.FC<{
     case "p7-erp.cash":
       // La 09.D con los logos de medios de pago. Estático: ver `ErpAccountsPlane`.
       return <ErpAccountsPlane />;
+    case "p7-erp.fiscal":
+      return <InvoicingBoardPlane />;
 
     // ── Agentes de IA ─────────────────────────────────────────────────
     case "p8-agentes.team":

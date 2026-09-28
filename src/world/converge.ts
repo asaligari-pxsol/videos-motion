@@ -63,7 +63,8 @@ import { VIDEO_DURATION_FRAMES } from "./idle";
  */
 
 /** Dónde arranca la convergencia: el fin del último hold de Agentes de IA. */
-export const CONVERGE_FROM = 4221;
+// 4221 + 450 desde el 28 sep 2026: los logos para FITPAR corren la convergencia entera.
+export const CONVERGE_FROM = 4671;
 
 /** Duración de cada tramo, en frames. Suman `VIDEO_DURATION_FRAMES - CONVERGE_FROM`. */
 export const PHASES = {

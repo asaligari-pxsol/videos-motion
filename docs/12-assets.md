@@ -278,3 +278,32 @@ poder revertirlo con un script si se objeta.
 | Logos de **Amex** y **Cabal** | 09.D, hoy con ícono genérico | sin archivo |
 | OTAs regionales de Paraguay | mosaico de canales | sin definir cuáles |
 | Cuenta de PayPal/Stripe en el `.dc` | para poder usar sus logos | no existe en el producto |
+
+## Logos de terceros para FITPAR · 28 sep 2026
+
+Pedido: *"terminemos de meter los logos de todo"*. Cuatro planos, en
+`src/world/nodes/logoBoards.tsx`. El video pasa de 4500 a **4950 frames (2:45)** para
+pagarlos sin tocar holds aprobados.
+
+| Plano | Dónde | Archivos |
+|---|---|---|
+| Grilla de 10 OTAs (reemplaza la columna de 4) | Channel Manager, `logos` | `public/otas/tarjetas/` — las tarjetas de Diseño, `Downloads/LOGOS OTAS/HOY/`, 732×432 |
+| Pasarelas de pago · Locales / Internacionales | Motor, `pagos`, después de 02.G | `public/logos/pagos/` |
+| Publicidad y metabuscadores | Web, `ads`, después de 08.D | `public/logos/metabuscadores/` |
+| Facturación electrónica | ERP, `fiscal`, después de 09.D | `public/logos/fiscal/` |
+
+`public/logos/` se genera con `scripts/prep-logos.py`: rasteriza los SVG con Edge
+headless a 2400 px, **recorta a la tinta** y mide el `ink` de cada uno en
+`public/logos/logos.json`. Si cambia un archivo, se corre de nuevo y se copian los
+números a `logoBoards.tsx`.
+
+**Respaldo de PayPal y Stripe:** el blog de Pxsol dice que la pasarela es compatible con
+*"Mercado Pago, Payway, Stripe, PayPal y WebPay"* según el país
+(pxsol.com/blog/pasarela-de-pagos-en-el-motor-de-reserva-hotelero). Van en un tablero de
+marca, no en la 09.D, que sigue sin tocarse.
+
+**Pendientes de material:**
+- ~~SII y Siigo en baja resolución~~ — resuelto el 28 sep con vectores (`assets/Logos externos/fiscal/`)
+- **ARCA** llegó sólo en blanco; se pasó a `#1A1A1A`. Reemplazar por la versión oficial en color si existe
+- **Meta**: el archivo `Meta_lockup_positive…` trae sólo el símbolo, sin la palabra
+- `google maps.webp` (28 px) y `EXPEDIA.png` (corrupto) no se usan

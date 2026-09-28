@@ -35,7 +35,7 @@ import {
   PMS_TODAY_H,
   PMS_TODAY_W,
 } from "./pmsPlanes";
-import { LOGO_PLANE_BODY, LOGO_WINDOW_H, LOGO_WINDOW_W } from "./channelPlanes";
+import { BOARD_BODY, BOARD_H, BOARD_W, OTA_GRID_BODY, OTA_GRID_H, OTA_GRID_W } from "./logoBoards";
 import { RAIL_CARD_H, RAIL_CARD_W } from "../../screens/shared/RailPlane";
 
 /**
@@ -255,6 +255,9 @@ export const NODE_REGIONS: Readonly<Record<string, readonly NodeRegion[]>> = {
     { id: "rates", label: "02.D · Tarifas y Disponibilidad: se elige el rango", w: 420, h: 496, bodyFontSize: 16, travelFrames: 16, holdFrames: 91, flight: { rollDeg: -10, zoomDip: 0.52, arc: -300 } },
     { id: "scenarios", label: "02.F · Escenarios: la regla del intervalo", w: 420, h: 477, bodyFontSize: 16, travelFrames: 14, holdFrames: 83, flight: { rollDeg: 13, zoomDip: 0.68, arc: 260 } },
     { id: "chat", label: "02.G · El agente cotiza y cierra reserva directa", w: 420, h: 484, bodyFontSize: 16, travelFrames: 14, holdFrames: 113, flight: { rollDeg: -12, zoomDip: 0.6, arc: -300 } },
+    // Tablero de marca, no pantalla: ver `logoBoards.tsx`. Entra el 28 sep 2026 con la
+    // subida a 4950 frames, que lo paga entero sin tocar ningún hold aprobado.
+    { id: "pagos", label: "Pasarelas de pago · locales e internacionales", w: BOARD_W, h: BOARD_H, bodyFontSize: BOARD_BODY, travelFrames: 14, holdFrames: 134, flight: { rollDeg: 11, zoomDip: 0.62, arc: 280 } },
   ]),
 
   // ── Página Web y Publicidad ───────────────────────────────────────────
@@ -282,6 +285,7 @@ export const NODE_REGIONS: Readonly<Record<string, readonly NodeRegion[]>> = {
       flight: { rollDeg: 9, zoomDip: 0.7, arc: 240 },
     },
     { id: "funnel", label: "08.D · Del buscador al pago, con eventos GA4", w: 420, h: 398, bodyFontSize: 16, travelFrames: 14, holdFrames: 83, flight: { rollDeg: -11, zoomDip: 0.55, arc: -320 } },
+    { id: "ads", label: "Publicidad y metabuscadores · Google, Meta, Tripadvisor, trivago", w: BOARD_W, h: BOARD_H, bodyFontSize: BOARD_BODY, travelFrames: 14, holdFrames: 110, flight: { rollDeg: 10, zoomDip: 0.62, arc: 280 } },
   ]),
 
   // ── Channel Manager ───────────────────────────────────────────────────
@@ -305,12 +309,12 @@ export const NODE_REGIONS: Readonly<Record<string, readonly NodeRegion[]>> = {
     RAIL("Reservas · Canales de venta", ENTRY_TRAVEL, ENTRY_PULLBACK),
     {
       id: "logos",
-      label: "03.D · Los logos de las OTAs · ÉNFASIS (se reconocen a 3 m)",
-      w: LOGO_WINDOW_W,
-      h: LOGO_WINDOW_H,
-      // El nombre de canal a 19 px por la escala del recorte. Es el cuerpo que
-      // realmente entra en cuadro, aunque de él se vea solo el arranque.
-      bodyFontSize: LOGO_PLANE_BODY,
+      label: "03.D · Las diez OTAs, en grilla · ÉNFASIS (se reconocen a 3 m)",
+      // Desde el 28 sep 2026 son las diez tarjetas de Diseño en 5×2, no la columna de
+      // cuatro. Ver `logoBoards.tsx` → `ChannelOtaGridPlane`.
+      w: OTA_GRID_W,
+      h: OTA_GRID_H,
+      bodyFontSize: OTA_GRID_BODY,
       travelFrames: 16,
       // 148 frames = 4,93 s. Es el hold más largo del video, y es deliberado:
       // "el frame que tiene que frenar a alguien que pasa caminando". Subió de 138 el
@@ -329,7 +333,8 @@ export const NODE_REGIONS: Readonly<Record<string, readonly NodeRegion[]>> = {
       // 34 frames bajó de 948 a 801, y de 34 a 35 **no bajó nada**; hicieron falta 42 para
       // sacarlo del top. Ese `zoomDip` ya era compensación de un barrido de 1566 px/frame
       // (ver la deuda anotada en CLAUDE.md), así que es el tramo más caro del video.
-      holdFrames: 148,
+      // ⚠️ **Sube de 148 a 178 el 28 sep 2026**: pasa de cuatro logos a diez.
+      holdFrames: 178,
       flight: { rollDeg: -13, zoomDip: 0.5, arc: -360 },
     },
     { id: "bulk", label: "03.C · Sincronizar masivamente · ÉNFASIS (la joya)", w: 420, h: 457, bodyFontSize: 16, travelFrames: 14, holdFrames: 122, flight: { rollDeg: 10, zoomDip: 0.64, arc: 280 } },
@@ -477,6 +482,7 @@ export const NODE_REGIONS: Readonly<Record<string, readonly NodeRegion[]>> = {
       holdFrames: 91,
       flight: { rollDeg: 12, zoomDip: 0.59, arc: 254 },
     },
+    { id: "fiscal", label: "Facturación electrónica · ARCA, SII, Siigo, TRA, Factura-Lista", w: BOARD_W, h: BOARD_H, bodyFontSize: BOARD_BODY, travelFrames: 14, holdFrames: 134, flight: { rollDeg: -11, zoomDip: 0.62, arc: -250 } },
   ]),
 
   // ── Agentes de IA ─────────────────────────────────────────────────────

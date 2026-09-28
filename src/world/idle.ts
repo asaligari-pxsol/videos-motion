@@ -302,6 +302,11 @@ export const assertLoopCloses = (durationInFrames: number): void => {
  * (idle 150 · fondo 450 · grano 90). Cualquier duración nueva tiene que
  * seguir siéndolo o el loop salta — lo verifica `assertLoopCloses()`.
  *
- * Múltiplos válidos cerca: 3600 (2:00) · 4050 (2:15) · 4500 (2:30).
+ * Múltiplos válidos cerca: 3600 (2:00) · 4050 (2:15) · 4500 (2:30) · 4950 (2:45).
+ *
+ * **28 sep 2026 · 2:30 → 2:45 (4950).** Entran los logos para FITPAR: la grilla de diez
+ * OTAs (+30 de hold) y tres tableros nuevos —pasarelas, metabuscadores y facturación
+ * electrónica— (+420 entre vuelos y holds). Se subió la duración en vez de recortar holds
+ * porque los holds están aprobados y el siguiente múltiplo de 450 alcanzaba justo.
  */
-export const VIDEO_DURATION_FRAMES = 4500;
+export const VIDEO_DURATION_FRAMES = 4950;

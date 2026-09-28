@@ -10,10 +10,10 @@ Proyecto de Remotion para el video del televisor del stand de Pxsol en Hotelga.
 
 ## Qué es esto
 
-Video en loop, **1920×1080**, 30 fps, **2:30 (4500 frames)**, que se proyecta en un televisor
+Video en loop, **1920×1080**, 30 fps, **2:45 (4950 frames)** desde el 28 sep 2026 (antes 2:30, 4500), que se proyecta en un televisor
 del stand. Referencia de estilo: el video de lanzamiento de ClickUp 4.0 (59 s).
 
-⚠️ **La duración real son 4500 frames, no 55 segundos.** Los ~55 s son de una estimación
+⚠️ **La duración real son 4950 frames, no 55 segundos.** Los ~55 s son de una estimación
 vieja que quedó en dos lugares: el `durationInFrames={55 * 30}` de la composición
 `PxsolHotelgaTV` —que es un cascarón, su componente devuelve `null`— y hasta ahora en
 `videoConfig.durationInSeconds`. El número que manda es **`VIDEO_DURATION_FRAMES` en
