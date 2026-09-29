@@ -16,7 +16,14 @@ const input = (ph, as) => ["click", { sel: `[placeholder="${ph}"]`, as }];
 // Correcciones al video Plano (ver scripts/recreadas/parches.mjs y modales.mjs).
 const alPlano = [rail("Reservas"), fly("Plano de Ocupación")];
 
+
 export const ESCENARIOS = {
+  // Exploración del CRM (29/09): las pantallas bandeja y plantillas del 11.
+  crmExplora: [
+    ["abrir", PMS, ["screen=bandeja"]], ["shot", "bandeja"],
+    ["abrir", PMS, ["screen=plantillas"]], ["shot", "plantillas"],
+    ["abrir", "06%20CRM.dc.html"], ["shot", "dc06"], ["wheel", [960, 600, 1000]], ["shot", "dc06b"], ["wheel", [960, 600, 1000]], ["shot", "dc06c"], ["wheel", [960, 600, 1000]], ["shot", "dc06d"],
+  ],
   // Recorrido de la reserva: la reserva de Martina Sosa → tarjeta → ficha → Web Check-in.
   fichaReserva: [
     ["abrir", PMS, ["arrastreAntes", "sosa"]], ...alPlano,

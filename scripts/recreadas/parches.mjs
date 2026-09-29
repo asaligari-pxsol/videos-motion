@@ -86,4 +86,6 @@ export const PARCHES = {
 };
 
 /** Aplica una lista de parches por nombre, siempre después de `base`. */
-export const aplicar = (html, nombres) => ["base", ...nombres].reduce((s, n) => PARCHES[n](s), html);
+// «screen=<clave>» arranca la app en esa pantalla (las del CRM no se abren desde su menú).
+const pantalla = (n) => (s) => s.replace("state = { nav: 'inicio', screen: 'inicio'", `state = { nav: 'inicio', screen: '${n.slice(7)}'`);
+export const aplicar = (html, nombres) => ["base", ...nombres].reduce((s, n) => (n.startsWith("screen=") ? pantalla(n) : PARCHES[n])(s), html);
