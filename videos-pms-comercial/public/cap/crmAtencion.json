@@ -1,0 +1,185 @@
+{
+ "escenario": "crmAtencion",
+ "shots": [
+  "fly-flyContactos",
+  "contactos",
+  "contactosFiltros",
+  "contactoNuevo",
+  "contactoLleno",
+  "contactoAcuerdos",
+  "contactoCreado",
+  "fly-flyConsultas",
+  "consultas",
+  "consultasNuevas",
+  "consultaNueva",
+  "consultaLlena",
+  "fly-flyRegistro",
+  "registro",
+  "registroLleno",
+  "fly-flyConocimiento",
+  "conocimiento",
+  "nodo",
+  "nodoAbajo",
+  "nodoLleno",
+  "conocimientoNodo",
+  "fly-flyWidget",
+  "widget",
+  "widgetNuevo",
+  "widgetNombre",
+  "widgetLleno",
+  "widgetMovil",
+  "widgetAbajo"
+ ],
+ "rects": {
+  "railCrm": {
+   "x": 41,
+   "y": 133,
+   "w": 30,
+   "h": 16
+  },
+  "flyContactos": {
+   "x": 180,
+   "y": 807,
+   "w": 77,
+   "h": 20
+  },
+  "tabAgencias": {
+   "x": 418,
+   "y": 202,
+   "w": 126,
+   "h": 40
+  },
+  "btnFiltros": {
+   "x": 966,
+   "y": 201,
+   "w": 126,
+   "h": 41
+  },
+  "btnNuevoContacto": {
+   "x": 1764,
+   "y": 131,
+   "w": 116,
+   "h": 44
+  },
+  "inFantasia": {
+   "x": 1583,
+   "y": 531,
+   "w": 274,
+   "h": 89
+  },
+  "secAcuerdos": {
+   "x": 1027,
+   "y": 529,
+   "w": 195,
+   "h": 74
+  },
+  "btnActivar": {
+   "x": 1674,
+   "y": 713,
+   "w": 183,
+   "h": 92
+  },
+  "btnCrearContacto": {
+   "x": 1734,
+   "y": 1014,
+   "w": 160,
+   "h": 46
+  },
+  "flyConsultas": {
+   "x": 180,
+   "y": 697,
+   "w": 76,
+   "h": 20
+  },
+  "btnCrearConsulta": {
+   "x": 1651,
+   "y": 138,
+   "w": 195,
+   "h": 50
+  },
+  "tabNuevas": {
+   "x": 280,
+   "y": 215,
+   "w": 111,
+   "h": 43
+  },
+  "inNombreQ": {
+   "x": 1047,
+   "y": 535,
+   "w": 808,
+   "h": 49
+  },
+  "btnCrearCerrar": {
+   "x": 1693,
+   "y": 1017,
+   "w": 162,
+   "h": 46
+  },
+  "flyRegistro": {
+   "x": 180,
+   "y": 752,
+   "w": 166,
+   "h": 20
+  },
+  "flyConocimiento": {
+   "x": 180,
+   "y": 402,
+   "w": 178,
+   "h": 20
+  },
+  "btnNodo": {
+   "x": 1533,
+   "y": 113,
+   "w": 319,
+   "h": 44
+  },
+  "inPregunta": {
+   "x": 859,
+   "y": 648,
+   "w": 983,
+   "h": 98
+  },
+  "btnGuardarNodo": {
+   "x": 1627,
+   "y": 1013,
+   "w": 241,
+   "h": 44
+  },
+  "flyWidget": {
+   "x": 180,
+   "y": 457,
+   "w": 90,
+   "h": 20
+  },
+  "btnNuevoWidget": {
+   "x": 1690,
+   "y": 142,
+   "w": 165,
+   "h": 44
+  },
+  "inNombreW": {
+   "x": 262,
+   "y": 440,
+   "w": 808,
+   "h": 50
+  },
+  "av2": {
+   "x": 406,
+   "y": 585,
+   "w": 59,
+   "h": 59
+  },
+  "tabMovil": {
+   "x": 1759,
+   "y": 218,
+   "w": 88,
+   "h": 34
+  },
+  "btnSiguiente": {
+   "x": 1108,
+   "y": 1013,
+   "w": 137,
+   "h": 49
+  }
+ }
+}

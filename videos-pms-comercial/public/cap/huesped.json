@@ -1,0 +1,168 @@
+{
+ "escenario": "huesped",
+ "shots": [
+  "inicio",
+  "fly",
+  "dir",
+  "dirWifi",
+  "dirQR",
+  "dirPublicado",
+  "flyDir",
+  "mensajes",
+  "avisoVacio",
+  "avisoLleno",
+  "avisoCreado",
+  "flyMensajes",
+  "tareas",
+  "tareaVacia",
+  "tareaLlena",
+  "tareaCreada",
+  "flyTareas",
+  "hk",
+  "flyHk",
+  "llave",
+  "llaveSync",
+  "llaveCajon",
+  "llaveCreada"
+ ],
+ "rects": {
+  "railHp": {
+   "x": 24,
+   "y": 627,
+   "w": 65,
+   "h": 16
+  },
+  "fly0": {
+   "x": 180,
+   "y": 172,
+   "w": 114,
+   "h": 20
+  },
+  "fly1": {
+   "x": 180,
+   "y": 227,
+   "w": 72,
+   "h": 20
+  },
+  "fly2": {
+   "x": 180,
+   "y": 282,
+   "w": 51,
+   "h": 20
+  },
+  "fly3": {
+   "x": 180,
+   "y": 347,
+   "w": 109,
+   "h": 20
+  },
+  "fly4": {
+   "x": 180,
+   "y": 402,
+   "w": 112,
+   "h": 20
+  },
+  "fly5": {
+   "x": 180,
+   "y": 457,
+   "w": 90,
+   "h": 20
+  },
+  "secWifi": {
+   "x": 174,
+   "y": 405,
+   "w": 40,
+   "h": 20
+  },
+  "secciones": {
+   "x": 132,
+   "y": 198,
+   "w": 299,
+   "h": 33
+  },
+  "btnQR": {
+   "x": 1406,
+   "y": 110,
+   "w": 115,
+   "h": 47
+  },
+  "btnPublicar": {
+   "x": 1698,
+   "y": 111,
+   "w": 194,
+   "h": 45
+  },
+  "btnDescargar": {
+   "x": 991,
+   "y": 806,
+   "w": 253,
+   "h": 55
+  },
+  "btnNuevoAviso": {
+   "x": 1763,
+   "y": 131,
+   "w": 98,
+   "h": 25
+  },
+  "inTitulo": {
+   "x": 1169,
+   "y": 217,
+   "w": 700,
+   "h": 60
+  },
+  "btnProgramar": {
+   "x": 1710,
+   "y": 1007,
+   "w": 184,
+   "h": 55
+  },
+  "filaTango": {
+   "x": 194,
+   "y": 593,
+   "w": 285,
+   "h": 20
+  },
+  "btnNuevaTarea": {
+   "x": 1765,
+   "y": 131,
+   "w": 96,
+   "h": 25
+  },
+  "inTarea": {
+   "x": 1169,
+   "y": 205,
+   "w": 700,
+   "h": 60
+  },
+  "btnCrearTarea": {
+   "x": 1755,
+   "y": 1007,
+   "w": 139,
+   "h": 55
+  },
+  "hab402": {
+   "x": 468,
+   "y": 528,
+   "w": 36,
+   "h": 21
+  },
+  "libre105": {
+   "x": 1261,
+   "y": 755,
+   "w": 39,
+   "h": 20
+  },
+  "btnSync": {
+   "x": 1679,
+   "y": 131,
+   "w": 182,
+   "h": 25
+  },
+  "btnEnviarLlave": {
+   "x": 1753,
+   "y": 1007,
+   "w": 141,
+   "h": 55
+  }
+ }
+}

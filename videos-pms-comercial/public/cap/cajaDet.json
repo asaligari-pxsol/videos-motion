@@ -1,0 +1,63 @@
+{
+ "escenario": "cajaDet",
+ "shots": [
+  "menu",
+  "editar",
+  "recMenu",
+  "recDetalle",
+  "recMenu2",
+  "recEditar",
+  "ncLleno",
+  "ncGuardado"
+ ],
+ "rects": {
+  "accCaja": {
+   "x": 1732,
+   "y": 669,
+   "w": 150,
+   "h": 26
+  },
+  "edComp": {
+   "x": 1595,
+   "y": 728,
+   "w": 170,
+   "h": 27
+  },
+  "accVisa": {
+   "x": 1730,
+   "y": 624,
+   "w": 150,
+   "h": 49
+  },
+  "btnNc": {
+   "x": 1583,
+   "y": 104,
+   "w": 211,
+   "h": 46
+  },
+  "miSel": {
+   "x": 1657,
+   "y": 699,
+   "w": 163,
+   "h": 27
+  },
+  "miEditar": {
+   "x": 1657,
+   "y": 766,
+   "w": 49,
+   "h": 27
+  },
+  "inNc": {
+   "x": 1259,
+   "y": 241,
+   "w": 610,
+   "h": 59
+  },
+  "btnGuardarNc": {
+   "x": 1701,
+   "y": 541,
+   "w": 193,
+   "h": 57
+  }
+ }
+}

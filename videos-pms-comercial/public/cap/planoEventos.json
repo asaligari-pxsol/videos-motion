@@ -1,0 +1,89 @@
+{
+ "escenario": "planoEventos",
+ "shots": [
+  "hab1",
+  "hab2",
+  "ver",
+  "dndAntes",
+  "dndSin",
+  "dndDespues",
+  "cfgGeneral",
+  "cfgFestivos",
+  "cfgEvento",
+  "evento"
+ ],
+ "rects": {
+  "btnVer": {
+   "x": 120,
+   "y": 163,
+   "w": 223,
+   "h": 44
+  },
+  "gear": {
+   "x": 1397,
+   "y": 114,
+   "w": 18,
+   "h": 18
+  },
+  "brush104": {
+   "x": 322,
+   "y": 461,
+   "w": 15,
+   "h": 15
+  },
+  "habEstado": {
+   "x": 765,
+   "y": 346,
+   "w": 400,
+   "h": 27
+  },
+  "habGuardar": {
+   "x": 1104,
+   "y": 820,
+   "w": 106,
+   "h": 52
+  },
+  "btnOcultar": {
+   "x": 120,
+   "y": 163,
+   "w": 223,
+   "h": 44
+  },
+  "barraArce": {
+   "x": 1129,
+   "y": 612,
+   "w": 88,
+   "h": 19
+  },
+  "barraArce104": {
+   "x": 1129,
+   "y": 447,
+   "w": 88,
+   "h": 19
+  },
+  "gear2": {
+   "x": 1397,
+   "y": 114,
+   "w": 18,
+   "h": 18
+  },
+  "tabFestivos": {
+   "x": 1184,
+   "y": 324,
+   "w": 224,
+   "h": 46
+  },
+  "btnAgregarFestivo": {
+   "x": 1258,
+   "y": 400,
+   "w": 155,
+   "h": 48
+  },
+  "btnCerrarCfg": {
+   "x": 1327,
+   "y": 838,
+   "w": 86,
+   "h": 48
+  }
+ }
+}

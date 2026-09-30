@@ -1,0 +1,175 @@
+{
+ "escenario": "erppos",
+ "shots": [
+  "inicio",
+  "flyInicio",
+  "menu",
+  "nuevoMenu",
+  "menuCreado",
+  "flyMenuSel",
+  "mesas",
+  "mesaAbierta",
+  "mesaEnviada",
+  "flyMesas",
+  "room",
+  "pedidoNuevo",
+  "pedidoAceptado",
+  "flyRoom",
+  "despacho",
+  "flyDesp",
+  "insumos",
+  "flyInsumos",
+  "qrs",
+  "crearQR",
+  "flyQRs",
+  "mozos",
+  "flyMozos",
+  "proveedores"
+ ],
+ "rects": {
+  "railServ": {
+   "x": 27,
+   "y": 486,
+   "w": 58,
+   "h": 16
+  },
+  "railAdmin": {
+   "x": 25,
+   "y": 415,
+   "w": 62,
+   "h": 16
+  },
+  "flyMenu": {
+   "x": 180,
+   "y": 172,
+   "w": 99,
+   "h": 20
+  },
+  "kpiSinStock": {
+   "x": 1572,
+   "y": 272,
+   "w": 71,
+   "h": 25
+  },
+  "btnNuevoMenu": {
+   "x": 1761,
+   "y": 131,
+   "w": 100,
+   "h": 25
+  },
+  "btnCrearMenu": {
+   "x": 1743,
+   "y": 1005,
+   "w": 151,
+   "h": 57
+  },
+  "flyMesas": {
+   "x": 180,
+   "y": 227,
+   "w": 119,
+   "h": 20
+  },
+  "mesa1": {
+   "x": 177,
+   "y": 528,
+   "w": 72,
+   "h": 26
+  },
+  "btnEnviar": {
+   "x": 1685,
+   "y": 1005,
+   "w": 209,
+   "h": 57
+  },
+  "itemNuevo": {
+   "x": 851,
+   "y": 547,
+   "w": 1018,
+   "h": 62
+  },
+  "btnCargaHab": {
+   "x": 1402,
+   "y": 1005,
+   "w": 256,
+   "h": 57
+  },
+  "flyRoom": {
+   "x": 180,
+   "y": 447,
+   "w": 105,
+   "h": 20
+  },
+  "filaR2291": {
+   "x": 194,
+   "y": 598,
+   "w": 66,
+   "h": 20
+  },
+  "btnAceptar": {
+   "x": 1683,
+   "y": 1005,
+   "w": 211,
+   "h": 57
+  },
+  "flyDesp": {
+   "x": 180,
+   "y": 392,
+   "w": 155,
+   "h": 20
+  },
+  "cocina": {
+   "x": 177,
+   "y": 450,
+   "w": 162,
+   "h": 26
+  },
+  "flyInsumos": {
+   "x": 180,
+   "y": 337,
+   "w": 75,
+   "h": 20
+  },
+  "bajoMin": {
+   "x": 1421,
+   "y": 718,
+   "w": 96,
+   "h": 20
+  },
+  "flyQR": {
+   "x": 180,
+   "y": 282,
+   "w": 31,
+   "h": 20
+  },
+  "btnCrearQR": {
+   "x": 1789,
+   "y": 131,
+   "w": 72,
+   "h": 25
+  },
+  "btnCrearQR2": {
+   "x": 1739,
+   "y": 1005,
+   "w": 155,
+   "h": 57
+  },
+  "flyMozos": {
+   "x": 180,
+   "y": 502,
+   "w": 50,
+   "h": 20
+  },
+  "flyProv": {
+   "x": 180,
+   "y": 422,
+   "w": 96,
+   "h": 20
+  },
+  "vencida": {
+   "x": 1551,
+   "y": 433,
+   "w": 61,
+   "h": 20
+  }
+ }
+}

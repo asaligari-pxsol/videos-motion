@@ -12,7 +12,7 @@ const tc = (f: number, srt = false) => {
 };
 
 mkdirSync("out", { recursive: true });
-let md = `# Locución de los 5 videos del PMS\n\nPara Edición. Cada línea es el subtítulo que ya está en el video, con el tiempo en que aparece. Los videos se entregan **sin audio**: la voz y la música van encima.\n\nEspañol rioplatense, con voseo. Si una línea no entra leída con calma en su tramo, avisá y ajusto el tiempo del video — no al revés.\n`;
+let md = `# Locución de los videos del PMS y de producto\n\nPara Edición. Cada línea es el subtítulo que ya está en el video, con el tiempo en que aparece. Los videos se entregan **sin audio**: la voz y la música van encima.\n\nEspañol rioplatense, con voseo. Si una línea no entra leída con calma en su tramo, avisá y ajusto el tiempo del video — no al revés.\n`;
 for (const v of VIDEOS) {
   const ps = resolver(v.pasos);
   const tramos: { d: number; h: number; t: string }[] = [];
@@ -31,7 +31,10 @@ for (const v of VIDEOS) {
   tramos.sort((a, b) => a.d - b.d);
   for (const t of tramos) md += `| ${tc(t.d)} | ${tc(t.h)} | ${t.t} |\n`;
   const srt = tramos.filter((t) => !t.t.startsWith("[placa]")).map((t, i) => `${i + 1}\n${tc(t.d, true)} --> ${tc(t.h, true)}\n${t.t}\n`).join("\n");
-  writeFileSync(`out/PXSOL PMS ${v.id}.srt`, srt, "utf8");
+  // Los 5 del PMS llevan «PXSOL PMS»; los de producto (30/09), «PXSOL» (igual que render.sh).
+  const pms = ["General", "Plano", "Caja", "Inventario", "Facturacion"].includes(v.id);
+  writeFileSync(`out/${pms ? "PXSOL PMS" : "PXSOL"} ${v.id}.srt`, srt, "utf8");
+  if (!pms) { mkdirSync("out/4K", { recursive: true }); writeFileSync(`out/4K/PXSOL ${v.id}.srt`, srt, "utf8"); }
 }
 writeFileSync("docs/LOCUCION.md", md, "utf8");
 console.log("ok");

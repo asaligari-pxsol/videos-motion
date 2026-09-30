@@ -1,0 +1,35 @@
+{
+ "escenario": "fichaReserva",
+ "shots": [
+  "tarjeta",
+  "ficha",
+  "fichaCheckin",
+  "wci"
+ ],
+ "rects": {
+  "barraSosa": {
+   "x": 457,
+   "y": 502,
+   "w": 96,
+   "h": 19
+  },
+  "btnIrReserva": {
+   "x": 1380,
+   "y": 90,
+   "w": 520,
+   "h": 55
+  },
+  "eventoWci": {
+   "x": 293,
+   "y": 727,
+   "w": 358,
+   "h": 27
+  },
+  "wciSosa": {
+   "x": 1099,
+   "y": 203,
+   "w": 163,
+   "h": 26
+  }
+ }
+}

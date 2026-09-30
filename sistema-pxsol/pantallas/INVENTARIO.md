@@ -51,7 +51,7 @@ El resto del export es idéntico al anterior, salvo `uploads/` (23 capturas fuen
 | `07 Huesped Plus.dc.html` | Huésped+ | `07.A` → `07.D` (4) | 1920×1000 |
 | `08 Pagina Web y Publicidad.dc.html` | Página Web + Ads | `08.A` → `08.E` (5) | 1920×1000 |
 | `09 ERP y POS.dc.html` | ERP + Punto de Venta | `09.A` → `09.G` (7) | 1920×1000 |
-| `10 GDS y B2B.dc.html` | GDS + B2B | `10.A` → `10.F` (6) | 1600×704 · 1408×845 · 1408×620 |
+| `10 GDS y B2B.dc.html` | GDS + B2B ⚠️ Diseño (30/09): no está en el PMS real, sin video | `10.A` → `10.F` (6) | 1600×704 · 1408×845 · 1408×620 |
 | `11 Navegador PMS.dc.html` | **PMS navegable completo** | sin `data-screen-label`: 25 pantallas por estado `screen` | **1920×1080** |
 
 > Los `1536×800` que aparecen en casi todos son el **contenedor de presentación** (el canvas de
@@ -222,7 +222,55 @@ vista en estas 20.
 - **Ajustes automáticos de reservas**: no aparece en ningún lado.
 - **Registro de pagos** como pantalla propia: no hay. Lo más cercano es la columna «Pago asociado»
   de Caja y Facturación.
-- **Conciliaciones**: el propio archivo dice *«Conciliaciones todavía no tiene pantalla»*.
+- **Conciliaciones**: el propio archivo dice *«Conciliaciones todavía no tiene pantalla»*. ⚠️ **Diseño (30/09): Conciliaciones no existe en el PMS real.** Es sólo una entrada del buscador del `.dc` (id `concil`): no se muestra ni se nombra en ningún video.
+
+#### El CRM en el 11 — y los Jams del CRM real (29 sep 2026)
+
+**En el `.dc`:** el menú CRM tiene 12 ítems pero **ninguno navega** — todos caen en el
+placeholder genérico (no están en `builtScreens`). Sólo existen `bandeja` (Bandeja de Entrada) y
+`plantillas` (Plantillas de chat), a las que se llega arrancando la app con otro `screen`. Un
+export del 29/09 16:04 (`Downloads/PMS Pxsol Hoteles`) **no suma nada del CRM**: sólo 5 líneas
+(`flex: none` en tarjetas de inicio y la fórmula de documentos/fechas de nacimiento ficticias).
+No se incorporó.
+
+**Jams que se pasó (29/09), grabados en el PMS real (cuenta «Hotel Internacional»):**
+
+| Jam | Qué es | Qué se ve |
+|---|---|---|
+| [ee6e7a09](https://jam.dev/c/ee6e7a09-3bc1-48cd-98a2-56b44c4cbd18) | Video 1:07, **mudo**, 1488×720 (máximo del stream) | Recorrido por **Email Marketing** (ver abajo) |
+| [0fc619e1](https://jam.dev/c/0fc619e1-4324-4b1f-9018-7aa8b8db8778) | Captura 1920×928 | Email Marketing → pantalla de bienvenida «Configurá tu email marketing» |
+
+**Email Marketing** tiene pestañas **Email Marketing · Plantillas · Automatizaciones · Segmentos ·
+Analytics · Configuración**, y botones Plantillas · Analytics · Costos arriba a la derecha. Bajada:
+*«Creá, programá y analizá las campañas de email que enviás a tus huéspedes y contactos.
+Centralizá la performance de entrega con datos en vivo de Corvus.»*
+- **Inicio (onboarding):** «Configurá tu email marketing» — 1 Cuenta de envío lista ✓, 2 Agregá y
+  verificá un dominio de envío (DKIM), «Configurar dominios».
+- **Configuración:** sub-pestañas **Dominios** (tabla Dominio · Estado DKIM «Pendiente» · Verificado ·
+  Verificar), **Supresiones** (vacío: «Sin supresiones», filtro por razón, «Agregar supresión») y
+  **Reputación** (aviso «Hay problemas de entregabilidad», KPIs Enviados · Entregados · Rebotes ·
+  Quejas en 0, Estado SES *enabled*, DKIM *pending*, tasas de rebote y queja a 14 días).
+- **Plantillas:** Mis plantillas · **Galería** («20 diseños listos para usar»), Importar desde
+  Meta, Crear plantilla; tabla Tipo · Nombre · Idioma · Uso · Estado · Última actualización · Canal,
+  «Columnas (7)». Una sola fila de prueba («Check In ESP», sin contenido).
+- **Automatizaciones:** Todas · Activas · Pausadas. **Campaña recurrente** (Pausada) es la única
+  habilitada; **Follow-up a no-abridores, A/B de asunto con ganador automático, Horario óptimo
+  por contacto y Cola por cupo de plan están marcadas «Próximamente»**. Drawer **Nueva
+  automatización**: nombre, campaña a repetir, segmentos, frecuencia, día, zona horaria.
+- **Segmentos:** Todos · Dinámicos · Estáticos · Archivados, KPIs por tipo, tarjeta de segmento con
+  «Enviar campaña», Importar CSV, Nuevo segmento. Drawer **Crear nuevo segmento** en 3 pasos:
+  nombre, descripción, modo **Dinámico/Estático**, ícono y color.
+- **Analytics:** sólo se ve cargando (esqueleto).
+
+El menú real del CRM suma **«Grupos y Eventos» (NUEVO)**, que el `.dc` no tiene.
+
+⚠️ **Cuidados:** el avatar de la topbar es una **foto real de una persona**; los datos son de
+prueba («demo», «rtyrtyrty», métricas en 0) y hay badges **«INT»** internos en los drawers. Nada de
+eso puede pasar a una pieza. Las funciones «Próximamente» **no se prometen**.
+
+**Sigue sin material:** Conversaciones/WhatsApp, Panel de Conversaciones, Base de Conocimientos,
+Widget web, Cuentas de correo, Firmas, Consultas, Registro de Consultas, Contactos y Grupos y
+Eventos.
 
 #### ⚠️ Cuidados para piezas públicas
 

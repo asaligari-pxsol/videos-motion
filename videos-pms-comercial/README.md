@@ -22,3 +22,7 @@ Puesta en marcha: `npm install` en esta carpeta.
 pedido (23/09/2026) dentro del cromo real del PMS (`scripts/recreadas/pantallas.mjs`).
 Columnas, estados y reglas son **supuestos**: confirmarlos con producto. Aparecen sólo en el
 video General.
+
+**Videos de producto (30/09/2026):** CRM + 7 cortos en `src/productos/`, escenarios en
+`scripts/escenarios/`, pantallas recreadas desde Jams en `scripts/recreadas/`. Receta en la
+sección 8 de `APRENDIZAJES.md`; qué es real y qué es recreado, en `docs/ENTREGA-PRODUCTOS.md`.

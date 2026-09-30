@@ -28,6 +28,22 @@ adapta: **`videos-pms-comercial/`** (5 videos comerciales del PMS, 23/09/2026).
 5. **Render por tramos** (`bash scripts/render.sh`) y **medir** (`python scripts/medir.py`).
 6. **Entregar** sin audio, con `docs/LOCUCION.md` y los `.srt`.
 
+## Video de un producto o módulo (receta del 30/09/2026)
+
+Así salieron el CRM y 7 cortos en un día (sección 8 de `APRENDIZAJES.md`):
+
+1. **Mirar el `11` primero** (`INVENTARIO.md`): navega 48 pantallas. Lo que no tenga, pedir un
+   **Jam** que abra los «Nuevo…» y «Editar». Bajarlo con `node scripts/jam.mjs <url>` y sacar
+   cuadros a 1 fps.
+2. **Recrear** lo que falta dentro del cromo del `11` (`scripts/recreadas/<producto>.mjs`,
+   medidas del Jam ×1.29), con datos ficticios coherentes. Declararlo en la entrega.
+3. **Escenario** en `scripts/escenarios/<producto>.mjs` con clics reales en el rail y el flyout
+   y la op `["js", "<modulo>.mjs", "<export>", arg]`.
+4. **Guion** en `src/productos/<producto>.ts` (helpers de `comun.ts`), registrado en
+   `src/productos/index.ts`.
+5. Stills → render **sólo 16:9 en 4K**, en primer plano → `medir.py` → `npx tsx scripts/guion.ts`
+   para locución y `.srt`.
+
 ## Puesta en marcha (una vez por máquina)
 
 ```
@@ -57,5 +73,9 @@ npm install
 - Agrandar un logo chico. Se busca el **vector** (en la web oficial o en Wikimedia Commons) y se
   compara contra el que pasaron.
 - Separar grupos con una línea divisoria: está prohibido. Se separan con aire.
+- Nombres, mails o fotos reales de los Jams; saludos del `.dc` con nombres de gente real.
+- Prometer en la locución lo que la pantalla no muestra («sin comisión», «sin sobreventa»).
+- Una pantalla oscura recortada en la animación de la portada: queda cortada y vacía.
+- Ampliar un video ya revisado sin que lo pidan: se espera la revisión.
 - Lanzar un render 4K largo como tarea de fondo de Claude Code: la sesión lo corta por memoria.
   Va por tramos y como proceso aparte de Windows: `sistema-pxsol/sistema/render-4k.md`.
