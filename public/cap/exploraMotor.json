@@ -1,0 +1,23 @@
+{
+ "escenario": "exploraMotor",
+ "shots": [
+  "flyRes",
+  "tarifas",
+  "canales",
+  "acuerdos",
+  "escenarios",
+  "sitios",
+  "dc02",
+  "s02A",
+  "s02B",
+  "s02C",
+  "s02E",
+  "s02F",
+  "dc03",
+  "s03A",
+  "s03B",
+  "s03C",
+  "s03F"
+ ],
+ "rects": {}
+}

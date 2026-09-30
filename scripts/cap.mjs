@@ -10,7 +10,14 @@
 import { spawn } from "node:child_process";
 import { mkdirSync, writeFileSync, rmSync } from "node:fs";
 import { join } from "node:path";
-import { ESCENARIOS } from "./escenarios.mjs";
+import { readdirSync } from "node:fs";
+import { pathToFileURL } from "node:url";
+import { ESCENARIOS as BASE_ESC } from "./escenarios.mjs";
+
+// Escenarios por producto (30/09): cada archivo de scripts/escenarios/ exporta ESCENARIOS.
+const ESCENARIOS = { ...BASE_ESC };
+for (const f of readdirSync(join(process.cwd(), "scripts", "escenarios")).filter((f) => f.endsWith(".mjs")))
+  Object.assign(ESCENARIOS, (await import(pathToFileURL(join(process.cwd(), "scripts", "escenarios", f)).href)).ESCENARIOS);
 
 // Chrome instalado. En otra máquina: variable de entorno CHROME con la ruta al ejecutable.
 const CHROME = process.env.CHROME || (process.platform === "darwin"
@@ -172,6 +179,15 @@ for (const paso of esc) {
     const D = await import("./recreadas/detalles.mjs");
     if (!D[arg]) throw new Error(`No existe el detalle «${arg}»`);
     await evaluate(D[arg](arg2)); await sleep(600);
+  } else if (op === "js") {
+    // Recreadas por producto (30/09): ["js", "<modulo>.mjs", "<export>", arg]. El export es una
+    // función que devuelve JS a evaluar, o un string de HTML que va al panel de contenido.
+    const [, mod, exp, a] = paso;
+    const M = await import(pathToFileURL(join(process.cwd(), "scripts", "recreadas", mod)).href);
+    if (M[exp] == null) throw new Error(`No existe ${mod}:${exp}`);
+    if (typeof M[exp] === "function") await evaluate(M[exp](a));
+    else { const P = await import("./recreadas/pantallas.mjs"); await evaluate(P.INYECTAR(M[exp])); }
+    await sleep(700);
   } else if (op === "dump") {
     writeFileSync(join(OUT, `${nombre}-${arg}.txt`), String(await evaluate(arg2)));
   } else if (op === "wait") await sleep(arg);

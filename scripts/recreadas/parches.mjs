@@ -74,7 +74,8 @@ export const PARCHES = {
   sosa: (s) => rep(s, RES_105_ORIG, RES_105_ORIG.replace("[res(2.55", "[res(0.5, 2, 'Sosa Martina', '2', G), res(2.55")),
   previo: (s) => rep(PARCHES.sosa(s), RES_107_ORIG, RES_107_ORIG.replace("[res(2.55", "[blk(0, 2, 'PINTURA', Y), res(2.55")),
   /** Plantilla de filas con ícono configurable (base de todos). */
-  base: (s) => rep(rep(s, TPL_ORIG, TPL_NUEVO), RESUMEN_RE, `planV2Summary: [\n        ${RESUMEN_BASE.join(",\n        ")}\n      ],`),
+  // 30/09: el saludo del inicio nombra a «Malen», que coincide con una agente real del PMS: va Lucía.
+  base: (s) => rep(rep(s.replace("Buen día, Malen!", "Buen día, Lucía!"), TPL_ORIG, TPL_NUEVO), RESUMEN_RE, `planV2Summary: [\n        ${RESUMEN_BASE.join(",\n        ")}\n      ],`),
   ver: (s) => {
     s = rep(s, 'Ver <span data-icon="eye-off"', 'Ocultar <span data-icon="eye"');
     s = rep(s, RESUMEN_RE, `planV2Summary: [\n        ${RESUMEN_VER.join(",\n        ")}\n      ],`);

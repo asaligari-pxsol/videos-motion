@@ -285,4 +285,5 @@ export const FACTURACION: Video = {
   ],
 };
 
-export const VIDEOS = [GENERAL, PLANO, CAJA, INVENTARIO, FACTURACION];
+import { PRODUCTOS } from "./productos";
+export const VIDEOS = [GENERAL, PLANO, CAJA, INVENTARIO, FACTURACION, ...PRODUCTOS];

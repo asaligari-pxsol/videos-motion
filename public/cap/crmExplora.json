@@ -1,0 +1,12 @@
+{
+ "escenario": "crmExplora",
+ "shots": [
+  "bandeja",
+  "plantillas",
+  "dc06",
+  "dc06b",
+  "dc06c",
+  "dc06d"
+ ],
+ "rects": {}
+}

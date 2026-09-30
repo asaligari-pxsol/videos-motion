@@ -1,0 +1,146 @@
+{
+ "escenario": "channel",
+ "shots": [
+  "inicio",
+  "fly",
+  "canales",
+  "conexion",
+  "conexionSel",
+  "canalesAgoda",
+  "fly2",
+  "tarifas",
+  "edicion1",
+  "edicion2",
+  "tarifasOk",
+  "fly3",
+  "escenarios",
+  "aplicar",
+  "escenariosOk",
+  "fly4",
+  "acuerdos",
+  "nuevoAcuerdo",
+  "acuerdosOk"
+ ],
+ "rects": {
+  "railReservas": {
+   "x": 27,
+   "y": 204,
+   "w": 58,
+   "h": 16
+  },
+  "flyCanales": {
+   "x": 180,
+   "y": 752,
+   "w": 131,
+   "h": 20
+  },
+  "flyTarifas": {
+   "x": 180,
+   "y": 477,
+   "w": 176,
+   "h": 20
+  },
+  "flyEscenarios": {
+   "x": 180,
+   "y": 532,
+   "w": 83,
+   "h": 20
+  },
+  "flyAcuerdos": {
+   "x": 180,
+   "y": 807,
+   "w": 144,
+   "h": 20
+  },
+  "btnAgregar": {
+   "x": 1697,
+   "y": 123,
+   "w": 183,
+   "h": 46
+  },
+  "zonaDist": {
+   "x": 181,
+   "y": 542,
+   "w": 618,
+   "h": 26
+  },
+  "otaAgoda": {
+   "x": 676,
+   "y": 397,
+   "w": 688,
+   "h": 62
+  },
+  "btnConectar": {
+   "x": 688,
+   "y": 842,
+   "w": 664,
+   "h": 54
+  },
+  "filaAgoda": {
+   "x": 851,
+   "y": 335,
+   "w": 1028,
+   "h": 82
+  },
+  "btnEditar": {
+   "x": 1762,
+   "y": 112,
+   "w": 130,
+   "h": 48
+  },
+  "celda25": {
+   "x": 1036,
+   "y": 520,
+   "w": 93,
+   "h": 24
+  },
+  "btnRevisar": {
+   "x": 1252,
+   "y": 975,
+   "w": 234,
+   "h": 54
+  },
+  "celda25b": {
+   "x": 1027,
+   "y": 520,
+   "w": 110,
+   "h": 32
+  },
+  "btnAplicarEsc": {
+   "x": 1480,
+   "y": 114,
+   "w": 200,
+   "h": 52
+  },
+  "btnAplicar": {
+   "x": 1128,
+   "y": 784,
+   "w": 212,
+   "h": 46
+  },
+  "filaNueva": {
+   "x": 143,
+   "y": 666,
+   "w": 1746,
+   "h": 59
+  },
+  "btnNuevo": {
+   "x": 1687,
+   "y": 122,
+   "w": 193,
+   "h": 46
+  },
+  "btnCrear": {
+   "x": 1729,
+   "y": 1012,
+   "w": 157,
+   "h": 46
+  },
+  "cardNueva": {
+   "x": 152,
+   "y": 306,
+   "w": 548,
+   "h": 531
+  }
+ }
+}

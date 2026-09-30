@@ -1,0 +1,68 @@
+926,21 SPAN EMPRESA
+906,44 SPAN Hotel Internacional Pxsol
+1162,21 SPAN ESTABLECIMIENTO
+1142,44 SPAN Hotel Internacional
+1398,21 SPAN PUNTO DE VENTA
+1378,44 SPAN Recepción
+1592,18 SPAN Soporte
+1779,14 SPAN 253
+191,130 SPAN Inicio
+299,130 SPAN Contenido
+443,130 SPAN Calendario
+590,130 SPAN Analítica
+721,130 SPAN Marca
+834,130 SPAN Cuentas
+167,220 SPAN 2 / 2
+167,271 SPAN Cuentas conectadas
+609,220 SPAN 14
+609,271 SPAN Piezas en el banco
+1051,220 SPAN 6
+1051,271 SPAN Programadas
+1493,220 SPAN 23
+1493,271 SPAN Publicadas
+142,344 SPAN Próximas publicaciones
+1154,349 SPAN Ver calendario
+1300,338 SPAN Crear contenido
+237,420 SPAN Desayuno buffet para disfrutar
+260,448 SPAN Instagram
+237,448 SPAN ·
+348,448 SPAN Hoy · 09:30
+1363,435 SPAN Programada
+237,509 SPAN Escapada de primavera · 3 noches
+260,537 SPAN Instagram
+237,537 SPAN ·
+348,537 SPAN Mañana · 18:00
+1363,524 SPAN Programada
+237,598 SPAN Plaza Independencia a tres cuadras
+260,626 SPAN Facebook
+237,626 SPAN ·
+348,626 SPAN Jue 24 · 11:00
+1386,613 SPAN Borrador
+142,690 SPAN Publicado recientemente
+1394,694 SPAN Ver todo
+159,858 SPAN Atardecer desde la terraza
+159,888 SPAN Instagram
+159,886 SPAN ·
+237,888 SPAN Hace 2 días
+179,917 SPAN 1.842
+251,917 SPAN 156
+610,858 SPAN Nuestra carta de vinos
+610,888 SPAN Instagram
+610,886 SPAN ·
+688,888 SPAN Hace 5 días
+630,917 SPAN 1.203
+702,917 SPAN 98
+1062,858 SPAN Check-in exprés desde el celu
+1062,888 SPAN Facebook
+1062,886 SPAN ·
+1139,888 SPAN Hace 8 días
+1082,917 SPAN 742
+1142,917 SPAN 41
+1525,361 SPAN Cuentas
+1761,364 SPAN Administrar
+1581,411 SPAN Instagram
+1581,437 SPAN @hotel.internacional
+1783,424 SPAN Conectada
+1581,476 SPAN Facebook
+1581,503 SPAN Hotel Internacional
+1783,490 SPAN Conectada

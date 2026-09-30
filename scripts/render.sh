@@ -13,7 +13,9 @@ SUF=""; TR="out/tramos"; [ "$ESCALA" = "2" ] && { SUF="-4K"; TR="out/tramos-4k";
 salida() {
   case "$1" in
     *-P) mkdir -p "out/situaciones-y-personas"; echo "out/situaciones-y-personas/PXSOL PMS + situaciones y personas ${1%-P}.mp4" ;;
-    *) if [ -n "$SUF" ]; then mkdir -p out/4K; echo "out/4K/PXSOL PMS $1$SUF.mp4"; else echo "out/PXSOL PMS $1.mp4"; fi ;;
+    # Los 5 del PMS llevan «PXSOL PMS»; los de producto (CRM y los cortos, 30/09) sólo «PXSOL».
+    General-*|Plano-*|Caja-*|Inventario-*|Facturacion-*) if [ -n "$SUF" ]; then mkdir -p out/4K; echo "out/4K/PXSOL PMS $1$SUF.mp4"; else echo "out/PXSOL PMS $1.mp4"; fi ;;
+    *) if [ -n "$SUF" ]; then mkdir -p out/4K; echo "out/4K/PXSOL $1$SUF.mp4"; else echo "out/PXSOL $1.mp4"; fi ;;
   esac
 }
 IDS=${@:-"Plano-16x9 Plano-1x1 General-16x9 General-1x1 Caja-16x9 Caja-1x1 Inventario-16x9 Inventario-1x1 Facturacion-16x9 Facturacion-1x1"}

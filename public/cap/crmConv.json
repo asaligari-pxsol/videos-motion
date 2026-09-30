@@ -1,0 +1,125 @@
+{
+ "escenario": "crmConv",
+ "shots": [
+  "fly",
+  "panel",
+  "panelGrafico",
+  "abiertos",
+  "sinAsignar",
+  "chat",
+  "asignar",
+  "asignado",
+  "plantilla",
+  "respuesta",
+  "enviado",
+  "cuentas",
+  "nuevaCuenta",
+  "firmas",
+  "crearFirma",
+  "crearFirmaLlena"
+ ],
+ "rects": {
+  "railCRM": {
+   "x": 41,
+   "y": 133,
+   "w": 30,
+   "h": 16
+  },
+  "flyPanel": {
+   "x": 180,
+   "y": 237,
+   "w": 192,
+   "h": 20
+  },
+  "flyConv": {
+   "x": 180,
+   "y": 292,
+   "w": 122,
+   "h": 20
+  },
+  "flyCuentas": {
+   "x": 180,
+   "y": 577,
+   "w": 140,
+   "h": 20
+  },
+  "flyFirmas": {
+   "x": 180,
+   "y": 632,
+   "w": 51,
+   "h": 20
+  },
+  "filSinAsignar": {
+   "x": 150,
+   "y": 418,
+   "w": 148,
+   "h": 29
+  },
+  "filaCamila": {
+   "x": 405,
+   "y": 195,
+   "w": 156,
+   "h": 32
+  },
+  "btnAsignar": {
+   "x": 1575,
+   "y": 86,
+   "w": 122,
+   "h": 46
+  },
+  "agLucia": {
+   "x": 1339,
+   "y": 257,
+   "w": 382,
+   "h": 68
+  },
+  "btnRapidas": {
+   "x": 769,
+   "y": 1003,
+   "w": 22,
+   "h": 28
+  },
+  "rapidaPago": {
+   "x": 761,
+   "y": 566,
+   "w": 602,
+   "h": 75
+  },
+  "btnEnviar": {
+   "x": 1834,
+   "y": 994,
+   "w": 62,
+   "h": 62
+  },
+  "btnConectar": {
+   "x": 1637,
+   "y": 36,
+   "w": 243,
+   "h": 52
+  },
+  "provGoogle": {
+   "x": 1194,
+   "y": 441,
+   "w": 65,
+   "h": 29
+  },
+  "btnEditarFirma": {
+   "x": 1345,
+   "y": 597,
+   "w": 166,
+   "h": 50
+  },
+  "inNombreFirma": {
+   "x": 151,
+   "y": 221,
+   "w": 884,
+   "h": 48
+  },
+  "previa": {
+   "x": 1149,
+   "y": 216,
+   "w": 684,
+   "h": 33
+  }
+ }
+}

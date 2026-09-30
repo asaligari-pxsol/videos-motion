@@ -1,0 +1,111 @@
+{
+ "escenario": "motor",
+ "shots": [
+  "inicio",
+  "fly",
+  "promos",
+  "queCrear",
+  "plantillas",
+  "codigo",
+  "promosOk",
+  "fly2",
+  "sitio",
+  "sitioLleno",
+  "resultados",
+  "checkout",
+  "confirmada",
+  "reservas"
+ ],
+ "rects": {
+  "railReservas": {
+   "x": 27,
+   "y": 204,
+   "w": 58,
+   "h": 16
+  },
+  "flyPromos": {
+   "x": 180,
+   "y": 642,
+   "w": 189,
+   "h": 20
+  },
+  "flyMotor": {
+   "x": 180,
+   "y": 697,
+   "w": 138,
+   "h": 20
+  },
+  "flyTodas": {
+   "x": 180,
+   "y": 412,
+   "w": 146,
+   "h": 20
+  },
+  "btnCrear": {
+   "x": 1742,
+   "y": 321,
+   "w": 114,
+   "h": 46
+  },
+  "plCodigo": {
+   "x": 524,
+   "y": 590,
+   "w": 674,
+   "h": 112
+  },
+  "btnGuardar": {
+   "x": 1659,
+   "y": 1012,
+   "w": 227,
+   "h": 46
+  },
+  "filaNueva": {
+   "x": 177,
+   "y": 449,
+   "w": 1678,
+   "h": 78
+  },
+  "buscador": {
+   "x": 300,
+   "y": 715,
+   "w": 1320,
+   "h": 78
+  },
+  "btnTarifas": {
+   "x": 1432,
+   "y": 726,
+   "w": 174,
+   "h": 56
+  },
+  "habSuperior": {
+   "x": 300,
+   "y": 367,
+   "w": 1320,
+   "h": 346
+  },
+  "btnReservar": {
+   "x": 1461,
+   "y": 508,
+   "w": 128,
+   "h": 52
+  },
+  "resumen": {
+   "x": 1150,
+   "y": 288,
+   "w": 470,
+   "h": 536
+  },
+  "btnConfirmar": {
+   "x": 1177,
+   "y": 743,
+   "w": 416,
+   "h": 58
+  },
+  "filaNuevaRes": {
+   "x": 138,
+   "y": 307,
+   "w": 1756,
+   "h": 66
+  }
+ }
+}

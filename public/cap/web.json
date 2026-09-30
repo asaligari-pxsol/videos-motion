@@ -1,0 +1,184 @@
+{
+ "escenario": "web",
+ "shots": [
+  "inicio",
+  "flyMkt",
+  "sitios",
+  "misSitios",
+  "editor",
+  "seccion",
+  "editando",
+  "editado",
+  "agregar",
+  "config",
+  "asistente",
+  "asistenteEscrito",
+  "publicado",
+  "rrss",
+  "mylinks",
+  "analytics",
+  "flyAds",
+  "adsinv",
+  "adsdist",
+  "flyMktAds",
+  "flyMktRrss"
+ ],
+ "rects": {
+  "railMkt": {
+   "x": 25,
+   "y": 345,
+   "w": 63,
+   "h": 16
+  },
+  "railAds": {
+   "x": 26,
+   "y": 768,
+   "w": 60,
+   "h": 16
+  },
+  "flySitio": {
+   "x": 180,
+   "y": 402,
+   "w": 71,
+   "h": 20
+  },
+  "flyEditor": {
+   "x": 180,
+   "y": 457,
+   "w": 109,
+   "h": 20
+  },
+  "flyRedes": {
+   "x": 180,
+   "y": 907,
+   "w": 115,
+   "h": 20
+  },
+  "flyLinks": {
+   "x": 180,
+   "y": 962,
+   "w": 63,
+   "h": 20
+  },
+  "flyAnalytics": {
+   "x": 180,
+   "y": 1017,
+   "w": 139,
+   "h": 20
+  },
+  "editarInicio": {
+   "x": 1760,
+   "y": 278,
+   "w": 107,
+   "h": 43
+  },
+  "tarjetaSitio": {
+   "x": 262,
+   "y": 216,
+   "w": 446,
+   "h": 409
+  },
+  "btnAgregar": {
+   "x": 187,
+   "y": 8,
+   "w": 130,
+   "h": 44
+  },
+  "btnAjustes": {
+   "x": 329,
+   "y": 8,
+   "w": 125,
+   "h": 44
+  },
+  "btnAsistente": {
+   "x": 938,
+   "y": 8,
+   "w": 163,
+   "h": 44
+  },
+  "btnPublicar": {
+   "x": 1785,
+   "y": 6,
+   "w": 117,
+   "h": 48
+  },
+  "parrafo": {
+   "x": 611,
+   "y": 485,
+   "w": 476,
+   "h": 92
+  },
+  "editorTexto": {
+   "x": 18,
+   "y": 488,
+   "w": 377,
+   "h": 176
+  },
+  "bloqueFaq": {
+   "x": 402,
+   "y": 612,
+   "w": 361,
+   "h": 255
+  },
+  "guardarConfig": {
+   "x": 339,
+   "y": 660,
+   "w": 498,
+   "h": 54
+  },
+  "inputIA": {
+   "x": 1563,
+   "y": 1000,
+   "w": 265,
+   "h": 25
+  },
+  "enviarIA": {
+   "x": 1840,
+   "y": 973,
+   "w": 52,
+   "h": 52
+  },
+  "crearContenido": {
+   "x": 1300,
+   "y": 338,
+   "w": 180,
+   "h": 45
+  },
+  "flyTrafico": {
+   "x": 180,
+   "y": 172,
+   "w": 55,
+   "h": 20
+  },
+  "flyAds": {
+   "x": 180,
+   "y": 227,
+   "w": 29,
+   "h": 20
+  },
+  "flyInv": {
+   "x": 180,
+   "y": 292,
+   "w": 69,
+   "h": 20
+  },
+  "flyFact": {
+   "x": 180,
+   "y": 347,
+   "w": 89,
+   "h": 20
+  },
+  "flyRedes2": {
+   "x": 180,
+   "y": 907,
+   "w": 115,
+   "h": 20
+  },
+  "flyLinks2": {
+   "x": 180,
+   "y": 962,
+   "w": 63,
+   "h": 20
+  }
+ }
+}

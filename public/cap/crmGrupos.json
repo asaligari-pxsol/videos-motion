@@ -1,0 +1,222 @@
+{
+ "escenario": "crmGrupos",
+ "shots": [
+  "fly",
+  "flyHover",
+  "kanban",
+  "nuevaVacia",
+  "nuevaLlena",
+  "lista",
+  "cuentas",
+  "calendario",
+  "salones",
+  "extras",
+  "extraLleno",
+  "provAntes",
+  "provVacio",
+  "provLleno",
+  "provDespues",
+  "forecast",
+  "config"
+ ],
+ "rects": {
+  "railCrm": {
+   "x": 41,
+   "y": 133,
+   "w": 30,
+   "h": 16
+  },
+  "flyGrupos": {
+   "x": 180,
+   "y": 872,
+   "w": 133,
+   "h": 20
+  },
+  "btnNuevaOp": {
+   "x": 1651,
+   "y": 228,
+   "w": 225,
+   "h": 45
+  },
+  "btnLista": {
+   "x": 1544,
+   "y": 232,
+   "w": 91,
+   "h": 37
+  },
+  "cardBoda": {
+   "x": 891,
+   "y": 620,
+   "w": 271,
+   "h": 20
+  },
+  "colNegociacion": {
+   "x": 1237,
+   "y": 545,
+   "w": 91,
+   "h": 23
+  },
+  "kpis": {
+   "x": 263,
+   "y": 400,
+   "w": 165,
+   "h": 21
+  },
+  "tabCuentas": {
+   "x": 344,
+   "y": 121,
+   "w": 124,
+   "h": 44
+  },
+  "tabCalendario": {
+   "x": 468,
+   "y": 121,
+   "w": 229,
+   "h": 44
+  },
+  "tabCatalogos": {
+   "x": 697,
+   "y": 121,
+   "w": 137,
+   "h": 44
+  },
+  "tabProveedores": {
+   "x": 834,
+   "y": 121,
+   "w": 157,
+   "h": 44
+  },
+  "tabForecast": {
+   "x": 990,
+   "y": 121,
+   "w": 126,
+   "h": 44
+  },
+  "tabConfig": {
+   "x": 1138,
+   "y": 121,
+   "w": 168,
+   "h": 44
+  },
+  "inNombreOp": {
+   "x": 838,
+   "y": 235,
+   "w": 1040,
+   "h": 50
+  },
+  "btnCrearOp": {
+   "x": 1681,
+   "y": 1006,
+   "w": 197,
+   "h": 48
+  },
+  "filaBoda": {
+   "x": 177,
+   "y": 636,
+   "w": 351,
+   "h": 55
+  },
+  "btnNuevaCuenta": {
+   "x": 1695,
+   "y": 228,
+   "w": 181,
+   "h": 45
+  },
+  "chipAgencias": {
+   "x": 700,
+   "y": 310,
+   "w": 160,
+   "h": 38
+  },
+  "cuentaViajes": {
+   "x": 1133,
+   "y": 394,
+   "w": 189,
+   "h": 27
+  },
+  "evCongreso": {
+   "x": 1082,
+   "y": 395,
+   "w": 587,
+   "h": 120
+  },
+  "evCasamiento": {
+   "x": 1482,
+   "y": 758,
+   "w": 188,
+   "h": 60
+  },
+  "btnNuevoSalon": {
+   "x": 1706,
+   "y": 380,
+   "w": 170,
+   "h": 45
+  },
+  "segExtras": {
+   "x": 1036,
+   "y": 313,
+   "w": 87,
+   "h": 42
+  },
+  "salonAconcagua": {
+   "x": 259,
+   "y": 462,
+   "w": 234,
+   "h": 27
+  },
+  "btnNuevoExtra": {
+   "x": 1709,
+   "y": 380,
+   "w": 167,
+   "h": 45
+  },
+  "btnGuardarExtra": {
+   "x": 1190,
+   "y": 798,
+   "w": 114,
+   "h": 48
+  },
+  "btnNuevoProv": {
+   "x": 1667,
+   "y": 228,
+   "w": 209,
+   "h": 45
+  },
+  "btnGuardarProv": {
+   "x": 1764,
+   "y": 1006,
+   "w": 114,
+   "h": 48
+  },
+  "provServicios": {
+   "x": 838,
+   "y": 656,
+   "w": 1040,
+   "h": 27
+  },
+  "filaOlivos": {
+   "x": 191,
+   "y": 498,
+   "w": 198,
+   "h": 36
+  },
+  "embudo": {
+   "x": 199,
+   "y": 616,
+   "w": 975,
+   "h": 21
+  },
+  "ranking": {
+   "x": 1240,
+   "y": 616,
+   "w": 613,
+   "h": 21
+  },
+  "alertaVencidos": {
+   "x": 801,
+   "y": 456,
+   "w": 461,
+   "h": 26
+  }
+ }
+}

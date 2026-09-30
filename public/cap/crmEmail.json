@@ -1,0 +1,194 @@
+{
+ "escenario": "crmEmail",
+ "shots": [
+  "fly",
+  "bienvenida",
+  "dominios",
+  "reputacion",
+  "segmentos",
+  "segDinamicos",
+  "segVacio",
+  "segLleno",
+  "segDespues",
+  "plantillas",
+  "autos",
+  "autoCajon",
+  "autosCreada"
+ ],
+ "rects": {
+  "railCrm": {
+   "x": 41,
+   "y": 133,
+   "w": 30,
+   "h": 16
+  },
+  "flyEmail": {
+   "x": 180,
+   "y": 172,
+   "w": 121,
+   "h": 20
+  },
+  "cardBienvenida": {
+   "x": 656,
+   "y": 381,
+   "w": 720,
+   "h": 421
+  },
+  "tabConfig": {
+   "x": 992,
+   "y": 128,
+   "w": 168,
+   "h": 38
+  },
+  "filaDominio": {
+   "x": 177,
+   "y": 513,
+   "w": 1678,
+   "h": 86
+  },
+  "dkim": {
+   "x": 835,
+   "y": 548,
+   "w": 120,
+   "h": 20
+  },
+  "segReputacion": {
+   "x": 493,
+   "y": 307,
+   "w": 155,
+   "h": 40
+  },
+  "tabSegmentos": {
+   "x": 701,
+   "y": 128,
+   "w": 146,
+   "h": 38
+  },
+  "kpis": {
+   "x": 176,
+   "y": 372,
+   "w": 1680,
+   "h": 170
+  },
+  "grillaSeg": {
+   "x": 156,
+   "y": 611,
+   "w": 1720,
+   "h": 330
+  },
+  "segTabs": {
+   "x": 594,
+   "y": 324,
+   "w": 579,
+   "h": 48
+  },
+  "tabDinamicos": {
+   "x": 710,
+   "y": 329,
+   "w": 143,
+   "h": 38
+  },
+  "tabTodos": {
+   "x": 599,
+   "y": 329,
+   "w": 107,
+   "h": 38
+  },
+  "btnNuevoSeg": {
+   "x": 1634,
+   "y": 203,
+   "w": 222,
+   "h": 48
+  },
+  "segNombre": {
+   "x": 541,
+   "y": 410,
+   "w": 735,
+   "h": 52
+  },
+  "iconoCorona": {
+   "x": 1406,
+   "y": 410,
+   "w": 46,
+   "h": 46
+  },
+  "colorAmarillo": {
+   "x": 1402,
+   "y": 578,
+   "w": 42,
+   "h": 42
+  },
+  "segPreview": {
+   "x": 1348,
+   "y": 650,
+   "w": 507,
+   "h": 93
+  },
+  "segSiguiente": {
+   "x": 1736,
+   "y": 1010,
+   "w": 154,
+   "h": 52
+  },
+  "segNuevo": {
+   "x": 176,
+   "y": 627,
+   "w": 408,
+   "h": 314
+  },
+  "tabPlantillas": {
+   "x": 364,
+   "y": 128,
+   "w": 130,
+   "h": 38
+  },
+  "banner": {
+   "x": 176,
+   "y": 360,
+   "w": 1680,
+   "h": 99
+  },
+  "verGaleria": {
+   "x": 1611,
+   "y": 386,
+   "w": 188,
+   "h": 46
+  },
+  "tabAutos": {
+   "x": 500,
+   "y": 128,
+   "w": 197,
+   "h": 38
+  },
+  "autoCard": {
+   "x": 177,
+   "y": 375,
+   "w": 1678,
+   "h": 116
+  },
+  "btnNuevaAuto": {
+   "x": 1561,
+   "y": 399,
+   "w": 270,
+   "h": 48
+  },
+  "autoCampana": {
+   "x": 1048,
+   "y": 436,
+   "w": 828,
+   "h": 52
+  },
+  "crearAuto": {
+   "x": 1649,
+   "y": 1010,
+   "w": 241,
+   "h": 52
+  },
+  "autoFila": {
+   "x": 177,
+   "y": 492,
+   "w": 1678,
+   "h": 102
+  }
+ }
+}

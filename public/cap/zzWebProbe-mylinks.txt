@@ -1,0 +1,47 @@
+926,21 SPAN EMPRESA
+906,44 SPAN Hotel Internacional Pxsol
+1162,21 SPAN ESTABLECIMIENTO
+1142,44 SPAN Hotel Internacional
+1398,21 SPAN PUNTO DE VENTA
+1378,44 SPAN Recepción
+1592,18 SPAN Soporte
+1779,14 SPAN 253
+164,124 SPAN Links
+254,124 SPAN Diseño
+357,124 SPAN Métricas
+142,179 SPAN Links
+929,188 SPAN hinternacional.com.ar/mylinks
+1217,179 SPAN Publicada
+1339,178 SPAN Despublicar
+142,266 SPAN Hotel Internacional
+142,308 SPAN Hospedate en Hotel Internacional Mendoza, sobre Av. Sarmient
+1392,294 SPAN H
+1357,334 SPAN INTERNACIONAL
+142,430 SPAN Agregar
+142,514 SPAN Agregar colección
+1334,526 SPAN Ver archivo
+192,601 SPAN Reservar ahora
+192,631 SPAN Destino automático desde tu hotel
+413,663 SPAN 148 clics
+189,713 SPAN Este bloque se completa solo con los datos de tu hotel; no h
+192,782 SPAN Instagram
+192,812 SPAN www.instagram.com/hotel.internacional/
+413,844 SPAN 96 clics
+192,916 SPAN Escribinos por email
+192,946 SPAN reservas@hinternacional.com.ar
+413,979 SPAN 54 clics
+192,1051 SPAN Carta del restaurante
+192,1081 SPAN hinternacional.com.ar/carta
+413,1113 SPAN 37 clics
+192,1185 SPAN Cómo llegar
+192,1215 SPAN Av. Sarmiento 1240, Mendoza
+413,1248 SPAN 21 clics
+1691,256 SPAN H
+1665,288 SPAN INTERNACIONAL
+1615,338 SPAN Hotel Internacional
+1555,381 SPAN Hospedate en Hotel Internacional Mendoza, sobre Av. Sarmient
+1664,481 SPAN Reservar ahora
+1652,503 SPAN Mejor precio garantizado
+1682,554 SPAN Instagram
+1646,610 SPAN Escribinos por email
+1643,666 SPAN Carta del restaurante
