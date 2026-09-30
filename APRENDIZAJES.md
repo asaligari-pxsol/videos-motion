@@ -184,7 +184,7 @@ actualizadas… vamos cada vez más rápido». Lo que sigue es la receta de ese 
   huéspedes del `11`, equipo inventado (Lucía Méndez, Martín Ríos…).
 - Empresas con nombre **claramente ficticio** («Energías del Valle Azul», no «Banco Andino») y
   mails `@example.com`. Nunca nombres, mails, teléfonos, CUIT, dominios ni fotos de los Jams.
-- El inicio del `.dc` saludaba «¡Buen día, Malen!» y hay una agente real con ese nombre: el
+- El inicio del `.dc` saludaba con el nombre de una persona real del equipo: el
   parche `base` lo cambia a «Lucía». Revisar saludos, avatares e iniciales.
 - Nada «Próximamente», ni «Auditor IA», ni badges «INT», ni «GPT» (va «Uso de IA»), ni
   proveedores internos (Corvus, SES).

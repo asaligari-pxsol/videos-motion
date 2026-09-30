@@ -52,7 +52,7 @@ supuestos: conviene que producto los mire.
 
 ## Cuidados aplicados
 
-- El saludo del inicio del PMS de diseño decía «Malen» (coincide con una agente real): pasa a
+- El saludo del inicio del PMS de diseño nombraba a una persona real del equipo: pasa a
   «Lucía». Los 5 videos del PMS quedan como están (aprobados y en uso).
 - No se nombra «GPT» ni proveedores internos; nada «Próximamente» a la vista; sin «Auditor IA».
 - Frases sin promesas no comprobadas: sin «sin comisión», «mejor precio garantizado» ni
