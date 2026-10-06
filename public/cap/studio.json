@@ -1,0 +1,10 @@
+{
+ "escenario": "studio",
+ "shots": [
+  "adsinv",
+  "analytics",
+  "rrss",
+  "mylinks"
+ ],
+ "rects": {}
+}

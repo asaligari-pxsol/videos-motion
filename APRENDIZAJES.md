@@ -229,3 +229,61 @@ dice.
   una opción): se mira el cuadro y, si es el cambio buscado, está bien.
 - Una corrección en la portada = borrar sólo el tramo `00000.mp4` y volver a correr
   `render.sh`: re-renderiza ese tramo y re-une (3 minutos).
+
+---
+
+## 9 · Video sin voz en off: tipografía cinética + modo guía (Studio, 06/10/2026)
+
+**Pxsol Studio · Ads + Redes Sociales + MyLinks**, 1:46, 16:9 4K. Aprobado: «me gustó
+muchísimo… muy bien usado el espacio de las pantallas, muy legible todo, tiene flow». Código en
+`src/studio/Studio.tsx` (composición propia `Studio-16x9`, no usa `motor.tsx`), guion en
+`docs/GUION-STUDIO.md`. Es la base para los próximos videos que tengan que entenderse sin voz.
+
+### El lenguaje
+- **De la referencia se toma el ritmo, no la estética.** Del video *Top 3 Claude Code Skills* salió
+  la tipografía palabra por palabra, la mezcla de tamaños con itálica y los objetos que entran y
+  quedan quietos. **Sin la grilla de fondo** (pedido explícito): fondo `#F9F9F9` liso y todo lo
+  demás del sistema de Pxsol.
+- **Modo guía** (componente `Ventana`): la pantalla real entera en tarjeta, a 1250 px de ancho a la
+  izquierda. Se oscurece todo menos la zona (`box-shadow` de 3000 px, ink al 50 %) y la zona lleva
+  un trazo rojo de 3 px. A la derecha entra una tarjeta con el número en círculo rojo, «de N» y la
+  frase Light + itálica. El recuadro viaja 14 frames de una zona a la otra y queda quieto; la
+  tarjeta entra después (nunca dos efectos a la vez).
+- **Cada guía dura 2 compases (4 s)**: sin voz, eso es lo que hace falta para leer. Es la razón del
+  largo; si piden más corto, se baja a 3 s.
+- Cabecera de cada producto: cápsula con ícono Lucide `#F9F9F9` y titular. Ads va con su color
+  (`#3CAEE7`) sólo en la cápsula; Redes Sociales y MyLinks no tienen color de producto → grafito.
+- Escenas tipográficas puras (gancho, recorrido del huésped, beneficio) entre las pantallas: le dan
+  el «flow». Cada cambio de escena y cada guía cae en un compás (120 bpm, 60 frames).
+- Numeral de display: **«0%» pegado**. Con espacio («0 %») el símbolo quedaba lejos y desequilibraba.
+
+### Material y datos
+- Hotel demo renombrado a **«Hotel Bahía Serena»** (pidió un nombre no usado) con la op
+  `renombrar` de `scripts/recreadas/studio.mjs`, que reemplaza textos al capturar. Revisar los
+  datos que quedan incoherentes con el nombre nuevo (una campaña «Vendimia» en un hotel de mar).
+- **Miniaturas vacías del `11` → fotos de la serie** (`public/fotos`), op `fotosRrss`. Si no hay
+  foto para un título de ejemplo, se cambia el título para que coincida con la foto, no al revés.
+- **Pantallas que contradicen la oferta actual no van:** `adsdist` y `adsfact` muestran comisión, y
+  Ads hoy es fee fijo con 0 % de comisión (ficha de Nexus). Contrastar siempre con la ficha.
+- Copy de beneficios sólo desde la ficha de producto y la propuesta comercial; lo que la propuesta
+  excluye (Ads no gestiona redes orgánicas) no se insinúa.
+- Logos de OTA: las tarjetas de `marca/logos-terceros/tarjetas-ota`. Para Google no hay logo
+  oficial en el sistema → va escrito en Work Sans, nunca un logo dibujado.
+
+### Música (`scripts/musica_studio.py`)
+- Pedido: upbeat **sin batería**, escala menor, capas que no se pisen, sin leads, nada pinchudo.
+  La dórico a 120 bpm, cuatro capas con lugar propio: bajo al centro, Rhodes a contratiempo a la
+  izquierda, arpa a la derecha, pad abierto muy bajo. Cada guía es una nota de arpa del acorde.
+- **Corregido:** el arpa llegaba a Do7 en las guías y, con un sonido tan redondo, **saturaba los
+  parlantes de la PC**. Ahora va entre Fa#3 y Do5. Regla: arpa por debajo de ~Do5.
+- **Bajo preferido: cálido y blusero, siempre muy simple.** Tres notas por compás: fundamental con
+  slide de medio tono, quinta en el 3, nota de paso cromática a la próxima fundamental.
+- Medir antes de entregar: correlación L/R (< 0,9 → no es mono), energía por bandas, pico y que el
+  respiro baje de nivel. Cambiar sólo el audio no exige re-render: se remuxea con `-c:v copy`.
+
+### Proceso
+- Guion por escenas en una tabla, **aprobado antes de animar**. Estimar tiempos al arrancar (la
+  primera versión salió en menos de lo estimado).
+- La música se compuso en paralelo (un agente con la línea de tiempo exacta) mientras se animaba.
+- Correcciones chicas = borrar sólo los tramos afectados (`out/tramos-4k/<id>/<frame>.mp4`) y volver
+  a correr `render.sh`.

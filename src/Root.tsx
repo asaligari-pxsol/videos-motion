@@ -4,6 +4,8 @@ import { CUADRADO, Escena, HORIZONTAL } from "./motor";
 import { duracion } from "./guion";
 import { VIDEOS } from "./videos";
 import { FPS } from "./tokens";
+import { VITRINA } from "./vitrina";
+import { Studio, STUDIO_TOTAL } from "./studio/Studio";
 
 export const RemotionRoot: React.FC = () => (
   <>
@@ -23,5 +25,24 @@ export const RemotionRoot: React.FC = () => (
         ))}
       </Folder>
     )))}
+    {/* Pxsol Studio · Ads + Redes + MyLinks (06/10/2026): lenguaje propio, sin voz en off. */}
+    <Folder name="Studio">
+      <Composition id="Studio-16x9" component={Studio} durationInFrames={STUDIO_TOTAL} fps={FPS} width={1920} height={1080} />
+    </Folder>
+    {/* Vitrina del PWA de FITPAR (05/10/2026): una por sección del PWA, en loop. */}
+    <Folder name="Vitrina-PWA">
+      {Object.entries(VITRINA).map(([k, v]) => (
+        <Composition
+          key={k}
+          id={`vitrina-${k}`}
+          component={Escena}
+          durationInFrames={duracion(v.pasos)}
+          fps={FPS}
+          width={1920}
+          height={1080}
+          defaultProps={{ videoId: v.id, fmtId: "h" as const, vitrina: k }}
+        />
+      ))}
+    </Folder>
   </>
 );
