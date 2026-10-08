@@ -40,7 +40,7 @@ hermano.
 |---|---|---|
 | `/pantallas/` | Los 12 `.dc.html` del producto + `_ds/` + `assets/` | **`INVENTARIO.md`** |
 | `/marca/` | Logos, íconos, tipografías y **logos de terceros** (OTAs, pagos, metabuscadores, fiscales) | **`INVENTARIO.md`** — dice también qué **falta** |
-| `/sistema/` | El playbook compilado, los tokens derivados y dos recetas: **`logos-terceros.md`** y **`render-4k.md`** | **`tokens.md`** |
+| `/sistema/` | El playbook compilado, los tokens derivados el **`MD-MADRE-PXSOL.md`** (criterios de todos los proyectos y submarcas), el **`FIGMAS.md`** (mapa de los Figma donde viven los assets) y dos recetas: **`logos-terceros.md`** y **`render-4k.md`** | **`tokens.md`** |
 | `/herramientas/` | `prep-logos.py` (prepara logos de terceros) y `render-4k-por-tramos.sh` | la receta correspondiente en `/sistema/` |
 | `/referencias/` | Videos y links de referencia, con notas | `INVENTARIO.md` |
 
@@ -53,6 +53,24 @@ cual llegaron. Lo derivado —`tokens.md`, los inventarios— sí se mantiene.
 **Para abrir un `.dc`:** son apps de React que cargan dependencias desde `unpkg`. Con `file://`
 quedan en blanco. Hay que servir `/pantallas/` por HTTP (`python -m http.server`) o interceptar
 los pedidos al CDN.
+
+---
+
+## Submarcas y proyectos: el MD madre
+
+**`/sistema/MD-MADRE-PXSOL.md`** junta el contexto y los criterios de todos los proyectos de
+Diseño en Claude (compilado el 08/10/2026): Diseño 2026, Videos, Webinars, **Racimo**, Brochures,
+Hotelga TV y **Pxsol Vacation Rentals (PXVR)**. Es un original: **no se edita**.
+
+- **Antes de una pieza de una submarca, leer su sección.** Racimo (§5: Pxsol nunca visible,
+  violeta `#6C63FF` en lugar del rojo, Outfit + Inter), PXVR (§8: paleta jade, X con degradé,
+  Medium 500 admitido, fotos sin caras), Pxsol Agencias (X azul, no se usa para hoteles).
+- **Las reglas no son intercambiables entre proyectos.** Su §9 lista los choques (rojo, registro
+  de copy, «hotel» vs «alojamiento», pills, glass, degradés). Se aplica la regla del proyecto
+  activo; si no está claro, **preguntar**.
+- **Para Pxsol hoteles, este repo sigue mandando** (`tokens.md`, inventarios). Donde el MD madre
+  diga otra cosa —por ejemplo, el registro de la copy o el glass en brochures—, se avisa el choque
+  y se pregunta; no se elige por cuenta propia.
 
 ---
 

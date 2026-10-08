@@ -25,6 +25,12 @@ Para un **video de producto con pantallas del PMS**, además, cargar la skill
 También, según haga falta: `marca/INVENTARIO.md` (qué hay y **qué falta**) y
 `referencias/INVENTARIO.md`.
 
+**Si la pieza es de una submarca o de otro proyecto** (Racimo, Vacation Rentals, Agencias,
+brochures, webinars): `sistema/MD-MADRE-PXSOL.md` — criterios por proyecto y, en su §9, los
+choques entre ellos. Las reglas no se cruzan entre marcas: ante la duda, preguntar.
+**Para buscar un asset** (logo, pantalla vector, mockup, foto, componente): `sistema/FIGMAS.md`,
+el mapa de los Figma; y en cada pieza se anota de dónde salió cada asset.
+
 **Si la pieza lleva logos de terceros** (OTAs, pasarelas de pago, metabuscadores, fiscales):
 `sistema/logos-terceros.md` — cuándo puede ir un logo, cómo se prepara y cómo se iguala por tinta.
 Los archivos listos están en `marca/logos-terceros/`. **Si hay que rendir un video largo en 4K:**

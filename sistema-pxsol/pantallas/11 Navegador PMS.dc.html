@@ -27,6 +27,330 @@
 <div style="width: {{ boxW }}; height: {{ boxH }}; flex: none;">
 <div style="font-family: var(--font-body); width: 1920px; height: 1080px; display: flex; flex-direction: column; background: #0A0A0A; border-radius: 18px; overflow: hidden; position: relative; transform-origin: top left; transform: {{ scaleT }};">
 
+  <sc-if value="{{ iaOpen }}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; top: 88px; right: 0; bottom: 0; width: {{ iaWidth }}; z-index: 44; background: #fff; display: flex; flex-direction: column; box-shadow: -18px 0 40px rgba(0,0,23,.22);">
+      <span style="flex: none; height: 3px; background: linear-gradient(90deg, #F1C200, #7C13CD 60%, #2A6FDB);"></span>
+      <div style="flex: none; display: flex; align-items: center; gap: 12px; padding: 18px 24px; border-bottom: 1px solid #ECECF1;">
+        <span data-icon="sparkles" style="display:inline-flex;width:22px;height:22px;color:#7C13CD;"></span>
+        <span style="font-size: 19px; font-weight: 600; color: #0A0A0A; white-space: nowrap;">Pxsol IA</span>
+        <span onClick="{{ iaExpandToggle }}" style="margin-left: auto; display: flex; cursor: pointer;"><span data-icon="{{ iaExpandIcon }}" style="display:inline-flex;width:21px;height:21px;color:#555;"></span></span>
+        <span onClick="{{ iaClose }}" style="display: flex; cursor: pointer; margin-left: 14px;"><span data-icon="x" style="display:inline-flex;width:22px;height:22px;color:#555;"></span></span>
+      </div>
+
+      <div style="flex: 1; min-height: 0; overflow-y: auto; padding: 24px 24px;">
+        <sc-if value="{{ iaTabChat }}" hint-placeholder-val="{{ true }}">
+          <div style="display: flex; flex-direction: column; gap: 18px;">
+            <div style="display: flex; align-items: center; gap: 14px;">
+              <span onClick="{{ iaHist }}" style="display: flex; align-items: center; gap: 12px; font-size: 17px; color: #0A0A0A; cursor: pointer;"><span data-icon="history" style="display:inline-flex;width:21px;height:21px;"></span>Abrir historial</span>
+              <span onClick="{{ iaNewChat }}" style="margin-left: auto; display: flex; align-items: center; gap: 9px; font-size: 16px; font-weight: 600; color: #fff; background: #D20A11; border-radius: 100px; padding: 11px 18px; cursor: pointer; white-space: nowrap;"><span data-icon="plus" style="display:inline-flex;width:17px;height:17px;"></span>Nuevo chat</span>
+            </div>
+            <sc-if value="{{ iaEmpty }}" hint-placeholder-val="{{ true }}">
+              <div style="display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 46px 0 18px; text-align: center;">
+                <span style="font-size: 22px; color: #555;">Hola, Laura</span>
+                <span style="font-family: var(--font-display); font-size: 32px; font-weight: 500; letter-spacing: -0.02em; color: #0A0A0A;">¿Por dónde empezamos?</span>
+              </div>
+            </sc-if>
+            <sc-for list="{{ iaMsgs }}" as="m" hint-placeholder-count="0">
+              <div style="display: flex; flex-direction: column; gap: 6px; max-width: 86%; width: fit-content; flex: none; align-self: {{ m.align }};">
+                <sc-if value="{{ m.bot }}" hint-placeholder-val="{{ false }}"><span style="display: flex; align-items: center; gap: 7px; font-size: 13.5px; color: #6B6B75;"><span data-icon="sparkles" style="display:inline-flex;width:14px;height:14px;color:#7C13CD;"></span>Pxsol IA</span></sc-if>
+                <span style="font-size: 16.5px; line-height: 1.55; padding: 13px 17px; border-radius: {{ m.radius }}; color: {{ m.fg }}; background: {{ m.bg }};">{{ m.text }}</span>
+              </div>
+            </sc-for>
+            <div style="border: 1px solid #E4E4E7; border-radius: 16px; box-shadow: 0 1px 2px rgba(0,0,23,.05), 0 10px 30px rgba(0,0,23,.07); padding: 18px 18px 14px; display: flex; flex-direction: column; gap: 16px;">
+              <input value="{{ iaDraft }}" onChange="{{ onIaDraft }}" onKeyDown="{{ onIaKey }}" placeholder="Escribí tu mensaje... o / para ver los comandos" style="font-family: var(--font-body); font-size: 18px; color: #0A0A0A; border: none; outline: none; padding: 4px 2px;">
+              <div style="display: flex; align-items: center; gap: 14px;">
+                <span data-icon="square-pen" style="display:inline-flex;width:21px;height:21px;color:#555;"></span>
+                <span style="display: flex; align-items: center; gap: 8px; font-size: 15px; color: #0A0A0A; border: 1px solid #E4E4E7; border-radius: 100px; padding: 6px 12px 6px 6px; white-space: nowrap; flex: none;"><span style="width: 26px; height: 26px; border-radius: 50%; background-size: cover; background-position: center; background-image: url(assets/agentes/pxsol-ia.png);"></span>{{ iaAgentName }}<span data-icon="chevron-down" style="display:inline-flex;width:14px;height:14px;"></span></span>
+                <span style="margin-left: auto; display: flex; align-items: center; gap: 18px;">
+                  <span data-icon="paperclip" style="display:inline-flex;width:21px;height:21px;color:#555;"></span>
+                  <span data-icon="audio-lines" style="display:inline-flex;width:21px;height:21px;color:#555;"></span>
+                  <span data-icon="mic" style="display:inline-flex;width:21px;height:21px;color:#555;"></span>
+                  <span onClick="{{ iaSend }}" style="width: 52px; height: 52px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; background: {{ iaSendBg }};"><span data-icon="arrow-up" style="display:inline-flex;width:21px;height:21px;color:#fff;"></span></span>
+                </span>
+              </div>
+            </div>
+            <sc-if value="{{ iaEmpty }}" hint-placeholder-val="{{ true }}">
+              <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;">
+                <sc-for list="{{ iaChips }}" as="c" hint-placeholder-count="5">
+                  <span onClick="{{ c.onClick }}" style="font-size: 15.5px; color: #0A0A0A; border: 1px solid #E4E4E7; border-radius: 100px; padding: 9px 16px; cursor: pointer; white-space: nowrap;">{{ c.label }}</span>
+                </sc-for>
+              </div>
+              <div style="display: flex; gap: 16px; align-items: center; border: 1px solid #ECECF1; border-radius: 12px; padding: 16px; margin-top: 18px;">
+                <span style="position: relative; width: 112px; height: 64px; border-radius: 8px; flex: none; background: linear-gradient(150deg,#C9CFD4,#7E8A93); display: flex; align-items: center; justify-content: center;"><span style="width: 32px; height: 32px; border-radius: 50%; background: #fff; display: flex; align-items: center; justify-content: center;"><span data-icon="play" style="display:inline-flex;width:15px;height:15px;color:#0A0A0A;"></span></span></span>
+                <div style="display: flex; flex-direction: column; gap: 5px;">
+                  <span style="font-size: 15.5px; font-weight: 600; color: #0A0A0A; line-height: 1.35;">El primer hotel agéntico de Argentina, de la mano de Pxsol IA</span>
+                  <span style="font-size: 14.5px; color: #6B6B75; line-height: 1.4;">Mirá todo lo que Pxsol IA y sus agentes hacen en un hotel real</span>
+                </div>
+              </div>
+            </sc-if>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ iaTabRut }}" hint-placeholder-val="{{ false }}">
+          <div style="display: flex; flex-direction: column; gap: 16px;">
+            <div style="display: flex; align-items: center; gap: 12px;">
+              <span style="font-size: 22px; font-weight: 500; color: #0A0A0A;">Rutinas</span>
+              <span onClick="{{ iaVerEnIa }}" style="display: flex; align-items: center; gap: 6px; font-size: 15.5px; color: #555; cursor: pointer; white-space: nowrap;">Ver en Pxsol IA<span data-icon="arrow-up-right" style="display:inline-flex;width:15px;height:15px;"></span></span>
+              <span onClick="{{ iaIdeas }}" style="margin-left: auto; display: flex; align-items: center; gap: 8px; font-size: 16px; color: #0A0A0A; border: 1px solid #D2D2D2; border-radius: 8px; padding: 10px 14px; cursor: pointer; white-space: nowrap;"><span data-icon="lightbulb" style="display:inline-flex;width:17px;height:17px;"></span>Ideas</span>
+              <span onClick="{{ iaRutNew }}" style="display: flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 500; color: #fff; background: #C1000D; border-radius: 8px; padding: 11px 16px; cursor: pointer; white-space: nowrap;"><span data-icon="plus" style="display:inline-flex;width:17px;height:17px;"></span>Nueva rutina</span>
+            </div>
+            <div style="display: flex; gap: 14px; background: #EEEEF1; border: 1px solid #E4E4E7; border-radius: 10px; padding: 16px 18px;">
+                <span data-icon="history" style="display:inline-flex;width:19px;height:19px;color:#555;flex:none;margin-top:2px;"></span>
+                <div style="display: flex; flex-direction: column; gap: 6px;">
+                  <span style="font-size: 17px; font-weight: 500; color: #0A0A0A;">¿Dónde veo lo que hace?</span>
+                  <span style="font-size: 15px; line-height: 1.6; color: #555;">Cada vez que se ejecuta, lo que hizo y lo que entregó quedan en el historial de la rutina: tocala en la lista para verlo, con la conversación completa. Si en la instrucción le pedís que te lo mande por mail, también te llega por mail.</span>
+                </div>
+              </div>
+            <div style="border: 1px solid #E4E4E7; border-radius: 12px; overflow: hidden;">
+              <sc-for list="{{ iaRutinas }}" as="r" hint-placeholder-count="4">
+                <div onClick="{{ r.onOpen }}" style="display: flex; align-items: center; gap: 14px; padding: 15px 16px; border-top: 1px solid {{ r.rule }}; cursor: pointer;">
+                  <div style="display: flex; flex-direction: column; gap: 4px; flex: 1; min-width: 0;">
+                    <span style="font-size: 17px; font-weight: 600; color: #0A0A0A; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{ r.title }}</span>
+                    <span style="display: flex; align-items: center; gap: 7px; font-size: 15px; color: #6B6B75; white-space: nowrap; overflow: hidden;"><span data-icon="{{ r.icon }}" style="display:inline-flex;width:16px;height:16px;flex:none;"></span><span style="overflow: hidden; text-overflow: ellipsis;">{{ r.when }}</span></span>
+                  </div>
+                  <span onClick="{{ r.onToggle }}" style="font-size: 14.5px; font-weight: 600; border-radius: 100px; padding: 5px 14px; white-space: nowrap; flex: none; color: {{ r.stFg }}; background: {{ r.stBg }};">{{ r.st }}</span>
+                </div>
+              </sc-for>
+            </div>
+            <sc-if value="{{ iaRutHist }}" hint-placeholder-val="{{ false }}">
+              <div style="border: 1px solid #E4E4E7; border-radius: 12px; padding: 16px 18px; display: flex; flex-direction: column; gap: 10px;">
+                <span style="display: flex; align-items: center; gap: 10px;"><span data-icon="history" style="display:inline-flex;width:18px;height:18px;color:#555;"></span><span style="font-size: 16.5px; font-weight: 600; color: #0A0A0A; flex: 1; min-width: 0;">Historial · {{ iaRutHistTitle }}</span><span onClick="{{ iaRutHistClose }}" style="display: flex; cursor: pointer;"><span data-icon="x" style="display:inline-flex;width:18px;height:18px;color:#555;"></span></span></span>
+                <sc-for list="{{ iaRutHistRows }}" as="h" hint-placeholder-count="3">
+                  <span style="display: flex; gap: 12px; font-size: 15px; color: #2B2B33; border-top: 1px solid #F2F2F5; padding-top: 10px;"><span style="color: #6B6B75; white-space: nowrap;">{{ h.t }}</span><span>{{ h.d }}</span></span>
+                </sc-for>
+              </div>
+            </sc-if>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ iaTabAg }}" hint-placeholder-val="{{ false }}">
+          <div style="display: flex; flex-direction: column; gap: 14px;">
+            <div style="display: flex; flex-direction: column; gap: 3px;">
+              <span style="font-size: 22px; font-weight: 500; color: #0A0A0A;">Agentes</span>
+              <span style="font-size: 15px; color: #555;">Un equipo de IA en cada puesto de tu hotel.</span>
+            </div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+              <span onClick="{{ iaOficina }}" style="display: flex; align-items: center; justify-content: center; gap: 9px; font-size: 17px; color: #0A0A0A; border: 1px solid #D2D2D2; border-radius: 8px; padding: 14px; cursor: pointer;"><span data-icon="building" style="display:inline-flex;width:18px;height:18px;"></span>Oficina</span>
+              <span onClick="{{ iaAgNew }}" style="display: flex; align-items: center; justify-content: center; gap: 9px; font-size: 17px; font-weight: 500; color: #fff; background: #C1000D; border-radius: 8px; padding: 14px; cursor: pointer;"><span data-icon="plus" style="display:inline-flex;width:18px;height:18px;"></span>Crear agente</span>
+            </div>
+            <span style="font-size: 14px; font-weight: 600; letter-spacing: .08em; color: #6B6B75; padding-top: 4px;">MIS AGENTES</span>
+            <sc-for list="{{ iaMyAgents }}" as="a" hint-placeholder-count="2">
+              <div style="border: 1px solid #E4E4E7; border-radius: 16px; box-shadow: 0 1px 2px rgba(0,0,23,.05), 0 10px 30px rgba(0,0,23,.07); padding: 28px 26px; display: grid; grid-template-columns: 130px 1fr; gap: 24px;">
+                <div style="height: 240px; border: 1px solid #ECECF1; border-radius: 18px; display: flex; align-items: center; justify-content: center;">
+                  <span style="width: 116px; height: 116px; border-radius: 50%; background-size: cover; background-position: center; background-image: url({{ a.img }});"></span>
+                </div>
+                <div style="display: flex; flex-direction: column; gap: 12px; min-width: 0;">
+                  <div style="display: flex; align-items: flex-start; gap: 14px;">
+                    <span style="font-size: 21px; font-weight: 500; line-height: 1.3; color: #0A0A0A; flex: 1; min-width: 0;">{{ a.name }}</span>
+                    <span onClick="{{ a.onEdit }}" style="display: flex; cursor: pointer; padding-top: 4px;"><span data-icon="pencil" style="display:inline-flex;width:19px;height:19px;color:#0A0A0A;"></span></span>
+                    <span onClick="{{ a.onDelete }}" style="display: flex; cursor: pointer; padding-top: 4px;"><span data-icon="trash-2" style="display:inline-flex;width:19px;height:19px;color:#0A0A0A;"></span></span>
+                  </div>
+                  <span style="font-size: 16px; line-height: 1.55; color: #555; flex: 1;">{{ a.mission }}</span>
+                  <span style="font-size: 13.5px; font-weight: 600; letter-spacing: .08em; color: #6B6B75;">HABILIDADES</span>
+                  <span style="display: flex; flex-wrap: wrap; gap: 8px;">
+                    <sc-for list="{{ a.skills }}" as="k" hint-placeholder-count="3">
+                      <span style="font-size: 14.5px; color: #2B2B33; background: #F2F2F4; border-radius: 100px; padding: 6px 13px; white-space: nowrap;">{{ k.label }}</span>
+                    </sc-for>
+                  </span>
+                </div>
+              </div>
+            </sc-for>
+          </div>
+        </sc-if>
+      </div>
+
+      <sc-if value="{{ iaSheetOpen }}" hint-placeholder-val="{{ false }}">
+        <div style="position: absolute; left: 0; right: 0; top: 63px; bottom: 0; z-index: 6; display: flex; flex-direction: column;">
+          <div onClick="{{ iaSheetClose }}" style="height: 12px; flex: none; background: #2B2B33;"></div>
+          <div style="flex: 1; min-height: 0; background: #fff; border-radius: 18px 18px 0 0; margin-top: -2px; display: flex; flex-direction: column; box-shadow: 0 -10px 30px rgba(0,0,23,.18);">
+            <div style="flex: none; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 14px 24px 12px;">
+              <span style="width: 120px; height: 8px; border-radius: 100px; background: #E4E4E7;"></span>
+              <span style="font-size: 22px; font-weight: 500; color: #0A0A0A; padding-top: 10px;">{{ iaSheetTitle }}</span>
+              <span style="font-size: 16px; color: #555; text-align: center;">{{ iaSheetSub }}</span>
+              <sc-if value="{{ iaSheetAgent }}" hint-placeholder-val="{{ false }}">
+                <div style="align-self: stretch; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding-top: 10px;">
+                  <sc-for list="{{ afSteps }}" as="p" hint-placeholder-count="3">
+                    <div style="display: flex; flex-direction: column; gap: 8px;">
+                      <span style="height: 4px; border-radius: 100px; background: {{ p.bar }};"></span>
+                      <span style="font-size: 14.5px; color: {{ p.fg }}; white-space: nowrap;">{{ p.label }}</span>
+                    </div>
+                  </sc-for>
+                </div>
+              </sc-if>
+            </div>
+
+            <div style="flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; padding: 8px 24px 20px; display: flex; flex-direction: column; gap: 12px;">
+              <sc-if value="{{ iaSheetRutina }}" hint-placeholder-val="{{ false }}">
+                <span style="font-size: 16.5px; font-weight: 500; color: #0A0A0A;">Nombre de la rutina (opcional)</span>
+                <input value="{{ rfName }}" onChange="{{ onRfName }}" placeholder="Ej: Check-ins de la mañana" style="font-family: var(--font-body); font-size: 17px; color: #0A0A0A; border: 1px solid #D2D2D2; border-radius: 8px; padding: 14px 16px; outline: none;">
+                <span style="font-size: 14px; line-height: 1.5; color: #6B6B75;">Si lo dejás vacío, el nombre se genera automáticamente a partir de la instrucción.</span>
+                <span style="height: 6px;"></span>
+                <span style="font-size: 16.5px; font-weight: 500; color: #0A0A0A;">Agente</span>
+                <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+                  <sc-for list="{{ rfAgentChips }}" as="c" hint-placeholder-count="3">
+                    <span onClick="{{ c.onClick }}" style="display: flex; align-items: center; gap: 8px; font-size: 16px; border-radius: 100px; padding: 10px 16px; cursor: pointer; white-space: nowrap; color: {{ c.fg }}; background: {{ c.bg }}; border: 1px solid {{ c.border }};">
+                      <sc-if value="{{ c.icon }}" hint-placeholder-val="{{ false }}"><span data-icon="{{ c.icon }}" style="display:inline-flex;width:17px;height:17px;"></span></sc-if>
+                      <sc-if value="{{ c.img }}" hint-placeholder-val="{{ false }}"><span style="width: 30px; height: 30px; border-radius: 50%; background-size: cover; background-position: center; background-image: url({{ c.img }});"></span></sc-if>
+                      {{ c.label }}</span>
+                  </sc-for>
+                </div>
+                <span style="font-size: 14px; line-height: 1.5; color: #6B6B75;">Elegí a cuál de tus agentes le asignás esta rutina.</span>
+                <span style="height: 6px;"></span>
+                <span style="font-size: 16.5px; font-weight: 500; color: #0A0A0A;">Cuándo se ejecuta</span>
+                <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+                  <sc-for list="{{ rfModeChips }}" as="c" hint-placeholder-count="3">
+                    <span onClick="{{ c.onClick }}" style="display: flex; align-items: center; gap: 8px; font-size: 16px; border-radius: 100px; padding: 10px 16px; cursor: pointer; white-space: nowrap; color: {{ c.fg }}; background: {{ c.bg }}; border: 1px solid {{ c.border }};">
+                      <sc-if value="{{ c.icon }}" hint-placeholder-val="{{ false }}"><span data-icon="{{ c.icon }}" style="display:inline-flex;width:17px;height:17px;"></span></sc-if>
+                      <sc-if value="{{ c.img }}" hint-placeholder-val="{{ false }}"><span style="width: 30px; height: 30px; border-radius: 50%; background-size: cover; background-position: center; background-image: url({{ c.img }});"></span></sc-if>
+                      {{ c.label }}</span>
+                  </sc-for>
+                </div>
+                <sc-if value="{{ rfIsFreq }}" hint-placeholder-val="{{ true }}">
+                  <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+                  <sc-for list="{{ rfFreqChips }}" as="c" hint-placeholder-count="3">
+                    <span onClick="{{ c.onClick }}" style="display: flex; align-items: center; gap: 8px; font-size: 16px; border-radius: 100px; padding: 10px 16px; cursor: pointer; white-space: nowrap; color: {{ c.fg }}; background: {{ c.bg }}; border: 1px solid {{ c.border }};">
+                      <sc-if value="{{ c.icon }}" hint-placeholder-val="{{ false }}"><span data-icon="{{ c.icon }}" style="display:inline-flex;width:17px;height:17px;"></span></sc-if>
+                      <sc-if value="{{ c.img }}" hint-placeholder-val="{{ false }}"><span style="width: 30px; height: 30px; border-radius: 50%; background-size: cover; background-position: center; background-image: url({{ c.img }});"></span></sc-if>
+                      {{ c.label }}</span>
+                  </sc-for>
+                </div>
+                  <span style="display: flex; align-items: center; justify-content: space-between; width: 140px; font-size: 17px; color: #0A0A0A; border: 1px solid #D2D2D2; border-radius: 8px; padding: 12px 14px;"><input value="{{ rfHour }}" onChange="{{ onRfHour }}" style="font-family: var(--font-body); width: 70px; font-size: 17px; border: none; outline: none;"><span data-icon="clock" style="display:inline-flex;width:18px;height:18px;color:#555;"></span></span>
+                </sc-if>
+                <sc-if value="{{ rfIsAuto }}" hint-placeholder-val="{{ false }}">
+                  <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+                  <sc-for list="{{ rfAutoChips }}" as="c" hint-placeholder-count="3">
+                    <span onClick="{{ c.onClick }}" style="display: flex; align-items: center; gap: 8px; font-size: 16px; border-radius: 100px; padding: 10px 16px; cursor: pointer; white-space: nowrap; color: {{ c.fg }}; background: {{ c.bg }}; border: 1px solid {{ c.border }};">
+                      <sc-if value="{{ c.icon }}" hint-placeholder-val="{{ false }}"><span data-icon="{{ c.icon }}" style="display:inline-flex;width:17px;height:17px;"></span></sc-if>
+                      <sc-if value="{{ c.img }}" hint-placeholder-val="{{ false }}"><span style="width: 30px; height: 30px; border-radius: 50%; background-size: cover; background-position: center; background-image: url({{ c.img }});"></span></sc-if>
+                      {{ c.label }}</span>
+                  </sc-for>
+                </div>
+                </sc-if>
+                <sc-if value="{{ rfIsEvent }}" hint-placeholder-val="{{ false }}">
+                  <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+                  <sc-for list="{{ rfEventChips }}" as="c" hint-placeholder-count="3">
+                    <span onClick="{{ c.onClick }}" style="display: flex; align-items: center; gap: 8px; font-size: 16px; border-radius: 100px; padding: 10px 16px; cursor: pointer; white-space: nowrap; color: {{ c.fg }}; background: {{ c.bg }}; border: 1px solid {{ c.border }};">
+                      <sc-if value="{{ c.icon }}" hint-placeholder-val="{{ false }}"><span data-icon="{{ c.icon }}" style="display:inline-flex;width:17px;height:17px;"></span></sc-if>
+                      <sc-if value="{{ c.img }}" hint-placeholder-val="{{ false }}"><span style="width: 30px; height: 30px; border-radius: 50%; background-size: cover; background-position: center; background-image: url({{ c.img }});"></span></sc-if>
+                      {{ c.label }}</span>
+                  </sc-for>
+                </div>
+                </sc-if>
+                <div style="display: flex; gap: 14px; align-items: center; background: #F6F7FB; border: 1px solid #ECECF1; border-radius: 10px; padding: 14px 18px;">
+                  <span data-icon="calendar-clock" style="display:inline-flex;width:20px;height:20px;color:#555;"></span>
+                  <span style="display: flex; flex-direction: column; gap: 3px;"><span style="font-size: 12.5px; font-weight: 600; letter-spacing: .08em; color: #6B6B75;">CUÁNDO SE EJECUTARÁ</span><span style="font-size: 17px; color: #0A0A0A;">{{ rfSummary }}</span></span>
+                </div>
+                <span style="height: 6px;"></span>
+                <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px;">
+                  <span style="font-size: 16.5px; font-weight: 500; color: #0A0A0A; white-space: nowrap;">Qué debe hacer el agente</span>
+                  <span onClick="{{ rfDictar }}" style="flex: none; white-space: nowrap; display: flex; align-items: center; gap: 8px; font-size: 16px; color: #0A0A0A; background: #F2F2F4; border-radius: 8px; padding: 10px 14px; cursor: pointer;"><span data-icon="mic" style="display:inline-flex;width:17px;height:17px;"></span>Dictar</span>
+                </div>
+                <textarea value="{{ rfTask }}" onChange="{{ onRfTask }}" placeholder="Ej: Envíame por la mañana los huéspedes que hacen check-in hoy con su habitación y observaciones." style="font-family: var(--font-body); font-size: 17px; line-height: 1.5; color: #0A0A0A; border: 1px solid #D2D2D2; border-radius: 8px; padding: 14px 16px; outline: none; min-height: 110px; resize: vertical;"></textarea>
+                <span style="height: 4px;"></span>
+                <span style="font-size: 16.5px; font-weight: 500; color: #0A0A0A;">Reglas de la ejecución (opcional)</span>
+                <textarea value="{{ rfRules }}" onChange="{{ onRfRules }}" placeholder="Ej: No incluyas reservas canceladas. Responde siempre en español." style="font-family: var(--font-body); font-size: 17px; line-height: 1.5; color: #0A0A0A; border: 1px solid #D2D2D2; border-radius: 8px; padding: 14px 16px; outline: none; min-height: 110px; resize: vertical;"></textarea>
+                <span style="font-size: 14px; line-height: 1.5; color: #6B6B75;">El tono y el estilo de las respuestas no se definen acá: se configuran en el agente, desde la pantalla Agentes.</span>
+                <div style="display: flex; gap: 14px; background: #EEEEF1; border: 1px solid #E4E4E7; border-radius: 10px; padding: 16px 18px;">
+                <span data-icon="history" style="display:inline-flex;width:19px;height:19px;color:#555;flex:none;margin-top:2px;"></span>
+                <div style="display: flex; flex-direction: column; gap: 6px;">
+                  <span style="font-size: 17px; font-weight: 500; color: #0A0A0A;">¿Dónde veo lo que hace?</span>
+                  <span style="font-size: 15px; line-height: 1.6; color: #555;">Cada vez que se ejecuta, lo que hizo y lo que entregó quedan en el historial de la rutina: tocala en la lista para verlo, con la conversación completa. Si en la instrucción le pedís que te lo mande por mail, también te llega por mail.</span>
+                </div>
+              </div>
+              </sc-if>
+
+              <sc-if value="{{ afStep1 }}" hint-placeholder-val="{{ false }}">
+                <div style="border: 1px solid #E4E4E7; border-radius: 12px; padding: 20px 18px; display: flex; flex-direction: column; gap: 14px; min-width: 0;">
+                  <span style="align-self: center; width: 170px; height: 170px; border-radius: 50%; background-color: #F6F7FB; border: 1px solid #E4E4E7; background-size: cover; background-position: center; background-image: url({{ afImg }});"></span>
+                  <span style="font-size: 16.5px; font-weight: 500; color: #0A0A0A;">Nombre</span>
+                  <input value="{{ afName }}" onChange="{{ onAfName }}" placeholder="Ej: Sofía, de Recepción" style="font-family: var(--font-body); font-size: 17px; color: #0A0A0A; border: 1px solid #D2D2D2; border-radius: 8px; padding: 14px 16px; outline: none;">
+                  <span style="font-size: 16.5px; font-weight: 500; color: #0A0A0A;">Peinado</span>
+                  <div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; min-width: 0;">
+                    <sc-for list="{{ afLooks }}" as="l" hint-placeholder-count="8">
+                      <span onClick="{{ l.onClick }}" style="aspect-ratio: 1; border-radius: 12px; cursor: pointer; background-color: #F6F7FB; background-size: cover; background-position: center; background-image: url({{ l.img }}); border: 2px solid {{ l.border }};"></span>
+                    </sc-for>
+                  </div>
+                  <span style="font-size: 16.5px; font-weight: 500; color: #0A0A0A;">Color de pelo</span>
+                  <div style="display: flex; gap: 12px;">
+                    <sc-for list="{{ afHair }}" as="h" hint-placeholder-count="6">
+                      <span onClick="{{ h.onClick }}" style="width: 40px; height: 40px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; background: {{ h.c }}; box-shadow: {{ h.ring }};"><sc-if value="{{ h.on }}" hint-placeholder-val="{{ false }}"><span data-icon="check" style="display:inline-flex;width:17px;height:17px;color:#fff;"></span></sc-if></span>
+                    </sc-for>
+                  </div>
+                  <span style="font-size: 16.5px; font-weight: 500; color: #0A0A0A;">Remera</span>
+                  <span style="display: flex; align-items: center; gap: 14px;"><span style="width: 80px; height: 80px; flex: none; border-radius: 10px; border: 2px solid #F0B4B6; background-size: cover; background-position: center; background-image: url({{ afImg }});"></span><span style="font-size: 15px; color: #555;">Pronto vas a poder elegir más</span></span>
+                </div>
+              </sc-if>
+
+              <sc-if value="{{ afStep2 }}" hint-placeholder-val="{{ false }}">
+                <span style="font-size: 16.5px; font-weight: 500; color: #0A0A0A;">Misión <span style="color: #6B6B75; font-weight: 400;">(opcional)</span></span>
+                <textarea value="{{ afMission }}" onChange="{{ onAfMission }}" placeholder="Ej: atender al huésped durante el check-in y resolver sus dudas sobre el hotel" style="font-family: var(--font-body); font-size: 17px; line-height: 1.5; color: #0A0A0A; border: 1px solid #D2D2D2; border-radius: 8px; padding: 14px 16px; outline: none; min-height: 110px; resize: vertical;"></textarea>
+                <span style="font-size: 14px; line-height: 1.5; color: #6B6B75;">Para qué existe este agente. Es lo primero que lee antes de trabajar.</span>
+                <span style="height: 6px;"></span>
+                <span style="font-size: 16.5px; font-weight: 500; color: #0A0A0A;">Extensión de las respuestas <span style="color: #6B6B75; font-weight: 400;">(opcional)</span></span>
+                <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+                  <sc-for list="{{ afLenChips }}" as="c" hint-placeholder-count="3">
+                    <span onClick="{{ c.onClick }}" style="display: flex; align-items: center; gap: 8px; font-size: 16px; border-radius: 100px; padding: 10px 16px; cursor: pointer; white-space: nowrap; color: {{ c.fg }}; background: {{ c.bg }}; border: 1px solid {{ c.border }};">
+                      <sc-if value="{{ c.icon }}" hint-placeholder-val="{{ false }}"><span data-icon="{{ c.icon }}" style="display:inline-flex;width:17px;height:17px;"></span></sc-if>
+                      <sc-if value="{{ c.img }}" hint-placeholder-val="{{ false }}"><span style="width: 30px; height: 30px; border-radius: 50%; background-size: cover; background-position: center; background-image: url({{ c.img }});"></span></sc-if>
+                      {{ c.label }}</span>
+                  </sc-for>
+                </div>
+                <span style="height: 6px;"></span>
+                <span style="font-size: 16.5px; font-weight: 500; color: #0A0A0A;">Trato <span style="color: #6B6B75; font-weight: 400;">(opcional)</span></span>
+                <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+                  <sc-for list="{{ afTratoChips }}" as="c" hint-placeholder-count="3">
+                    <span onClick="{{ c.onClick }}" style="display: flex; align-items: center; gap: 8px; font-size: 16px; border-radius: 100px; padding: 10px 16px; cursor: pointer; white-space: nowrap; color: {{ c.fg }}; background: {{ c.bg }}; border: 1px solid {{ c.border }};">
+                      <sc-if value="{{ c.icon }}" hint-placeholder-val="{{ false }}"><span data-icon="{{ c.icon }}" style="display:inline-flex;width:17px;height:17px;"></span></sc-if>
+                      <sc-if value="{{ c.img }}" hint-placeholder-val="{{ false }}"><span style="width: 30px; height: 30px; border-radius: 50%; background-size: cover; background-position: center; background-image: url({{ c.img }});"></span></sc-if>
+                      {{ c.label }}</span>
+                  </sc-for>
+                </div>
+                <span style="height: 6px;"></span>
+                <span style="font-size: 16.5px; font-weight: 500; color: #0A0A0A;">Tono <span style="color: #6B6B75; font-weight: 400;">(opcional)</span></span>
+                <textarea value="{{ afTone }}" onChange="{{ onAfTone }}" placeholder="Ej: cálido y amable; presentate en una línea: «¡Hola! Soy Sofía, del Hotel Mar Azul. ¿En qué te puedo ayudar?»" style="font-family: var(--font-body); font-size: 17px; line-height: 1.5; color: #0A0A0A; border: 1px solid #D2D2D2; border-radius: 8px; padding: 14px 16px; outline: none; min-height: 110px; resize: vertical;"></textarea>
+                <span style="font-size: 14px; line-height: 1.5; color: #6B6B75;">Cómo suena este agente. Si querés guiar el saludo, escribí acá un ejemplo de presentación.</span>
+                <span style="height: 6px;"></span>
+                <span style="font-size: 16.5px; font-weight: 500; color: #0A0A0A;">Reglas de comportamiento <span style="color: #6B6B75; font-weight: 400;">(opcional)</span></span>
+                <textarea value="{{ afRules }}" onChange="{{ onAfRules }}" placeholder="Ej: nunca confirmes una reserva sin el pago; derivá a recepción los reclamos." style="font-family: var(--font-body); font-size: 17px; line-height: 1.5; color: #0A0A0A; border: 1px solid #D2D2D2; border-radius: 8px; padding: 14px 16px; outline: none; min-height: 110px; resize: vertical;"></textarea>
+              </sc-if>
+
+              <sc-if value="{{ afStep3 }}" hint-placeholder-val="{{ false }}">
+                <sc-for list="{{ afSkills }}" as="k" hint-placeholder-count="4">
+                  <div style="border: 1px solid #E4E4E7; border-radius: 12px; padding: 18px 18px 16px; display: flex; flex-direction: column; gap: 10px;">
+                    <div style="display: flex; align-items: flex-start; gap: 12px;">
+                      <span data-icon="{{ k.icon }}" style="display:inline-flex;width:21px;height:21px;color:#0A0A0A;margin-top:2px;"></span>
+                      <span style="display: flex; flex-direction: column; gap: 3px; flex: 1;"><span style="font-size: 18px; font-weight: 500; color: #0A0A0A;">{{ k.name }}</span><span style="font-size: 15px; color: #555;">{{ k.desc }}</span></span>
+                      <span onClick="{{ k.onToggle }}" style="width: 52px; height: 30px; border-radius: 100px; display: flex; align-items: center; padding: 0 3px; cursor: pointer; flex: none; background: {{ k.swBg }}; justify-content: {{ k.swJustify }};"><span style="width: 24px; height: 24px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(0,0,23,.2); display: block;"></span></span>
+                    </div>
+                    <span style="align-self: flex-start; display: flex; align-items: center; gap: 7px; font-size: 14.5px; color: #555; background: #F2F2F4; border-radius: 100px; padding: 6px 13px;"><span data-icon="info" style="display:inline-flex;width:14px;height:14px;"></span>Requiere {{ k.req }}</span>
+                    <span style="display: flex; align-items: center; gap: 10px; font-size: 13.5px; font-weight: 600; letter-spacing: .08em; color: #6B6B75; padding-top: 4px;">HERRAMIENTAS {{ k.count }}<span style="flex: 1; height: 1px; background: #ECECF1;"></span></span>
+                    <sc-for list="{{ k.tools }}" as="t" hint-placeholder-count="4">
+                      <span style="display: flex; gap: 10px; font-size: 15.5px; line-height: 1.45; color: #2B2B33;"><span style="color: #999;">•</span>{{ t.label }}</span>
+                    </sc-for>
+                  </div>
+                </sc-for>
+              </sc-if>
+            </div>
+
+            <div style="flex: none; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 14px 20px 18px; border-top: 1px solid #ECECF1;">
+              <span onClick="{{ iaSheetBack }}" style="display: flex; align-items: center; justify-content: center; font-size: 17px; color: #0A0A0A; border: 1px solid #D2D2D2; border-radius: 8px; padding: 15px; cursor: pointer; white-space: nowrap;">{{ iaSheetBackLabel }}</span>
+              <span onClick="{{ iaSheetNext }}" style="display: flex; align-items: center; justify-content: center; font-size: 17px; font-weight: 600; color: #fff; border-radius: 8px; padding: 15px; cursor: pointer; white-space: nowrap; background: {{ iaSheetNextBg }};">{{ iaSheetNextLabel }}</span>
+            </div>
+          </div>
+        </div>
+      </sc-if>
+
+      <div style="flex: none; display: flex; border-top: 1px solid #ECECF1;">
+        <sc-for list="{{ iaTabs }}" as="t" hint-placeholder-count="3">
+          <span onClick="{{ t.onClick }}" style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 14px 0 16px; cursor: pointer; border-top: 3px solid {{ t.rule }}; color: {{ t.fg }};">
+            <span data-icon="{{ t.icon }}" style="display:inline-flex;width:23px;height:23px;"></span>
+            <span style="font-size: 15px; font-weight: 500;">{{ t.label }}</span>
+          </span>
+        </sc-for>
+      </div>
+    </div>
+  </sc-if>
+
   <sc-if value="{{ omniHasText }}" hint-placeholder-val="{{ false }}">
     <div style="position: absolute; left: 0; right: 0; top: 88px; bottom: 0; z-index: 45;">
       <div onClick="{{ clearOmni }}" style="position: absolute; inset: 0; background: rgba(10,10,23,.35);"></div>
@@ -374,7 +698,7 @@
           </div>
           <sc-if value="{{ fcIsHist }}" hint-placeholder-val="{{ true }}">
             <sc-if value="{{ fc.wcDone }}" hint-placeholder-val="{{ false }}">
-              <div style="border: 1px solid #ECECF1; border-radius: 8px; overflow: hidden;">
+              <div style="flex: none; border: 1px solid #ECECF1; border-radius: 8px; overflow: hidden;">
                 <div style="display: flex; align-items: center; gap: 14px; padding: 16px 16px; border-bottom: 1px solid #ECECF1;">
                   <span style="width: 36px; height: 36px; border-radius: 50%; background: #2ECC71; display: flex; align-items: center; justify-content: center; flex: none;"><span data-icon="smartphone" style="display:inline-flex;width:17px;height:17px;color:#fff;"></span></span>
                   <span style="display: flex; flex-direction: column; gap: 3px;"><span style="font-size: 19px; color: #0A0A0A;">Web Check In</span><span style="font-size: 15.5px; color: #6B6B75;">lunes, 21 de septiembre de 2026 18:42 · <strong>hace 1 día</strong></span></span>
@@ -394,14 +718,14 @@
                 </div>
               </div>
             </sc-if>
-            <div style="border: 1px solid #ECECF1; border-radius: 8px; padding: 16px 16px; display: flex; align-items: center; gap: 14px;">
+            <div style="flex: none; border: 1px solid #ECECF1; border-radius: 8px; padding: 16px 16px; display: flex; align-items: center; gap: 14px;">
               <span style="width: 36px; height: 36px; border-radius: 50%; background: #2C6ED8; display: flex; align-items: center; justify-content: center; flex: none;"><span data-icon="mail" style="display:inline-flex;width:17px;height:17px;color:#fff;"></span></span>
               <span style="display: flex; flex-direction: column; gap: 3px;"><span style="font-size: 19px; color: #0A0A0A;">Link de Web Check-in enviado</span><span style="font-size: 15.5px; color: #6B6B75;">lunes, 21 de septiembre de 2026 10:05 · a {{ fc.email }}</span></span>
             </div>
           </sc-if>
           <sc-if value="{{ fcIsOther }}" hint-placeholder-val="{{ false }}">
             <sc-for list="{{ fcTabRows }}" as="r" hint-placeholder-count="2">
-              <div style="border: 1px solid #ECECF1; border-radius: 8px; padding: 16px 16px; display: flex; align-items: center; gap: 14px;">
+              <div style="flex: none; border: 1px solid #ECECF1; border-radius: 8px; padding: 16px 16px; display: flex; align-items: center; gap: 14px;">
                 <span style="width: 36px; height: 36px; border-radius: 50%; background: #F4F4F6; display: flex; align-items: center; justify-content: center; flex: none;"><span data-icon="{{ r.icon }}" style="display:inline-flex;width:17px;height:17px;color:#0A0A0A;"></span></span>
                 <span style="display: flex; flex-direction: column; gap: 3px; flex: 1;"><span style="font-size: 18px; color: #0A0A0A;">{{ r.title }}</span><span style="font-size: 15.5px; color: #6B6B75;">{{ r.sub }}</span></span>
                 <sc-if value="{{ r.tag }}" hint-placeholder-val="{{ false }}"><span style="font-size: 14.5px; font-weight: 500; border-radius: 100px; padding: 5px 12px; color: {{ r.tagFg }}; background: {{ r.tagBg }};">{{ r.tag }}</span></sc-if>
@@ -975,7 +1299,7 @@
       <sc-for list="{{ scope }}" as="s" hint-placeholder-count="3">
         <div style="display: flex; align-items: center; gap: 10px;">
           <div style="display: flex; flex-direction: column; gap: 2px;">
-            <span style="display: flex; align-items: center; gap: 7px; font-size: 12.5px; font-weight: 500; letter-spacing: .04em; color: #B8B8B8;"><span data-icon="{{ s.icon }}" style="display:inline-flex;width:13px;height:13px;"></span>{{ s.label }}</span>
+            <span style="display: flex; align-items: center; gap: 7px; font-size: 12.5px; font-weight: 500; letter-spacing: .04em; color: #B8B8B8; white-space: nowrap;"><span data-icon="{{ s.icon }}" style="display:inline-flex;width:13px;height:13px;"></span>{{ s.label }}</span>
             <span style="font-size: 17px; font-weight: 700; color: #fff; white-space: nowrap;">{{ s.value }}</span>
           </div>
           <sc-if value="{{ s.switchable }}" hint-placeholder-val="{{ true }}">
@@ -986,7 +1310,8 @@
           </sc-if>
         </div>
       </sc-for>
-      <span style="display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 600; color: #fff; background: var(--pxs-red); border-radius: 100px; padding: 13px 24px;"><span data-icon="life-buoy" style="display:inline-flex;width:19px;height:19px;"></span>Soporte</span>
+      <span onClick="{{ iaToggle }}" style="position: relative; display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 600; color: #fff; background: #1C1C2E; border: 2px solid transparent; background-image: linear-gradient(#1C1C2E, #1C1C2E), linear-gradient(120deg, #7C13CD, #2A6FDB, #F1C200); background-origin: border-box; background-clip: padding-box, border-box; border-radius: 100px; padding: 11px 20px; cursor: pointer; white-space: nowrap; flex: none; box-shadow: {{ iaBtnShadow }};"><span data-icon="sparkles" style="display:inline-flex;width:19px;height:19px;color:#F1C200;"></span>Pxsol IA</span>
+      <span style="display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 600; color: #fff; background: var(--pxs-red); border-radius: 100px; padding: 13px 20px; white-space: nowrap; flex: none;"><span data-icon="life-buoy" style="display:inline-flex;width:19px;height:19px;"></span>Soporte</span>
       <span style="position: relative; width: 52px; height: 52px; border-radius: 50%; background: #1C1C1C; display: flex; align-items: center; justify-content: center;">
         <span data-icon="bell" style="display:inline-flex;width:24px;height:24px;color:#fff;"></span>
         <span style="position: absolute; top: -4px; right: -6px; background: var(--pxs-red); color: #fff; font-size: 12px; font-weight: 700; border-radius: 100px; padding: 2px 8px; border: 2px solid #0A0A0A;">253</span>
@@ -2065,6 +2390,77 @@
         </div>
       </sc-if>
 
+      <sc-if value="{{ isConv }}" hint-placeholder-val="{{ false }}">
+        <div style="flex: 1; min-height: 0; display: grid; grid-template-columns: 400px 1fr 420px; background: #fff;">
+          <div style="border-right: 1px solid #ECECF1; display: flex; flex-direction: column; min-height: 0;">
+            <div style="flex: none; padding: 22px 22px 14px; display: flex; flex-direction: column; gap: 14px;">
+              <span style="display: flex; align-items: center; gap: 12px;"><span style="font-size: 26px; font-weight: 500; color: #0A0A0A;">Conversaciones</span><span style="font-size: 15px; color: #fff; background: #D20A11; border-radius: 100px; padding: 2px 10px;">{{ convPending }}</span></span>
+              <span style="display: flex; align-items: center; gap: 10px; border: 1px solid #E4E4E7; border-radius: 8px; padding: 11px 14px; color: #999;"><span data-icon="search" style="display:inline-flex;width:17px;height:17px;"></span><span style="font-size: 16px;">Buscar por nombre o teléfono</span></span>
+              <span style="display: flex; flex-wrap: wrap; gap: 8px;">
+                <sc-for list="{{ convTabs }}" as="t" hint-placeholder-count="4">
+                  <span onClick="{{ t.onClick }}" style="font-size: 15px; border-radius: 100px; padding: 7px 14px; cursor: pointer; white-space: nowrap; color: {{ t.fg }}; background: {{ t.bg }};">{{ t.label }}</span>
+                </sc-for>
+              </span>
+            </div>
+            <div style="flex: 1; min-height: 0; overflow-y: auto;">
+              <sc-for list="{{ convList }}" as="c" hint-placeholder-count="7">
+                <div onClick="{{ c.onClick }}" style="display: flex; gap: 14px; padding: 16px 22px; border-top: 1px solid #F2F2F5; cursor: pointer; background: {{ c.bg }};">
+                  <span style="position: relative; width: 48px; height: 48px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex: none; font-size: 16px; font-weight: 600; color: #fff; background: {{ c.avatar }};">{{ c.ini }}
+                    <span style="position: absolute; right: -3px; bottom: -3px; width: 22px; height: 22px; border-radius: 50%; border: 2px solid #fff; display: flex; align-items: center; justify-content: center; background: {{ c.chBg }};"><span data-icon="{{ c.chIcon }}" style="display:inline-flex;width:12px;height:12px;color:#fff;"></span></span>
+                  </span>
+                  <div style="display: flex; flex-direction: column; gap: 4px; flex: 1; min-width: 0;">
+                    <span style="display: flex; align-items: center; gap: 8px;"><span style="font-size: 17px; font-weight: 600; color: #0A0A0A; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">{{ c.name }}</span><span style="font-size: 13.5px; color: {{ c.timeFg }}; flex: none;">{{ c.time }}</span></span>
+                    <span style="display: flex; align-items: center; gap: 8px;"><span style="font-size: 15px; color: #6B6B75; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">{{ c.last }}</span><sc-if value="{{ c.unread }}" hint-placeholder-val="{{ false }}"><span style="font-size: 12.5px; font-weight: 600; color: #fff; background: #D20A11; border-radius: 100px; padding: 1px 8px; flex: none;">{{ c.unread }}</span></sc-if></span>
+                    <span style="align-self: flex-start; font-size: 13px; border-radius: 100px; padding: 2px 10px; white-space: nowrap; color: {{ c.tagFg }}; background: {{ c.tagBg }};">{{ c.tag }}</span>
+                  </div>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+
+          <div style="display: flex; flex-direction: column; min-height: 0; background: #F6F7FB;">
+            <div style="flex: none; display: flex; align-items: center; gap: 14px; padding: 16px 24px; background: #fff; border-bottom: 1px solid #ECECF1;">
+              <span style="width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 600; color: #fff; background: {{ conv.avatar }};">{{ conv.ini }}</span>
+              <span style="display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1;"><span style="font-size: 19px; font-weight: 600; color: #0A0A0A; white-space: nowrap;">{{ conv.name }}</span><span style="font-size: 14.5px; color: #6B6B75; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{ conv.channel }} · {{ conv.phone }}</span></span>
+              <span style="margin-left: auto; display: flex; align-items: center; gap: 10px; flex: none;">
+                <span onClick="{{ convTake }}" style="display: flex; align-items: center; gap: 8px; font-size: 15.5px; color: #0A0A0A; border: 1px solid #D2D2D2; border-radius: 8px; padding: 10px 14px; cursor: pointer; white-space: nowrap;"><span data-icon="{{ conv.modeIcon }}" style="display:inline-flex;width:16px;height:16px;"></span>{{ conv.modeCta }}</span>
+                <span onClick="{{ convClose }}" style="display: flex; align-items: center; gap: 8px; font-size: 15.5px; font-weight: 600; color: #fff; background: #D20A11; border-radius: 8px; padding: 11px 16px; cursor: pointer; white-space: nowrap;"><span data-icon="check" style="display:inline-flex;width:16px;height:16px;"></span>Resolver</span>
+              </span>
+            </div>
+            <div style="flex: 1; min-height: 0; overflow-y: auto; padding: 24px 28px; display: flex; flex-direction: column; gap: 14px;">
+              <span style="align-self: center; font-size: 13.5px; color: #6B6B75; background: #ECECF1; border-radius: 100px; padding: 4px 14px;">Hoy</span>
+              <sc-for list="{{ conv.msgs }}" as="m" hint-placeholder-count="6">
+                <div style="display: flex; flex-direction: column; gap: 4px; max-width: 64%; align-self: {{ m.align }};">
+                  <sc-if value="{{ m.bot }}" hint-placeholder-val="{{ false }}"><span style="display: flex; align-items: center; gap: 6px; font-size: 13px; color: #6B6B75; align-self: flex-end; white-space: nowrap;"><span data-icon="sparkles" style="display:inline-flex;width:13px;height:13px;color:#D20A11;"></span>Asistente IA</span></sc-if>
+                  <span style="font-size: 16.5px; line-height: 1.5; padding: 12px 16px; border-radius: {{ m.radius }}; color: {{ m.fg }}; background: {{ m.bg }};">{{ m.text }}</span>
+                  <span style="font-size: 12.5px; color: #999; align-self: {{ m.align }};">{{ m.time }}</span>
+                </div>
+              </sc-for>
+            </div>
+            <div style="flex: none; display: flex; align-items: center; gap: 12px; padding: 14px 20px; background: #fff; border-top: 1px solid #ECECF1;">
+              <span onClick="{{ convTpl }}" style="display: flex; cursor: pointer;"><span data-icon="file-text" style="display:inline-flex;width:21px;height:21px;color:#555;"></span></span>
+              <input value="{{ convDraft }}" onChange="{{ onConvDraft }}" onKeyDown="{{ onConvKey }}" placeholder="Escribí una respuesta…" style="font-family: var(--font-body); flex: 1; font-size: 16.5px; color: #0A0A0A; border: 1px solid #E4E4E7; border-radius: 100px; padding: 12px 18px; outline: none;">
+              <span onClick="{{ convSend }}" style="width: 46px; height: 46px; border-radius: 50%; background: #D20A11; display: flex; align-items: center; justify-content: center; cursor: pointer; flex: none;"><span data-icon="send" style="display:inline-flex;width:19px;height:19px;color:#fff;"></span></span>
+            </div>
+          </div>
+
+          <div style="border-left: 1px solid #ECECF1; overflow-y: auto; padding: 22px 22px; display: flex; flex-direction: column; gap: 18px;">
+            <span style="font-size: 20px; font-weight: 500; color: #0A0A0A;">Contacto</span>
+            <sc-for list="{{ conv.info }}" as="i" hint-placeholder-count="5">
+              <span style="display: flex; justify-content: space-between; gap: 14px; font-size: 15.5px; color: #6B6B75; border-bottom: 1px solid #F2F2F5; padding-bottom: 12px;"><span style="flex: none;">{{ i.k }}</span><span style="color: #0A0A0A; text-align: right; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0;">{{ i.v }}</span></span>
+            </sc-for>
+            <span style="font-size: 20px; font-weight: 500; color: #0A0A0A; padding-top: 6px;">Reservas</span>
+            <sc-for list="{{ conv.res }}" as="r" hint-placeholder-count="2">
+              <div style="border: 1px solid #ECECF1; border-radius: 10px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px;">
+                <span style="display: flex; align-items: center; gap: 8px;"><span style="font-size: 16px; font-weight: 600; color: #0A0A0A; flex: 1;">{{ r.id }}</span><span style="font-size: 13px; border-radius: 100px; padding: 2px 10px; color: {{ r.fg }}; background: {{ r.bg }};">{{ r.st }}</span></span>
+                <span style="font-size: 15px; color: #6B6B75;">{{ r.d }}</span>
+              </div>
+            </sc-for>
+            <span onClick="{{ convCotizar }}" style="display: flex; align-items: center; justify-content: center; gap: 9px; font-size: 16px; font-weight: 600; color: #D20A11; border: 1.5px solid #D20A11; border-radius: 8px; padding: 12px; cursor: pointer;"><span data-icon="calculator" style="display:inline-flex;width:17px;height:17px;"></span>Cotizar y enviar link de pago</span>
+          </div>
+        </div>
+      </sc-if>
+
       <sc-if value="{{ isMod }}" hint-placeholder-val="{{ false }}">
         <div style="flex: 1; overflow: auto; padding: 30px 40px 40px; display: flex; flex-direction: column; gap: 24px; background: #F6F7FB;">
           <div style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: 20px;">
@@ -2077,7 +2473,7 @@
             </div>
             <span style="display: flex; flex-wrap: wrap; gap: 12px; flex: none;">
               <sc-for list="{{ mod.actions }}" as="a" hint-placeholder-count="3">
-                <span onClick="{{ a.onClick }}" style="display: flex; align-items: center; gap: 9px; font-size: 16.5px; font-weight: 600; border: 1.5px solid #D20A11; border-radius: 8px; padding: 12px 18px; cursor: pointer; color: {{ a.fg }}; background: {{ a.bg }};"><span data-icon="{{ a.icon }}" style="display:inline-flex;width:17px;height:17px;"></span>{{ a.label }}</span>
+                <span onClick="{{ a.onClick }}" style="display: flex; align-items: center; gap: 9px; white-space: nowrap; font-size: 16.5px; font-weight: 600; border: 1.5px solid #D20A11; border-radius: 8px; padding: 12px 18px; cursor: pointer; color: {{ a.fg }}; background: {{ a.bg }};"><span data-icon="{{ a.icon }}" style="display:inline-flex;width:17px;height:17px;"></span>{{ a.label }}</span>
               </sc-for>
             </span>
           </div>
@@ -2102,7 +2498,7 @@
             <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 18px;">
               <sc-for list="{{ mod.kpis }}" as="k" hint-placeholder-count="5">
                 <div style="border-radius: 12px; padding: 20px 22px; display: flex; flex-direction: column; gap: 8px; border: 1.5px solid {{ k.border }}; background: {{ k.bg }};">
-                  <span style="display: flex; align-items: center; justify-content: space-between; font-size: 16.5px; color: #555;">{{ k.label }}<span data-icon="{{ k.icon }}" style="display:inline-flex;width:21px;height:21px;color:{{ k.fg }};"></span></span>
+                  <span style="display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 16.5px; color: #555;"><span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0;">{{ k.label }}</span><span data-icon="{{ k.icon }}" style="display:inline-flex;width:21px;height:21px;color:{{ k.fg }};"></span></span>
                   <span style="font-size: 30px; font-weight: 600; letter-spacing: -0.01em; color: {{ k.fg }};">{{ k.value }}</span>
                   <span style="font-size: 14.5px; color: #777;">{{ k.note }}</span>
                 </div>
@@ -2111,9 +2507,9 @@
           </sc-if>
 
           <sc-if value="{{ mod.hasTabs }}" hint-placeholder-val="{{ false }}">
-            <span style="align-self: flex-start; display: flex; flex-wrap: wrap; gap: 6px; background: #fff; border: 1px solid #ECECF1; border-radius: 100px; padding: 5px;">
+            <span style="align-self: flex-start; display: flex; flex-wrap: nowrap; gap: 6px; background: #fff; border: 1px solid #ECECF1; border-radius: 100px; padding: 5px;">
               <sc-for list="{{ mod.tabs }}" as="t" hint-placeholder-count="5">
-                <span onClick="{{ t.onClick }}" style="font-size: 16px; font-weight: 500; border-radius: 100px; padding: 9px 18px; cursor: pointer; color: {{ t.fg }}; background: {{ t.bg }};">{{ t.label }}</span>
+                <span onClick="{{ t.onClick }}" style="font-size: 16px; font-weight: 500; border-radius: 100px; padding: 9px 18px; cursor: pointer; white-space: nowrap; color: {{ t.fg }}; background: {{ t.bg }};">{{ t.label }}</span>
               </sc-for>
             </span>
           </sc-if>
@@ -2164,7 +2560,7 @@
                 <sc-for list="{{ mod.rows }}" as="r" hint-placeholder-count="7">
                   <div onClick="{{ r.onClick }}" style="display: grid; gap: 14px; align-items: center; padding: 15px 20px; border-top: 1px solid #F2F2F5; cursor: pointer; grid-template-columns: {{ mod.grid }};">
                     <sc-for list="{{ r.cells }}" as="x" hint-placeholder-count="6">
-                      <span style="justify-self: start; font-size: 16.5px; border-radius: 100px; padding: {{ x.pad }}; font-weight: {{ x.w }}; color: {{ x.fg }}; background: {{ x.bg }};">{{ x.v }}</span>
+                      <span style="justify-self: start; max-width: 100%; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 16.5px; border-radius: 100px; padding: {{ x.pad }}; font-weight: {{ x.w }}; color: {{ x.fg }}; background: {{ x.bg }};">{{ x.v }}</span>
                     </sc-for>
                   </div>
                 </sc-for>
@@ -3475,18 +3871,19 @@ class Component extends DCLogic {
       { id: 'crm',       label: 'CRM',         icon: 'message-square',  badge: '72',
         tip: 'Gestiona todas tus comunicaciones con los huéspedes, chat, consultas y correos, desde un solo lugar.',
         items: [
-          { id: 'x1',  label: 'Email Marketing',        icon: 'mail',            tag: 'NUEVO' },
-          { id: 'x2',  label: 'Panel de Conversaciones',icon: 'layout-grid',     group: true },
-          { id: 'x3',  label: 'Conversaciones',         icon: 'message-circle',  badge: '4' },
-          { id: 'x4',  label: 'Plantillas',             icon: 'file-text' },
-          { id: 'x5',  label: 'Base de Conocimientos',  icon: 'brain-circuit' },
-          { id: 'x6',  label: 'Widget web',             icon: 'bot' },
-          { id: 'x7',  label: 'Bandeja de Entrada',     icon: 'inbox',           group: true },
-          { id: 'x8',  label: 'Cuentas de correo',      icon: 'at-sign' },
-          { id: 'x9',  label: 'Firmas',                 icon: 'pen-line' },
-          { id: 'x10', label: 'Consultas',              icon: 'help-circle',     badge: '68', group: true },
-          { id: 'x11', label: 'Registro de Consultas',  icon: 'phone-call' },
-          { id: 'x12', label: 'Contactos',              icon: 'contact' }
+          { id: 'emailmkt',  label: 'Email Marketing',        icon: 'mail',            tag: 'NUEVO' },
+          { id: 'panelconv',  label: 'Panel de Conversaciones',icon: 'layout-grid',     group: true },
+          { id: 'conversaciones',  label: 'Conversaciones',         icon: 'message-circle',  badge: '4' },
+          { id: 'plantillas',  label: 'Plantillas',             icon: 'file-text' },
+          { id: 'kb',  label: 'Base de Conocimientos',  icon: 'brain-circuit' },
+          { id: 'widget',  label: 'Widget web',             icon: 'bot' },
+          { id: 'bandeja',  label: 'Bandeja de Entrada',     icon: 'inbox',           group: true },
+          { id: 'cuentasmail',  label: 'Cuentas de correo',      icon: 'at-sign' },
+          { id: 'firmas',  label: 'Firmas',                 icon: 'pen-line' },
+          { id: 'consultas', label: 'Consultas',              icon: 'help-circle',     badge: '68', group: true },
+          { id: 'regconsultas', label: 'Registro de Consultas',  icon: 'phone-call' },
+          { id: 'contactos', label: 'Contactos',              icon: 'contact' },
+          { id: 'crmgrupos', label: 'Grupos y Eventos',       icon: 'users-round',     group: true }
         ] },
       { id: 'reservas',  label: 'Reservas',    icon: 'calendar-days',   badge: '1473',
         tip: 'Aplicaciones y herramientas para gestionar las reservas de tu hotel.',
@@ -3501,6 +3898,7 @@ class Component extends DCLogic {
           { id: 'plano',      label: 'Plano de Ocupación',       icon: 'calendar-days',
             tip: 'Permite llevar el plano o grilla del hotel. También auto calcula la disponibilidad en función de la ocupación real.' },
           { id: 'y8',         label: 'Promociones y Vouchers',   icon: 'gift' },
+          { id: 'grupos',     label: 'Grupos y Eventos',         icon: 'users-round' },
           { id: 'y9',         label: 'Motor de reservas',        icon: 'cloud' },
           { id: 'canales',    label: 'Canales de venta',         icon: 'plane' },
           { id: 'acuerdos',   label: 'Acuerdos de Venta',        icon: 'layout-grid' }
@@ -3615,6 +4013,271 @@ class Component extends DCLogic {
 
   openCarga() {
     this.setState({ flyout: null, cargaOpen: true, cgTipo: 'nuevo', cgModo: 'basica', cgNombre: '', cgApellido: '', cgTel: '', cgEmail: '', cgNoches: 1, cgAdultos: 2, cgBuscar: '' });
+  }
+  iaExtraVals() {
+    const st = this.state;
+    const A = n => 'assets/agentes/' + n + '.png';
+    const agents = st.iaMyAg || [
+      { id: 'a1', name: 'Hotel Internacional', img: A('customer-experience'), mission: 'atender personalizadamente al huesped y resolver todas sus consultas, no te explayes tanto, sé conciso', skills: ['CRM', 'Reservas', 'Recepción'] },
+      { id: 'a2', name: 'Operaciones', img: A('operaciones'), mission: 'Revisar las operaciones', skills: ['CRM', 'Operaciones', 'Recepción'] }
+    ];
+    const ruts = st.iaRuts || [
+      { id: 'r1', title: 'Control de pagos pendientes', mode: 'freq', when: 'Por frecuencia · Todos los días a las 09:00 · Próxima: mañana 09:00', on: true },
+      { id: 'r2', title: 'responder a los mensajes que entren desde WhatsApp', mode: 'auto', when: 'Autorespuesta · Todo el día', on: false },
+      { id: 'r3', title: 'Guest App', mode: 'auto', when: 'Autorespuesta · Todo el día', on: true },
+      { id: 'r4', title: 'Responder mensajes que entren en conversaciones', mode: 'auto', when: 'Autorespuesta · Todo el día', on: true }
+    ];
+    const modeIcon = { freq: 'calendar-clock', auto: 'message-circle', event: 'zap' };
+    const chip = (label, on, onClick, extra) => ({ label, onClick, fg: on ? '#0A0A0A' : '#555', bg: on ? '#FDF2F2' : '#fff', border: on ? '#D20A11' : '#E4E4E7', icon: '', img: '', ...(extra || {}) });
+    const sheet = st.iaSheet || null;
+    const set = k => e => this.setState({ [k]: e.target.value });
+
+    const rfMode = st.rfMode || 'freq';
+    const rfFreq = st.rfFreq || 'Todos los días';
+    const rfAuto = st.rfAuto || 'Conversaciones';
+    const rfEvent = st.rfEvent || 'Al hacer check-in';
+    const rfHour = st.rfHour == null ? '09:00' : st.rfHour;
+    const rfAgent = st.rfAgent || agents[0]?.id;
+    const summary = rfMode === 'freq' ? rfFreq + ' a las ' + rfHour : rfMode === 'auto' ? 'Cada vez que entra un mensaje en ' + rfAuto + ', todo el día' : rfEvent + ', cada vez que pase';
+    const rfOk = !!(st.rfTask || '').trim();
+
+    const step = st.afStep || 1;
+    const looks = ['customer-experience', 'operaciones', 'recepcion', 'reservas-solo', 'marketing', 'revenue', 'pxsol-ia', 'reservas'];
+    const look = st.afLook || 'recepcion';
+    const hairs = ['#26262B', '#6B4A2B', '#E6C25E', '#E04848', '#5B6CFF', '#3EA45A'];
+    const hair = st.afHair || hairs[0];
+    const len = st.afLen || '';
+    const trato = st.afTrato || '';
+    const skillsDef = [
+      { id: 'Reservas', icon: 'calendar-days', desc: 'Cotiza y vende estadías por chat.', req: 'PMS, Motor de reservas', tools: ['Consultar disponibilidad y tarifas por fecha', 'Armar la cotización con la tarifa del día', 'Entregar el link al motor con la búsqueda cargada', 'Responder consultas del hotel desde su base de conocimiento'] },
+      { id: 'Recepción', icon: 'concierge-bell', desc: 'Consulta y atiende las reservas ya hechas.', req: 'PMS, CRM', tools: ['Buscar reservas por nombre, número, email o fechas', 'Consultar datos de la reserva y sus huéspedes', 'Ver habitaciones asignadas', 'Ver historial de mails, pagos, notas y eventos de canales', 'Mostrar la carta de room service con precios', 'Tomar y cancelar pedidos', 'Cargar pedidos de limpieza', 'Reportar desperfectos a la app de staff'] },
+      { id: 'Operaciones', icon: 'clipboard-list', desc: 'Administra las tareas operativas del hotel.', req: 'PMS, Tu Staff', tools: ['Crear tareas de limpieza y mantenimiento', 'Asignar tareas a una persona o equipo', 'Cambiar el estado de una tarea', 'Avisar cuando una tarea vence'] },
+      { id: 'CRM', icon: 'message-square', desc: 'Atiende conversaciones y consultas.', req: 'CRM', tools: ['Leer y responder conversaciones', 'Registrar consultas con su resultado', 'Asignar un responsable', 'Usar plantillas aprobadas'] }
+    ];
+    const afSk = st.afSkills || [];
+    const afNameOk = !!(st.afName || '').trim();
+    const close = () => this.setState({ iaSheet: null });
+
+    const saveRutina = () => {
+      if (!rfOk) return;
+      const title = (st.rfName || '').trim() || st.rfTask.trim().split(/[.\n]/)[0].slice(0, 60);
+      const when = rfMode === 'freq' ? 'Por frecuencia · ' + summary : rfMode === 'auto' ? 'Autorespuesta · ' + rfAuto + ' · Todo el día' : 'Por evento · ' + rfEvent;
+      this.setState({ iaSheet: null, iaRuts: [{ id: 'n' + Date.now(), title, mode: rfMode, when, on: true }, ...ruts] });
+      this.flash('Rutina creada');
+    };
+    const saveAgent = () => {
+      const a = { id: st.afEditId || 'g' + Date.now(), name: st.afName.trim(), img: A(look), mission: (st.afMission || '').trim() || 'Sin misión definida', skills: afSk.length ? afSk : ['CRM'] };
+      const list = st.afEditId ? agents.map(x => x.id === st.afEditId ? a : x) : [...agents, a];
+      this.setState({ iaSheet: null, iaMyAg: list });
+      this.flash(st.afEditId ? 'Agente actualizado' : 'Agente creado');
+    };
+    const histOf = st.iaHistOf ? ruts.find(r => r.id === st.iaHistOf) : null;
+
+    return {
+      iaWidth: st.iaExpand ? '1120px' : '560px',
+      iaExpandIcon: st.iaExpand ? 'minimize-2' : 'maximize-2',
+      iaExpandToggle: () => this.setState(s => ({ iaExpand: !s.iaExpand })),
+      iaVerEnIa: () => this.setState({ iaExpand: true }),
+      iaIdeas: () => this.setState({ iaSheet: 'rutina', rfName: 'Check-ins de la mañana', rfTask: 'Envíame por la mañana los huéspedes que hacen check-in hoy con su habitación y observaciones.', rfRules: 'No incluyas reservas canceladas.', rfMode: 'freq', rfFreq: 'Todos los días', rfHour: '08:00' }),
+      iaRutinas: ruts.map((r, i) => ({ title: r.title, when: r.when, icon: modeIcon[r.mode], rule: i ? '#ECECF1' : 'transparent', st: r.on ? 'Activa' : 'Pausada', stFg: r.on ? '#176A46' : '#2B2B33', stBg: r.on ? '#E4F4EC' : '#F2F2F4',
+        onOpen: () => this.setState({ iaHistOf: r.id }),
+        onToggle: e => { e.stopPropagation(); this.setState({ iaRuts: ruts.map(x => x.id === r.id ? { ...x, on: !x.on } : x) }); } })),
+      iaRutHist: !!histOf, iaRutHistTitle: histOf ? histOf.title : '',
+      iaRutHistClose: () => this.setState({ iaHistOf: null }),
+      iaRutHistRows: histOf ? (histOf.on ? [['Hoy 09:00', 'Revisó 14 reservas y encontró 3 con saldo pendiente. Te lo mandó por mail.'], ['Ayer 09:00', 'Revisó 11 reservas. Sin pendientes.'], ['06/10 09:00', 'Revisó 16 reservas y encontró 2 con saldo pendiente.']] : [['02/10 14:20', 'Rutina pausada por Laura Méndez.']]).map(h => ({ t: h[0], d: h[1] })) : [],
+      iaRutNew: () => this.setState({ iaSheet: 'rutina', rfName: '', rfTask: '', rfRules: '', rfMode: 'freq', rfFreq: 'Todos los días', rfHour: '09:00' }),
+      iaAgNew: () => this.setState({ iaSheet: 'agente', afStep: 1, afEditId: null, afName: '', afMission: '', afTone: '', afRules: '', afLen: '', afTrato: '', afLook: 'recepcion', afSkills: [] }),
+      iaOficina: () => this.flash('La Oficina muestra a todos tus agentes trabajando en tiempo real'),
+      iaMyAgents: agents.map(a => ({ ...a, skills: a.skills.map(label => ({ label })),
+        onEdit: () => this.setState({ iaSheet: 'agente', afStep: 1, afEditId: a.id, afName: a.name, afMission: a.mission, afTone: '', afRules: '', afLen: '', afTrato: '', afLook: a.img.split('/').pop().replace('.png', ''), afSkills: a.skills }),
+        onDelete: () => { this.setState({ iaMyAg: agents.filter(x => x.id !== a.id) }); this.flash('Agente eliminado'); } })),
+
+      iaSheetOpen: !!sheet, iaSheetRutina: sheet === 'rutina', iaSheetAgent: sheet === 'agente',
+      iaSheetClose: close,
+      iaSheetTitle: sheet === 'rutina' ? 'Nueva rutina' : st.afEditId ? 'Editar agente' : 'Crear agente',
+      iaSheetSub: sheet === 'rutina' ? 'Definí qué se hace, cuándo y qué agente lo ejecuta.' : ['Cómo se llama y qué cara tiene.', 'Para qué existe y cómo habla.', 'Qué puede hacer.'][step - 1],
+      afSteps: ['Nombre y aspecto', 'Misión y tono', 'Habilidades'].map((label, i) => ({ label, bar: i + 1 === step ? '#C1000D' : i + 1 < step ? '#E8A0A4' : '#ECECF1', fg: i + 1 === step ? '#0A0A0A' : i + 1 < step ? '#555' : '#999' })),
+      afStep1: sheet === 'agente' && step === 1, afStep2: sheet === 'agente' && step === 2, afStep3: sheet === 'agente' && step === 3,
+      iaSheetBackLabel: sheet === 'agente' && step > 1 ? 'Atrás' : 'Cancelar',
+      iaSheetBack: () => sheet === 'agente' && step > 1 ? this.setState({ afStep: step - 1 }) : close(),
+      iaSheetNextLabel: sheet === 'rutina' ? 'Crear rutina' : step < 3 ? 'Siguiente' : 'Guardar',
+      iaSheetNextBg: (sheet === 'rutina' ? rfOk : (step > 1 || afNameOk)) ? '#C1000D' : '#E08A8E',
+      iaSheetNext: () => {
+        if (sheet === 'rutina') return saveRutina();
+        if (step === 1 && !afNameOk) return;
+        if (step < 3) return this.setState({ afStep: step + 1 });
+        saveAgent();
+      },
+
+      rfName: st.rfName || '', onRfName: set('rfName'),
+      rfTask: st.rfTask || '', onRfTask: set('rfTask'),
+      rfRules: st.rfRules || '', onRfRules: set('rfRules'),
+      rfHour, onRfHour: set('rfHour'),
+      rfDictar: () => this.setState({ rfTask: 'Todos los días a las 9 revisá las reservas con saldo pendiente y mandame la lista por mail.' }),
+      rfAgentChips: agents.map(a => chip(a.name, a.id === rfAgent, () => this.setState({ rfAgent: a.id }), { img: a.img })),
+      rfModeChips: [['freq', 'Por frecuencia', 'clock'], ['auto', 'Autorespuesta', 'message-circle'], ['event', 'Por evento', 'zap']].map(m => chip(m[1], m[0] === rfMode, () => this.setState({ rfMode: m[0] }), { icon: m[2] })),
+      rfIsFreq: rfMode === 'freq', rfIsAuto: rfMode === 'auto', rfIsEvent: rfMode === 'event',
+      rfFreqChips: ['Todos los días', 'Lunes a viernes', 'Semanal', 'Mensual'].map(l => chip(l, l === rfFreq, () => this.setState({ rfFreq: l }))),
+      rfAutoChips: ['Conversaciones', 'WhatsApp', 'Guest App', 'Widget web'].map(l => chip(l, l === rfAuto, () => this.setState({ rfAuto: l }))),
+      rfEventChips: ['Al hacer check-in', 'Al hacer check-out', 'Nueva reserva', 'Reserva cancelada'].map(l => chip(l, l === rfEvent, () => this.setState({ rfEvent: l }))),
+      rfSummary: summary,
+
+      afName: st.afName || '', onAfName: set('afName'),
+      afMission: st.afMission || '', onAfMission: set('afMission'),
+      afTone: st.afTone || '', onAfTone: set('afTone'),
+      afRules: st.afRules || '', onAfRules: set('afRules'),
+      afImg: A(look),
+      afLooks: looks.map(l => ({ img: A(l), border: l === look ? '#D20A11' : '#ECECF1', onClick: () => this.setState({ afLook: l }) })),
+      afHair: hairs.map(c => ({ c, on: c === hair, ring: c === hair ? '0 0 0 2px #fff, 0 0 0 4px #D20A11' : 'none', onClick: () => this.setState({ afHair: c }) })),
+      afLenChips: ['Breves y al punto', 'Equilibradas', 'Detalladas'].map(l => chip(l, l === len, () => this.setState({ afLen: l === len ? '' : l }))),
+      afTratoChips: ['De usted', 'Tuteando'].map(l => chip(l, l === trato, () => this.setState({ afTrato: l === trato ? '' : l }))),
+      afSkills: skillsDef.map(k => { const on = afSk.includes(k.id); return { name: k.id, icon: k.icon, desc: k.desc, req: k.req, count: String(k.tools.length), tools: k.tools.map(label => ({ label })),
+        swBg: on ? '#1F8A5B' : '#E4E4E7', swJustify: on ? 'flex-end' : 'flex-start',
+        onToggle: () => this.setState({ afSkills: on ? afSk.filter(x => x !== k.id) : [...afSk, k.id] }) }; })
+    };
+  }
+  iaVals() {
+    const st = this.state;
+    const tab = st.iaTab || 0;
+    const msgs = st.iaMsgs || [];
+    const answers = {
+      '¿Qué podés hacer?': 'Puedo consultar reservas, cambiar fechas, crear tareas para el equipo, redactar textos del hotel y correr rutinas solas. También te paso con un agente puntual: Reservas, Revenue, Recepción, Marketing u Operaciones.',
+      'Consultar reservas': 'Hoy entran 18 reservas y salen 12. Ocupación del 82 %. La próxima llegada es Francisco Bañados a la Doble Superior 218, a las 14 h.',
+      'Cambiar fechas': 'Decime el número de reserva y las fechas nuevas. Reviso disponibilidad y tarifa, y te dejo el cambio listo para confirmar.',
+      'Crear tareas operativas': 'Listo, creé la tarea "706 pierde agua inodoro" para Mantenimiento, prioridad alta. Ya aparece en Tareas.',
+      'Redactar contenido de hotel': 'Te propongo este texto para la web: "A pasos del centro, con desayuno de autor y estacionamiento cubierto. Reservá directo y pagá menos."'
+    };
+    const ask = text => {
+      const t = (text || '').trim();
+      if (!t) return;
+      const reply = answers[t] || 'Entendido. Lo estoy revisando con los datos del hotel y te dejo la respuesta lista para revisar.';
+      this.setState(s => ({ iaDraft: '', iaTab: 0, iaMsgs: [...(s.iaMsgs || []), ['me', t], ['bot', reply]] }));
+    };
+    const agentes = [
+      ['pxsol', 'Pxsol IA', 'El asistente general. Te deriva al agente que haga falta.', 'pxsol-ia', 'Activo'],
+      ['reservas', 'Agente de Reservas', 'Cotiza, reserva y manda el link de pago por chat.', 'reservas', 'Activo'],
+      ['revenue', 'Agente de Revenue', 'Mira el pace y sugiere tarifas por fecha.', 'revenue', 'Activo'],
+      ['recepcion', 'Agente de Recepción', 'Responde dudas del huésped durante la estadía.', 'recepcion', 'Activo'],
+      ['cx', 'Customer Experience', 'Pide reseñas y sigue los comentarios negativos.', 'customer-experience', 'Activo'],
+      ['marketing', 'Agente de Marketing', 'Arma campañas y textos para la web y redes.', 'marketing', 'Beta'],
+      ['operaciones', 'Agente de Operaciones', 'Crea y asigna tareas de limpieza y mantenimiento.', 'operaciones', 'Beta']
+    ];
+    const sel = st.iaAgent || 'pxsol';
+    const rutBase = [
+      ['r1', 'Resumen de llegadas de mañana', 'Todos los días · 20:00', 'Pxsol IA', 'file-text', 'Última: ayer 20:00 · enviado por WhatsApp'],
+      ['r2', 'Ajuste de tarifas por pace', 'Lunes a viernes · 08:00', 'Revenue', 'trending-up', 'Última: hoy 08:00 · 6 tarifas sugeridas'],
+      ['r3', 'Pedir reseña al check-out', 'Al hacer check-out', 'Customer Experience', 'star', 'Última: hoy 11:12 · 9 pedidos enviados'],
+      ['r4', 'Tareas de limpieza por salidas', 'Todos los días · 10:00', 'Operaciones', 'bed-double', 'Última: hoy 10:00 · 12 tareas creadas'],
+      ['r5', 'Recordatorio de web check-in', '48 h antes de la llegada', 'Recepción', 'message-circle', 'Última: hoy 09:00 · 14 mensajes']
+    ];
+    const extra = st.iaRutExtra || [];
+    const off = st.iaRutOff || {};
+    const freqs = ['Todos los días', 'Lunes a viernes', 'Cada semana', 'Al hacer check-out'];
+    const fq = st.iaFreq || 'Todos los días';
+    const rutOk = !!(st.iaRutText || '').trim();
+    return {
+      iaOpen: !!st.iaOpen,
+      iaBtnShadow: st.iaOpen ? '0 0 0 3px rgba(124,19,205,.35)' : 'none',
+      iaToggle: () => this.setState(s => ({ iaOpen: !s.iaOpen })),
+      iaClose: () => this.setState({ iaOpen: false }),
+      iaNewChat: () => this.setState({ iaMsgs: [], iaDraft: '', iaTab: 0 }),
+      iaHist: () => this.flash('Historial: 14 conversaciones con Pxsol IA esta semana'),
+      iaTabChat: tab === 0, iaTabRut: tab === 1, iaTabAg: tab === 2,
+      iaTabs: [['Chat', 'message-circle'], ['Rutinas', 'calendar-clock'], ['Agentes', 'bot']].map((t, i) => ({ label: t[0], icon: t[1], fg: i === tab ? '#D20A11' : '#555', rule: i === tab ? '#D20A11' : 'transparent', onClick: () => this.setState({ iaTab: i }) })),
+      iaEmpty: msgs.length === 0,
+      iaMsgs: msgs.map(m => { const me = m[0] === 'me'; return { text: m[1], bot: !me, align: me ? 'flex-end' : 'flex-start', fg: me ? '#fff' : '#0A0A0A', bg: me ? '#0A0A17' : '#F4F4F6', radius: me ? '16px 16px 4px 16px' : '16px 16px 16px 4px' }; }),
+      iaDraft: st.iaDraft || '',
+      onIaDraft: e => this.setState({ iaDraft: e.target.value }),
+      onIaKey: e => { if (e.key === 'Enter') ask(this.state.iaDraft); },
+      iaSend: () => ask(this.state.iaDraft),
+      iaSendBg: (st.iaDraft || '').trim() ? '#D20A11' : '#EE8A8E',
+      iaAgentName: (agentes.find(a => a[0] === sel) || agentes[0])[1],
+      iaChips: Object.keys(answers).map(label => ({ label, onClick: () => ask(label) })),
+      iaRutinas: [...extra, ...rutBase].map(r => { const on = !off[r[0]]; return { title: r[1], when: r[2], agent: r[3], icon: r[4], last: on ? r[5] : 'Pausada', lastFg: on ? '#6B6B75' : '#B3090F',
+        swBg: on ? '#1F8A5B' : '#D2D2D2', swJustify: on ? 'flex-end' : 'flex-start', onToggle: () => this.setState(s => ({ iaRutOff: { ...(s.iaRutOff || {}), [r[0]]: on } })) }; }),
+      iaRutForm: !!st.iaRutForm,
+      iaRutNew: () => this.setState({ iaRutForm: true, iaRutText: '', iaFreq: 'Todos los días' }),
+      iaRutCancel: () => this.setState({ iaRutForm: false }),
+      iaRutText: st.iaRutText || '',
+      onIaRutText: e => this.setState({ iaRutText: e.target.value }),
+      iaFreqs: freqs.map(label => ({ label, fg: label === fq ? '#fff' : '#2B2B33', bg: label === fq ? '#0A0A17' : '#F2F2F4', onClick: () => this.setState({ iaFreq: label }) })),
+      iaRutSaveBg: rutOk ? '#D20A11' : '#EE8A8E',
+      iaRutSave: () => {
+        if (!rutOk) return;
+        const id = 'n' + Date.now();
+        this.setState(s => ({ iaRutForm: false, iaRutExtra: [[id, s.iaRutText.trim(), (s.iaFreq || 'Todos los días') + (s.iaFreq === 'Al hacer check-out' ? '' : ' · 09:00'), 'Pxsol IA', 'sparkles', 'Nueva · corre por primera vez mañana'], ...(s.iaRutExtra || [])] }));
+        this.flash('Rutina creada');
+      },
+      iaAgentes: agentes.map(a => ({ name: a[1], desc: a[2], img: 'assets/agentes/' + a[3] + '.png', st: a[4], stFg: a[4] === 'Activo' ? '#176A46' : '#5A6100', stBg: a[4] === 'Activo' ? '#E4F4EC' : '#E8F07A',
+        border: a[0] === sel ? '#0A0A17' : '#ECECF1', onClick: () => this.setState({ iaAgent: a[0], iaTab: 0 }) }))
+    };
+  }
+  convVals() {
+    const st = this.state;
+    const ch = { wa: ['WhatsApp', 'message-circle', '#25A55F'], web: ['Widget web', 'globe', '#2A6FDB'], ig: ['Instagram', 'camera', '#C03676'], fb: ['Facebook', 'thumbs-up', '#2C6ED8'] };
+    const tag = { ia: ['Asistente IA', '#7C13CD', '#F4ECFD'], rec: ['Recepción', '#113D83', '#E8F2FF'], esp: ['Esperando', '#B3090F', '#FCE2E3'], ok: ['Resuelta', '#176A46', '#E4F4EC'] };
+    const base = [
+      { id: 'c1', name: 'Camila Ferreyra', ini: 'CF', avatar: '#2A6FDB', ch: 'wa', time: '10:42', unread: 2, t: 'esp', phone: '+54 9 261 555 0142', email: 'camila.ferreyra@example.com', pais: 'Argentina',
+        res: [['#11952310', '14 → 16 oct · Doble Superior', 'Cotizada', 'warn']],
+        msgs: [['in', 'Hola! Quería saber si tienen doble con desayuno del 14 al 16 de octubre', '10:31'], ['bot', 'Hola Camila, sí. Para esas fechas tengo Doble Superior con desayuno a ARS 78.200 por noche, cancelación gratis hasta 48 h antes.', '10:31'], ['in', '¿Y el estacionamiento está incluido?', '10:38'], ['bot', 'Sí, el estacionamiento cubierto está incluido. ¿Querés que te mande el link para reservar?', '10:38'], ['in', 'Perfecto. ¿Se puede hacer el check-in más temprano? Llegamos 11 h', '10:42']] },
+      { id: 'c2', name: 'Tomás Bidegain', ini: 'TB', avatar: '#67B09D', ch: 'wa', time: '10:20', unread: 1, t: 'rec', phone: '+54 9 11 555 0198', email: 'tomas.bidegain@example.com', pais: 'Argentina',
+        res: [['#11940001', '22 → 26 sep · Doble 218', 'In House', 'info']],
+        msgs: [['in', 'Buen día, ¿me pueden subir dos toallas a la 218?', '10:12'], ['out', 'Buen día Tomás, ya te las llevan. ¿Necesitás algo más?', '10:15'], ['in', 'No, gracias. ¿A qué hora cierra el desayuno?', '10:20']] },
+      { id: 'c3', name: 'Renata Ovalle', ini: 'RO', avatar: '#C03676', ch: 'web', time: '09:55', unread: 0, t: 'ia', phone: '+54 9 351 555 0177', email: 'renata.ovalle@example.com', pais: 'Argentina',
+        res: [['#11946120', '3 → 5 oct · Suite Junior', 'Confirmada', 'ok']],
+        msgs: [['in', '¿Aceptan mascotas?', '09:52'], ['bot', 'Aceptamos mascotas pequeñas en habitaciones de planta baja, con un cargo de ARS 12.000 por estadía.', '09:52'], ['in', 'Genial, gracias', '09:55']] },
+      { id: 'c4', name: 'Ignacio Peralta', ini: 'IP', avatar: '#8519D9', ch: 'ig', time: '09:31', unread: 1, t: 'esp', phone: '@ignacio.peralta', email: 'ignacio.peralta@example.com', pais: 'Uruguay',
+        res: [],
+        msgs: [['in', 'Hola, llegamos 23:40 desde el aeropuerto. ¿Tienen traslado?', '09:28'], ['bot', 'Tenemos traslado desde el aeropuerto por ARS 24.000. Te paso con recepción para coordinar el horario.', '09:29'], ['in', 'Dale, somos 3 con dos valijas grandes', '09:31']] },
+      { id: 'c5', name: 'Congresos Demo', ini: 'CD', avatar: '#0A0A17', ch: 'wa', time: 'Ayer', unread: 0, t: 'rec', phone: '+54 9 261 555 0110', email: 'eventos@congresosdemo.com', pais: 'Argentina',
+        res: [['Grupo', 'Congreso Nacional de Turismo · 24 hab.', 'Confirmado', 'ok']],
+        msgs: [['in', 'Les mando la planilla final de pasajeros del congreso', 'Ayer 17:10'], ['out', 'Recibida, la importamos hoy y te confirmamos las habitaciones.', 'Ayer 17:24']] },
+      { id: 'c6', name: 'Laura Méndez', ini: 'LM', avatar: '#FF7316', ch: 'fb', time: 'Ayer', unread: 0, t: 'ok', phone: 'Laura Méndez', email: 'laura.mendez@example.com', pais: 'Chile',
+        res: [['#11947088', '10 → 13 oct · Triple', 'Confirmada', 'ok']],
+        msgs: [['in', '¿La triple tiene cuna?', 'Ayer 12:02'], ['bot', 'Sí, te dejamos la cuna armada sin cargo. Ya quedó anotado en tu reserva.', 'Ayer 12:02']] },
+      { id: 'c7', name: 'Hernán Luna', ini: 'HL', avatar: '#95C160', ch: 'web', time: 'Lun', unread: 0, t: 'ok', phone: '+54 9 11 555 0133', email: 'hernan.luna@example.com', pais: 'Argentina',
+        res: [['#11941208', '28 → 30 sep · Doble Ejecutiva', 'Confirmada', 'ok']],
+        msgs: [['in', 'Quiero reservar para el finde largo', 'Lun 18:40'], ['bot', 'Listo Hernán, te mandé el link de pago. La reserva queda confirmada al abonar.', 'Lun 18:41'], ['in', 'Pagado!', 'Lun 18:52']] }
+    ];
+    const extra = st.convExtra || {};
+    const done = st.convDone || {};
+    const took = st.convTook || {};
+    const tabI = st.convTab || 0;
+    const list = base.map(c => ({ ...c, t: done[c.id] ? 'ok' : took[c.id] ? 'rec' : c.t, unread: done[c.id] || c.id === st.convSel ? 0 : c.unread, msgs: [...c.msgs, ...(extra[c.id] || [])] }));
+    const filt = [null, 'esp', 'ia', 'ok'][tabI];
+    const shown = list.filter(c => !filt || c.t === filt);
+    const selId = st.convSel || 'c1';
+    const sel = list.find(c => c.id === selId) || list[0];
+    const send = () => {
+      const txt = (this.state.convDraft || '').trim();
+      if (!txt) return;
+      const now = new Date(); const hh = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
+      this.setState(s => ({ convDraft: '', convTook: { ...(s.convTook || {}), [sel.id]: true }, convExtra: { ...(s.convExtra || {}), [sel.id]: [...((s.convExtra || {})[sel.id] || []), ['out', txt, hh]] } }));
+    };
+    const isHuman = sel.t === 'rec' || sel.t === 'ok';
+    return {
+      isConv: this.state.screen === 'conversaciones',
+      convPending: String(list.filter(c => c.t === 'esp').length),
+      convTabs: ['Todas', 'Esperando', 'Asistente IA', 'Resueltas'].map((label, i) => ({ label, fg: i === tabI ? '#fff' : '#2B2B33', bg: i === tabI ? '#0A0A17' : '#F2F2F4', onClick: () => this.setState({ convTab: i }) })),
+      convList: shown.map(c => ({ name: c.name, ini: c.ini, avatar: c.avatar, time: c.time, unread: c.unread ? String(c.unread) : '', last: c.msgs[c.msgs.length - 1][1],
+        chIcon: ch[c.ch][1], chBg: ch[c.ch][2], tag: tag[c.t][0], tagFg: tag[c.t][1], tagBg: tag[c.t][2], timeFg: c.unread ? '#D20A11' : '#999',
+        bg: c.id === sel.id ? '#FDF2F2' : '#fff', onClick: () => this.setState({ convSel: c.id, convDraft: '' }) })),
+      conv: { name: sel.name, ini: sel.ini, avatar: sel.avatar, channel: ch[sel.ch][0], phone: sel.phone,
+        modeCta: isHuman ? 'Devolver al asistente' : 'Tomar conversación', modeIcon: isHuman ? 'bot' : 'user-round',
+        msgs: sel.msgs.map(m => { const inb = m[0] === 'in'; return { text: m[1], time: m[2], bot: m[0] === 'bot', align: inb ? 'flex-start' : 'flex-end',
+          fg: inb ? '#0A0A0A' : '#fff', bg: inb ? '#fff' : m[0] === 'bot' ? '#2B2B33' : '#D20A11', radius: inb ? '16px 16px 16px 4px' : '16px 16px 4px 16px' }; }),
+        info: [['Canal', ch[sel.ch][0]], ['Teléfono', sel.phone], ['Email', sel.email], ['País', sel.pais], ['Atiende', tag[sel.t][0]]].map(x => ({ k: x[0], v: x[1] })),
+        res: sel.res.length ? sel.res.map(r => ({ id: r[0], d: r[1], st: r[2], fg: r[3] === 'ok' ? '#176A46' : r[3] === 'warn' ? '#7A6600' : '#113D83', bg: r[3] === 'ok' ? '#E4F4EC' : r[3] === 'warn' ? 'rgba(241,194,0,.22)' : '#E8F2FF' }))
+          : [{ id: 'Sin reservas', d: 'Todavía no reservó en el hotel', st: 'Nuevo', fg: '#555', bg: '#F2F2F4' }] },
+      convDraft: st.convDraft || '',
+      onConvDraft: e => this.setState({ convDraft: e.target.value }),
+      onConvKey: e => { if (e.key === 'Enter') send(); },
+      convSend: send,
+      convTake: () => this.setState(s => ({ convTook: { ...(s.convTook || {}), [sel.id]: !isHuman }, convDone: { ...(s.convDone || {}), [sel.id]: false } })),
+      convClose: () => { this.setState(s => ({ convDone: { ...(s.convDone || {}), [sel.id]: true } })); this.flash('Conversación resuelta'); },
+      convTpl: () => this.setState({ convDraft: 'Hola! Te dejo el link para completar tu Web Check-in antes de llegar: hotelinternacional.com/checkin' }),
+      convCotizar: () => this.flash('Cotización enviada con link de pago')
+    };
   }
   omniVals(st) {
     const q = (st.omni || '').trim().toLowerCase();
@@ -4218,7 +4881,7 @@ class Component extends DCLogic {
       const pv = provs[h % provs.length];
       const nombre = toName(b.label);
       const cat = room.category.charAt(0) + room.category.slice(1).toLowerCase();
-      const docN = n => `${30 + n % 9}.${100 + n % 900}.${100 + (n * 7) % 900}`;
+      const docN = n => `${27 + n % 13}.${String(137 + (n * 13) % 850).padStart(3, '0')}.${String(211 + (n * 29) % 770).padStart(3, '0')}`;
       const guest = (title, name, n, born) => ({ title, rows: [['Nombre y Apellido:', name], ['País:', 'Argentina'], ['Provincia:', pv[0]], ['Ciudad:', pv[1]], ['Domicilio:', pv[2]], ['Tipo de Documento:', 'DNI'], ['Número de Documento:', docN(n)], ['Fecha de Nacimiento:', born]].map(r => ({ k: r[0], v: r[1] })) });
       return {
         key: b.key, label: b.label, nombre, idx, nights, total, paid, room, cat,
@@ -4228,7 +4891,7 @@ class Component extends DCLogic {
         nota: notas[b.label] || 'Llegada estimada 14 h. Sin pedidos especiales.',
         wc: wcDone.has(b.label),
         email: nombre.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ /g, '.') + '@correo.com',
-        guests: [guest('Huésped 1', nombre, h, `${10 + h % 18}/0${1 + h % 9}/19${80 + h % 15}`), guest('Huésped 2', isM ? 'Tomás Acuña' : companions[h % companions.length], h * 3, `0${1 + h % 9}/${10 + h % 3}/19${78 + h % 17}`)]
+        guests: [guest('Huésped 1', nombre, h, `${11 + h % 17}/0${1 + h % 9}/19${80 + h % 15}`), guest('Huésped 2', isM ? 'Tomás Acuña' : companions[h % companions.length], h + 137, `0${1 + (h + 4) % 9}/${10 + (h + 1) % 3}/19${77 + (h + 5) % 16}`)]
       };
     };
     const byKey = k => all.find(x => x.key === k);
@@ -4491,7 +5154,7 @@ class Component extends DCLogic {
       inicio: 1, reservas: 1, plano: 1, tarifas: 1, escenarios: 1, canales: 1, acuerdos: 1,
       bandeja: 1, plantillas: 1, rmsdiario: 1, rmsgrilla: 1, directory: 1, tareas: 1,
       posinv: 1, caja: 1, proveedores: 1, facturacion: 1, recaudadoras: 1, analytics: 1,
-      agentes: 1, sitios: 1, limpieza: 1, mantenimiento: 1, rrss: 1, mylinks: 1, cajadiaria: 1, estadohab: 1, ajustesauto: 1,
+      agentes: 1, sitios: 1, limpieza: 1, mantenimiento: 1, rrss: 1, mylinks: 1, cajadiaria: 1, estadohab: 1, ajustesauto: 1, conversaciones: 1, panelconv: 1, emailmkt: 1, kb: 1, cuentasmail: 1, firmas: 1, regconsultas: 1, contactos: 1, crmgrupos: 1, widget: 1, consultas: 1, grupos: 1,
       posmenu: 1, posmesas: 1, posqr: 1, insumos: 1, posdespacho: 1, posroom: 1, mozos: 1,
       rmspuesta: 1, rmsreglas: 1, rmspresu: 1, rmsagente: 1, rmscomp: 1, rmsconfig: 1, rmsplanes: 1,
       adsdist: 1, adsinv: 1, adsfact: 1, mensajes: 1, hptareas: 1, llave: 1
@@ -4499,6 +5162,59 @@ class Component extends DCLogic {
     const T = { ok: ['#176A46', '#E4F4EC'], warn: ['#7A6600', 'rgba(241,194,0,.22)'], bad: ['#B3090F', '#FCE2E3'], info: ['#113D83', '#E8F2FF'], mute: ['#555555', '#F2F2F4'] };
     const K = { blue: ['#2A6FDB', '#F1F6FE', '#CFE0FA'], vio: ['#7C13CD', '#F8F1FE', '#E7D2FA'], ora: ['#E26A00', '#FFF6EE', '#FAD9BC'], amb: ['#B37A00', '#FFFBEA', '#F5E3A3'], red: ['#D20A11', '#FEF3F3', '#F8CFD1'], grn: ['#1F8A5B', '#F1FAF5', '#CBEBD9'] };
     const mods = {
+      emailmkt: { title: 'Email Marketing', sub: 'Campañas por email a tu base de huéspedes: promociones, fechas especiales y recordatorios de reserva.',
+        actions: [['Plantillas', 'layout-template'], ['Nueva campaña', 'plus', 1]],
+        kpis: [['Contactos suscriptos', '8.412', '+214 este mes', 'blue', 'users'], ['Campañas enviadas', '6', 'Septiembre', 'vio', 'send'], ['Tasa de apertura', '41 %', 'Promedio del mes', 'grn', 'mail-open'], ['Clics', '9,8 %', 'Sobre los envíos', 'amb', 'mouse-pointer-click'], ['Reservas atribuidas', '23', 'ARS 4.182.500', 'red', 'calendar-check']],
+        tabs: ['Todas', 'Enviadas', 'Programadas', 'Borradores'],
+        cols: ['CAMPAÑA', 'SEGMENTO', 'ENVÍO', 'DESTINATARIOS', 'APERTURA', 'RESERVAS', 'ESTADO'], grid: '1.8fr 1.3fr 1fr 1fr .8fr .8fr 1fr',
+        rows: [['Finde largo de octubre', 'Huéspedes 2025', '25/09/2026', '6.120', '44 %', '11', ['Enviada', 'ok']], ['Vendimia 2027 · preventa', 'Todos los contactos', '02/10/2026', '8.412', '—', '—', ['Programada', 'info']], ['Te extrañamos', 'Sin estadía hace 1 año', '18/09/2026', '2.340', '36 %', '5', ['Enviada', 'ok']], ['Cumpleaños de septiembre', 'Automática', 'Diaria', '312', '58 %', '4', ['Activa', 'ok']], ['Pre check-in', 'Reservas confirmadas', 'Automática', '486', '72 %', '—', ['Activa', 'ok']], ['Black Friday hotelero', 'Todos los contactos', '—', '—', '—', '—', ['Borrador', 'mute']]] },
+      kb: { title: 'Base de Conocimientos', count: '42', sub: 'Lo que sabe el asistente del hotel. Cada respuesta que carga el equipo la usa el chat del sitio y WhatsApp.',
+        actions: [['Importar desde el sitio', 'download'], ['Nueva respuesta', 'plus', 1]],
+        kpis: [['Respuestas', '42', 'En 8 temas', 'blue', 'brain-circuit'], ['Usadas esta semana', '318', 'Por el asistente', 'vio', 'bot'], ['Sin respuesta', '6', 'Preguntas que no supo contestar', 'red', 'help-circle'], ['Precisión', '94 %', 'Respuestas bien calificadas', 'grn', 'thumbs-up']],
+        tabs: ['Todas', 'Habitaciones', 'Servicios', 'Políticas', 'Ubicación', 'Pendientes'],
+        cols: ['PREGUNTA', 'TEMA', 'USOS 7 D', 'ACTUALIZADA', 'ESTADO'], grid: '2.4fr 1fr .8fr 1fr 1fr',
+        rows: [['¿A qué hora es el check-in y el check-out?', 'Políticas', '64', '12/09/2026', ['Publicada', 'ok']], ['¿Aceptan mascotas?', 'Políticas', '38', '12/09/2026', ['Publicada', 'ok']], ['¿El desayuno está incluido?', 'Servicios', '52', '03/09/2026', ['Publicada', 'ok']], ['¿Tienen estacionamiento?', 'Servicios', '41', '03/09/2026', ['Publicada', 'ok']], ['¿Cómo llego desde el aeropuerto?', 'Ubicación', '29', '28/08/2026', ['Publicada', 'ok']], ['¿La suite tiene bañera?', 'Habitaciones', '11', '—', ['Sin respuesta', 'bad']], ['¿Hacen factura A?', 'Políticas', '9', '—', ['Sin respuesta', 'bad']]] },
+      cuentasmail: { title: 'Cuentas de correo', count: '4', sub: 'Las casillas que el CRM lee y desde las que responde. Todo lo que entra cae en la Bandeja de Entrada con su responsable.',
+        actions: [['Conectar cuenta', 'plus', 1]],
+        cols: ['CUENTA', 'PROVEEDOR', 'ÁREA', 'SIN LEER', 'ÚLTIMA SINCRONIZACIÓN', 'ESTADO'], grid: '1.8fr 1fr 1fr .8fr 1.2fr 1fr',
+        rows: [['reservas@hotelinternacional.com', 'Google', 'Reservas', '31', 'Hace 2 min', ['Conectada', 'ok']], ['recepcion@hotelinternacional.com', 'Google', 'Recepción', '12', 'Hace 2 min', ['Conectada', 'ok']], ['eventos@hotelinternacional.com', 'Microsoft', 'Grupos y eventos', '6', 'Hace 5 min', ['Conectada', 'ok']], ['facturacion@hotelinternacional.com', 'IMAP', 'Administración', '3', 'Hace 1 h', ['Revisar contraseña', 'warn']]] },
+      firmas: { title: 'Firmas', count: '4', sub: 'La firma que va al pie de cada correo, por cuenta o por usuario. Se agrega sola al responder desde la Bandeja de Entrada.',
+        actions: [['Nueva firma', 'plus', 1]],
+        cards: [['Reservas', 'pen-line', [['Predeterminada', 'ok']], [['Cuenta', 'reservas@hotelinternacional.com'], ['Texto', 'Equipo de Reservas · Hotel Internacional'], ['Incluye', 'Logo, teléfono y web']]], ['Recepción', 'pen-line', [['Activa', 'ok']], [['Cuenta', 'recepcion@hotelinternacional.com'], ['Texto', 'Recepción 24 h · +54 261 555 0100'], ['Incluye', 'Teléfono y dirección']]], ['Grupos y eventos', 'pen-line', [['Activa', 'ok']], [['Cuenta', 'eventos@hotelinternacional.com'], ['Texto', 'Laura Méndez · Ejecutiva de eventos'], ['Incluye', 'Logo y link de agenda']]], ['Administración', 'pen-line', [['Borrador', 'mute']], [['Cuenta', 'facturacion@hotelinternacional.com'], ['Texto', 'Administración · CUIT 30-71234567-8'], ['Incluye', 'Datos fiscales']]]] },
+      regconsultas: { title: 'Registro de Consultas', count: '214', sub: 'Todas las consultas que atendió el equipo, por teléfono, mostrador o email, con su resultado. Sirve para medir conversión y motivos de pérdida.',
+        actions: [['Exportar', 'download'], ['Registrar consulta', 'plus', 1]],
+        kpis: [['Consultas del mes', '214', '+12 % vs agosto', 'blue', 'phone-call'], ['Convertidas', '81', '38 % de conversión', 'grn', 'calendar-check'], ['Perdidas', '47', 'Motivo principal: precio', 'red', 'x-circle'], ['Tiempo de atención', '6 min', 'Promedio por consulta', 'amb', 'timer']],
+        tabs: ['Todas', 'Teléfono', 'Mostrador', 'Email', 'WhatsApp'],
+        cols: ['FECHA', 'CONTACTO', 'MEDIO', 'MOTIVO', 'ATENDIÓ', 'RESULTADO'], grid: '1fr 1.5fr 1fr 1.6fr 1.2fr 1fr',
+        rows: [['30/09 10:12', 'Camila Ferreyra', 'Teléfono', 'Disponibilidad 14 → 16 oct', 'Malen Soria', ['Reservó', 'ok']], ['30/09 09:40', 'Hernán Luna', 'Mostrador', 'Late check-out', 'Laura Méndez', ['Resuelta', 'ok']], ['30/09 09:05', 'Viajes Demo S.A.', 'Email', 'Tarifa para grupo de 12', 'Laura Méndez', ['Cotizada', 'warn']], ['29/09 19:22', 'Laura Méndez', 'WhatsApp', 'Cuna en habitación triple', 'Asistente IA', ['Resuelta', 'ok']], ['29/09 17:48', 'Julieta Arce', 'Teléfono', 'Disponibilidad 2 → 4 oct', 'Malen Soria', ['Perdida · precio', 'bad']], ['29/09 16:10', 'Federico Molina', 'Mostrador', 'Factura A de la estadía', 'Recepción', ['Resuelta', 'ok']], ['29/09 12:31', 'Ignacio Peralta', 'Teléfono', 'Traslado desde el aeropuerto', 'Malen Soria', ['Reservó', 'ok']]] },
+      contactos: { title: 'Contactos', count: '8.412', sub: 'Tu base de huéspedes, empresas y agencias, con su historial de estadías y de conversaciones.',
+        actions: [['Importar', 'file-spreadsheet'], ['Segmentos', 'filter'], ['Nuevo contacto', 'plus', 1]],
+        kpis: [['Contactos', '8.412', '+214 este mes', 'blue', 'contact'], ['Huéspedes recurrentes', '1.286', 'Más de una estadía', 'vio', 'repeat'], ['Empresas', '146', 'Con acuerdo corporativo', 'amb', 'building-2'], ['Suscriptos a email', '6.980', '83 % de la base', 'grn', 'mail']],
+        tabs: ['Todos', 'Huéspedes', 'Empresas', 'Agencias'],
+        cols: ['CONTACTO', 'EMAIL', 'PAÍS', 'ESTADÍAS', 'ÚLTIMA ESTADÍA', 'GASTO TOTAL', 'TIPO'], grid: '1.4fr 1.8fr .8fr .7fr 1fr 1fr .9fr',
+        rows: [['Camila Ferreyra', 'camila.ferreyra@example.com', 'Argentina', '4', '22/09/2026', 'ARS 612.800', ['Huésped', 'info']], ['Tomás Bidegain', 'tomas.bidegain@example.com', 'Argentina', '2', '22/09/2026', 'ARS 318.400', ['Huésped', 'info']], ['Renata Ovalle', 'renata.ovalle@example.com', 'Argentina', '1', '03/10/2026', 'ARS 164.200', ['Huésped', 'info']], ['Andina Servicios S.A.', 'viajes@andinaservicios.com', 'Argentina', '38', '18/09/2026', 'ARS 5.920.000', ['Empresa', 'warn']], ['Viajes Demo S.A.', 'ventas@viajesdemo.com', 'Argentina', '61', '20/09/2026', 'ARS 9.144.600', ['Agencia', 'ok']], ['Laura Méndez', 'laura.mendez@example.com', 'Chile', '3', '10/10/2026', 'ARS 402.900', ['Huésped', 'info']]] },
+      panelconv: { title: 'Panel de Conversaciones', sub: 'Cómo viene la atención por chat: cuántas conversaciones entraron, cuántas resolvió el asistente y cuánto tarda el equipo en responder.',
+        actions: [['Ir a Conversaciones', 'message-circle', 1]],
+        kpis: [['Conversaciones hoy', '64', '+18 % vs ayer', 'blue', 'message-circle'], ['Resueltas por el asistente', '41', '64 % sin pasar a recepción', 'vio', 'bot'], ['Esperando respuesta', '4', 'La más vieja hace 6 min', 'red', 'clock'], ['Tiempo de respuesta', '2 min 40 s', 'Promedio del equipo', 'grn', 'timer'], ['Reservas desde el chat', '9', 'ARS 1.842.600', 'amb', 'calendar-check']],
+        tabs: ['Hoy', '7 días', '30 días'],
+        cols: ['CANAL', 'CONVERSACIONES', 'ASISTENTE', 'EQUIPO', 'RESERVAS', 'RESPUESTA'], grid: '1.4fr 1fr 1fr 1fr 1fr 1fr',
+        rows: [['WhatsApp', '38', '24', '14', '6', ['1 min 50 s', 'ok']], ['Widget web', '17', '13', '4', '2', ['2 min 10 s', 'ok']], ['Instagram', '6', '3', '3', '1', ['4 min 30 s', 'warn']], ['Facebook', '3', '1', '2', '0', ['6 min', 'warn']]] },
+      widget: { title: 'Widget web', sub: 'El chat que aparece en tu sitio. Responde con la Base de Conocimientos, cotiza con el motor y deriva a recepción cuando hace falta.',
+        actions: [['Copiar código', 'code'], ['Vista previa', 'eye'], ['Guardar cambios', 'check', 1]],
+        kpis: [['Visitas con chat abierto', '1.126', 'Últimos 30 días', 'blue', 'mouse-pointer-click'], ['Conversaciones', '412', '37 % de las aperturas', 'vio', 'message-circle'], ['Cotizaciones', '138', 'Con tarifa del motor', 'amb', 'calculator'], ['Reservas', '31', 'ARS 5.604.000', 'grn', 'calendar-check']],
+        cards: [['Apariencia', 'palette', [['Activo', 'ok']], [['Color', 'Rojo del hotel'], ['Posición', 'Abajo a la derecha'], ['Saludo', 'Hola, ¿en qué te ayudo?']]], ['Horario', 'clock', [['24 h', 'info']], [['Asistente', 'Siempre'], ['Recepción', '8 a 23 h'], ['Fuera de horario', 'Toma los datos']]], ['Idiomas', 'languages', [['3 activos', 'info']], [['Español', 'Principal'], ['Inglés', 'Automático'], ['Portugués', 'Automático']]], ['Derivación', 'user-round', [['Activo', 'ok']], [['Deriva a', 'Recepción'], ['Si pide', 'Hablar con alguien'], ['Aviso', 'Por Conversaciones']]], ['Sitios', 'globe', [['2 sitios', 'mute']], [['Sitio principal', 'hotelinternacional.com'], ['Landing', 'promos.hotelinternacional.com'], ['Estado', 'Instalado']]], ['Motor de reservas', 'calendar-days', [['Conectado', 'ok']], [['Cotiza', 'Tarifa del día'], ['Link de pago', 'Sí'], ['Moneda', 'ARS']]]] },
+      consultas: { title: 'Consultas', count: '68', sub: 'Pedidos de presupuesto que entran por el sitio, WhatsApp, teléfono o las OTA. Cada una con su responsable y su estado hasta que se convierte en reserva.',
+        actions: [['Registro de Consultas', 'phone-call'], ['Nueva consulta', 'plus', 1]],
+        kpis: [['Abiertas', '68', '12 entraron hoy', 'blue', 'help-circle'], ['Sin responsable', '9', 'Asignalas antes de las 12 h', 'red', 'user-x'], ['Cotizadas', '31', 'Esperando respuesta del huésped', 'amb', 'calculator'], ['Convertidas este mes', '47', 'ARS 9.428.300', 'grn', 'calendar-check'], ['Tasa de conversión', '38 %', '+6 pts vs agosto', 'vio', 'trending-up']],
+        tabs: ['Todas 68', 'Nuevas 12', 'Cotizadas 31', 'Seguimiento 16', 'Ganadas 47', 'Perdidas 14'],
+        cols: ['CONSULTA', 'CONTACTO', 'FECHAS', 'PAX', 'CANAL', 'RESPONSABLE', 'ESTADO'], grid: '.8fr 1.5fr 1.3fr .6fr 1fr 1.2fr 1fr',
+        rows: [['#C-8841', 'Camila Ferreyra', '14 → 16 oct', '2', 'Sitio web', 'Malen Soria', ['Nueva', 'info']], ['#C-8840', 'Congresos Demo', '30 sep → 1 oct', '40', 'Email', 'Laura Méndez', ['Cotizada', 'warn']], ['#C-8839', 'Ignacio Peralta', '3 → 5 oct', '3', 'WhatsApp', 'Malen Soria', ['Seguimiento', 'warn']], ['#C-8838', 'Laura Méndez', '10 → 13 oct', '4', 'Teléfono', 'Sin asignar', ['Nueva', 'bad']], ['#C-8836', 'Viajes Demo S.A.', '20 → 24 oct', '12', 'Email', 'Laura Méndez', ['Cotizada', 'warn']], ['#C-8833', 'Hernán Luna', '28 → 30 sep', '2', 'Widget web', 'Asistente IA', ['Ganada', 'ok']], ['#C-8830', 'Julieta Arce', '2 → 4 oct', '2', 'Booking.com', 'Malen Soria', ['Perdida', 'mute']]] },
+      grupos: { title: 'Grupos y Eventos', count: '6', sub: 'Bloqueos de cupo para grupos, congresos y eventos, con su lista de pasajeros, fecha de liberación y cuenta maestra.',
+        actions: [['Importar pasajeros', 'file-spreadsheet'], ['Nuevo grupo', 'plus', 1]],
+        kpis: [['Grupos activos', '6', '3 llegan esta semana', 'blue', 'users-round'], ['Habitaciones bloqueadas', '58', 'Del 28/9 al 24/10', 'vio', 'bed-double'], ['Pickup del cupo', '71 %', '41 de 58 con pasajero', 'grn', 'trending-up'], ['A liberar', '9', 'Vencen el 27/9', 'red', 'unlock'], ['Facturado en grupos', 'ARS 12,4 M', 'Cuenta maestra', 'amb', 'banknote']],
+        tabs: ['Activos', 'Próximos', 'Finalizados'],
+        cols: ['GRUPO', 'TIPO', 'FECHAS', 'CUPO', 'PICKUP', 'LIBERACIÓN', 'ESTADO'], grid: '1.8fr 1fr 1.2fr .7fr .9fr 1fr 1fr',
+        rows: [['Congreso Nacional de Turismo', 'Evento', '30 sep → 1 oct', '24 hab.', '22 / 24', '23/09/2026', ['Confirmado', 'ok']], ['Viajes Demo · Ruta del Vino', 'Tour operador', '3 → 6 oct', '12 hab.', '9 / 12', '27/09/2026', ['A liberar', 'warn']], ['Boda Toledo · Acuña', 'Social', '10 → 12 oct', '8 hab.', '8 / 8', '01/10/2026', ['Completo', 'ok']], ['Andes Travel Group', 'Mayorista', '14 → 18 oct', '6 hab.', '2 / 6', '07/10/2026', ['Cotizado', 'info']], ['Feria de Vinos de Altura', 'Evento', '3 → 4 oct', '5 hab.', '0 / 5', '28/09/2026', ['Tentativo', 'mute']], ['Equipo de rugby juvenil', 'Deportivo', '22 → 24 oct', '3 hab.', '0 / 3', '15/10/2026', ['Tentativo', 'mute']]] },
       posmenu: { title: 'Carta / Menú', count: '4', sub: 'Menús activos del hotel con categorías, platos y precios. Los huéspedes los ven desde la habitación, la web o la app.',
         actions: [['QR del punto de venta', 'qr-code'], ['Importar del PMS', 'download'], ['Nuevo menú', 'plus', 1]],
         kpis: [['Menús activos', '4', 'Restó, room service, bar y desayuno', 'blue', 'book-open'], ['Ítems publicados', '86', '12 con foto nueva este mes', 'vio', 'utensils'], ['Categorías', '14', 'Entradas a postres', 'ora', 'folder-open'], ['Más pedido', 'Milanesa', '214 pedidos en 30 días', 'amb', 'star'], ['Sin stock', '3', 'Se ocultan solos de la carta', 'red', 'alert-triangle']],
@@ -4594,6 +5310,7 @@ class Component extends DCLogic {
         cols: ['RESERVA', 'HUÉSPED', 'CHECK-IN', 'NOCHES', 'MONTO', 'COMISIÓN', 'ESTADO'], grid: '1fr 1.5fr 1fr .7fr 1fr 1fr 1fr',
         rows: [['#11946476', 'Federico Molina', '25/09/2026', '2', 'ARS 189.800', 'ARS 15.900', ['Facturada', 'ok']], ['#11944653', 'Valeria Castro', '28/09/2026', '2', 'ARS 204.600', 'ARS 17.200', ['Facturada', 'ok']], ['#11941208', 'Hernán Luna', '14/09/2026', '3', 'ARS 254.700', 'ARS 21.400', ['Facturada', 'ok']], ['#11939870', 'Laura Méndez', '11/09/2026', '4', 'ARS 377.600', 'ARS 31.700', ['Facturada', 'ok']], ['#11937415', 'Julieta Arce', '06/09/2026', '1', 'ARS 84.900', 'ARS 7.100', ['Nota de crédito', 'warn']], ['#11935002', 'Ignacio Peralta', '02/09/2026', '2', 'ARS 169.800', 'ARS 14.300', ['Facturada', 'ok']]] }
     };
+    if (!mods.crmgrupos) mods.crmgrupos = mods.grupos;
     const mRaw = mods[screen];
     const cellOf = (c, i) => Array.isArray(c)
       ? { v: c[0], fg: T[c[1]][0], bg: T[c[1]][1], w: 500, pad: '5px 12px' }
@@ -4795,6 +5512,9 @@ class Component extends DCLogic {
       erpGrid: (erpKeys[screen] || {}).grid,
       isAnalytics: screen === 'analytics',
       isMod: !!mod,
+      ...this.convVals(),
+      ...this.iaVals(),
+      ...this.iaExtraVals(),
       isAjustes: screen === 'ajustesauto',
       mod: mod || { actions: [], kpis: [], tabs: [], dark: [], steps: [], cards: [], cols: [], rows: [] },
       isAgentes: screen === 'agentes',

@@ -6,6 +6,16 @@ acá, existe: se usa la real, no se maqueta una nueva.
 Catalogado abriendo cada archivo, el **22 sep 2026**. Origen: export de Claude Design
 `PMS Pxsol Hoteles.zip`.
 
+**Actualizado el 8 oct 2026** con `PMS Pxsol Hoteles` (Downloads, 8/10): **sólo cambió el `11`**
+(505 → 593 KB). Suma el **panel lateral de Pxsol IA**: botón «Pxsol IA» en la topbar (al lado de
+Soporte) que despliega a la derecha un panel blanco con «Abrir historial», «Nuevo chat», saludo
+«Hola, <nombre> · ¿Por dónde empezamos?», caja de mensaje con selector de agente, sugerencias
+(¿Qué podés hacer?, Consultar reservas, Cambiar fechas, Crear tareas operativas, Redactar contenido
+de hotel), tarjeta de video «El primer hotel agéntico de Argentina» y pestañas **Chat · Rutinas ·
+Agentes**. Se abre sobre cualquier `screen` agregando `iaOpen: true` al `state` inicial (no viene
+en el estado por defecto). Estado interno: `iaTab`, `iaMsgs`, `iaDraft`, `iaRut*`, `iaExpand`.
+⚠️ El saludo dice **«<nombre>»**: para una pieza pública conviene revisar si va ese nombre.
+
 **Actualizado por tercera vez el 23 sep 2026 (noche)** con `PMS Pxsol Hoteles (3)`: sólo cambió
 el `11` (430 → 505 KB). Suma, **transcrito de los Jams del PMS real** que se pasó, lo que el
 video del Plano había recreado: «Ver» desplegado (Ocultar, Sin asignar, Huéspedes, Ingresos,
