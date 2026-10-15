@@ -7,6 +7,25 @@ description: Sistema de diseño, motion y pantallas de Pxsol. Usar SIEMPRE que e
 
 **No improvises la marca. Todo está en un repo, y hay que leerlo antes de empezar.**
 
+## Primero, la mirada: símbolos, no fotos literales
+
+Pedido para **todo** lo que hagamos (landing, gráfica, video, mail, lo que sea):
+
+> *Lo simbólico apela a lo emocional, al recuerdo, a lo directo, sin tener que mostrar una foto
+> literal.*
+
+Antes de abrir Figma o escribir código:
+
+1. **El beneficio en una frase con un verbo** → ese verbo es el movimiento («caen reservas»).
+2. **El mundo simbólico del contexto** → sus **colores** (celeste = mar, beige = arena) y sus
+   **objetos** reconocibles (sombrero de paja, anteojos, estrella de mar).
+3. **Una tabla símbolo → significado.** Lo que no tiene significado, sobra.
+4. **Color, objetos y movimiento cuentan la misma historia.** Pocos elementos, mucho aire,
+   un mensaje grande y legible.
+
+Método completo, anti-patrones y el caso aprobado (landing de temporada, oct 2026):
+**`sistema/MIRADA-SIMBOLICA.md`**. La mirada decide *qué* contar; los tokens, *cómo*.
+
 ## Dónde está
 
 En este mismo repo, carpeta **`sistema-pxsol/`** (copia del repo de diseño,
@@ -17,6 +36,7 @@ Para un **video de producto con pantallas del PMS**, además, cargar la skill
 
 ## Leer antes de diseñar o animar nada, en este orden
 
+0. **`sistema/MIRADA-SIMBOLICA.md`** — cómo pensar la pieza (ver arriba).
 1. **`CLAUDE.md`** — qué es el repo, sus reglas duras y cómo se agrega una pantalla.
 2. **`sistema/tokens.md`** — colores, tipografía, escalas, motion y **PROHIBICIONES**. Su §6
    marca qué conflictos siguen abiertos: si el trabajo toca uno, **preguntar, no elegir**.

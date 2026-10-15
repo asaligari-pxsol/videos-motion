@@ -14,6 +14,24 @@ de una pieza viven en el repo de esa pieza.
 
 ---
 
+## La mirada: pensar en símbolos, no en fotos literales
+
+**Antes de diseñar cualquier pieza —landing, gráfica, video, lo que sea— leer
+`/sistema/MIRADA-SIMBOLICA.md`.** Es cómo quiere Diseño que pensemos todo (15/10/2026):
+
+> *Lo simbólico apela a lo emocional, al recuerdo, a lo directo, sin tener que mostrar una foto
+> literal.*
+
+En una línea: **color, objetos y movimiento son símbolos que cuentan la misma historia.** Fondo
+celeste y arena = playa; sombrero, anteojos y estrella de mar = vacaciones; las reservas **caen**
+porque con Pxsol caen muchas reservas. El motion también es símbolo: se busca **el verbo del
+beneficio** y se lo convierte en física. El caso de referencia aprobado es la landing de
+temporada, documentada en ese archivo.
+
+La mirada decide **qué** contar; los tokens siguen decidiendo **cómo** se ve y se mueve.
+
+---
+
 ## Regla dura: si existe la pantalla real, se usa la pantalla real
 
 **No se inventan mockups de producto.** Ni pantallas, ni íconos, ni datos, ni logos.
