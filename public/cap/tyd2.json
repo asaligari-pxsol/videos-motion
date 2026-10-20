@@ -1,0 +1,17 @@
+{
+ "escenario": "tyd2",
+ "shots": [
+  "grilla",
+  "tooltip",
+  "editando",
+  "aplicado"
+ ],
+ "rects": {
+  "btnMasiva": {
+   "x": 1689,
+   "y": 118,
+   "w": 191,
+   "h": 46
+  }
+ }
+}

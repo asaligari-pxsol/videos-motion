@@ -120,6 +120,13 @@ patrones y datos del PMS, y **se declara al entregar** para que producto la conf
 hicieron Web Check-in y Ajustes automáticos (producto las aprobó). No vale para pantallas que sí
 existen.
 
+**Cuando producto pasa un prototipo** (Claude Design, PRD), es el desarrollo de la interfaz y no el
+diseño final: se recrea en el cromo real **con la estética del PMS** (Inter en su escala, sin
+etiquetas de 9–10 px, botones con verbo claro, tildes) y se anotan las correcciones arriba del
+módulo. Caso: Tarifas y Disponibilidad v2 de Producto (20/10), en `scripts/recreadas/tyd2.mjs`,
+escenario `tyd2`. La versión de celular sigue el paradigma del PRD (carrusel de días + tarjetas
+por habitación), no la tabla achicada: `npx tsx scripts/tyd2-mobile.mjs` + captura a 3x.
+
 ---
 
 ## 6 · Render y entrega
