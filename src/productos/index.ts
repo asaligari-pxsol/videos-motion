@@ -8,4 +8,5 @@ import { RMS } from "./rms";
 import { HUESPED } from "./huesped";
 import { PXSOLIA } from "./pxsolia";
 import { WEBADS } from "./web";
-export const PRODUCTOS: Video[] = [CRM, MOTOR, CHANNEL, RMS, HUESPED, PXSOLIA, WEBADS, ERPPOS];
+import { MOTOR_HUESPED, MOTOR_PROMOS, MOTOR_TEASER } from "./motorserie";
+export const PRODUCTOS: Video[] = [CRM, MOTOR, CHANNEL, RMS, HUESPED, PXSOLIA, WEBADS, ERPPOS, MOTOR_HUESPED, MOTOR_PROMOS, MOTOR_TEASER];

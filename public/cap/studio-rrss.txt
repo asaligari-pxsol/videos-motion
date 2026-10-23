@@ -1,0 +1,69 @@
+977,21,63,19 EMPRESA
+957,44,157,20 Hotel Bahía Serena
+1163,21,124,19 ESTABLECIMIENTO
+1143,44,157,20 Hotel Bahía Serena
+1398,21,116,19 PUNTO DE VENTA
+1378,44,88,20 Recepción
+1779,14,43,26 253
+41,133,30,16 CRM
+78,92,15,15 72
+27,204,58,16 Reservas
+65,163,28,15 1473
+26,274,61,16 Operaci…
+25,345,63,16 Marketing
+25,415,62,16 Adminis…
+27,486,58,16 Servicios
+42,556,29,16 RMS
+24,627,65,16 Huesped+
+31,697,50,16 Pxsol IA
+26,768,60,16 Hotel Ads
+191,130,42,24 Inicio
+299,130,78,24 Contenido
+443,130,82,24 Calendario
+590,130,65,24 Analítica
+721,130,47,24 Marca
+834,130,63,24 Cuentas
+167,220,72,41 2 / 2
+167,271,146,19 Cuentas conectadas
+609,220,37,41 14
+609,271,133,19 Piezas en el banco
+1051,220,22,41 6
+1051,271,94,19 Programadas
+1493,220,43,41 23
+1493,271,78,19 Publicadas
+142,344,241,32 Próximas publicaciones
+237,420,256,21 Desayuno buffet para disfrutar
+260,448,68,22 Instagram
+348,448,80,22 Hoy · 09:30
+1363,435,82,17 Programada
+237,509,262,21 Escapada de verano · 3 noches
+260,537,68,22 Instagram
+348,537,104,22 Mañana · 18:00
+1363,524,82,17 Programada
+237,598,232,21 Te esperamos en recepción
+260,626,67,22 Facebook
+348,626,94,22 Jue 24 · 11:00
+1386,613,59,17 Borrador
+142,690,253,32 Publicado recientemente
+159,858,210,20 Bienvenida con una sonrisa
+159,888,66,17 Instagram
+237,888,78,17 Hace 2 días
+179,917,36,21 1.842
+251,917,23,21 156
+610,858,188,20 Tu frigobar, listo al llegar
+610,888,66,17 Instagram
+688,888,78,17 Hace 5 días
+630,917,36,21 1.203
+702,917,17,21 98
+1062,858,231,20 Check-in exprés desde el celu
+1062,888,65,17 Facebook
+1139,888,78,17 Hace 8 días
+1082,917,25,21 742
+1142,917,14,21 41
+1525,361,81,30 Cuentas
+1581,411,81,20 Instagram
+1581,437,131,17 @hotel.bahiaserena
+1783,424,70,16 Conectada
+1581,476,80,20 Facebook
+1581,503,126,17 Hotel Bahía Serena
+1783,490,70,16 Conectada

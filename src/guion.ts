@@ -58,6 +58,16 @@ export type Paso = {
   seccion?: string | null;
   /** Placa de marca a cuadro completo. */
   placa?: Placa;
+  /**
+   * Titular de venta al costado de la ventana (assets del Motor, 05/10/2026): reemplaza al
+   * subtítulo cuando el video va sin locución. Va del lado opuesto a `lado`. Se hereda como `sub`.
+   */
+  tit?: { k?: string; t: string; e?: string } | null;
+  /**
+   * Módulo a resaltar (px de UI) sin cortar la pantalla (corrección, 05/10/2026): el
+   * resto se oscurece y el módulo se levanta agrandado sobre la ventana completa.
+   */
+  foco?: Rect;
 };
 
 export type Placa =
@@ -72,7 +82,11 @@ export type Placa =
   | { tipo: "cierre"; titulo: string; enfasis?: string }
   | { tipo: "ademas"; titulo: string; items: { t: string; d: string }[] };
 
-export type Video = { id: string; titulo: string; pasos: Paso[] };
+export type Video = {
+  id: string; titulo: string; pasos: Paso[];
+  /** false: el texto de `sub` es sólo locución (voz en off + SRT), no se dibuja en pantalla. */
+  subEnPantalla?: boolean;
+};
 
 export const s = (seg: number) => Math.round(seg * 30);
 
@@ -89,6 +103,7 @@ export type PasoResuelto = Paso & {
   subR: string | null;
   seccionR: string | null;
   ladoR: Lado;
+  titR: { k?: string; t: string; e?: string } | null;
 };
 
 export const resolver = (pasos: Paso[], personas = false): PasoResuelto[] => {
@@ -97,16 +112,18 @@ export const resolver = (pasos: Paso[], personas = false): PasoResuelto[] => {
   let camSq: Rect | "full" = "full";
   let sub: string | null = null;
   let sec: string | null = null;
+  let tit: PasoResuelto["titR"] = null;
   return pasos.map((p, i) => {
     if (p.cam !== undefined) { cam = p.cam; camSq = p.camSq ?? p.cam; }
     else if (p.camSq !== undefined) camSq = p.camSq;
     if (p.sub !== undefined) sub = p.sub;
     if (p.seccion !== undefined) sec = p.seccion;
+    if (p.tit !== undefined) tit = p.tit;
     const foto = personas ? p.foto : undefined;
     const r: PasoResuelto = {
       ...p, i, desde: t, hasta: t + p.dur, subR: p.placa ? null : sub,
       camR: foto?.cam ?? cam, camSqR: foto?.camSq ?? foto?.cam ?? camSq,
-      seccionR: p.placa ? null : sec, ladoR: foto ? foto.lado ?? "der" : p.lado ?? "todo",
+      seccionR: p.placa ? null : sec, titR: p.placa ? null : tit, ladoR: foto ? foto.lado ?? "der" : p.lado ?? "todo",
       foto,
     };
     t += p.dur;

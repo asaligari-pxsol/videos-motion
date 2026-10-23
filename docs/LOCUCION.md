@@ -410,3 +410,47 @@ Español rioplatense, con voseo. Si una línea no entra leída con calma en su t
 | 01:25 | 01:27 | Y del lado del ERP, las cuentas de tus proveedores… |
 | 01:27 | 01:32 | …con saldos, vencimientos y lo que ya está vencido. |
 | 01:32 | 01:37 | [placa] Salón, cocina y administración, en un solo sistema. · Hablá con tu asesor comercial. |
+
+## Motor de Reservas · El huésped reserva — 00:44
+
+| Desde | Hasta | Texto |
+|---|---|---|
+| 00:00 | 00:04 | [placa] Tu huésped reserva directo con vos. |
+| 00:04 | 00:08 | Tu web, con tu marca, tus fotos y tus tarifas. |
+| 00:08 | 00:12 | El huésped elige las fechas y carga su código. |
+| 00:12 | 00:16 | Ve cada habitación con el descuento ya aplicado. |
+| 00:16 | 00:20 | Elige la tarifa que prefiere y reserva. |
+| 00:20 | 00:24 | Completa sus datos y paga online, en el momento. |
+| 00:24 | 00:28 | Reserva confirmada, directo con tu hotel. |
+| 00:28 | 00:32 | Y la reserva entra sola a tu PMS. |
+| 00:32 | 00:38 | [placa] Todo, en tu propia web. |
+| 00:38 | 00:44 | [placa] Tu huésped reserva directo con vos. · Hablá con tu asesor comercial. |
+
+## Motor de Reservas · Tus promociones — 00:50
+
+| Desde | Hasta | Texto |
+|---|---|---|
+| 00:00 | 00:04 | [placa] Tus promociones, en tu propia web. |
+| 00:04 | 00:10 | Desde Pxsol armás las promociones de tu motor. |
+| 00:10 | 00:14 | En Promociones y Vouchers ves todo lo que está activo. |
+| 00:14 | 00:18 | Creás promociones, vouchers, anuncios o paquetes. |
+| 00:18 | 00:22 | O arrancás desde una plantilla, como un código promocional. |
+| 00:22 | 00:26 | Le ponés nombre, descuento y vigencia. |
+| 00:26 | 00:30 | Y queda activa en tu motor de reservas. |
+| 00:30 | 00:34 | En tu web, el huésped carga el código… |
+| 00:34 | 00:38 | …y ve el descuento en cada habitación. |
+| 00:38 | 00:44 | [placa] Una promo para cada momento. |
+| 00:44 | 00:50 | [placa] Tus promociones, en tu propia web. · Hablá con tu asesor comercial. |
+
+## Motor de Reservas · Teaser — 00:28
+
+| Desde | Hasta | Texto |
+|---|---|---|
+| 00:00 | 00:04 | [placa] Reservas directas, en tu propia web. |
+| 00:04 | 00:07 | Creás tu promoción en Pxsol… |
+| 00:07 | 00:10 | …tu huésped la usa en tu web… |
+| 00:10 | 00:13 | …ve el descuento… |
+| 00:13 | 00:16 | …paga online… |
+| 00:16 | 00:19 | …y reserva directo con tu hotel. |
+| 00:19 | 00:22 | La reserva entra sola a tu PMS. |
+| 00:22 | 00:28 | [placa] Reservas directas, en tu propia web. · Hablá con tu asesor comercial. |

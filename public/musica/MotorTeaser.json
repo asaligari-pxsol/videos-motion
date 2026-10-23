@@ -1,0 +1,86 @@
+{
+ "fps": 30,
+ "total": 840,
+ "pasos": [
+  {
+   "desde": 0,
+   "hasta": 120,
+   "img": null,
+   "placa": "intro",
+   "trans": null,
+   "clic": null,
+   "x": null,
+   "tit": false
+  },
+  {
+   "desde": 120,
+   "hasta": 210,
+   "img": "motor-codigo",
+   "placa": null,
+   "trans": "fade",
+   "clic": 195,
+   "x": 1772.5,
+   "tit": true
+  },
+  {
+   "desde": 210,
+   "hasta": 300,
+   "img": "motor-sitioLleno",
+   "placa": null,
+   "trans": "fade",
+   "clic": 285,
+   "x": 1519,
+   "tit": true
+  },
+  {
+   "desde": 300,
+   "hasta": 390,
+   "img": "motor-resultados",
+   "placa": null,
+   "trans": "fade",
+   "clic": null,
+   "x": null,
+   "tit": true
+  },
+  {
+   "desde": 390,
+   "hasta": 480,
+   "img": "motor-checkout",
+   "placa": null,
+   "trans": "fade",
+   "clic": 465,
+   "x": 1385,
+   "tit": true
+  },
+  {
+   "desde": 480,
+   "hasta": 570,
+   "img": "motor-confirmada",
+   "placa": null,
+   "trans": "fade",
+   "clic": null,
+   "x": null,
+   "tit": true
+  },
+  {
+   "desde": 570,
+   "hasta": 660,
+   "img": "motor-reservas",
+   "placa": null,
+   "trans": "fade",
+   "clic": null,
+   "x": 1016,
+   "tit": true
+  },
+  {
+   "desde": 660,
+   "hasta": 840,
+   "img": null,
+   "placa": "cierre",
+   "trans": null,
+   "clic": null,
+   "x": null,
+   "tit": false
+  }
+ ]
+}

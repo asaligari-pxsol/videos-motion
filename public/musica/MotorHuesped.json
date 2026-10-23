@@ -1,0 +1,106 @@
+{
+ "fps": 30,
+ "total": 1320,
+ "pasos": [
+  {
+   "desde": 0,
+   "hasta": 120,
+   "img": null,
+   "placa": "intro",
+   "trans": null,
+   "clic": null,
+   "x": null,
+   "tit": false
+  },
+  {
+   "desde": 120,
+   "hasta": 240,
+   "img": "motor-sitio",
+   "placa": null,
+   "trans": "fade",
+   "clic": 225,
+   "x": 420,
+   "tit": true
+  },
+  {
+   "desde": 240,
+   "hasta": 360,
+   "img": "motor-sitioLleno",
+   "placa": null,
+   "trans": "fade",
+   "clic": 345,
+   "x": 1519,
+   "tit": true
+  },
+  {
+   "desde": 360,
+   "hasta": 480,
+   "img": "motor-resultados",
+   "placa": null,
+   "trans": "fade",
+   "clic": null,
+   "x": null,
+   "tit": true
+  },
+  {
+   "desde": 480,
+   "hasta": 600,
+   "img": "motor-resultados",
+   "placa": null,
+   "trans": null,
+   "clic": 585,
+   "x": 1525,
+   "tit": true
+  },
+  {
+   "desde": 600,
+   "hasta": 720,
+   "img": "motor-checkout",
+   "placa": null,
+   "trans": "fade",
+   "clic": 705,
+   "x": 1385,
+   "tit": true
+  },
+  {
+   "desde": 720,
+   "hasta": 840,
+   "img": "motor-confirmada",
+   "placa": null,
+   "trans": "fade",
+   "clic": null,
+   "x": null,
+   "tit": true
+  },
+  {
+   "desde": 840,
+   "hasta": 960,
+   "img": "motor-reservas",
+   "placa": null,
+   "trans": "fade",
+   "clic": null,
+   "x": 1016,
+   "tit": true
+  },
+  {
+   "desde": 960,
+   "hasta": 1140,
+   "img": null,
+   "placa": "ademas",
+   "trans": null,
+   "clic": null,
+   "x": null,
+   "tit": false
+  },
+  {
+   "desde": 1140,
+   "hasta": 1320,
+   "img": null,
+   "placa": "cierre",
+   "trans": null,
+   "clic": null,
+   "x": null,
+   "tit": false
+  }
+ ]
+}

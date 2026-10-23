@@ -1,0 +1,126 @@
+{
+ "fps": 30,
+ "total": 1500,
+ "pasos": [
+  {
+   "desde": 0,
+   "hasta": 120,
+   "img": null,
+   "placa": "intro",
+   "trans": null,
+   "clic": null,
+   "x": null,
+   "tit": false
+  },
+  {
+   "desde": 120,
+   "hasta": 210,
+   "img": "motor-inicio",
+   "placa": null,
+   "trans": null,
+   "clic": 195,
+   "x": 56,
+   "tit": true
+  },
+  {
+   "desde": 210,
+   "hasta": 300,
+   "img": "motor-fly",
+   "placa": null,
+   "trans": null,
+   "clic": 285,
+   "x": 274.5,
+   "tit": true
+  },
+  {
+   "desde": 300,
+   "hasta": 420,
+   "img": "motor-promos",
+   "placa": null,
+   "trans": "fade",
+   "clic": 405,
+   "x": 1799,
+   "tit": true
+  },
+  {
+   "desde": 420,
+   "hasta": 540,
+   "img": "motor-queCrear",
+   "placa": null,
+   "trans": "panel",
+   "clic": null,
+   "x": null,
+   "tit": true
+  },
+  {
+   "desde": 540,
+   "hasta": 660,
+   "img": "motor-plantillas",
+   "placa": null,
+   "trans": "fade",
+   "clic": 645,
+   "x": 861,
+   "tit": true
+  },
+  {
+   "desde": 660,
+   "hasta": 780,
+   "img": "motor-codigo",
+   "placa": null,
+   "trans": "fade",
+   "clic": 765,
+   "x": 1772.5,
+   "tit": true
+  },
+  {
+   "desde": 780,
+   "hasta": 900,
+   "img": "motor-promosOk",
+   "placa": null,
+   "trans": "fade",
+   "clic": null,
+   "x": 1016,
+   "tit": true
+  },
+  {
+   "desde": 900,
+   "hasta": 1020,
+   "img": "motor-sitioLleno",
+   "placa": null,
+   "trans": "fade",
+   "clic": 1005,
+   "x": 1519,
+   "tit": true
+  },
+  {
+   "desde": 1020,
+   "hasta": 1140,
+   "img": "motor-resultados",
+   "placa": null,
+   "trans": "fade",
+   "clic": null,
+   "x": null,
+   "tit": true
+  },
+  {
+   "desde": 1140,
+   "hasta": 1320,
+   "img": null,
+   "placa": "ademas",
+   "trans": null,
+   "clic": null,
+   "x": null,
+   "tit": false
+  },
+  {
+   "desde": 1320,
+   "hasta": 1500,
+   "img": null,
+   "placa": "cierre",
+   "trans": null,
+   "clic": null,
+   "x": null,
+   "tit": false
+  }
+ ]
+}

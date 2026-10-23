@@ -5,8 +5,9 @@ import {
 import { colors, EASE_CAM, EASE_PXS, FONT, loadFonts, SHADOW_CARD, SHADOW_WINDOW } from "./tokens";
 import { centro, Lado, PasoResuelto, Rect, resolver, Video } from "./guion";
 import { VIDEOS } from "./videos";
+import { VITRINA } from "./vitrina";
 import { PIEZAS } from "./piezas";
-import { PlacaView } from "./placas";
+import { entra, PlacaView } from "./placas";
 import { Foto } from "./fotos";
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -34,6 +35,13 @@ export const HORIZONTAL: Formato = {
   full: { x: 116, y: 80, w: 1688, h: 900 },
   sub: { bottom: 70, size: 38, maxW: 1560 },
   seccion: { x: 116, y: 56, size: 26 },
+};
+// Vitrina del PWA (05/10/2026): la ventana ocupa el cuadro entero, sin banda de subtítulo; el
+// marco redondeado lo pone el PWA. Se comporta como el 16:9 en todo lo demás.
+export const VITRINA_FMT: Formato = {
+  ...HORIZONTAL,
+  zona: () => ({ x: 0, y: 0, w: 1920, h: 1080 }),
+  full: { x: 0, y: 0, w: 1920, h: 1080 },
 };
 export const CUADRADO: Formato = {
   id: "c", w: 1080, h: 1080,
@@ -123,9 +131,9 @@ const Captura: React.FC<{ nombre: string; style?: React.CSSProperties }> = ({ no
   <Img src={staticFile(`cap/${nombre}.png`)} style={{ position: "absolute", left: 0, top: 0, width: UI_W, height: UI_H, ...style }} />
 );
 
-export const Escena: React.FC<{ videoId: string; fmtId: "h" | "c"; personas?: boolean; durs?: number[] }> = ({ videoId, fmtId, personas = false }) => {
-  const video = VIDEOS.find((v) => v.id === videoId)!;
-  const fmt = fmtId === "h" ? HORIZONTAL : CUADRADO;
+export const Escena: React.FC<{ videoId: string; fmtId: "h" | "c"; personas?: boolean; durs?: number[]; vitrina?: string }> = ({ videoId, fmtId, personas = false, vitrina }) => {
+  const video = vitrina ? VITRINA[vitrina] : VIDEOS.find((v) => v.id === videoId)!;
+  const fmt = vitrina ? VITRINA_FMT : fmtId === "h" ? HORIZONTAL : CUADRADO;
   const f = useCurrentFrame();
   const [handle] = useState(() => delayRender("fuentes"));
   useEffect(() => { Promise.resolve(loadFonts()).then(() => continueRender(handle)); }, [handle]);
@@ -184,7 +192,7 @@ export const Escena: React.FC<{ videoId: string; fmtId: "h" | "c"; personas?: bo
     <div style={{
       position: "absolute", left: 0, top: 0, width: UI_W, height: UI_H, transformOrigin: "0 0",
       transform: `translate(${tx}px, ${ty}px) scale(${sC})`,
-      borderRadius: 18, overflow: "hidden", boxShadow: SHADOW_WINDOW, background: "#0A0A0A",
+      borderRadius: vitrina ? 0 : 18, overflow: "hidden", boxShadow: vitrina ? "none" : SHADOW_WINDOW, background: "#0A0A0A",
     }}>
       {capas}
     </div>
@@ -222,9 +230,11 @@ export const Escena: React.FC<{ videoId: string; fmtId: "h" | "c"; personas?: bo
       {ventanaFinal}
       <Piezas pasos={pasos} f={f} fmt={fmt} proj={proj} s={sC} />
       <Fotos pasos={pasos} f={f} fmt={fmt} />
-      <Cursor pasos={pasos} f={f} proj={proj} />
+      <Foco p={p} f={f} fmt={fmt} proj={proj} s={sC} />
+      <Cursor pasos={pasos} f={f} proj={proj} loop={!!vitrina} />
       <Seccion pasos={pasos} f={f} fmt={fmt} />
-      <Subtitulo pasos={pasos} f={f} fmt={fmt} />
+      {video.subEnPantalla !== false && <Subtitulo pasos={pasos} f={f} fmt={fmt} />}
+      <Titular pasos={pasos} f={f} fmt={fmt} />
       <Placas pasos={pasos} f={f} fmt={fmt} personas={personas} />
     </AbsoluteFill>
   );
@@ -234,7 +244,7 @@ export const Escena: React.FC<{ videoId: string; fmtId: "h" | "c"; personas?: bo
 // Cursor
 // ─────────────────────────────────────────────────────────────────────────────
 
-const Cursor: React.FC<{ pasos: Resuelto[]; f: number; proj: (x: number, y: number) => [number, number] }> = ({ pasos, f, proj }) => {
+const Cursor: React.FC<{ pasos: Resuelto[]; f: number; proj: (x: number, y: number) => [number, number]; loop?: boolean }> = ({ pasos, f, proj, loop }) => {
   // Puntos de llegada: [frame, x, y, click]
   const kf: [number, number, number, boolean][] = [];
   for (const p of pasos) {
@@ -269,7 +279,8 @@ const Cursor: React.FC<{ pasos: Resuelto[]; f: number; proj: (x: number, y: numb
   }
   // Aparece sólo después de la primera placa, con un fundido corto.
   const primero = pasos.find((p) => !p.placa)!;
-  const vis = interpolate(f, [primero.desde + 6, primero.desde + 16], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  // En loop (vitrina) siempre visible: el último cuadro empalma con el primero.
+  const vis = loop ? 1 : interpolate(f, [primero.desde + 6, primero.desde + 16], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   const ultimoClick = [...kf].reverse().find((k) => k[3] && k[0] <= f);
   const dc = ultimoClick ? f - ultimoClick[0] : 99;
   const esc = dc >= 0 && dc < 8 ? interpolate(dc, [0, 3, 8], [1, 0.82, 1]) : 1;
@@ -315,6 +326,70 @@ const Subtitulo: React.FC<{ pasos: Resuelto[]; f: number; fmt: Formato }> = ({ p
       }}>
         {t.v}
       </div>
+    </div>
+  );
+};
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Foco (05/10/2026): la pantalla queda entera; el resto se oscurece y el módulo se levanta
+// agrandado sobre la ventana, dentro de la zona del lado. Nunca corta la interfaz.
+// ─────────────────────────────────────────────────────────────────────────────
+
+const Foco: React.FC<{ p: Resuelto; f: number; fmt: Formato; proj: (x: number, y: number) => [number, number]; s: number }> = ({ p, f, fmt, proj, s }) => {
+  const r = p.foco;
+  if (!r || p.placa) return null;
+  const rel = f - p.desde;
+  // Sube y vuelve a su lugar (no se funde): si el paso tiene clic, vuelve antes, así el cursor
+  // toca el botón real.
+  const fin = p.click ? [p.hasta - 38, p.hasta - 20] : [p.hasta - 24, p.hasta - 4];
+  const a = interpolate(rel, [18, 40], [0, 1], { easing: EASE_CAM, extrapolateLeft: "clamp", extrapolateRight: "clamp" })
+    * interpolate(f, fin, [1, 0], { easing: EASE_CAM, extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const z = fmt.zona(p.ladoR);
+  const kMax = Math.min(MAX_S / s, (z.w * 0.94) / (r.w * s), (z.h * 0.9) / (r.h * s), 1.9);
+  const k = 1 + (Math.max(1, kMax) - 1) * a;
+  const [x0, y0] = proj(r.x, r.y);
+  const W = r.w * s * k, H = r.h * s * k;
+  const c0x = x0 + (r.w * s) / 2, c0y = y0 + (r.h * s) / 2;
+  const Wf = r.w * s * Math.max(1, kMax), Hf = r.h * s * Math.max(1, kMax);
+  const c1x = Math.min(Math.max(c0x, z.x + Wf / 2), z.x + z.w - Wf / 2);
+  const c1y = Math.min(Math.max(c0y, z.y + Hf / 2), z.y + z.h - Hf / 2);
+  const cx = c0x + (c1x - c0x) * a, cy = c0y + (c1y - c0y) * a;
+  const [wx, wy] = proj(0, 0);
+  const sombra = a;
+  return (
+    <>
+      <div style={{ position: "absolute", left: wx, top: wy, width: UI_W * s, height: UI_H * s, borderRadius: 18 * s, overflow: "hidden", pointerEvents: "none" }}>
+        <div style={{ position: "absolute", left: x0 - wx, top: y0 - wy, width: r.w * s, height: r.h * s, borderRadius: 10, boxShadow: `0 0 0 6000px rgba(0,0,23,${0.34 * sombra})` }} />
+      </div>
+      <div style={{
+        position: "absolute", left: cx - W / 2, top: cy - H / 2, width: W, height: H, overflow: "hidden", borderRadius: 14,
+        boxShadow: sombra > 0.01 ? SHADOW_WINDOW : "none", background: "#fff",
+        opacity: interpolate(rel, [14, 20], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }),
+      }}>
+        <Img src={staticFile(`cap/${p.imgR}.png`)} style={{ position: "absolute", width: UI_W * s * k, height: UI_H * s * k, left: -r.x * s * k, top: -r.y * s * k }} />
+      </div>
+    </>
+  );
+};
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Titular de venta (05/10/2026): sin locución, el mensaje lo lleva el texto al costado.
+// Pesos Light/Regular con énfasis en itálica. Sin renglón rojo arriba («muy IA»).
+// ─────────────────────────────────────────────────────────────────────────────
+
+const Titular: React.FC<{ pasos: Resuelto[]; f: number; fmt: Formato }> = ({ pasos, f, fmt }) => {
+  const ts = React.useMemo(() => tramos(pasos, (p) => p.titR ? JSON.stringify([p.titR, p.ladoR]) : null), [pasos]);
+  const t = ts.find((x) => f >= x.desde && f < x.hasta);
+  if (!t || fmt.id !== "h") return null;
+  const [tit, lado] = JSON.parse(t.v) as [{ k?: string; t: string; e?: string }, Lado];
+  const g = f - t.desde;
+  const sale = interpolate(f, [t.hasta - 9, t.hasta], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const x = lado === "izq" ? 1200 : 116;
+  return (
+    <div style={{ position: "absolute", left: x, top: 0, width: 600, height: fmt.h, display: "flex", flexDirection: "column", justifyContent: "center", opacity: sale }}>
+      {tit.k && <div style={{ ...entra(g, 4), fontSize: 30, color: colors.gray, fontWeight: 400, marginBottom: 20, letterSpacing: "0.02em" }}>{tit.k}</div>}
+      <div style={{ ...entra(g, 8), fontSize: 64, fontWeight: 300, color: colors.black, lineHeight: 1.08, letterSpacing: "-0.02em" }}>{tit.t}</div>
+      {tit.e && <div style={{ ...entra(g, 14), fontSize: 64, fontWeight: 300, fontStyle: "italic", color: colors.black, lineHeight: 1.1, letterSpacing: "-0.02em" }}>{tit.e}</div>}
     </div>
   );
 };

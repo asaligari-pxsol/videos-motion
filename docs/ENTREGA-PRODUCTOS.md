@@ -57,3 +57,18 @@ supuestos: conviene que producto los mire.
 - No se nombra «GPT» ni proveedores internos; nada «Próximamente» a la vista; sin «Auditor IA».
 - Frases sin promesas no comprobadas: sin «sin comisión», «mejor precio garantizado» ni
   «sin sobreventa».
+
+## Motor de Reservas · 3 assets comerciales (05/10/2026)
+
+Sólo 16:9 4K. Mismas capturas que el corto del Motor (sin pantallas nuevas): lo recreado y lo
+diseñado es lo declarado arriba para el Motor. Formato propio (ventana al costado + titular),
+pantallas siempre completas con módulos resaltados. Para voz en off: la locución está
+en `docs/LOCUCION.md` y en los `.srt`; el texto NO está dibujado en pantalla. Llevan una cama
+musical original (compuesta y sintetizada en `scripts/musica.py`, sin derechos de terceros),
+también entregada aparte en WAV para mezclarla bajo la voz.
+
+| Video | Archivo | Duración |
+|---|---|---|
+| El huésped reserva | `out/4K/PXSOL MotorHuesped-16x9-4K.mp4` | 0:44 |
+| Tus promociones | `out/4K/PXSOL MotorPromos-16x9-4K.mp4` | 0:50 |
+| Teaser | `out/4K/PXSOL MotorTeaser-16x9-4K.mp4` | 0:28 |

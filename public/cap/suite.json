@@ -1,0 +1,46 @@
+{
+ "escenario": "suite",
+ "shots": [
+  "sitio",
+  "resultados",
+  "checkout"
+ ],
+ "rects": {
+  "buscador": {
+   "x": 300,
+   "y": 715,
+   "w": 1320,
+   "h": 78
+  },
+  "btnTarifas": {
+   "x": 1432,
+   "y": 726,
+   "w": 174,
+   "h": 56
+  },
+  "habSuperior": {
+   "x": 300,
+   "y": 367,
+   "w": 1320,
+   "h": 346
+  },
+  "btnReservar": {
+   "x": 1461,
+   "y": 508,
+   "w": 128,
+   "h": 52
+  },
+  "resumen": {
+   "x": 1150,
+   "y": 288,
+   "w": 470,
+   "h": 536
+  },
+  "btnConfirmar": {
+   "x": 1177,
+   "y": 743,
+   "w": 416,
+   "h": 58
+  }
+ }
+}

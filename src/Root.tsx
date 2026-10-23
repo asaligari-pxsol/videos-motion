@@ -6,6 +6,7 @@ import { VIDEOS } from "./videos";
 import { FPS } from "./tokens";
 import { VITRINA } from "./vitrina";
 import { Studio, STUDIO_TOTAL } from "./studio/Studio";
+import { Suite, SUITE_TOTAL, SuiteLiqwyd, SUITE_LIQWYD_TOTAL } from "./suite/Suite";
 
 export const RemotionRoot: React.FC = () => (
   <>
@@ -28,6 +29,10 @@ export const RemotionRoot: React.FC = () => (
     {/* Pxsol Studio · Ads + Redes + MyLinks (06/10/2026): lenguaje propio, sin voz en off. */}
     <Folder name="Studio">
       <Composition id="Studio-16x9" component={Studio} durationInFrames={STUDIO_TOTAL} fps={FPS} width={1920} height={1080} />
+      {/* Suite de marketing (07/10/2026, devolución): campaña paraguas, Ads → Redes → MyLinks → Web. */}
+      <Composition id="SuiteMarketing-16x9" component={Suite} durationInFrames={SUITE_TOTAL} fps={FPS} width={1920} height={1080} />
+      {/* Misma pieza a 100 bpm, con «It Will Be OK» de LiQWYD (CC BY 3.0). */}
+      <Composition id="SuiteLiqwyd-16x9" component={SuiteLiqwyd} durationInFrames={SUITE_LIQWYD_TOTAL} fps={FPS} width={1920} height={1080} />
     </Folder>
     {/* Vitrina del PWA de FITPAR (05/10/2026): una por sección del PWA, en loop. */}
     <Folder name="Vitrina-PWA">

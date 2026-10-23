@@ -10,11 +10,14 @@ const REEMPLAZOS = [
   ["La plaza principal a tres cuadras", "La playa, a una cuadra"],
   ["Plaza Independencia", "el centro"],
   ["Vendimia 2027", "Verano 2027"],
+  // Suite de marketing (07/10): campaña paraguas de verano → la promo de ejemplo es de verano.
+  ["Escapada de primavera", "Escapada de verano"],
+  ["primavera", "verano"],
   ["hotel.internacional", "hotel.bahiaserena"],
   ["Hotel Internacional Pxsol", "Hotel Bahía Serena"],
   ["Hotel Internacional", "Hotel Bahía Serena"],
 ];
-const EXACTOS = [["INTERNACIONAL", "BAHÍA SERENA"], ["H", "B"]];
+const EXACTOS = [["INTERNACIONAL", "BAHÍA SERENA"], ["HOTEL INTERNACIONAL", "HOTEL BAHÍA SERENA"], ["H", "B"]];
 export const renombrar = () => `(() => {
   const R = ${JSON.stringify(REEMPLAZOS)}, X = ${JSON.stringify(EXACTOS)};
   const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);

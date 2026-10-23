@@ -192,6 +192,19 @@ for (const paso of esc) {
     writeFileSync(join(OUT, `${nombre}-${arg}.txt`), String(await evaluate(arg2)));
   } else if (op === "wait") await sleep(arg);
   else if (op === "shot") {
+    // Modo Figma (20/10): FIGMA_CAP='{"<shot>":"<captureId>"}' manda ese estado a Figma como capas
+    // editables (generate_figma_design) en vez de sacar el PNG.
+    const fig = process.env.FIGMA_CAP ? JSON.parse(process.env.FIGMA_CAP) : null;
+    if (fig) {
+      if (fig[arg]) {
+        const id = fig[arg];
+        await evaluate(`new Promise((res, rej) => { if (window.figma?.captureForDesign) return res(); const s = document.createElement('script'); s.src = 'https://mcp.figma.com/mcp/html-to-design/capture.js'; s.onload = res; s.onerror = () => rej(new Error('capture.js')); document.head.appendChild(s); })`);
+        await sleep(600);
+        const r = await evaluate(`window.figma.captureForDesign({ captureId: '${id}', endpoint: 'https://mcp.figma.com/mcp/capture/${id}/submit?bindVariables=true', selector: 'body' }).then((x) => JSON.stringify(x ?? 'ok')).catch((e) => 'ERR ' + e.message), new Promise((r) => setTimeout(() => r('timeout 45s'), 45000))`.replace(/^window/, "Promise.race([window") + "])");
+        console.log("  → Figma", arg, r);
+      }
+      continue;
+    }
     const { data } = await send("Page.captureScreenshot", { format: "png" });
     writeFileSync(join(OUT, `${nombre}-${arg}.png`), Buffer.from(data, "base64"));
     meta.shots.push(arg);
@@ -199,7 +212,7 @@ for (const paso of esc) {
   } else throw new Error(`Paso desconocido: ${op}`);
 }
 
-writeFileSync(join(OUT, `${nombre}.json`), JSON.stringify(meta, null, 1));
+if (!process.env.FIGMA_CAP) writeFileSync(join(OUT, `${nombre}.json`), JSON.stringify(meta, null, 1));
 ws.close(); chrome.kill();
 await sleep(400);
 try { rmSync(prof, { recursive: true, force: true }); } catch {}

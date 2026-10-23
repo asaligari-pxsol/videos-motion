@@ -1,0 +1,55 @@
+977,21,63,19 EMPRESA
+957,44,157,20 Hotel Bahía Serena
+1163,21,124,19 ESTABLECIMIENTO
+1143,44,157,20 Hotel Bahía Serena
+1398,21,116,19 PUNTO DE VENTA
+1378,44,88,20 Recepción
+1779,14,43,26 253
+41,133,30,16 CRM
+78,92,15,15 72
+27,204,58,16 Reservas
+65,163,28,15 1473
+26,274,61,16 Operaci…
+25,345,63,16 Marketing
+25,415,62,16 Adminis…
+27,486,58,16 Servicios
+42,556,29,16 RMS
+24,627,65,16 Huesped+
+31,697,50,16 Pxsol IA
+26,768,60,16 Hotel Ads
+164,124,40,20 Links
+254,124,53,20 Diseño
+357,124,67,20 Métricas
+142,179,70,42 Links
+956,188,200,24 hoteldemo.com.ar/mylinks
+1217,179,111,43 Publicada
+1339,178,127,45 Despublicar
+142,266,199,26 Hotel Bahía Serena
+142,308,582,45 Hospedate en Hotel Bahía Serena, frente al mar y a pasos del centro. H
+1394,294,26,40 B
+1362,334,90,17 BAHÍA SERENA
+192,601,127,21 Reservar ahora
+192,631,242,19 Destino automático desde tu hotel
+413,663,60,22 148 clics
+189,713,654,23 Este bloque se completa solo con los datos de tu hotel; no hay que peg
+192,782,84,21 Instagram
+192,812,282,19 www.instagram.com/hotel.bahiaserena/
+413,844,53,22 96 clics
+192,916,169,21 Escribinos por email
+192,946,204,19 reservas@hoteldemo.com.ar
+413,979,53,22 54 clics
+192,1051,177,21 Carta del restaurante
+192,1081,170,19 hoteldemo.com.ar/carta
+413,1113,53,22 37 clics
+192,1185,101,21 Cómo llegar
+192,1215,137,19 Av. Costanera 1240
+413,1248,50,22 21 clics
+1692,256,21,32 B
+1669,288,68,13 BAHÍA SERENA
+1615,338,175,29 Hotel Bahía Serena
+1555,381,296,36 Hospedate en Hotel Bahía Serena, frente al mar y a pasos del centro.
+1664,481,106,17 Reservar ahora
+1652,503,130,14 Mejor precio garantizado
+1682,554,70,17 Instagram
+1646,610,142,17 Escribinos por email
+1643,666,148,17 Carta del restaurante

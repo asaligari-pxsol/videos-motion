@@ -39,5 +39,10 @@ for id in $IDS; do
   # Se re-codifica la unión con tiempos continuos: con -c copy quedan huecos de ~50 ms en cada
   # empalme (el audio mudo de cada tramo es más largo que el video) y se ven como micro-pausas.
   "${FFMPEG:-ffmpeg}" -y -loglevel error -f concat -safe 0 -i "$TR/$id/lista.txt" -an -vf "setpts=N/30/TB,scale=in_color_matrix=bt601:out_range=tv:out_color_matrix=bt709" -r 30 -c:v libx264 -crf 14 -preset slow -tune stillimage -x264-params colorprim=bt709:transfer=bt709:colormatrix=bt709 -pix_fmt yuv420p -color_range tv -colorspace bt709 -color_primaries bt709 -color_trc bt709 -movflags +faststart "$(salida "$id")" && echo "✓ $id ($total frames)"
+  # Música (assets del Motor, 05/10/2026): si existe public/musica/<id>.wav, va como pista AAC.
+  m="public/musica/${id%-*}.wav"; o="$(salida "$id")"
+  if [ -f "$m" ] && [ -f "$o" ]; then
+    "${FFMPEG:-ffmpeg}" -y -loglevel error -i "$o" -i "$m" -map 0:v -map 1:a -c:v copy -c:a aac -b:a 320k -ar 48000 -shortest -movflags +faststart "$o.tmp.mp4" && mv "$o.tmp.mp4" "$o" && echo "  ♪ con música"
+  fi
 done
 echo FIN
