@@ -56,6 +56,14 @@ el mapa de los Figma; y en cada pieza se anota de dónde salió cada asset.
 Los archivos listos están en `marca/logos-terceros/`. **Si hay que rendir un video largo en 4K:**
 `sistema/render-4k.md`.
 
+**Antes de entregar ads, placas o videos para subir** (Meta, Google, Nexus, YouTube):
+`sistema/EXPORT-ADS-Y-COLOR.md`. El MP4 de Figma sale en BT.601 sin etiqueta y **el color se lava
+en Meta**: siempre se pasa por `herramientas/figma-mp4-a-709.sh`. El PNG sale RGBA sin perfil:
+siempre se pasa por `herramientas/png-rgb-srgb.py` (RGB + sRGB). Cada archivo lleva el nombre
+exacto del frame, en `PAÍS/GRUPO/FORMATO · tamaño/`, y el lote se controla entero con
+`herramientas/verificar-lote.sh`. **Portadas de destacadas:** `sistema/PORTADAS-DESTACADAS.md`
+(foto cuyas líneas llevan al centro + ícono elevado; el aro de vidrio es sólo de PXVR).
+
 ## Las reglas
 
 - **Si la pantalla existe en el inventario, se usa la real.** No se maquetan pantallas de producto

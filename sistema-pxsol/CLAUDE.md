@@ -58,8 +58,8 @@ hermano.
 |---|---|---|
 | `/pantallas/` | Los 12 `.dc.html` del producto + `_ds/` + `assets/` | **`INVENTARIO.md`** |
 | `/marca/` | Logos, íconos, tipografías y **logos de terceros** (OTAs, pagos, metabuscadores, fiscales) | **`INVENTARIO.md`** — dice también qué **falta** |
-| `/sistema/` | El playbook compilado, los tokens derivados el **`MD-MADRE-PXSOL.md`** (criterios de todos los proyectos y submarcas), el **`FIGMAS.md`** (mapa de los Figma donde viven los assets) y dos recetas: **`logos-terceros.md`** y **`render-4k.md`** | **`tokens.md`** |
-| `/herramientas/` | `prep-logos.py` (prepara logos de terceros) y `render-4k-por-tramos.sh` | la receta correspondiente en `/sistema/` |
+| `/sistema/` | El playbook compilado, los tokens derivados el **`MD-MADRE-PXSOL.md`** (criterios de todos los proyectos y submarcas), el **`FIGMAS.md`** (mapa de los Figma donde viven los assets) y las recetas: **`logos-terceros.md`**, **`render-4k.md`**, **`EXPORT-ADS-Y-COLOR.md`** (que el color no se lave en Meta, carpetas y nombres para subir, qué formato lleva video, control de calidad, motion por script) y **`PORTADAS-DESTACADAS.md`** (foto + ícono elevado) | **`tokens.md`** |
+| `/herramientas/` | `prep-logos.py` (prepara logos de terceros), `render-4k-por-tramos.sh`, `figma-mp4-a-709.sh`, `png-rgb-srgb.py`, `verificar-lote.sh` y `figma-copiar-motion.js` | la receta correspondiente en `/sistema/` |
 | `/referencias/` | Videos y links de referencia, con notas | `INVENTARIO.md` |
 
 **`PROYECTOS.md`** — cómo se monta un proyecto sobre este sistema, y cómo se integran skills
