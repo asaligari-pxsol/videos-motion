@@ -13,6 +13,12 @@ SRC = {
   "pagos/mastercard": DL/"mastercard.svg",
   "pagos/paypal": DL/"paypal-horizontal-rgb.png",
   "pagos/stripe": DL/"Stripe wordmark - Blurple.svg",
+  "pagos/wompi": DL/"wompi-oficial.svg",
+  "pagos/payway": DL/"payway-oficial-blanco.svg",  # blanco → azul #0069B5 de la pieza oficial
+  "pagos/webpay": DL/"webpay-oficial.svg",
+  "pagos/webpay-plus": DL/"webpay-plus-oficial.svg",
+  "pagos/izipay": DL/"izipay-oficial.svg",
+  "pagos/fiserv": DL/"fiserv-oficial.svg",
   "metabuscadores/google-maps": DL/"google maps.svg",
   "metabuscadores/meta": DL/"Meta_lockup_positive primary_RGB 1.svg",
   "metabuscadores/tripadvisor": DL/"TRIPADVISOR.svg",
@@ -27,6 +33,8 @@ def raster_svg(src, key):
     txt = src.read_text(encoding="utf-8")
     if key == "fiscal/arca":  # viene solo en blanco: se pasa a Negro Grafito
         txt = re.sub(r'#FFFFFF', '#1A1A1A', txt, flags=re.I)
+    if key == "pagos/payway":  # viene solo en blanco (#f5f7f9): azul medido en la pieza oficial (PDF)
+        txt = re.sub(r'#f5f7f9', '#0069B5', txt, flags=re.I)
     vb = [float(x) for x in re.search(r'viewBox="([^"]+)"', txt).group(1).replace(',', ' ').split()]
     W = 2400; H = round(W * vb[3] / vb[2])
     svgp = SP/(key.replace('/', '_')+".svg"); svgp.write_text(txt, encoding="utf-8")

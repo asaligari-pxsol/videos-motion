@@ -96,3 +96,6 @@ por producto · mosaico que colapsa en mazo y termina en logo · vórtice radial
 3. Anotar explícitamente **quién la eligió y para qué**, porque una referencia sin dueño se
    malinterpreta.
 4. Si contradice un brief, decirlo acá.
+
+## Racimo · Canales de venta (16/10/2026)
+`referencias/racimo/cm-canales-de-venta-racimo-1920x1000.png` — captura de la pantalla Canales de venta en Racimo (lista de OTAs con logos y estado). Se pasó junto con los logos de OTAs. Sirve de referencia de cómo se ven los logos de canal dentro del producto.
