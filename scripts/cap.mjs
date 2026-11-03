@@ -25,7 +25,9 @@ const CHROME = process.env.CHROME || (process.platform === "darwin"
   : "C:/Program Files/Google/Chrome/Application/chrome.exe");
 const BASE = "http://127.0.0.1:8766/";
 const PORT = 9333 + Math.floor(Math.random() * 500);
-const OUT = join(process.cwd(), "public", "cap");
+// CAP_DPR (densidad) y CAP_OUT (carpeta, relativa a public/) para capturas más grandes que 2x.
+const DPR = Number(process.env.CAP_DPR || 2);
+const OUT = join(process.cwd(), "public", process.env.CAP_OUT || "cap");
 const nombre = process.argv[2];
 const esc = ESCENARIOS[nombre];
 if (!esc) throw new Error(`No existe el escenario «${nombre}». Hay: ${Object.keys(ESCENARIOS).join(", ")}`);
@@ -79,7 +81,7 @@ const evaluate = async (expr) => {
 await send("Page.enable");
 await send("Runtime.enable");
 await send("Fetch.enable", { patterns: [{ urlPattern: "*Navegador*", requestStage: "Response" }] });
-await send("Emulation.setDeviceMetricsOverride", { width: 1920, height: 1080, deviceScaleFactor: 2, mobile: false });
+await send("Emulation.setDeviceMetricsOverride", { width: 1920, height: 1080, deviceScaleFactor: DPR, mobile: false });
 
 // Busca un elemento: {text} exacto (el más chico que lo contiene entero), {contains}, o {sel}.
 // `nth` elige entre varios, `within` limita a un contenedor que tenga ese texto.

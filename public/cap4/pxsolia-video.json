@@ -1,0 +1,96 @@
+{
+ "escenario": "pxsolia-video",
+ "shots": [
+  "inicio",
+  "menu",
+  "escrito",
+  "chat",
+  "oficina",
+  "rutinas",
+  "ejecuciones",
+  "ejecucion",
+  "base",
+  "auditar",
+  "auditarResp"
+ ],
+ "rects": {
+  "input": {
+   "x": 747,
+   "y": 416,
+   "w": 906,
+   "h": 48
+  },
+  "selAgente": {
+   "x": 747,
+   "y": 483,
+   "w": 154,
+   "h": 44
+  },
+  "menuOperaciones": {
+   "x": 733,
+   "y": 716,
+   "w": 322,
+   "h": 54
+  },
+  "enviar": {
+   "x": 1599,
+   "y": 485,
+   "w": 54,
+   "h": 54
+  },
+  "tarjetaRutina": {
+   "x": 788,
+   "y": 387,
+   "w": 886,
+   "h": 108
+  },
+  "verRutina": {
+   "x": 1507,
+   "y": 418,
+   "w": 142,
+   "h": 46
+  },
+  "rutina1": {
+   "x": 179,
+   "y": 322,
+   "w": 1674,
+   "h": 91
+  },
+  "hist1": {
+   "x": 1655,
+   "y": 357,
+   "w": 21,
+   "h": 21
+  },
+  "ej0": {
+   "x": 596,
+   "y": 238,
+   "w": 840,
+   "h": 82
+  },
+  "entrega": {
+   "x": 456,
+   "y": 260,
+   "w": 1120,
+   "h": 483
+  },
+  "tabAuditar": {
+   "x": 262,
+   "y": 235,
+   "w": 128,
+   "h": 44
+  },
+  "responder0": {
+   "x": 1644,
+   "y": 327,
+   "w": 133,
+   "h": 48
+  },
+  "guardar": {
+   "x": 1637,
+   "y": 466,
+   "w": 194,
+   "h": 46
+  }
+ }
+}
