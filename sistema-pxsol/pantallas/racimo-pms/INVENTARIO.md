@@ -13,7 +13,9 @@ Todas las capturas pasaron por `herramientas/captura-pms-anonimizada/anon.js` **
 - **Marcas que no van:** no aparecen Pxsol, Channex, Tripadvisor, Mendoza ni direcciones reales.
 - **Motor y web del hotel:** las fotos y el logo se reemplazaron por los de un hotel inventado.
 
-⚠️ Si se capturan pantallas nuevas, **siempre** hay que pasarlas por el anonimizador y revisarlas con zoom antes de usarlas o subirlas. Nunca se sube el HTML de una captura, porque puede traer datos ocultos.
+⚠️ Las pantallas que el hotel tiene vacías se completaron con datos **de ejemplo** con `herramientas/captura-pms-anonimizada/datos-de-ejemplo.js`, que sólo cambia lo que se ve en el navegador y nunca escribe en el sistema.
+
+Si se capturan pantallas nuevas, **siempre** hay que pasarlas por el anonimizador y revisarlas con zoom antes de usarlas o subirlas. Nunca se sube el HTML de una captura, porque puede traer datos ocultos.
 
 ## Formato
 
@@ -42,10 +44,11 @@ Todas las capturas pasaron por `herramientas/captura-pms-anonimizada/anon.js` **
 | `rms-agente` | RMS · Agente IA | Modo, aciertos, sugerencias emitidas y correcciones del agente |
 | `crm-bandeja` | Bandeja de entrada | Mails del hotel con estado (sin responder, etc.) |
 | `crm-mailing` | Email marketing | Campañas, cupo y costo del mes |
+| `crm-conversa` | Bandeja con una conversación abierta | Conversación de WhatsApp **de ejemplo** (inventada, cargada sólo para la captura): consulta, respuesta con link al motor, reserva confirmada y sugerencia de Racimo IA |
 | `crm-chat` | Conversaciones | ⚠️ Salió vacía: falta iniciar sesión en chat.racimo.tech |
 | `pos-mesas` | POS · Plano de mesa | Vacío: el hotel no tiene salones cargados |
 | `pos-menus` (+ cel) | POS · Carta / menú | Pantalla de bienvenida «Tu primer menú» |
-| `pos-room` | POS · Room service | Tablero de pedidos (vacío) |
+| `pos-room` | POS · Room service | Tablero con pedidos **de ejemplo** (inventados): nuevos, en cocina y en camino |
 | `pos-inventario` | POS · Inventario | Insumos con stock y categoría |
 | `hu-llaves` | Huésped+ · Llave digital | Habitaciones con huésped in house, fechas y reserva |
 | `hu-mensajes` | Huésped+ · Mensajes | Canal de conversaciones y avisos a huéspedes alojados |
