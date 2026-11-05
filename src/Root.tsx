@@ -9,6 +9,7 @@ import { Studio, STUDIO_TOTAL } from "./studio/Studio";
 import { Suite, SUITE_TOTAL, SuiteLiqwyd, SUITE_LIQWYD_TOTAL } from "./suite/Suite";
 import { PxsolIAAdopcion, PXSOLIA_ADOPCION_TOTAL } from "./adopcion/PxsolIA";
 import { PxsolIAInmersivo, PXSOLIA_INMERSIVO_TOTAL } from "./adopcion/PxsolIAInmersivo";
+import { PxsolIAInmersivoVertical, PXSOLIA_VERTICAL_TOTAL } from "./adopcion/PxsolIAInmersivoVertical";
 
 export const RemotionRoot: React.FC = () => (
   <>
@@ -40,6 +41,7 @@ export const RemotionRoot: React.FC = () => (
     <Folder name="Adopcion">
       <Composition id="PxsolIA-Adopcion-16x9" component={PxsolIAAdopcion} durationInFrames={PXSOLIA_ADOPCION_TOTAL} fps={FPS} width={1920} height={1080} />
       <Composition id="PxsolIA-Adopcion-16x9-Inmersivo" component={PxsolIAInmersivo} durationInFrames={PXSOLIA_INMERSIVO_TOTAL} fps={FPS} width={1920} height={1080} />
+      <Composition id="PxsolIA-Adopcion-9x16-Inmersivo" component={PxsolIAInmersivoVertical} durationInFrames={PXSOLIA_VERTICAL_TOTAL} fps={FPS} width={1080} height={1920} />
     </Folder>
     {/* Vitrina del PWA de FITPAR (05/10/2026): una por sección del PWA, en loop. */}
     <Folder name="Vitrina-PWA">
