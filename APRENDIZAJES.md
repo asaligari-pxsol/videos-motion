@@ -16,8 +16,10 @@ Leer junto con `../sistema-pxsol/CLAUDE.md`, `../sistema-pxsol/sistema/tokens.md
 2. **Los tokens de `sistema-pxsol/sistema/tokens.md` ganan** sobre cualquier gusto propio.
    Rojo `#D20A11` sólo acento. Sin glassmorphism. Sombra **o** hairline, nunca las dos. Nada de
    decoración inventada (líneas, subrayados, puntos).
-3. **Titulares con palabras: Work Sans Light 300 o Regular 400. Nunca SemiBold ni Bold** —
-   Marketing los rechaza. El énfasis va en **itálica**. SemiBold 600 sólo para numerales grandes.
+3. **Titulares con palabras: Work Sans Light 300 o Regular 400.** SemiBold 600 sólo para
+   numerales grandes. ⚠️ **El énfasis ya no va siempre en itálica:** desde noviembre de 2026 depende
+   de la vertical y del medio (Pxsol IA → SemiBold sin itálica; páginas web → 600 con el color del
+   producto). Ver la tabla del §10.1.
 4. **El movimiento sostenido es de luz, no de posición.** Los elementos entran, quedan
    absolutamente quietos y se van. Nada flota en bucle.
 5. **Modo interfaz:** en un video de software, los efectos son consecuencia de eventos (un clic
@@ -294,3 +296,71 @@ muchísimo… muy bien usado el espacio de las pantallas, muy legible todo, tien
 - La música se compuso en paralelo (un agente con la línea de tiempo exacta) mientras se animaba.
 - Correcciones chicas = borrar sólo los tramos afectados (`out/tramos-4k/<id>/<frame>.mp4`) y volver
   a correr `render.sh`.
+
+---
+
+## 10 · Reglas nuevas de diseño (02 al 06/11/2026)
+
+Lo que se marcó (Pxsol IA) en los kits de Q4. **Ganan sobre
+cualquier regla anterior de este archivo que las contradiga.** El detalle completo vive en el repo
+de diseño (`pxsol-design-system/sistema/PXSOL-IA.md`, `WEB-PXSOL.md`, `LANDINGS.md` y
+`VIDEO-INMERSIVO.md`).
+
+### 10.1 · Énfasis de los titulares según dónde va la pieza
+
+| Pieza | Base del titular | Énfasis |
+|---|---|---|
+| **Pxsol IA / Agentes IA** (videos, placas, stories, mails, plantillas) | Light 300 | **SemiBold 600, NUNCA itálica** (05/11). En mail, `<strong>` 700 |
+| **Páginas web de Pxsol hoteles** | H1 500, H2 600 | **El color del producto, sin itálica** (05/11) |
+| Brochures | Light (98 en hojas de título, 60 con mockup) | Light Italic, igual en todas las hojas |
+| Resto de piezas (si no hay indicación) | Light o Regular | Itálica |
+
+En código: el énfasis se cambia con `fontWeight: 600`, no con `fontStyle`. Antes de entregar,
+buscar `italic` en el componente.
+
+### 10.2 · Tamaños: que se lea en el celular
+
+- **Bodies de placas y plantillas: 41 px como mínimo** en 1440×1800 (se usa 42). Bajada 42 a 58,
+  títulos de paso o tarjeta 46 a 48, **CTA de ~37 px en un botón de ~115 px**.
+- **En video:** las tomas con texto de interfaz se arman para que el texto real se lea en el
+  celular. Si un recorte no da (una fila de 840 px en un reel de 1080 queda a 1,17×), **se parte en
+  trozos reales y se recompone** (fecha + estado en una tarjeta; una respuesta larga en dos
+  renglones), nunca se achica.
+- Textos propios del video (eyebrows, tarjetas de total, CTA) a 32 px o más en 1920×1080.
+- Sobre fondo oscuro, **todo el texto en blanco puro**, nunca gris claro.
+
+### 10.3 · Escritura
+
+- **Nunca guiones:** ni —, ni –, ni « - », ni en rangos ni para separar. «Muy IA». Coma,
+  punto, dos puntos o el «·» de la marca.
+- **Titulares sin vender humo:** beneficio con un dato real, no una frase ingeniosa.
+- **Las frases del líder van textuales** (por ejemplo «No hace falta aprender más sistemas, sólo
+  saber preguntar y decidir.»). Releer su mail antes de cerrar: Pxsol IA = adopción, CTA de uso
+  («Pedile tu primera rutina a Pxsol IA.»).
+- **Chile en tú, Argentina en vos.** Racimo (marca blanca) en neutro y en tú, sin nada de Pxsol.
+- Sin renglones rojos sobre los titulares, sin números en las tarjetas (01/02/03), sin viudas.
+
+### 10.4 · Gráfica
+
+- **Nunca capturas solas sobre gris:** toda pieza lleva el lenguaje gráfico de la vertical
+  (Pxsol IA: halos en degradé, equipo en órbita, fibra de luz, medallones).
+- **Chibis con aro:** el aro va SIEMPRE detrás del chibi (sombra → aro → chibi). Pxsol IA en gris
+  o en disco grafito, nunca en lima.
+- **Varios elementos girando = una sola órbita con reparto parejo.** Dos órbitas se cruzan y hacen glitch.
+- **Variantes que no se parezcan:** cada variante con su composición (oscura, antes y ahora,
+  vertical, columnas).
+- **Brochures sin difuminados:** sin blur, sin fundidos de foto, sin glass. Fotos a sangre.
+- **Logos en el mismo modo** sobre un fondo (todos color o todos blancos). Países con bandera en
+  círculo, marcas con su logo oficial. Radisson ya no es cliente.
+- Nada inclinado: todo a 0°.
+
+### 10.5 · Video con capturas (receta INMERSIVA, aprobada el 03/11)
+
+- **Ningún borde de toma corta texto** y **nunca dos pantallas encimadas** a la vista.
+- La pantalla real va a sangre; los velos claros con título son el puente: debajo del velo
+  cambian la pantalla y la cámara, y **el título se va antes de que se levante el velo**.
+- Lo importante sale de la pantalla como pop-out del recorte REAL, con sombra en capas.
+- Anillo rojo sólo en las decisiones humanas; estados en verde sólo dentro de la interfaz.
+- Música: cama suave, efectos afinados en la tonalidad y ~10 dB abajo, mezcla ≈ −21 LUFS.
+- Render por tramos y unión **re-encodeada** con tiempo constante (la unión por copia deja huecos
+  de timestamp y el audio se desfasa). Ejemplo: `src/adopcion/` y `scripts/render-adopcion.sh`.

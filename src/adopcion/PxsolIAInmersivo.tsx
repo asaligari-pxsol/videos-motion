@@ -9,6 +9,7 @@
 // - Lo importante «sale» de la pantalla: el recorte REAL de la captura se eleva con sombra en capas (pop-out).
 // - Cursor real que hace clic; el anillo rojo sólo en las decisiones humanas (enviar y «Guardar en la base»);
 //   los estados se encienden en verde.
+// - Énfasis de los titulares en SemiBold (600), NUNCA en itálica (regla, 06/11/2026).
 // - Ningún encuadre corta texto a mitad de palabra; nunca hay dos pantallas encimadas a la vista.
 // Pantallas: public/cap4/pxsolia-video-*.png (7680×4320, layout 1920×1080). Sin blur, sin glass, todo a 0°.
 import React, { useEffect, useState } from "react";
@@ -109,11 +110,11 @@ const veloOp = (f: number, v: Velo) => (v.a === 0 ? 1 : prog(f, v.a, VEL_IN)) * 
 const Titular: React.FC<{ f: number; a: number; t: string; e: string; size: number }> = ({ f, a, t, e, size }) => {
   const ws = [...t.split(" ").filter(Boolean).map((x) => ({ x, i: false })), ...e.split(" ").filter(Boolean).map((x) => ({ x, i: true }))];
   return (
-    <p style={{ ...T, width: 1500, fontSize: size, fontWeight: 300, letterSpacing: "-0.03em", lineHeight: 1.04, textAlign: "center" }}>
+    <p style={{ ...T, width: 1720, fontSize: size, fontWeight: 300, letterSpacing: "-0.03em", lineHeight: 1.04, textAlign: "center" }}>
       {ws.map((o, k) => {
         const p = prog(f, a + k * 3, 14);
         return (
-          <span key={k} style={{ display: "inline-block", whiteSpace: "pre", fontStyle: o.i ? "italic" : "normal", opacity: p, transform: `translateY(${(1 - p) * 22}px)` }}>
+          <span key={k} style={{ display: "inline-block", whiteSpace: "pre", fontWeight: o.i ? 600 : 300, letterSpacing: o.i ? "-0.025em" : undefined, opacity: p, transform: `translateY(${(1 - p) * 22}px)` }}>
             {o.x}{k < ws.length - 1 ? " " : ""}
           </span>
         );
@@ -135,7 +136,7 @@ const Velos: React.FC<{ f: number }> = ({ f }) => (
           {v.t && (
             // el título se va ANTES de que se levante el velo: nunca queda encimado sobre la interfaz
             <AbsoluteFill style={{ justifyContent: "center", alignItems: "center", flexDirection: "column", opacity: 1 - prog(f, v.b - VEL_OUT - 8, 7) }}>
-              {v.eb && <p style={{ ...T, color: colors.red, fontSize: 24, fontWeight: 500, letterSpacing: "0.14em", marginBottom: 30, opacity: prog(f, v.a + 2, 12) }}>{v.eb}</p>}
+              {v.eb && <p style={{ ...T, color: colors.red, fontSize: 32, fontWeight: 500, letterSpacing: "0.14em", marginBottom: 34, opacity: prog(f, v.a + 2, 12) }}>{v.eb}</p>}
               <Titular f={f} a={v.a + 6} t={v.t} e={v.e ?? ""} size={v.size ?? 104} />
             </AbsoluteFill>
           )}
@@ -285,10 +286,10 @@ const Total: React.FC<{ f: number }> = ({ f }) => {
   return (
     <>
       <AbsoluteFill style={{ background: "#fff", opacity: 0.55 * p * o }} />
-      <div style={{ position: "absolute", left: 960 - 330, top: Math.max(120, r.y - 260) - (1 - p) * -30, width: 660, borderRadius: 26, background: colors.paper, boxShadow: SHADOW_POP, padding: "36px 44px", boxSizing: "border-box", opacity: p * o, transform: `scale(${0.94 + 0.06 * p})` }}>
-        <p style={{ ...T, color: GRIS, fontSize: 24, fontWeight: 400 }}>Total pendiente de cobro</p>
-        <p style={{ ...T, color: colors.red, fontSize: 104, fontWeight: 400, letterSpacing: "-0.03em", lineHeight: 1.05, marginTop: 6 }}>$ 1.117.400</p>
-        <p style={{ ...T, color: GRIS, fontSize: 24, fontWeight: 300, marginTop: 10 }}>en 4 reservas directas. Listo antes de abrir.</p>
+      <div style={{ position: "absolute", left: 960 - 400, top: Math.max(120, r.y - 260) - (1 - p) * -30, width: 800, borderRadius: 26, background: colors.paper, boxShadow: SHADOW_POP, padding: "36px 44px", boxSizing: "border-box", opacity: p * o, transform: `scale(${0.94 + 0.06 * p})` }}>
+        <p style={{ ...T, color: GRIS, fontSize: 34, fontWeight: 400 }}>Total pendiente de cobro</p>
+        <p style={{ ...T, color: colors.red, fontSize: 116, fontWeight: 500, letterSpacing: "-0.03em", lineHeight: 1.05, marginTop: 6 }}>$ 1.117.400</p>
+        <p style={{ ...T, color: GRIS, fontSize: 34, fontWeight: 400, marginTop: 12, lineHeight: 1.2 }}>en 4 reservas directas.<br />Listo antes de abrir.</p>
       </div>
     </>
   );
@@ -303,11 +304,11 @@ const Cierre: React.FC<{ f: number }> = ({ f }) => {
     <AbsoluteFill style={{ justifyContent: "center", alignItems: "center", gap: 52 }}>
       <Img src={staticFile("marca/pxsol-logo.svg")} style={{ height: 104, opacity: prog(g, 2, 14), transform: `translateY(${(1 - prog(g, 2, 14)) * 16}px)` }} />
       <div style={{ display: "flex", flexDirection: "column", alignItems: "center" }}>
-        <Titular f={g} a={10} t="Los humanos, para los humanos." e="" size={80} />
-        <Titular f={g} a={22} t="" e="Lo tedioso, para la IA." size={80} />
+        <Titular f={g} a={10} t="Los humanos, para los humanos." e="" size={86} />
+        <Titular f={g} a={22} t="" e="Lo tedioso, para la IA." size={86} />
       </div>
-      <div style={{ background: colors.black, borderRadius: 14, padding: "20px 34px", clipPath: `inset(0 ${(1 - pr) * 100}% 0 0 round 14px)` }}>
-        <span style={{ ...T, color: colors.white, fontSize: 40, fontWeight: 400 }}>Pedile tu primera rutina a Pxsol IA.</span>
+      <div style={{ background: colors.black, borderRadius: 16, padding: "26px 44px", clipPath: `inset(0 ${(1 - pr) * 100}% 0 0 round 16px)` }}>
+        <span style={{ ...T, color: colors.white, fontSize: 50, fontWeight: 500 }}>Pedile tu primera rutina a Pxsol IA.</span>
       </div>
     </AbsoluteFill>
   );
@@ -329,8 +330,8 @@ export const PxsolIAInmersivo: React.FC = () => {
       <Velos f={f} />
       {enEje && (
         <AbsoluteFill style={{ justifyContent: "center", alignItems: "center", flexDirection: "column", opacity: 1 - prog(fr, EJE_DESDE + EJE_LEN - 9, 8) }}>
-          <Titular f={fr} a={EJE_DESDE + 2} t="No hace falta aprender más sistemas," e="" size={88} />
-          <Titular f={fr} a={EJE_DESDE + 20} t="" e="sólo saber preguntar y decidir." size={88} />
+          <Titular f={fr} a={EJE_DESDE + 2} t="No hace falta aprender más sistemas," e="" size={94} />
+          <Titular f={fr} a={EJE_DESDE + 20} t="" e="sólo saber preguntar y decidir." size={94} />
         </AbsoluteFill>
       )}
       <Cierre f={f} />

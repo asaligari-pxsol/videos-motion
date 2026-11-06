@@ -50,7 +50,7 @@ const Titular: React.FC<{ f: number; a: number; t: string; e: string; size: numb
       {ws.map((o, k) => {
         const p = prog(f, a + k * 3, 14);
         return (
-          <span key={k} style={{ display: "inline-block", whiteSpace: "pre", fontStyle: o.i ? "italic" : "normal", opacity: p, transform: `translateY(${(1 - p) * 22}px)` }}>
+          <span key={k} style={{ display: "inline-block", whiteSpace: "pre", fontWeight: o.i ? 600 : 300, letterSpacing: o.i ? "-0.025em" : undefined, opacity: p, transform: `translateY(${(1 - p) * 22}px)` }}>
             {o.x}{k < ws.length - 1 ? " " : ""}
           </span>
         );
@@ -74,7 +74,7 @@ const Velos: React.FC<{ f: number }> = ({ f }) => (
           <div style={{ position: "absolute", left: -420, top: 1000, width: 1300, height: 1200, borderRadius: "50%", background: "radial-gradient(closest-side, rgba(255,174,174,0.16), rgba(255,174,174,0))" }} />
           {v.t && (
             <Centro style={{ opacity: 1 - prog(f, v.b - VEL_OUT - 8, 7) }}>
-              {v.eb && <p style={{ ...T, color: colors.red, fontSize: 26, fontWeight: 500, letterSpacing: "0.14em", marginBottom: 34, opacity: prog(f, v.a + 2, 12) }}>{v.eb}</p>}
+              {v.eb && <p style={{ ...T, color: colors.red, fontSize: 34, fontWeight: 500, letterSpacing: "0.14em", marginBottom: 38, opacity: prog(f, v.a + 2, 12) }}>{v.eb}</p>}
               <Titular f={f} a={v.a + 6} t={v.t} e={v.e ?? ""} size={v.size ?? 96} />
             </Centro>
           )}
@@ -108,8 +108,8 @@ const CROPS: Crop[] = [
   { id: "ofiB", img: "oficina", r: { x: 1044, y: 244, w: 820, h: 346 }, s: 1.2, top: CY - 208, a: 962, b: 1012, inA: 962 },
   // Base de conocimiento: auditar la pregunta de la cuna y guardarla
   { id: "pregunta", img: (f) => (f < 1090 ? "auditar" : "auditarResp"), r: { x: 180, y: 226, w: 720, h: 162 }, s: 1.35, top: 600, a: 1012, b: 1206 },
-  { id: "respuesta", img: "auditarResp", r: { x: 306, y: 399, w: 920, h: 52 }, s: 1.08, top: 880, a: 1012, b: 1206, inA: 1090 },
-  { id: "guardar", img: "auditarResp", r: { x: 1510, y: 460, w: 326, h: 58 }, s: 1.6, top: 1000, a: 1012, b: 1206, inA: 1120 },
+  { id: "respuesta", img: "auditarResp", r: { x: 306, y: 399, w: 920, h: 52 }, s: 1.08, top: 862, a: 1012, b: 1206, inA: 1090 },
+  { id: "guardar", img: "auditarResp", r: { x: 1510, y: 460, w: 326, h: 58 }, s: 1.6, top: 1090, a: 1012, b: 1206, inA: 1120 },
 ];
 const left = (c: Crop) => (W - c.r.w * c.s) / 2;
 const cropOp = (f: number, c: Crop) => {
@@ -133,7 +133,7 @@ const TIPEO: { a: number; b: number; x0: number; x1: number; y: number; h: numbe
 const Recortes: React.FC<{ f: number }> = ({ f }) => (
   <>
     {CROPS.map((c) => {
-      if (f < c.a || f >= c.b) return null;
+      if (f < c.a || f >= c.b || CUSTOM.includes(c.id)) return null;
       const op = cropOp(f, c);
       if (op <= 0) return null;
       const ia = c.inA ?? c.a;
@@ -155,16 +155,85 @@ const Recortes: React.FC<{ f: number }> = ({ f }) => (
             const o = 1 - prog(f, 734 + j * 12, 10);
             return o > 0 ? <div key={n} style={{ ...m({ x: 483, y: RC[n].y + 1, w: 717, h: 53 }), background: "#fff", opacity: o }} /> : null;
           })}
-          {c.id === "respuesta" && f < 1134 && (() => {
-            const pr = prog(f, 1098, 34, (x) => x);
-            const x0 = 312 + pr * 920;
-            return <div style={{ ...m({ x: x0, y: 400, w: 1232 - x0, h: 50 }), background: "#fff" }} />;
-          })()}
         </div>
       );
     })}
+    <EjecFilas f={f} />
+    <Respuesta f={f} />
   </>
 );
+
+// ── Ejecuciones a tamaño de lectura (06/11, devolución: «se ve chico») ─────────────────
+// La fila real mide 840 px de ancho con un hueco vacío al medio: en vertical quedaba a 1,17×. Ahora cada
+// corrida es una tarjeta con DOS recortes reales de su fila (fecha + duración + «Tocá para ver…», y la
+// pill «Exitosa»), a 2,15×. Mismo fondo que la fila real (la primera es gris #FAFAFB).
+const EJ = { s: 2.15, x: 79, w: 922, h: 161, gap: 22, top: 548, pad: 28 };
+const EJ_TXT = { dx: 622, dy: 10, w: 292, h: 62 };
+const EJ_PILL = { dx: 1280, dy: 19, w: 94, h: 44 };
+const ejTop = (i: number) => EJ.top + i * (EJ.h + EJ.gap);
+const ejPillPos = (i: number) => ({ x: EJ.x + EJ.w - EJ.pad - EJ_PILL.w * EJ.s, y: ejTop(i) + (EJ.h - EJ_PILL.h * EJ.s) / 2 });
+function ejPill(i: number): R {
+  const p = ejPillPos(i), ry = RC[`ej${i}`].y;
+  return { x: p.x + (RC.exitosa0.x - EJ_PILL.dx) * EJ.s, y: p.y + (ry + 23 - (ry + EJ_PILL.dy)) * EJ.s, w: RC.exitosa0.w * EJ.s, h: 36 * EJ.s };
+}
+const SHADOW_FILA = "0 2px 6px rgba(0,0,23,0.06), 0 16px 38px rgba(0,0,23,0.12)";
+
+const Pedazo: React.FC<{ img: string; r: R; s: number; x: number; y: number }> = ({ img, r, s, x, y }) => (
+  <div style={{ position: "absolute", left: x, top: y, width: r.w * s, height: r.h * s, overflow: "hidden" }}>
+    <Img src={src(img)} style={{ position: "absolute", left: -r.x * s, top: -r.y * s, width: 1920 * s, height: 1080 * s }} />
+  </div>
+);
+
+const EjecFilas: React.FC<{ f: number }> = ({ f }) => {
+  const c = byId("ejec");
+  if (f < c.a || f >= c.b) return null;
+  return (
+    <>
+      {[0, 1, 2, 3].map((i) => {
+        const ry = RC[`ej${i}`].y, top = ejTop(i), pp = ejPillPos(i);
+        return (
+          <div key={i} style={{ position: "absolute", left: EJ.x, top, width: EJ.w, height: EJ.h, borderRadius: 20, background: i === 0 ? "rgb(250,250,251)" : "#fff", border: "1.5px solid rgba(0,0,23,0.07)", boxSizing: "border-box", boxShadow: SHADOW_FILA, opacity: cropOp(f, c) }}>
+            <Pedazo img="ejecuciones" r={{ x: EJ_TXT.dx, y: ry + EJ_TXT.dy, w: EJ_TXT.w, h: EJ_TXT.h }} s={EJ.s} x={EJ.pad - 1.5} y={(EJ.h - EJ_TXT.h * EJ.s) / 2 - 1.5} />
+            <Pedazo img="ejecuciones" r={{ x: EJ_PILL.dx, y: ry + EJ_PILL.dy, w: EJ_PILL.w, h: EJ_PILL.h }} s={EJ.s} x={pp.x - EJ.x - 1.5} y={pp.y - top - 1.5} />
+          </div>
+        );
+      })}
+    </>
+  );
+};
+
+// ── Respuesta de Auditar en dos renglones (06/11): el renglón real (322→1216 px) a 1,08× se leía chico.
+// Se parte en el hueco después de «reserva» y se apilan los dos trozos reales a 1,85×. Se escribe igual
+// que antes: se destapa de izquierda a derecha, primero un renglón y después el otro.
+const RS = { s: 1.85, top: 862, padX: 32, padY: 26, gap: 8 };
+const RL = [{ x: 314, w: 474 }, { x: 786, w: 436 }];
+const RY = 410, RH = 32, R_TXT = [{ a: 322, b: 782 }, { a: 790, b: 1216 }];
+const Respuesta: React.FC<{ f: number }> = ({ f }) => {
+  const c = byId("respuesta");
+  if (f < c.a || f >= c.b) return null;
+  const op = cropOp(f, c);
+  if (op <= 0) return null;
+  const e = prog(f, c.inA ?? c.a, 16);
+  const w = Math.max(...RL.map((l) => l.w)) * RS.s + 2 * RS.padX;
+  const W1 = R_TXT[0].b - R_TXT[0].a, W2 = R_TXT[1].b - R_TXT[1].a;
+  const d = prog(f, 1098, 34, (x) => x) * (W1 + W2);
+  const tapa = [d <= 0 ? RL[0].x : R_TXT[0].a + Math.min(d, W1), d <= W1 ? RL[1].x : R_TXT[1].a + (d - W1)];
+  return (
+    <div style={{ position: "absolute", left: (W - w) / 2, top: RS.top, width: w, height: 2 * RH * RS.s + RS.gap + 2 * RS.padY, borderRadius: 18, background: "#fff", boxShadow: SHADOW_POP, opacity: op, transform: `translateY(${(1 - e) * 24}px)` }}>
+      {RL.map((l, j) => {
+        const y = RS.padY + j * (RH * RS.s + RS.gap);
+        const tx = (tapa[j] - l.x) * RS.s;
+        return (
+          <React.Fragment key={j}>
+            <Pedazo img="auditarResp" r={{ x: l.x, y: RY, w: l.w, h: RH }} s={RS.s} x={RS.padX} y={y} />
+            {f < 1134 && tx < l.w * RS.s && <div style={{ position: "absolute", left: RS.padX + Math.max(0, tx), top: y, width: l.w * RS.s - Math.max(0, tx), height: RH * RS.s, background: "#fff" }} />}
+          </React.Fragment>
+        );
+      })}
+    </div>
+  );
+};
+const CUSTOM = ["ejec", "respuesta"];
 
 // ── Total: tarjeta propia debajo de la entrega ──────────────────────────────
 const Total: React.FC<{ f: number }> = ({ f }) => {
@@ -172,26 +241,26 @@ const Total: React.FC<{ f: number }> = ({ f }) => {
   const p = prog(f, 796, 18), o = 1 - prog(f, 850, 10);
   return (
     <div style={{ position: "absolute", left: 90, top: 1120, width: 900, borderRadius: 26, background: colors.paper, boxShadow: SHADOW_POP, padding: "34px 44px", boxSizing: "border-box", opacity: p * o, transform: `translateY(${(1 - p) * 24}px) scale(${0.94 + 0.06 * p})`, textAlign: "center" }}>
-      <p style={{ ...T, color: GRIS, fontSize: 30, fontWeight: 400 }}>Total pendiente de cobro</p>
-      <p style={{ ...T, color: colors.red, fontSize: 112, fontWeight: 400, letterSpacing: "-0.03em", lineHeight: 1.05, marginTop: 6 }}>$ 1.117.400</p>
-      <p style={{ ...T, color: GRIS, fontSize: 30, fontWeight: 300, marginTop: 10 }}>en 4 reservas directas. Listo antes de abrir.</p>
+      <p style={{ ...T, color: GRIS, fontSize: 42, fontWeight: 400 }}>Total pendiente de cobro</p>
+      <p style={{ ...T, color: colors.red, fontSize: 120, fontWeight: 500, letterSpacing: "-0.03em", lineHeight: 1.05, marginTop: 6 }}>$ 1.117.400</p>
+      <p style={{ ...T, color: GRIS, fontSize: 42, fontWeight: 400, marginTop: 12, lineHeight: 1.2 }}>en 4 reservas directas.<br />Listo antes de abrir.</p>
     </div>
   );
 };
 
 // ── Señales: verdes, anillos rojos y cursor ─────────────────────────────────
-const VERDES: { a: number; b: number; c: string; r: R }[] = [
+const VERDES: { a: number; b: number; c: string; r: R; fr?: R }[] = [
   { a: 384, b: 446, c: "rutinaChat", r: RC.activaChat },
   { a: 524, b: 556, c: "activa", r: { x: 1542, y: 350, w: 77, h: 36 } },
-  ...[0, 1, 2, 3].map((i) => ({ a: 584 + i * 6, b: 618, c: "ejec", r: { x: RC.exitosa0.x, y: RC[`ej${i}`].y + 23, w: RC.exitosa0.w, h: 36 } })),
+  ...[0, 1, 2, 3].map((i) => ({ a: 584 + i * 6, b: 618, c: "ejec", r: RC.exitosa0, fr: ejPill(i) })),
 ];
 const ANILLOS: { a: number; b: number; c: string; r: R }[] = [
   { a: 266, b: 296, c: "enviar", r: { x: 1599, y: 485, w: 54, h: 54 } }, // enviar
   { a: 1164, b: 1192, c: "guardar", r: RC.guardar },                    // Guardar en la base
 ];
-const CURSOR: { a: number; b: number; c: string; p0: [number, number]; p1: [number, number] }[] = [
+const CURSOR: { a: number; b: number; c: string; p0: [number, number]; p1: [number, number]; frame?: boolean }[] = [
   { a: 240, b: 264, c: "enviar", p0: [1380, 600], p1: [1626, 512] },
-  { a: 600, b: 622, c: "ejec", p0: [1150, 700], p1: [900, 280] },
+  { a: 600, b: 622, c: "ejec", p0: [880, 1380], p1: [EJ.x + EJ.pad + 268 * EJ.s, EJ.top + 92], frame: true },
   { a: 1146, b: 1162, c: "guardar", p0: [1420, 640], p1: [1734, 489] },
 ];
 const CLICS = [264, 616, 1162];
@@ -202,7 +271,8 @@ const Senales: React.FC<{ f: number }> = ({ f }) => {
   if (cur) {
     const c = byId(cur.c);
     const p = EASE_CAM(Math.min(1, Math.max(0, (f - cur.a) / (cur.b - cur.a))));
-    const L = mapIn(c, cur.p0[0] + (cur.p1[0] - cur.p0[0]) * p, cur.p0[1] + (cur.p1[1] - cur.p0[1]) * p);
+    const px = cur.p0[0] + (cur.p1[0] - cur.p0[0]) * p, py = cur.p0[1] + (cur.p1[1] - cur.p0[1]) * p;
+    const L = cur.frame ? { x: px, y: py } : mapIn(c, px, py);
     const clic = CLICS.find((k) => f >= k - 2 && f < k + 6);
     const o = prog(f, cur.a - 8, 8) * (1 - prog(f, cur.b + 12, 10));
     cursor = (
@@ -216,7 +286,7 @@ const Senales: React.FC<{ f: number }> = ({ f }) => {
       {VERDES.map((v, i) => {
         const c = byId(v.c);
         if (f < v.a || f >= v.b || f < c.a || f >= c.b) return null;
-        const r = mapRect(c, v.r); const p = prog(f, v.a, 12);
+        const r = v.fr ?? mapRect(c, v.r); const p = prog(f, v.a, 12);
         const pulso = interpolate(f, [v.a, v.a + 20], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
         const o = (1 - prog(f, v.b - 8, 8)) * cropOp(f, c);
         return (
@@ -252,8 +322,8 @@ const Cierre: React.FC<{ f: number }> = ({ f }) => {
         <Titular f={g} a={10} t="Los humanos, para los humanos." e="" size={76} />
         <Titular f={g} a={22} t="" e="Lo tedioso, para la IA." size={76} />
       </div>
-      <div style={{ background: colors.black, borderRadius: 16, padding: "22px 34px", clipPath: `inset(0 ${(1 - pr) * 100}% 0 0 round 16px)` }}>
-        <span style={{ ...T, color: colors.white, fontSize: 38, fontWeight: 400 }}>Pedile tu primera rutina a Pxsol IA.</span>
+      <div style={{ background: colors.black, borderRadius: 18, padding: "26px 40px", clipPath: `inset(0 ${(1 - pr) * 100}% 0 0 round 16px)` }}>
+        <span style={{ ...T, color: colors.white, fontSize: 44, fontWeight: 500 }}>Pedile tu primera rutina a Pxsol IA.</span>
       </div>
     </Centro>
   );
