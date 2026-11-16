@@ -143,6 +143,14 @@ cómo se iguala— está en `/sistema/logos-terceros.md`.**
 | **VRBO** | `canales/vrbo.svg` | Wikimedia Commons «Vrbo.svg» (CC BY-SA 4.0). vrbo.com bloquea las descargas automáticas (error 429) | ⚠️ vector de Commons: **confirmar contra vrbo.com** antes de una pieza pública |
 | **Travelport** | `gds/travelport.svg` | travelport.com (`/travelport-logo.svg`, idéntico al de la carpeta de Diseño) | ✅ vector oficial |
 
+### Canales sumados (27/10/2026, kit Channel Q4)
+
+| Marca | Archivo en `listos/` | De dónde sale | Estado |
+|---|---|---|---|
+| **PriceTravel** | `canales/pricetravel.svg` | pricetravel.com (`/assets/img/pt-color-full.svg`). El SVG oficial **traía un `<script>` de rastreo adentro: se sacó** (también en `originales/`) | ✅ vector oficial |
+| **Amichi** | `canales/amichi.png` (626×116, transparente) | amichi.com.ar: el logo del pie (`footer_logo.png`, blanco + celeste) con el blanco pasado al azul `#0A1D61` del logo del encabezado (`logo-2026.jpg`, guardado en `originales/`) | ⚠️ raster oficial recoloreado; sin vector. Pedir el vector si hace falta grande |
+| **Almundo** | `canales/almundo.svg` | copia de `originales/almundo.svg` | ✅ vector |
+
 **Sin logo, y con motivo:**
 - **Pegasus**: `pegs.com` hoy **redirige a Cendyn** (la marca Pegasus se integró a Cendyn). No se reemplaza por el logo de Cendyn sin confirmarlo con Producto.
 - **Worldspan**: la marca es de **Travelport** desde 2007 y ya no tiene sitio propio (`worldspan.com` no responde). No hay logo oficial vigente.

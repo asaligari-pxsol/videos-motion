@@ -169,3 +169,19 @@ ahí, preguntar.
 - **Si una medición no reproduce un defecto reportado, se dice con los números y se espera.** No
   se cambia la imagen para tapar un síntoma que no aparece.
 - **Un aviso por vez, y temprano.**
+
+## Al día con el repo de diseño (16/11/2026)
+
+Esta carpeta tiene ahora todo el contenido de `pxsol-design-system`: pantallas, marca, logos de terceros, referencias, herramientas y documentos del sistema. Lo nuevo que hay que leer según la pieza:
+
+| Si la pieza es… | Leer primero |
+|---|---|
+| Cualquier pieza, antes de entregar | `sistema/NO-MUY-IA.md`: lista de lo que Marketing rechaza por «se ve muy IA» y control obligatorio |
+| Landing o página de Pxsol hoteles | `sistema/WEB-PXSOL.md` (sistema medido en pxsol.com) y `sistema/LANDINGS.md`; arrancar desde `web/esqueleto-landing.html` |
+| Pxsol IA / Agentes IA | `sistema/PXSOL-IA.md` |
+| Tarjetas o impresos chicos | `sistema/TARJETAS-IMPRESAS.md` |
+| Motion de orgánicos VR en Figma | `herramientas/figma-motion-senior-vr.js` |
+| Pantallas de Conversa / CRM | `pantallas/` (14 capturas nuevas de bandeja, chat, automatizaciones y gastos) |
+| Web de pxsol.com como referencia | `referencias/web-pxsol-2026-11-12/` (capturas de las 19 páginas y medidas) |
+
+Reglas de redes que se suman (todas las marcas): el CTA va sólo en la última placa del carrusel; nunca repetir una foto ni un mockup ya publicado; comillas “ ”, nunca « »; nada se programa sin el OK de Marketing en Figma.

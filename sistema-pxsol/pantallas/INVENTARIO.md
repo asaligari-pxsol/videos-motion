@@ -278,9 +278,57 @@ El menú real del CRM suma **«Grupos y Eventos» (NUEVO)**, que el `.dc` no tie
 prueba («demo», «rtyrtyrty», métricas en 0) y hay badges **«INT»** internos en los drawers. Nada de
 eso puede pasar a una pieza. Las funciones «Próximamente» **no se prometen**.
 
-**Sigue sin material:** Conversaciones/WhatsApp, Panel de Conversaciones, Base de Conocimientos,
-Widget web, Cuentas de correo, Firmas, Consultas, Registro de Consultas, Contactos y Grupos y
-Eventos.
+**Sigue sin material:** Base de Conocimientos, Widget web (sólo su entrada en Canales), Firmas,
+Consultas, Registro de Consultas, Contactos y Grupos y Eventos. ~~Conversaciones/WhatsApp~~ y
+~~Cuentas de correo~~ → ver abajo (29/10).
+
+#### App Conversaciones real — Jam del 29 oct 2026
+
+**Cómo se entra:** PMS → menú **«Conversaciones»** → abre la app en una **pestaña nueva**
+(`chat.pxsol.io`, v2.76.7, modo oscuro). Rail: **Clientes · Hotel · Email · Ajustes**.
+
+| Jam | Qué es |
+|---|---|
+| [2ad6bfae](https://jam.dev/c/2ad6bfae-98f1-4f55-98b1-ae7f036c1c5b) | Video 1:41, **mudo**, grabado en la cuenta «Hotel Internacional». Stream máximo 2232×1080 |
+
+**Cuadros guardados** en `screenshots/crm-conversaciones-2026-10-29/` (2232×1080, JPG del stream):
+
+| Archivo | Qué se ve |
+|---|---|
+| `01-bandeja-etiquetas` | Bandeja de Clientes: lista de chats de WhatsApp con responsable (pill con inicial) y etiquetas (GRUPOS, AGENCIA, CORPORATIVO, BRASIL, PROMO FINDE, FORZE); vacío con el astronauta «Selecciona una conversación para comenzar a chatear» |
+| `02-bandeja-agentes-y-canales` | Panel izquierdo con **Agentes** (incluye «Pxsol IA») y **Canales**: Whatsapp ✓, Instagram 🔒, Facebook 🔒, Widget ✓, Guest App ✓ |
+| `03-chat-cotizar-desde-la-conversacion` | Chat abierto (Estado «Expirado», Responsable) con la propuesta de fechas, barra **«Cotizar desde la conversación · La IA va a precargar el formulario con los datos del chat»** y aviso «Fragmento expirado» + «Seleccionar plantilla» |
+| `04-email-casillas` | Email: Casillas de correo, Recibidos · Sin asignar · Abiertos · Cerrados · Borradores · Enviados · Spam · Papelera, pill «Sin responsable», vacío con ilustración @ |
+| `05-automatizaciones-nueva-bot` | Ajustes → Automatizaciones: switches de asignación, aviso de orden (arrastrar tarjetas), autorespuestas Pxsol IA (Guest App), drawer **Nueva automatización de bot** (canal, desencadenador, primer/cualquier mensaje, bot) |
+| `06-automatizaciones-derivacion-a-humano` | Drawer **Nueva derivación a humano**: Derivar a un agente / No derivar, Agentes |
+| `07-ajustes-cotizador` | **Ajustes del cotizador**: aprobación Automática / **Manual (Sugerido)**, vigencia 7 días, Conexión PMS (endpoint, token, IDs) |
+| `08-gastos-resumen-saldo` | **Gastos y Consumos · Resumen**: Saldo disponible USD 27,01, «Cargar más saldo», Cargado · Cuenta corriente 15 % · Acreditado en Meta · Consumido; «Al ritmo de este mes te alcanza para unos 690 mensajes excedentes más» |
+| `09-gastos-mensajes-incluidos-y-desglose` | **Mensajes incluidos: 1.000 por número, por mes** (barra 56/1.000 y 1.000/1.000 en rojo) + Desglose de consumo (conversacionales, plantillas de primer contacto y de marketing) |
+| `10-gastos-historial-cargas` | Historial: cargas de saldo con Cargado / 15 % / Acreditado y pill «SIN FACTURAR» |
+| `11-gastos-configuracion-cuenta-corriente` | Configuración: «Cómo pagás tus mensajes excedentes» → **Cuenta corriente Pxsol ACTIVA** (o «Cambiar a mi tarjeta en Meta»), Saldo prepago, «No hay límite mensual: el techo es el saldo que tengas cargado», «Pagar con mi tarjeta» |
+| `12-gastos-modal-carga-saldo` | Modal **Cargá saldo en tu cuenta corriente**: USD 50 / 100 / 200, monto, −15 %, «Se acredita en tu saldo de Meta» USD 85, «Confirmar carga» |
+| `13-conexiones-interno` | Conexiones de Canales: formulario **interno** («Sólo PXSOL»: Phone Number, Channel ID, Business Account ID…) |
+| `14-ui-badges-estado-canal` | Página **Ui** de QA: badges CONECTADO · DESCONECTADO · PENDIENTE DE CONEXIÓN · PENDIENTE DE DESCONEXIÓN |
+
+**Lo que cambia respecto de lo que suponíamos:** en WhatsApp **no hay un «tope de gasto» con
+switch**. El modelo real es **1.000 mensajes incluidos por número por mes + saldo prepago** (por
+cuenta corriente Pxsol con 15 % o con la tarjeta propia en Meta); *«el techo es el saldo que
+tengas cargado»*. Las tarjetas provisorias de WhatsApp de la PPT del webinar CRM (switch de tope,
+«Ampliar tope») no coinciden con esto. Tampoco se vio el flujo de conexión QR → Meta del lado
+del hotel: la pantalla de Conexiones es interna.
+
+⚠️ **Cuidados para piezas:**
+- **La barra de grabación de Jam** (centro abajo) tapa parte de cada cuadro: recortar o tapar.
+- **Nombres reales** de huéspedes y del equipo (chats, responsables, agentes, «nombre real de la usuaria»,
+  «MALEN SORIA» en el historial), mails reales en la bandeja de Email y emojis/asteriscos en
+  nombres: no pueden quedar legibles.
+- El modal de carga muestra el placeholder **«{rate}»** sin reemplazar (bug): no mostrar ese texto.
+- `07` expone endpoint, token e IDs internos; `13` y `14` son pantallas internas/QA: **no van en
+  piezas públicas**.
+- Los montos (USD 27,01, 690 mensajes, 15 %) son de la cuenta de prueba: el 15 % y los 1.000
+  mensajes son condiciones del producto, los saldos no.
+
+**Datos localizables:** USD, «Hotel Internacional» (Mendoza), «Hotel Internacional BR».
 
 #### ⚠️ Cuidados para piezas públicas
 
