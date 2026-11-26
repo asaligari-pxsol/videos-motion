@@ -119,6 +119,7 @@ cómo se iguala— está en `/sistema/logos-terceros.md`.**
 | **Meta** | el archivo «lockup» trae **sólo el símbolo** (∞), sin la palabra |
 | **SII** | vector de **Wikimedia Commons**: sii.cl sólo publica un JPG de 163 px |
 | **Siigo** | `Logo.svg` de siigo.com, que viene en blanco, **pasado a `#00A3FF`** (el azul medido del PNG oficial) |
+| **Autocore** | Pagos para hoteles (Bogotá, autocore.pro). Su único logo publicado es un PNG de 90 px (`autocore-oficial-90px.png`); el SVG de su web está roto (`…ROTO-no-usar.svg`). **`autocore-reconstruido.svg` / `-2400px.png`**: calcado del oficial el 17/11/2026 (hexágono #0072F0, filete blanco, «auto / core» en Poppins SemiBold). Reemplazar si llega el vector oficial |
 | **Amex, Cabal** | aparecen en la 09.D y **no hay archivo** |
 | `EXPEDIA-2560-raster-en-svg.svg` | llegó como `EXPEDIA.png` pero es un **SVG con una imagen adentro** (por eso «no abría»). Se copió el 16/10 con nombre claro; para trabajar se usa `EXPEDIA.svg` |
 | `google-maps-28px.webp`, `sii-oficial-163px.jpg`, `siigo-oficial-300px.webp` | copiados el 16/10 sólo como respaldo: **demasiado chicos**, no se usan |

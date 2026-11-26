@@ -9,8 +9,46 @@ Se usa cuando llega un pedido del tipo *"hacé un video con pantallas"*, *"anim�
 placa"*. **Todo lo que hace falta para empezar ya está acá** — pantallas reales, logo, íconos,
 tipografías, tokens y criterios de motion. No hay que pedir nada de eso.
 
-⚠️ **Acá no va nada específico de un video puntual.** Guiones, timings, entregables y decisiones
-de una pieza viven en el repo de esa pieza.
+**Desde el 16/11/2026 también viven acá los proyectos** (pedido: «que toda la
+información esté en uno solo y se vaya actualizando, diseños, impresiones, motions, landings,
+todo»). El repo `videos-motion` se cruzó con su historial a **`/motion/`**, y el trabajo web va en
+**`/web/<proyecto>/`**. El sistema sigue en la raíz y **no se copia** adentro de los proyectos: se
+apunta con rutas relativas. Todo en `master`, nada de ramas por proyecto.
+
+⚠️ **Regla de oro: nunca inventar el logo de Pxsol.** Ni un «PX» escrito en texto, ni en un
+badge, ni en un avatar. El logo sale siempre de `/marca/logos/`. Las capturas de Claude Design se
+revisan con zoom antes de usarlas: alguna trae un «PX» tipeado que no es el logo.
+
+---
+
+## PRIMERO: `/sistema/REGLAS-DE-ORO.md` (al 26/11/2026)
+
+Junta todas las reglas que se pidieron que no se rompan nunca:
+- forma de trabajar;
+- web y landings;
+- gráficas;
+- webinars y PPT;
+- mails;
+- datos.
+
+Las tres más nuevas:
+1. **Web en Nexus: Guardar + link de Vista previa (`?borrador=1`) a Marketing, NUNCA Publicar sin su aprobación** (mail de Marketing del 26/11). Ver `sistema/PAGINAS-EN-NEXUS.md` §0.
+2. **Botones, formularios, carruseles y desplegables funcionan SIEMPRE.** Todo CTA es un `<a href>` a conversión, y se prueba con clic real en las 8 versiones. El script de los módulos está en `web/px-modulos/`.
+3. **Webinars: elementos exclusivos por webinar** y el set completo sin que lo pidan. Ver `sistema/WEBINARS.md`.
+
+---
+
+## Antes de entregar: `/sistema/NO-MUY-IA.md`
+
+**Obligatorio antes de mostrar o exportar cualquier pieza** (10/11/2026, «nunca más»). Ahí está la lista de lo que Marketing rechaza por «muy IA»:
+- huecos entre la foto y el diseño;
+- cuadrículas y perspectivas dibujadas;
+- renglones;
+- numeración decorativa;
+- guiones;
+- glass.
+
+También está el control con capturas que hay que pasar.
 
 ---
 
@@ -58,9 +96,15 @@ hermano.
 |---|---|---|
 | `/pantallas/` | Los 12 `.dc.html` del producto + `_ds/` + `assets/` | **`INVENTARIO.md`** |
 | `/marca/` | Logos, íconos, tipografías y **logos de terceros** (OTAs, pagos, metabuscadores, fiscales) | **`INVENTARIO.md`** — dice también qué **falta** |
-| `/sistema/` | El playbook compilado, los tokens derivados el **`MD-MADRE-PXSOL.md`** (criterios de todos los proyectos y submarcas), el **`FIGMAS.md`** (mapa de los Figma donde viven los assets) y las recetas: **`logos-terceros.md`**, **`render-4k.md`**, **`APRENDIZAJES-KIT-VERTICALES.md`** (lo aprobado en el kit de cada vertical: brochures, landings, guiones, motion y entrega), **`EXPORT-ADS-Y-COLOR.md`** (que el color no se lave en Meta, carpetas y nombres para subir, qué formato lleva video, control de calidad, motion por script) y **`PORTADAS-DESTACADAS.md`** (foto + ícono elevado) | **`tokens.md`** |
-| `/herramientas/` | `prep-logos.py` (prepara logos de terceros), `render-4k-por-tramos.sh`, `figma-mp4-a-709.sh`, `png-rgb-srgb.py`, `verificar-lote.sh` y `figma-copiar-motion.js` | la receta correspondiente en `/sistema/` |
+| `/sistema/` | **`REGLAS-DE-ORO.md`** (todas las reglas juntas), **`WEBINARS.md`** (proceso, set completo, PPT en Slides, motion, CSS de landing y recortes ya usados), **`MIRADA-SIMBOLICA.md`** (cómo pensar cada pieza), el playbook compilado, los tokens derivados el **`MD-MADRE-PXSOL.md`** (criterios de todos los proyectos y submarcas), el **`FIGMAS.md`** (mapa de los Figma donde viven los assets) y las recetas: **`logos-terceros.md`**, **`render-4k.md`**, **`APRENDIZAJES-KIT-VERTICALES.md`** (lo aprobado en el kit de cada vertical: brochures, landings, guiones, motion y entrega), **`EXPORT-ADS-Y-COLOR.md`** (que el color no se lave en Meta, carpetas y nombres para subir, qué formato lleva video, control de calidad, motion por script), **`PXSOL-IA.md`** (sistema de la vertical Pxsol IA: titulares en bold sin itálica, bodies ≥41 px, CTA grande, variantes, chibis), **`PORTADAS-DESTACADAS.md`** (foto + ícono elevado) y **`TARJETAS-IMPRESAS.md`** (tarjetas e impresos chicos: sangrado, guillotina, QR vCard, la X en papel) y **`MOTION-PROMO.md`** (motion aprobado de placas promo y stories: escena que se arma, etiqueta colgada, sello, push) | **`tokens.md`** |
+| `/web/` | **Estructura fija de landings de Pxsol hoteles**: `esqueleto-landing.html`, el menú v2 y el footer **reales** de pxsol.com y el CSS del hero con formato web | **`sistema/WEB-PXSOL.md`** (el sistema medido de pxsol.com) y **`sistema/LANDINGS.md`**. Para publicar o editar en Nexus: **`sistema/PAGINAS-EN-NEXUS.md`** (sin menú ni pie adentro, links relativos, formularios, 8 países, control en www) |
+| `/herramientas/` | `prep-logos.py` (prepara logos de terceros), `render-4k-por-tramos.sh`, `figma-mp4-a-709.sh`, `png-rgb-srgb.py`, `verificar-lote.sh`, `figma-copiar-motion.js` y `figma-motion-promo-etiqueta.js` (motor del motion promo) y `figma-motion-ads-motor.js` (ads con loop sin cruce: cada pista salta al estado oculto en 0,01 s) | la receta correspondiente en `/sistema/` |
 | `/referencias/` | Videos y links de referencia, con notas | `INVENTARIO.md` |
+| `/motion/` | **Los proyectos de video** (Remotion), traídos de `videos-motion` con su historial: `kit-videos-producto/` (el kit de video), `fitpar/`, `pms-comercial-y-pxsol-ia/` (con **las pantallas más nuevas** en `public/cap/`) | **`motion/README.md`** |
+| `/web/px-modulos/` | Script que revive carruseles, pestañas y filtros de las 11 páginas de producto copiadas de las nativas (26/11) | su `README.md` |
+| `/web/alianza-siigo/` | TyC Pxsol + Siigo (CO y MX): fuente única de textos, generadores de DOCX y HTML | `tyc_textos.py` |
+| `/web/paginas-producto-q4/` | Las 17 páginas de producto de pxsol.com: plantillas, recortes, paquetes para Nexus y scripts | su `README.md` |
+| `/.claude/skills/` | Skills que se cargan solas al abrir Claude acá: `pxsol-diseno`, `pxsol-video-pantallas`, `ppt-figma-a-google-slides` (REGLA DE ORO: PPT en Google Slides editable y nítida, hoja por hoja; sólo lo animado en GIF que corre una vez) y las de Remotion | — |
 
 **`PROYECTOS.md`** — cómo se monta un proyecto sobre este sistema, y cómo se integran skills
 externas de técnica.
@@ -169,6 +213,28 @@ ahí, preguntar.
 - **Si una medición no reproduce un defecto reportado, se dice con los números y se espera.** No
   se cambia la imagen para tapar un síntoma que no aparece.
 - **Un aviso por vez, y temprano.**
+
+## Al día con el repo de diseño (26/11/2026)
+
+Se sumó todo lo aprendido entre el 17 y el 26/11 en landings, gráficas, webinars, mails y web.
+
+| Si la pieza es… | Leer primero |
+|---|---|
+| **Cualquier pieza, landing, webinar, mail o página** | **`sistema/REGLAS-DE-ORO.md`**: todas las reglas juntas |
+| Webinar (PPT, difusión, ads, mails, landing) | `sistema/WEBINARS.md`: proceso, set completo, PPT en Google Slides con motion nativo, CSS de la landing y **recortes ya usados, que no se repiten** |
+| Página o landing en Nexus | `sistema/PAGINAS-EN-NEXUS.md` §0: **Guardar + link de Vista previa (`?borrador=1`), NUNCA Publicar** sin la aprobación de Marketing. §10: CTA siempre `<a href>` a conversión, y carruseles con su script |
+| Antes de entregar | `sistema/NO-MUY-IA.md`, con rechazos nuevos: tarjetas blancas flotantes, objetos vacíos, llaves y campanas, formas o bandas de color detrás de los recortes, fondos crema |
+| Ads con loop | `herramientas/figma-motion-ads-motor.js` (cada pista salta al estado oculto en 0,01 s, así el loop no cruza) |
+
+**Lo más importante:**
+- Gráficas en Light y como máximo Regular.
+- Fondos del manual con un wash de 25 % como máximo.
+- Pantallas reales rearmadas en Figma, nunca inventadas.
+- Personas a la misma escala.
+- En Colombia, «alojamiento» y tuteo.
+- En ads para público frío: qué es y para quién, y el CTA con el producto.
+
+En este kit **no** están `/motion/`, `/web/px-modulos/`, `/web/alianza-siigo/` ni `/web/paginas-producto-q4/`. Viven solo en el repo de diseño, porque tienen datos de clientes o son proyectos internos.
 
 ## Al día con el repo de diseño (16/11/2026)
 

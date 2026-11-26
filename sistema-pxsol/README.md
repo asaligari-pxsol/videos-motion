@@ -19,9 +19,25 @@ sistema/        PLAYBOOKS-PXSOL-2026-compilado.md   (original, no se edita)
                 └─ tokens.md       ← colores, tipografía, motion y PROHIBICIONES
 referencias/    videos y links de referencia, con notas
                 └─ INVENTARIO.md
+motion/         los proyectos de video (Remotion), uno por carpeta
+                └─ README.md       ← qué hay y de qué rama de videos-motion vino
+web/            esqueleto de landing, menú y footer reales
+                └─ paginas-producto-q4/   las 17 páginas de producto (Nexus)
+.claude/skills/ skills de Pxsol y de Remotion (se cargan solas)
 CLAUDE.md       lo que se lee al empezar cada sesión
 PROYECTOS.md    cómo se monta un proyecto encima, y cómo entran las skills externas
 ```
+
+## Para trabajar con tu Claude
+
+```bash
+gh repo clone <org>/pxsol-design-system   # la primera vez
+git pull                                             # cada vez que arrancás
+```
+
+Abrí Claude **en la raíz del repo**: lee `CLAUDE.md` y carga las skills de `.claude/skills/`. Para
+un video, `cd motion/<proyecto>` y `npm install`. Si la invitación de GitHub da «page not found»,
+es que no iniciaste sesión con la cuenta invitada.
 
 ## Qué hay cargado
 

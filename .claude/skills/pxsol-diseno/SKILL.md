@@ -7,6 +7,21 @@ description: Sistema de diseño, motion y pantallas de Pxsol. Usar SIEMPRE que e
 
 **No improvises la marca. Todo está en un repo, y hay que leerlo antes de empezar.**
 
+## Reglas de oro (al 26/11/2026): leer `sistema-pxsol/sistema/REGLAS-DE-ORO.md`
+
+Antes de cualquier pieza, landing, webinar, mail o página. Lo más nuevo:
+- **Web en Nexus:** Guardar + link de Vista previa (`?borrador=1`) para Marketing. **NUNCA Publicar** sin su aprobación (`sistema-pxsol/sistema/PAGINAS-EN-NEXUS.md` §0).
+- **Botones, formularios, carruseles y desplegables funcionan SIEMPRE.** CTA = `<a href>` a conversión, y clic real en todas las versiones.
+- **Webinars:** el proceso, el set completo, la PPT en Slides con motion nativo y los recortes ya usados (que no se repiten) están en `sistema-pxsol/sistema/WEBINARS.md`. La skill `ppt-figma-a-google-slides` tiene el pipeline.
+- **Gráficas:**
+  - Light y como máximo Regular;
+  - fondos del manual con wash de 25 % como máximo;
+  - más foto y panel partido, nada de tarjetas flotantes;
+  - sin llaves ni formas geométricas detrás de los recortes;
+  - personas a la misma escala;
+  - pantallas reales rearmadas en Figma.
+- **Colombia:** «alojamiento», nunca «hotel», y tuteo.
+
 ## Primero, la mirada: símbolos, no fotos literales
 
 Pedido para **todo** lo que hagamos (landing, gráfica, video, mail, lo que sea):
