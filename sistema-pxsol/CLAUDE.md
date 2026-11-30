@@ -100,7 +100,7 @@ hermano.
 |---|---|---|
 | `/pantallas/` | Los 12 `.dc.html` del producto + `_ds/` + `assets/` | **`INVENTARIO.md`** |
 | `/marca/` | Logos, íconos, tipografías y **logos de terceros** (OTAs, pagos, metabuscadores, fiscales) | **`INVENTARIO.md`** — dice también qué **falta** |
-| `/sistema/` | **`REGLAS-DE-ORO.md`** (todas las reglas juntas), **`WEBINARS.md`** (proceso, set completo, PPT en Slides, motion, CSS de landing y recortes ya usados), **`MIRADA-SIMBOLICA.md`** (cómo pensar cada pieza), el playbook compilado, los tokens derivados el **`MD-MADRE-PXSOL.md`** (criterios de todos los proyectos y submarcas), el **`FIGMAS.md`** (mapa de los Figma donde viven los assets) y las recetas: **`logos-terceros.md`**, **`render-4k.md`**, **`APRENDIZAJES-KIT-VERTICALES.md`** (lo aprobado en el kit de cada vertical: brochures, landings, guiones, motion y entrega), **`EXPORT-ADS-Y-COLOR.md`** (que el color no se lave en Meta, carpetas y nombres para subir, qué formato lleva video, control de calidad, motion por script), **`PXSOL-IA.md`** (sistema de la vertical Pxsol IA: titulares en bold sin itálica, bodies ≥41 px, CTA grande, variantes, chibis), **`PORTADAS-DESTACADAS.md`** (foto + ícono elevado) y **`TARJETAS-IMPRESAS.md`** (tarjetas e impresos chicos: sangrado, guillotina, QR vCard, la X en papel) y **`MOTION-PROMO.md`** (motion aprobado de placas promo y stories: escena que se arma, etiqueta colgada, sello, push) | **`tokens.md`** |
+| `/sistema/` | **`REGLAS-DE-ORO.md`** (todas las reglas juntas), **`WEBINARS.md`** (proceso, set completo, PPT en Slides, motion, CSS de landing y recortes ya usados), **`MIRADA-SIMBOLICA.md`** (cómo pensar cada pieza), el playbook compilado, los tokens derivados el **`MD-MADRE-PXSOL.md`** (criterios de todos los proyectos y submarcas), el **`FIGMAS.md`** (mapa de los Figma donde viven los assets) y las recetas: **`logos-terceros.md`**, **`render-4k.md`**, **`APRENDIZAJES-KIT-VERTICALES.md`** (lo aprobado en el kit de cada vertical: brochures, landings, guiones, motion y entrega), **`EXPORT-ADS-Y-COLOR.md`** (que el color no se lave en Meta, carpetas y nombres para subir, qué formato lleva video, control de calidad, motion por script), **`PXSOL-IA.md`** (sistema de la vertical Pxsol IA: titulares en bold sin itálica, bodies ≥41 px, CTA grande, variantes, chibis), **`PORTADAS-DESTACADAS.md`** (foto + ícono elevado) y **`TARJETAS-IMPRESAS.md`** (tarjetas e impresos chicos: sangrado, guillotina, QR vCard, la X en papel) **`GRAFICAS-PROMO.md`** (v2, 30/11 · CÓMO se hace una gráfica promo en cualquier sistema de diseño: evento de calendario vs promo propia, promo vs contenido de valor, énfasis, objetos-oferta realistas —ticket, voucher, cupón—, siempre diseños distintos, tabla por vertical y workflow hasta Drive; pisa «máximo Regular» sólo en promos) y **`MOTION-PROMO.md`** (motion aprobado de placas promo y stories: escena que se arma, ticket que se imprime, sello, marquesinas, cómo cambiar textos sin romper el motion y entrega a Drive) | **`tokens.md`** |
 | `/web/` | **Estructura fija de landings de Pxsol hoteles**: `esqueleto-landing.html`, el menú v2 y el footer **reales** de pxsol.com y el CSS del hero con formato web | **`sistema/WEB-PXSOL.md`** (el sistema medido de pxsol.com) y **`sistema/LANDINGS.md`**. Para publicar o editar en Nexus: **`sistema/PAGINAS-EN-NEXUS.md`** (sin menú ni pie adentro, links relativos, formularios, 8 países, control en www) |
 | `/herramientas/` | `prep-logos.py` (prepara logos de terceros), `render-4k-por-tramos.sh`, `figma-mp4-a-709.sh`, `png-rgb-srgb.py`, `verificar-lote.sh`, `figma-copiar-motion.js` y `figma-motion-promo-etiqueta.js` (motor del motion promo) y `figma-motion-ads-motor.js` (ads con loop sin cruce: cada pista salta al estado oculto en 0,01 s) | la receta correspondiente en `/sistema/` |
 | `/referencias/` | Videos y links de referencia, con notas | `INVENTARIO.md` |
@@ -217,6 +217,17 @@ ahí, preguntar.
 - **Si una medición no reproduce un defecto reportado, se dice con los números y se espera.** No
   se cambia la imagen para tapar un síntoma que no aparece.
 - **Un aviso por vez, y temprano.**
+
+
+## Al día con el repo de diseño (30/11/2026)
+
+**Gráficas PROMO v2** (promo VR «Lanzamiento», aprobada). Sirven para cualquier
+sistema de diseño: Hoteles, VR, Agencias, Racimo, Pxsol IA.
+
+| Si la pieza es… | Leer primero |
+|---|---|
+| **Promo, descuento, bonificación, cupón, voucher, evento (Black Friday, Cyber Monday)** | **`sistema/GRAFICAS-PROMO.md`**: §0.1 evento de calendario (buscar referencias del evento) vs promo propia (nombre/temática, sin fecha); §0.2 cómo se diferencia de una placa de contenido de valor; §2b cómo se usa el énfasis; §3b objetos-oferta realistas (ticket, voucher, cupón: borde real, textos al 60-65 %); §3c **siempre diseños distintos**; §10 la promo en cada sistema; §11 workflow de pedido a Drive |
+| Motion de una promo | **`sistema/MOTION-PROMO.md`**: v7, cambiar textos sin romper el motion (máscaras y recorridos), marquesinas (`herramientas/figma-motion-cinta-ticker.js`), QC con hoja de cuadros y entrega a Drive (≤ 10 MB, las viejas a la papelera) |
 
 ## Al día con el repo de diseño (26/11/2026)
 
