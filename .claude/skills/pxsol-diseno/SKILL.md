@@ -88,6 +88,10 @@ exacto del frame, en `PAÍS/GRUPO/FORMATO · tamaño/`, y el lote se controla en
 - **Los tokens rigen sobre cualquier decisión estética propia.** Si un valor del repo choca con lo
   que parece mejor a ojo, gana el token.
 
+## Gráficas para RRSS (calendario → Figma → motion → Nexus)
+
+Seguir **`sistema/WORKFLOW-RRSS.md`**: todo el mes en UN frame, esperar correcciones, motion sólo en stories y carruseles (**placa sola = PNG**), export 1080 BT.709 / sRGB y programar. **Las stories de IG con CTA, encuesta o cualquier sticker se dejan ABIERTAS con todo listo y SIN programar: se le avisa a la persona para que las acomode y les dé «Revisar y programar».**
+
 ## Si el proyecto usa skills externas de técnica
 
 > **La skill externa aporta la TÉCNICA. El sistema de Pxsol decide la ESTÉTICA.**

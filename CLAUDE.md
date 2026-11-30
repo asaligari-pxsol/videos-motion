@@ -10,6 +10,10 @@ Proyecto de Remotion para el video vertical del televisor del stand de Pxsol en 
 > `videos-pms-comercial/APRENDIZAJES.md`. Cargá las skills `pxsol-diseno` y
 > `pxsol-video-pantallas`.
 
+## Gráficas para RRSS: `sistema-pxsol/sistema/WORKFLOW-RRSS.md` (30/11/2026)
+
+Calendario con citas → diseño en UN frame del mes → **esperar correcciones** → motion (`sistema-pxsol/herramientas/figma-motion-pro-agencias.js`; **placa sola = PNG sin motion**, stories y carruseles con motion) → export 1080 BT.709 / PNG sRGB → programar en Nexus. **Stories IG con link, encuesta u otro sticker: se dejan ABIERTAS con todo cargado (video al final), sin «Revisar y programar», y se le avisa a la persona para que acomode los stickers y programe** (Storrito descuenta comisión por cada error o edición).
+
 ## Qué es esto
 
 Video en loop, 1080×1920, 30 fps, ~55 segundos, que se proyecta en un televisor vertical del stand.
