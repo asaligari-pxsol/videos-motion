@@ -17,6 +17,7 @@ Versión pública y neutra de las reglas con las que se diseñan y animan las pi
 
 | Archivo | Qué es |
 |---|---|
+| [MANUAL-VIDEO.md](MANUAL-VIDEO.md) | **Manual de animación y video (fuente única, 02/12/2026).** Reglamento obligatorio: formatos, zonas seguras, logo, tipografía, color, audio, recetas por pieza y checklist. En video manda sobre el resto. |
 | [MOTION-PROMO.md](MOTION-PROMO.md) | Receta aprobada de motion para placas promo y stories (duraciones, easing, motores). |
 | [VIDEOS.md](VIDEOS.md) | Criterios de video: lenguajes, lectura, sonido, entrega y kits. |
 | [VIDEO-INMERSIVO.md](VIDEO-INMERSIVO.md) | Video de producto inmersivo y reglas para videos con capturas de pantalla. |
