@@ -151,3 +151,19 @@ Leer `README.md` para el índice completo. Los importantes:
 - `docs/02-tokens.md` — tokens
 - `docs/06-fuentes.md` — de dónde sale cada captura, y los riesgos detectados
 - `docs/07-prompt-claude-design.md` — el spec de cómo vienen construidas las pantallas
+
+## Regla: todo diseño nuevo entra a este repo, con su ficha técnica (02/12/2026)
+
+Este repo es la fuente que linkea el **manual de animación y video de PXSOL** que usan todos los equipos (íconos, logos, pantallas del PMS). Por eso:
+
+1. **Cada diseño nuevo se agrega acá** apenas está aprobado: pantallas, íconos, logos, recortes, mockups, piezas animadas y sus fuentes.
+2. **Siempre con sus reglas y su detalle técnico**, en un `LEEME.md` en la carpeta de la pieza (o en la sección del proyecto), con:
+   - qué es, para qué se usa y fecha de aprobación;
+   - medidas y formatos (px, DPR, relación de aspecto, PNG/SVG/MP4, perfil de color sRGB / BT.709);
+   - tipografía, pesos y tamaños; colores con HEX;
+   - si lleva motion: duración, fps, easing, orden de entrada, loop y motor o composición que lo genera;
+   - de dónde sale (nodo de Figma, captura, script) y cómo se regenera;
+   - qué NO se puede hacer con la pieza (recortes, deformar, cambiar color, usar sin anonimizar).
+3. **Pantallas del PMS: sólo anonimizadas** (nombres, hotel, montos y datos ficticios). Las capturas crudas nunca entran.
+4. **Nada de Racimo con marca Pxsol** ni datos internos (endpoints, tokens, IDs) en piezas que vayan al manual.
+5. Antes de cerrar la tarea, revisar que los links del manual sigan apuntando a archivos que existen.
