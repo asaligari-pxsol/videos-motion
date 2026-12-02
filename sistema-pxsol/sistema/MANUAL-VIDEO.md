@@ -418,7 +418,7 @@ Rotar entre videos de una misma serie.
 - [ ] ¿Un still por escena con la zona útil dibujada, y nada la toca? (R2)  
 - [ ] ¿Logo oficial PXSOL visible y quieto en todas las escenas, 200 px, en su posición, y el grande en el cierre? (R3)  
 - [ ] ¿Oscuro = `#000000`? ¿Claro = paper con un solo wash al 42–48 %, alternando rosa y celeste? ¿Ningún otro gradiente, glow ni viñeteado? (R4)  
-- [ ] ¿Titulares Work Sans 600, tracking −0,03 em? ¿Nada en Light ni en Bold? ¿Ninguna itálica? ¿Open Sans solo dentro de la UI simulada? (R5)  
+- [ ] ¿Titulares Work Sans 600, tracking −0,03 em? ¿Nada en Bold? ¿Light con itálica solo en algún detalle, nunca como predeterminado? ¿Open Sans solo dentro de la UI simulada? (R5)  
 - [ ] ¿Énfasis = segunda parte en rojo, mismo peso, solo sobre claro? ¿Nada rojo fino sobre negro? ¿Ningún color de marca con opacidad o fundido? (R6)  
 - [ ] ¿Vertical centrado en x 540 y repartido entre y 288 y 1420? ¿Horizontal con el título centrado sobre la pantalla o en estilo hero? (R7)  
 - [ ] ¿Ningún recurso se superpone con otro en ningún cuadro, con 24 px de aire como mínimo? (R7)  
