@@ -4,6 +4,11 @@ Proyecto de Remotion para el video vertical del televisor del stand de Pxsol en 
 
 **Usá siempre la skill `/remotion-best-practices` al trabajar en este repo.**
 
+> **Fuente única de diseño y video de Pxsol (Sofía Díaz, 02/12/2026):** este repo, rama
+> `kit-videos-producto`. Antes de cualquier video leé **`sistema-pxsol/sistema/MANUAL-VIDEO.md`**
+> (reglamento obligatorio; en video manda sobre el resto) y el índice `sistema-pxsol/sistema/README.md`.
+> No hay copias vigentes en otro lado: toda regla nueva se escribe acá, con fecha.
+
 > **¿Es un video de producto con pantallas de Pxsol (PMS, módulos) y no el televisor de
 > Hotelga?** Leé **`KIT-VIDEOS.md`**: el sistema de diseño está en `sistema-pxsol/`, el proyecto
 > de referencia en `videos-pms-comercial/` y la receta aprobada en
