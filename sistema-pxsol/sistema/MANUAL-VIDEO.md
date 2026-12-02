@@ -96,9 +96,9 @@ Todo elemento que importa (logo, títulos, ventanas de producto, modales, avisos
 ### R5 · Tipografía
 
 - **Una sola familia en la capa de video: Work Sans.** Open Sans o Inter solo **dentro** de una pantalla de producto simulada; la frontera es el marco de la ventana.
-- **Titulares: Work Sans SemiBold 600, tracking −0,03 em, caja normal, interlineado 1,06.** Es exactamente el peso y el tracking del hero de la web de PXSOL. **Light 300 no es un peso de titular** (se ve «super fino» en video) y **Bold 700 o más está prohibido**.
+- **Titulares: Work Sans SemiBold 600, tracking −0,03 em, caja normal, interlineado 1,06.** Es exactamente el peso y el tracking del hero de la web de PXSOL. **El predeterminado es siempre SemiBold 600.** Light 300 no es el peso de un titular (se ve «super fino» en video) y **Bold 700 o más está prohibido**.
 - **Bajadas y textos secundarios: Regular 400.** **Píldoras, labels y botones: Medium 500.**
-- **Nada de itálica en video.** Ni para énfasis ni para nombres. La itálica queda, con cuentagotas, para documentos y PDF (una por página como mucho).
+- **Light con itálica: solo para detalles y en casos puntuales, nunca como predeterminado** (Sofi, 02/12/2026). Por ejemplo, una palabra o un dato chico de acompañamiento; nunca el titular entero ni el hook. En documentos y PDF la itálica va con cuentagotas (una por página como mucho).
 - **Tamaños de titular (orientativos, nunca más chicos):**
   - Horizontal: hook y cierre 96–100 px; títulos de escena 64 px; títulos en columna junto a una pantalla 80–92 px.
   - Vertical: hook y cierre 76 px; títulos de escena 60 px. Una línea de título no supera el 90 % del ancho de la zona útil.
@@ -245,7 +245,7 @@ Todo elemento que importa (logo, títulos, ventanas de producto, modales, avisos
 ### 3.3 Tipografía
 
 - **Work Sans, familia única** en la capa de video. Pesos permitidos: 400, 500 y 600. **Titulares SemiBold 600 con tracking −0,03 em**, como el hero de la web de PXSOL (decisión del 06/11/2026; antes se usaba Light 300 y se veía demasiado fino). Bajadas Regular 400. Píldoras y labels Medium 500.  
-- **Prohibidos en video:** Thin, ExtraLight, Light 300 en titulares, Bold 700, ExtraBold y Black. Y la itálica, en cualquier peso (R5).  
+- **Prohibidos en video:** Thin, ExtraLight, Bold 700, ExtraBold y Black. **Light con itálica solo para detalles, en casos puntuales; el predeterminado es SemiBold 600** (R5).  
 - Más presencia = **más px**, nunca más peso.  
 - **Énfasis:** la segunda parte del título en rojo institucional, mismo peso, una vez por título, solo sobre claro (R6). En documentos y PDF la itálica se usa con cuentagotas: una por página como mucho; para destacar más se usa tamaño o color.  
 - **Open Sans solo dentro de la UI simulada** (pantalla del teléfono, ventana del producto). La frontera se fija en el componente del marco.  

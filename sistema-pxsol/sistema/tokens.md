@@ -219,7 +219,7 @@ itálica—, no el peso.
 | **Promos** (descuento, precio, evento) | La oferta va en Bold. Ver `GRAFICAS-PROMO.md` | 30/11/2026 |
 | **Web y landings** | Sistema de pxsol.com: H1 500, H2 600 con acento de color; no Light con itálica. Ver `WEB-PXSOL.md` y `WEBINARS.md` §5 | 05/11/2026 |
 | **Vertical Pxsol IA** | Énfasis en SemiBold, nunca itálica. Ver `PXSOL-IA.md` | 05/11/2026 |
-| **Video** (capa de video de cualquier pieza animada) | Titulares SemiBold 600 con tracking −0,03 em, bajadas Regular, píldoras Medium; nada de Light en titulares ni itálica. Ver `MANUAL-VIDEO.md` R5 | 06/11/2026 |
+| **Video** (capa de video de cualquier pieza animada) | Predeterminado: titulares SemiBold 600 con tracking −0,03 em, bajadas Regular, píldoras Medium. Light con itálica solo para detalles, en casos puntuales. Ver `MANUAL-VIDEO.md` R5 | 06/11/2026 |
 
 - **Nunca bajar jerarquía con opacidad.** Un texto al 42 % es ilegible y cambia según lo que haya
   detrás. Se baja con **`#555555` sólido** o cambiando el recurso: pill, tamaño (MD).

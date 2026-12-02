@@ -125,7 +125,7 @@ Tres caminos; al proponer, recomendar uno («si fuera uno, el 1») y dejar el pr
 - Retícula explícita (16:9: márgenes 240, 12 columnas, texto 1 a 6 y celular 7 a 12, titulares siempre sobre el
   mismo borde). Zona segura Reels + Shorts en 4K: 480 arriba, 900 abajo, 120 izquierda, 280 derecha. Guías
   «ZONA SEGURA» y «RETÍCULA» como capas apagables.
-- Legibilidad: Work Sans según `MANUAL-VIDEO.md` R5 (titulares SemiBold 600, sin itálica en video; decisión de Sofi del 06/11/2026), titulares 150 a 190 px (16:9) y 170 a 210 px (9:16), interfaz ≥ 64 px
+- Legibilidad: Work Sans según `MANUAL-VIDEO.md` R5 (predeterminado SemiBold 600; Light con itálica solo para detalles, en casos puntuales; Sofi, 02/12/2026), titulares 150 a 190 px (16:9) y 170 a 210 px (9:16), interfaz ≥ 64 px
   en 4K (si no, acercar la cámara), un movimiento por vez, cortes en múltiplos de 0,5 s. El tiempo de cada frase:
   §3.
 - Cerrar cada prompt con «reproducilo completo y revisá cuadro por cuadro…».
