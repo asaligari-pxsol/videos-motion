@@ -188,3 +188,38 @@ keyframe de LLEGADA; ancla en t = 0.
   `split -b 9000000`, se suben los trozos a un `<input type=file>` creado en la página de Drive,
   se unen con `new File([...])`, se verifica SHA-256 y se suelta con un DragEvent sobre
   `document.elementFromPoint`. Quedan a nombre de la cuenta abierta en Chrome (26/11).
+
+## ⭐ Recurso aprobado: luz y sombra sobre la foto (03/12/2026)
+
+Devolución: «me encantó este tipo de motion de luz y sombra… guardemos ese recurso para los motions que lo ameriten». Piezas de referencia: `piezas/jingle-bells-2027/`.
+
+**Qué es.** La foto arranca apagada y sus luces se encienden de verdad, una por una, con un parpadeo de lámpara. La foto **no se mueve**: es la única excepción aprobada a «la foto no se toca». Sólo se prende su luz.
+
+**Cuándo lo amerita.** Cuando la luz cuenta el mensaje:
+- La casa llena: ventanas que se prenden y dibujan un número.
+- La bienvenida: una guirnalda en la puerta, un cartel, un farol.
+- La temporada que arranca, la noche del evento.
+
+Se reserva para piezas emocionales (fiestas, aniversarios, temporada). En piezas de producto se anima la interfaz.
+
+**Cómo se arma.** Herramientas en `sistema-pxsol/herramientas/`:
+1. **Foto apagada y encendida.**
+   - Fachadas: `luz-ventanas-grilla.py`. Rehace la fachada con todas las ventanas sobre una grilla regular, porque las fotos de IA no la tienen. Devuelve versión apagada, encendida, `tramos.json` y una hoja de control.
+   - Luces chicas (guirnaldas, focos, velas): `luz-foto-apagar.py`. Las borra con inpaint y baja el halo; la original queda como versión encendida.
+2. **Subir las dos versiones** a Figma, en un frame de assets que no se exporta.
+3. **En el frame:** la foto con la versión apagada y, encima, `figma-motion-luz.js`. El script arma un tramo por ventana o pedazo de guirnalda, con la foto encendida en `CROP` y `imageTransform`. Nunca `FILL`: recorta y corre la imagen.
+4. **Tiempos (story de 10 s, 30 fps):**
+   - Grupo protagonista desde 1,15 s.
+   - El resto al azar desde 3,9 s, o en cadena a 0,055 s si es un recorrido.
+   - Parpadeo: 0 → 0,7 → 0,25 → 1 (expo 0.16,1,0.3,1).
+   - Vida suave a mitad de la pieza.
+   - Apagado en orden inverso desde 8,2 s, así el loop arranca y termina a oscuras.
+   - El `baseValue` es 1, para que el PNG muestre todo encendido.
+5. **Textos** por máscara, línea por línea. Salen en orden inverso.
+
+**Controles antes de entregar:**
+- Grilla pareja (mirar la hoja de control).
+- La columna o la luz cortada en el borde del encuadre también se enciende.
+- Cada tramo tapa el halo (unos 70 px a 1792 px de ancho).
+- **Contraste del texto:** al pasar una foto a 9:16 entra más superficie iluminada. Medir la luminancia media detrás del texto contra la pieza aprobada y, si sube, sumar una sombra radial negra (55 % → 38 % → 0) detrás del bloque de texto.
+- MP4 a BT.709 etiquetado y PNG RGB sRGB (`EXPORT-ADS-Y-COLOR.md`).
