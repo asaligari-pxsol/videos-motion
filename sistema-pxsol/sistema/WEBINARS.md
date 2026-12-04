@@ -235,6 +235,14 @@ Ads, lo aprendido con Uruguay (20/11):
 
 **Después del estreno:** cambiar el link de la bio a YouTube. Se agenda con avisos.
 
+**Cómo se cambia el link de la bio** (MyLinks, en `nexus.getpxsol.com/web/links/biopage_pxsol`):
+1. En la sección **Links**, desplegar con «›» la fila del webinar.
+2. Reemplazar sólo **Destino** (tiene que empezar con `https://`). El texto y la imagen quedan igual.
+3. **«Guardar bloque».** Mientras no se guarda, una barra amarilla avisa que el cambio todavía no está en la página pública.
+4. Verificar en la página pública (`nexus.getpxsol.com/links`) que aparezca la URL nueva.
+
+**Un solo webinar a la vez en la bio (04/12):** cuando arranca la difusión del próximo webinar, se saca de MyLinks el link del anterior, para que no confunda, y se agrega a mano un link nuevo a la landing de inscripción, antes de la primera publicación. En la fecha de publicación se cambia el Destino a YouTube con los mismos pasos. **Se hace la noche anterior o el mismo día, antes del post «Es hoy» de las 08:30**: el post manda al link de la bio.
+
 **Programación tipo:**
 - «Es hoy» feed a las 08:30 del mismo día y la story a media mañana.
 - «Reviví» en los días hábiles siguientes.
