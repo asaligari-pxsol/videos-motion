@@ -224,6 +224,86 @@ Se parte del master retocado a mano por Diseño: **esos cambios mandan** y no se
   58 px del color del producto con el ícono oficial en `#F9F9F9` (Q3 ICONOS DE PRODUCTOS `3277:329`)
   + 1 o 2 palabras. Tarifas IA = ícono trending-up (componente `3605:34`).
 
+## 11 · Disposición al derivar tamaños (lo que Diseño mueve a mano)
+
+Pedido de Diseño (09/12, ads B2B.reservas): «registralo así cada vez debo hacerte menos
+correcciones, más que nada en la disposición». Estas son las correcciones que hizo sobre
+story y 628. Se pasan **antes de mostrar**, en captura, tamaño por tamaño.
+
+**Story (1440×2560)**
+- **El visual va centrado y entero**, nunca abajo a la derecha ni asomando por una esquina
+  («quedó rara ubicada la pantalla como abajo a la derecha»). Ancho ≈ 0,9 W (1300 de 1440), centrado
+  en x, y arrancando cerca del bloque que tiene arriba (≈ 170 px debajo de los datos).
+- **Ritmo vertical compacto y parejo:** cabeza (logo, pill, titular, bajada) → visual → tira
+  (panelistas o datos) → CTA, con aire similar entre bloques (≈ 110 / 110 / 70 px), y **el bloque
+  entero centrado en la zona segura** (340 a 2180). Así no: el titular lejos del visual y las fotos
+  pegadas al CTA («las fotos muy cerca del CTA y el título muy separado de la gráfica del centro»).
+- Chips y globitos dentro del ancho: si no entran, se reescala la fila completa (≈ 1340 de ancho máx.).
+
+**Horizontal 1200×628**
+- **La gráfica de la derecha tiene que ser grande** («demasiado pequeña»): ocupa casi todo el alto
+  (≈ 0,85 a 0,9 H) y toda la mitad derecha. Si no entra, **se achica la columna de texto, no el
+  visual**: titular ≈ 46, bajada ≈ 28 con ancho ≈ 560, margen izquierdo 80.
+- El navegador o la pantalla **puede salir a sangre por la derecha**; los chips y globitos van
+  siempre adentro de la placa (arriba del navegador, no cortados).
+- Lo que va en primer plano (fila de logos, tarjeta) no pisa la columna de texto: arranca después
+  del texto + aire (en 628 A, x ≥ 850).
+- Medir el visual por su **contenido real** (bounding box de los hijos visibles): el frame de un
+  racimo trae padding y engaña el tamaño. `rescale()` escala también las posiciones de los hijos.
+
+**En todos los tamaños**
+- Al derivar un tamaño, **clonar el visual base fresco** (de la sección ASSETS del webinar) y
+  escalarlo, en vez de reescalar el ya derivado (se acumulan desfasajes).
+- Test rápido: si el visual ocupa menos de la mitad del espacio que le queda libre, está chico.
+- Al tocar el 4:5 de Meta, **volver a clonar el PMAX** (es su clon a 0,667).
+
+## 12 · Mockups y escenas: el repaso de disposición antes de mostrar la tanda (Agencias tanda 3, 09/12)
+
+Pedido de Diseño (09/12): «registrá los cambios de disposición de mockups y de detalle que te pedí
+después de armar el total de las placas, para que cada vez te tenga que dar menos correcciones».
+Son las correcciones de la tanda 3 hechas regla. Se pasan **en captura, placa por placa, después de
+derivar todos los tamaños y antes de mostrar**.
+
+**Pantallas y mockups**
+1. **Todo celular o notebook lleva una pantalla real del producto**: nunca bloqueo vacío ni
+   pantalla inventada. Si es la web del cliente (agencia, hotel), se ve **su** marca y **su** dominio.
+2. **Celular en mano hecho con IA: máximo 2 intentos.** Si la pantalla no calza, celular vector con
+   la pantalla real encima de un paisaje sin mano. No insistir con el warp.
+3. **Grande y legible**: en 1:1 y story el celular ocupa al menos la mitad del alto que le queda
+   libre. Ante la duda, más grande («más grande el celu, más legible»).
+
+**Dónde va el celular en cada formato**
+- **Story:** mitad y mitad sobre la costura foto/panel (o navy/crema), y más grande. Ni abajo a la
+  derecha ni asomando por una esquina.
+- **1:1:** encaja en el hueco que deja el titular: más abajo y más grande, con ≥ 25 px de aire con
+  el resalte (nunca lo toca).
+- **628:** al centro del lado de la imagen, no pegado al borde.
+- **4:5 con escena armada:** el celular al centro de la zona de imagen; cajas y recortes **atrás**
+  de los demás elementos. Si la disposición «se ve rara», casi siempre es que el celular quedó
+  corrido a un costado.
+
+**Tarjetas y notificaciones**
+- **Se enciman al celular, pero no lo tapan:** pisan su borde o su base unos 40 a 90 px, sin cubrir
+  el dato de la pantalla. Separadas parecen sueltas; encima del dato no se lee.
+- Notificación y celular van **juntos**: la tarjeta nace de la pantalla (si parece un aviso,
+  necesita de dónde salir).
+- Escaleras de tarjetas o documentos: **más arriba** de lo que parece natural (fuera del 15 %
+  inferior), empinadas y sin taparse entre sí.
+
+**Detalles que se marcaron a mano**
+- **Sombra de piso** chica, pegada a la base y cálida (ver «Variante bodegón»), nunca una mancha
+  ancha. Todas las sombras con la misma dirección de luz que la foto.
+- Ni CTA ni dato en el **15 % inferior**; en story, ~330 px libres arriba y ~380 abajo.
+- **Cada vez que cambia un texto** (CTA más largo, bajada nueva), volver a mirar que la tarjeta o el
+  celular vecino no lo pise ni se corte la bajada.
+- Logo **navy** sobre fondo claro; el blanco sólo sobre oscuro.
+- Al sumar una columna a la sección, que **ningún frame de la página quede encima**; las imágenes
+  generadas caen en la página activa (a veces COVER): copiar su fill y borrarlas.
+
+**Orden de trabajo que ahorra vueltas**
+1. Master 4:5 de cada versión → 2. copy contra el brief → 3. todos los tamaños → 4. **este repaso,
+en captura, uno por uno** → 5. motion (4:5, 1:1, story) → 6. recién ahí mostrar.
+
 ## Historial
 
 - **02/12/2026 · v1.** Migrado de notas previas: checklist de ads, ajustes de casos de éxito,
