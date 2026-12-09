@@ -308,3 +308,4 @@ en captura, uno por uno** → 5. motion (4:5, 1:1, story) → 6. recién ahí mo
 
 - **02/12/2026 · v1.** Migrado de notas previas: checklist de ads, ajustes de casos de éxito,
   ChatGPT Ads, copy de pretemporada, remarketing AR, Motor Colombia, Black Friday.
+- **Sin brillo (shimmer) en el CTA** (Diseño, 09/12, tanda 3: «ese glow se ve raro»): el botón sólo entra y se presiona. El SHIMMER del botón queda oculto.
