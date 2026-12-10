@@ -92,7 +92,8 @@ Sale entero sin que lo pidan pieza por pieza (§2). Mientras no llega el guion, 
 | # | Pieza | Tamaño | Motion | Link | Detalle |
 |---|---|---|---|---|---|
 | 1 | Difusión **invitación**: feed + story | 1080×1350 · 1080×1920 | Sí (0.5) | landing | §2 |
-| 2 | Difusión **es hoy**: feed + story | ídem | Sí | landing (YouTube en la story del estreno) | §2 |
+| 2b | Difusión **es mañana**: feed + story (día anterior al estreno) | ídem | Sí | **landing de inscripción** (sticker de link en la story) | «Piezas Es mañana», abajo |
+| 2 | Difusión **es hoy**: feed + story | ídem | Sí | YouTube (link directo) | §2 |
 | 3 | Difusión **reviví**: feed + story | ídem | Sí | YouTube | §2 |
 | 4 | Portada YouTube + miniatura | 2560×1440 + 1280×720 | No | | §1.4 (fecha en dos líneas) |
 | 5 | Evento LinkedIn | 1776×444, exportar @2x | No | landing | Tamaño real: texto a la izquierda legible, objetos grandes a la derecha (a 3552×888 quedó «súper gigante») |
@@ -198,7 +199,7 @@ Mails del webinar (invitación y reviví): `MAILS.md` §6.
 | Pieza | Destino del link |
 |---|---|
 | PPT (Figma → Slides) | — |
-| Difusión: invitación, es hoy y reviví (feed + story), portada YouTube 2560×1440 + miniatura 1280×720, evento LinkedIn 1776×444 @2x y MyLinks 1061×1071 | landing / YouTube |
+| Difusión: invitación, **es mañana**, es hoy y reviví (feed + story), portada YouTube 2560×1440 + miniatura 1280×720, evento LinkedIn 1776×444 @2x y MyLinks 1061×1071 | landing / YouTube |
 | Contenido de valor: 1 carrusel o post + 2 o 3 stories | — |
 | Landing (otro frame del Figma, y con el OK, borrador en Nexus) | formulario |
 | **Ads de invitación**: mínimo 2 variantes × 6 tamaños, con motion de ads (grilla de WEBINARS `1972:4142`) | landing |
@@ -244,6 +245,7 @@ Ads, lo aprendido con Uruguay (20/11):
 **Un solo webinar a la vez en la bio (04/12):** cuando arranca la difusión del próximo webinar, se saca de MyLinks el link del anterior, para que no confunda, y se agrega a mano un link nuevo a la landing de inscripción, antes de la primera publicación. En la fecha de publicación se cambia el Destino a YouTube con los mismos pasos. **Se hace la noche anterior o el mismo día, antes del post «Es hoy» de las 08:30**: el post manda al link de la bio.
 
 **Programación tipo:**
+- «Es mañana» el día anterior al estreno (feed y story), con link a la landing de inscripción; la story con sticker de link queda abierta sin programar.
 - «Es hoy» feed a las 08:30 del mismo día y la story a media mañana.
 - «Reviví» en los días hábiles siguientes.
 - LinkedIn aparte, con PNG y la URL completa («acá 👉 URL») en lugar de «link en la bio».
@@ -450,3 +452,15 @@ Rechazados («muy IA», «vacío» o «antiguo»):
 Los mails de cada uno están en `MAILS.md` §10.
 
 **Página `/es-ar/webinars`:** el rediseño de jul/2026 (hecho en HubSpot) se adaptó a Nexus el 26/10 en la carpeta `WEBINARS PAGINA` del proyecto (HTML sin HubL, 14 assets `webinars-*`, videos pasados de HEVC 4K a H.264 960 px con póster) y una versión «elevada» en `REDISEÑO elevado`. La fuente original (`webinars-2026.html`) no está commiteada. La carpeta pasa a Marketing, que la sube a Nexus; si va por Netlify, publica Diseño.
+
+## Piezas «Es mañana» (10/12/2026)
+
+Son parte fija del set de difusión de **todos** los webinars: feed 1080×1350 + story 1080×1920, el día anterior al estreno, con link a la **landing de inscripción**. Las «Es hoy» y las «Reviví» van con el link directo a YouTube.
+
+- **Diseño variado, no un clon de «Es hoy» con otro texto.** Se mantienen fondo, halos, logo, pill («ES MAÑANA») y titular («Mañana: …»), y cambia el centro de la pieza:
+  - el **día como numeral héroe** (Work Sans Light, rojo `#C00001`), divisor gris y a la derecha día de la semana / mes y año / bandera + hora;
+  - una **fila de avatares encimados** con borde blanco + una línea «Moderador (Pxsol) con Empresa, Empresa y Empresa»;
+  - abajo, un **objeto de calendario del webinar + uno de los recortes de la difusión**, con los globitos de canales, centrados como grupo.
+- En la story se dejan ~260 px libres abajo para el sticker de link.
+- Si no hay tiempo para variar: clonar las «Es hoy» y cambiar pill, titular («Hoy:» → «Mañana:», con `insertCharacters`/`deleteCharacters` para no perder la cursiva roja) y la fila de fecha.
+
