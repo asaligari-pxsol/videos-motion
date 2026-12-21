@@ -96,6 +96,12 @@ Si un beat necesita un elemento gráfico de apoyo, **solo se usan los tres que d
 
 Si un plano se siente vacío, la solución es **tipografía más grande o mejor movimiento — nunca agregar decoración.** El manual define el espacio en blanco como "un recurso gráfico esencial", no como espacio a rellenar.
 
+### 7 · Nada cortado: revisión con zoom antes de cada entrega (Aldana, 21/12/2026)
+
+Antes de entregar cualquier video, placa o motion se saca un cuadro de cada texto grande (título, dato, subtítulo, cierre) y se mira con zoom. Se buscan letras cortadas, sobre todo las descendentes (j, g, p, q, y) de la última línea, textos que se salen de su caja y logos o pantallas recortados por un borde o una máscara. Si algo está cortado, no se entrega. Se revisan todas las piezas del lote, no solo la que alguien marcó.
+
+**Causa típica:** una máscara de entrada de texto con `overflow: hidden` y un `padding` en `em` del contenedor, cuando el texto adentro es mucho más grande y tiene `lineHeight: 1`. Las máscaras se recortan con `clipPath: inset(...)` en porcentaje del propio bloque (por ejemplo `inset(-18% -6% -34% -6%)`), con un recorrido de entrada de unos 150 %, nunca con `em` del padre. Caso: los clips de webinars de diciembre de 2026 cortaban la j de «viajeros» y las p de «Anticiparse» e «Imprescindibles».
+
 ## Convenciones de código
 
 - Animar con `useCurrentFrame()` + `interpolate()`
