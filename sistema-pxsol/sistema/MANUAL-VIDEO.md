@@ -1,8 +1,10 @@
 # PXSOL — Manual de animación y edición de video
 
-**Versión:** 02/12/2026 · **Este repo es la fuente única** (decisión de Sofía Díaz, líder de Marketing, 02/12/2026): no hay copias vigentes en Claude Design, Drive ni archivos sueltos. Toda corrección nueva se agrega **acá**, en la sección que corresponda, con fecha, por commit a la rama `kit-videos-producto`.
+**Versión:** 22/12/2026 (suma lo aprendido editando entre el 27/11 y el 17/12: ver «Qué cambió») · **Este repo es la fuente única** (decisión de Sofía Díaz, líder de Marketing, 02/12/2026): no hay copias vigentes en Claude Design, Drive ni archivos sueltos. Toda corrección nueva se agrega **acá**, en la sección que corresponda, con fecha, por commit a la rama `kit-videos-producto`.
 **De:** Lisandro Guerra (Marketing / CM), Aldana Saligari (diseño), cualquier colaborador o agencia que produzca video para PXSOL, y cualquier sesión de Claude que lo haga.
 **Cómo se usa:** se trabaja siempre sobre la última versión de la rama `kit-videos-producto` (`git pull` antes de cada pieza). Las reglas generales de diseño están en este mismo directorio (`tokens.md`, `REGLAS-DE-ORO.md`, `VIDEOS.md`, `MOTION-PROMO.md`); este manual es la especificación de video y, en video, manda sobre ellas.
+
+**Qué cambió el 22/12/2026:** cortes y pausas (4.1) · subtítulos y pantalla partida (4.2) · reel UGC con recorrido de producto (5.7) · video institucional a partir de uno existente (5.8) · Noti y clips de webinar (5.2 y 5.3) · texto cortado y render por tramos (6) · niveles, SFX, música y voz con IA (7) · checklist (9) · código de SFX y mezcla (Anexo A).
 
 **Material que este manual nombra:** está en la biblioteca de abajo. Lo que no esté ahí (por ejemplo, la música) se pide a Marketing. Nunca se baja de la web ni se redibuja.
 
@@ -288,6 +290,23 @@ Hay dos familias de piezas y no se animan igual:
 - Zona útil y centrado: R2 y R7 del reglamento (contenido entre y 288 y 1420, centrado en x 540). Meta Reels/Stories tapan el 35 % inferior; Shorts además la columna derecha por debajo de y 1150.  
 - **Nunca tapar caras** (de Lisandro, Daniela, Lucas, etc.) ni el logo PXSOL de la remera (suele quedar en x 630–940, y 1250–1440: **revisarlo en cada toma**).
 
+### 4.1 Cortes, pausas y muletillas (22/12/2026)
+
+- Se sacan los silencios largos, las muletillas, los arranques falsos y las tomas repetidas. De una frase repetida queda la última toma completa.
+- **Las pausas naturales cortas no se tocan si la toma está bien leída.** En el reel del nuevo PMS (03/12) se bajaron pausas de 0,25–0,55 s a 0,16 s y la voz sonó entrecortada; se rehízo con la toma entera.
+- Si se acortan respiros, dejar unos 0,16 s y 0,08 s de colchón por lado, con micro-fundidos de audio de 12–20 ms en cada corte. Escuchar el resultado entero antes de animar.
+- Si cambia el corte después de animar, se remapean los tiempos de las animaciones y de los SFX; no se corren a ojo.
+- Cuando whisper repite una frase, sus tiempos no sirven para cortar: transcribir solo esa ventana y cruzarla con la envolvente de energía cada 10 ms.
+- **Una animación nunca se ralentiza para llenar tiempo** (velocidad < 1 se ve lenta y poco fluida). Se alarga la quietud con el texto ya entrado, o se suma otra pieza.
+- Cada texto respeta el tiempo de lectura de `VIDEOS.md` §3: 1 s + 0,32 s por palabra, mínimo 2,5 s.
+
+### 4.2 Subtítulos y cámara (22/12/2026)
+
+- Subtítulos en Work Sans Regular, 64–68 px en vertical. Nunca sobre la cara: si no entran abajo, van arriba, dentro de la zona útil (R2).
+- En subtítulos horizontales, hasta 56 caracteres por bloque, cortando en la puntuación.
+- **Pantalla partida vertical:** producto arriba (1040 px de alto) y cámara abajo (880 px). Revisar que la cara no quede cortada por la división.
+- Corregir a mano los nombres que whisper escribe mal (PXSOL, apellidos, productos).
+
 ---
 
 ## 5\. Recetas por tipo de pieza
@@ -307,11 +326,16 @@ Aprobado («EXCELENTE», «seguí así»). Serie completa 02–12 \+ ChatGPT Ads
 
 - **Desde el 29/10 Lisandro edita** (intro, música, transiciones, ticker, sonidos, final). Claude solo agrega animaciones encima, **sin subtítulos**, respetando su corte al 100 %.  
 - Si pide paquete suelto: composiciones independientes, `NOMBRE.mp4` (sobre `#F9F9F9`, con SFX) \+ `NOMBRE_ALFA.mov` (QuickTime Animation), sin música, en carpetas numeradas por bloque.  
-- Siempre, aunque el brief no lo nombre: **intro con titulares**, **sumario «En esta edición»**, **zócalos de tema**, **ticker** y **recap final**. Externo e interno por separado.  
+- Siempre, aunque el brief no lo nombre: **intro con titulares**, **sumario «En esta edición»**, **zócalos de tema** y **ticker**. El **recap final** va solo si acompaña lo que se dice: en el interno del #14 se sacó por largo y el #15 salió sin recap. Externo e interno por separado.  
 - **Desenfoque:** cuando una placa entra encima de él, su imagen se desenfoca fuerte (`gblur` sigma 28 a 1080p), entra y sale por corte duro, sin rampa. El ticker (desde y ≈ 1020\) no se desenfoca. Si habla otra persona con su noticia, no se la desenfoca y los paneles van al costado.  
 - Sumario a la derecha al 85 %, sin taparle la cara. Zócalos abajo a la izquierda solo en huecos sin placa.  
 - Texto sin fondo no se lee sobre el desenfoque: ponerle pastilla blanca.  
 - SFX de animaciones bajos (volumen 0,3 ≈ 15 dB debajo de la voz).
+- **Más cara y menos desenfoque** (10/12): entre una animación y la siguiente, la cara vuelve nítida. El sumario de esquina y los gags que no lo tapan van sin desenfoque.
+- Animaciones ágiles, de 4 a 8 s, siempre a velocidad 1 o más. Ninguna placa se queda tapándolo cuando ya cambió de tema.
+- Todo texto suelto va sobre placa o píldora; las flechas grafito llevan halo blanco.
+- Pantallas: recortes reales. Si no hay, esquema rotulado «Ejemplo», con montos ocultos («$ ••••») y «≈» en estimados.
+- **Serie Novedades Vacation Rentals:** identidad propia (`#000017`, `#0A2624`, `#10534B`, `#16776B`, `#7FB3A8`, `#F9F9F9`), sin ticker; los verdes nunca como color de letra.
 
 ### 5.3 Clips de webinar (vertical, estilo podcast)
 
@@ -320,8 +344,12 @@ Aprobado («EXCELENTE», «seguí así»). Serie completa 02–12 \+ ChatGPT Ads
 - Pantalla: UI vertical a la derecha con la persona chica a la izquierda, o diapositiva arriba (alto máx. 470\) con la persona chica abajo.  
 - **Fondo claro `#F9F9F9`**, textos grafito; rojo solo en la 2ª línea del hook y en pills con texto blanco. Subtítulos grafito 68 px, frases de ≤ 6 palabras / 30 caracteres, en y 1352\.  
 - Hook fijo arriba; títulos de chips sobre pill grafito; cierre con CTA a YouTube.  
-- Siempre `delogo=x=56:y=740:w=108:h=60` sobre la fuente de StreamYard.  
+- Tapar los rótulos de StreamYard con `delogo`. La posición depende de cuántas personas hay: medirla en cada webinar (con una disposición fue `x=56:y=740:w=108:h=60`; con tres cámaras a la izquierda, `y=343`, `y=607` y `y=872`, de unos 150×60).  
 - Evitar clips que muestren costo o problema antes del valor.
+- **Duración para Instagram: 45–60 s**, hasta 75 s si la idea lo pide, más unos 4 s de cierre con CTA (16/12).
+- El clip se arma con 2 o 3 tramos que cierran **una sola idea**. Hook de dos líneas, la segunda en rojo.
+- Pasos numerados o píldoras que entran con la palabra que los nombra y salen con la frase.
+- SFX: whoosh suave en cada cambio de plano, pop en cada píldora, todo a volumen 0,3.
 
 ### 5.4 Caso de éxito (vertical, \~75 s)
 
@@ -350,6 +378,27 @@ Aprobado por Sofi el 01/12/2026, en dos versiones. Es la referencia para cualqui
 - Tipografía de UI: Inter (o la sans del producto) 400 / 600 / 700; íconos de línea estilo Lucide, trazo 1,8.
 - **Rojo de UI de producto: `#e2231a`** (Sofi, 01/12/2026). Es el rojo que ya usa el producto y queda para pantallas y modales; el `#D20A11` de 3.1 sigue siendo el de video y piezas de marca.
 
+### 5.7 Reel UGC con recorrido de producto (vertical, 30–45 s)
+
+Referencias: reel «El nuevo PMS» (03/12) y tanda UGC de Vacation Rentals (27/11).
+
+1. Hook a cámara (~3,4 s) → pantalla partida con el producto → vuelve la cámara → más producto → cámara con CTA → cierre animado (~2,9 s).
+2. La cámara vuelve varias veces: nunca un bloque largo solo de pantallas.
+3. Pantallas reales y anonimizadas del repo (`main`, `public/pantallas/` y `piezas/pantallas-pms/`). No se maquetan pantallas que ya existen, y el menú lateral lleva siempre el isotipo PX.
+4. Cada función nombrada tiene su gesto en pantalla: clic, tecla, tipeo o barrido por el menú.
+5. No se promete en el video lo que producto no confirmó.
+
+### 5.8 Video institucional a partir de uno existente (horizontal)
+
+Referencia: Huésped+ (09/12).
+
+1. Si trae subtítulos quemados, recortar y reescalar para sacarlos, y rehacerlos con 4.2. No taparlos con una franja.
+2. Borrar del cuadro los textos con fechas o promesas vencidas.
+3. Sumar el logo fijo (R3) y un cierre de marca de unos 6 s.
+4. Si un subtítulo cae sobre un texto de la ilustración, ese subtítulo va arriba.
+
+---
+
 ## 6\. Stack técnico (Remotion)
 
 - **Remotion 4.0.508**, `@fontsource/work-sans` y `open-sans`.  
@@ -361,7 +410,10 @@ Aprobado por Sofi el 01/12/2026, en dos versiones. Es la referencia para cualqui
 - **Memoria:** 3 `OffthreadVideo` ≈ 4 GB. No correr whisper ni encodes en paralelo. `--offthreadvideo-cache-size-in-bytes=800000000`, `--concurrency=2`, lanzar con `setsid nohup` (el timeout de Bash mata a los hijos). Para corregir un tramo: `--frames=a-b` y empalmar con ffmpeg.  
 - ⚠️ Nunca `pkill -f <nombre>` (mata la propia shell): matar por PID.  
 - **Transcripción:** whisper-small desde npm (`@skillninja/shortmovie-telop-model-p0..p3` o `sts-whisper-small` \+ `@huggingface/transformers`), porque HuggingFace está bloqueado. Timestamps por palabra; suelen llegar 0,3–0,4 s tarde → corregir con la envolvente de energía. Si alucina (repite frases), ese tramo no se usa.  
-- **Cortes por pausas:** `silencedetect` a −38 dB \+ whisper.  
+- **Cortes por pausas:** `silencedetect` a −38 dB \+ whisper, con el criterio de 4.1.  
+- ⚠️ **Texto cortado por su máscara** (Aldana, 21/12/2026): los clips de webinar de diciembre cortaban la j de «viajeros» y las p de «Anticiparse». La máscara de entrada va con `clipPath: inset(-18% -6% -34% -6%)`, en porcentaje del propio bloque y con un recorrido de unos 150 %; nunca `overflow: hidden` con padding en `em` del padre.  
+- ⚠️ **Render a 2× sin memoria:** renderizar por tramos (210 cuadros, o el video en 4 partes), `--concurrency=2`, caché de 200–400 MB, y unir **re-encodeando**. Los empalmes de corrección se hacen a 1080, no a 4K.  
+- **Fuente embebida:** si el render se cuelga cargando Work Sans, incluirla en base64 dentro del CSS.  
 - **Código de las piezas aprobadas** («El problema, en video», clips de webinar, caso Ghilén, VR, Colombia Expo): en el repo de Aldana (ver «Biblioteca de archivos»), para partir de ahí y no reinventar.
 
 ---
@@ -379,20 +431,65 @@ Aprobado por Sofi el 01/12/2026, en dos versiones. Es la referencia para cualqui
 
 Limitador a −1 dBTP. Mezcla con `amix normalize=0` \+ `alimiter`. Fade-out de música 1,7 s. Integrado final ≈ −15,5 a −17 LUFS.
 
+**La voz siempre por encima de todo.** Antes de mezclar: `highpass` a 80 Hz y compresión suave (umbral −20 dB, ratio 2,5–3). Medir voz, música y SFX por separado y después la mezcla.
+
+Valores usados en piezas entregadas, como referencia:
+
+| Pieza | Voz | Música | SFX |
+| :---- | :---- | :---- | :---- |
+| Reel «El nuevo PMS» (03/12) | −17 | −27 | −5 dB |
+| UGC Vacation Rentals (27/11) | −16 | −27 | −7 dB |
+| Serie Pxsol IA | −16 | −27 | −23,5 LUFS |
+| Agencias v3 (06/11) | −15,5 | −25,8 | −25,5 LUFS |
+| Perfiles de negocio (10/12) | — | −27 | — |
+
+La música sube 5–6 dB cuando termina la voz (cierre) y también en los huecos sin voz.
+
 ### 7.2 SFX
 
 Cada entrada, pop, clic, contador y corte lleva su efecto, generado por pieza. Nunca tapan la voz.
 
-### 7.3 Música (MokkaMusic, sin copyright — no está en el proyecto: pedirle los MP3 a Lisandro si la sesión se reinicia)
+| Gesto en pantalla | Efecto | Cuándo entra |
+| :---- | :---- | :---- |
+| Corte de cámara a animación | `whoosh` \+ `impact` | whoosh 0,25 s antes, impact 0,02 s después |
+| Vuelta a cámara | `whoosh` | 0,3 s antes |
+| Entra una tarjeta o píldora | `pop` (variar la nota) | en el cuadro de entrada |
+| Entra una pantalla | `swipe` \+ `pop` | swipe en el corte, pop 0,02 s después |
+| Se desliza un texto o panel | `swish` | 0,05 s antes |
+| Clic del cursor | `click` | en el cuadro del clic |
+| Lista, contador o barrido | `tick` por ítem | cada 0,3 s aprox. |
+| Tipeo | tecla suave | por carácter, sin repetir siempre el mismo sonido |
+| Dato confirmado, aviso | `ding` | con el estado nuevo |
+| Error, dato que se borra | `glitch` | en el cambio |
+| Antes de una revelación | `riser` | termina en el corte |
+| Logo del cierre | `whoosh` \+ `impact` \+ `chord` | con la entrada del logo |
+
+- **Máximo un efecto protagonista por gesto**, y separar los efectos de una serie al menos 8 cuadros.
+- Que suene a diseño de sonido: redondo, corto y discreto. Criterio completo en `VIDEOS.md` §4.
+- Los gags (redoble, scratch, ladrido, boing) son solo para el Noti interno.
+- Los tiempos salen del código de la animación. Si cambia el corte, se vuelven a generar.
+- Código listo para usar: Anexo A.
+
+### 7.3 Música
+
+Los MP3 no están en el repo: se piden a Lisandro o a Marketing. Antes de publicar, verificar licencia y créditos según `VIDEOS.md` §4.
+
+**Sincronizar el drop:** inicio del tema = segundo del drop − segundo del corte. Con «Mr. Time» (drop 12,43 s) y un corte a los 3,40 s, el tema arranca en 9,03 s.
 
 | Canción | Tempo | Puntos útiles |
 | :---- | :---- | :---- |
 | «Mr. Time» | 152 bpm | drop 12,43 s · vuelve 74,32 s |
 | «Blank Screen» | 129 bpm | alta 19,8 s · vuelve 98,95 s |
 | «Robot» | 129 bpm | cambios de frase 38,03 s · 63,83 s |
-| Otras usadas | — | Timelapse, Drive On, Technology Corporate, Technology Science |
+| «Technology Music · Corporate Background» | — | drop 18,89 s |
 
-Rotar entre videos de una misma serie.
+Inicios ya usados: «Midnight Motion» 28,57 y 32,16 s · «Digital Horizon» 8,47 y 14,1 s · «Parallel Lines» 13,0 s · «Chill Electronic Ambient» 4,83 s · «Música Corporativo» 8,7 y 14,4 s. También: Timelapse, Drive On, Technology Corporate, Technology Science.
+
+Rotar entre videos de una misma serie, y usar un tema distinto en cada versión de un mismo video.
+
+### 7.4 Voz en off generada con IA
+
+El texto para el generador va escrito **como suena**: «Pécsol» por PXSOL, «Google Bisnes Profail» por Google Business Profile. Esa grafía nunca aparece en pantalla ni en los subtítulos. Escuchar la voz completa antes de animar.
 
 ---
 
@@ -441,11 +538,16 @@ Rotar entre videos de una misma serie.
 
 - [ ] ¿Arranques falsos fuera (revisado a oído y por envolvente)?  
 - [ ] ¿Caras y logo de la remera libres?  
+- [ ] ¿La voz suena continua, sin pausas naturales comidas? (4.1)  
+- [ ] ¿Ninguna animación ralentizada y cada texto con su tiempo de lectura? (4.1)  
+- [ ] ¿Subtítulos sin tapar la cara y nombres bien escritos? (4.2)  
+- [ ] ¿Cada gesto tiene su SFX, en el cuadro justo y por debajo de la voz? (7.2)  
 - [ ] ¿Cada texto entra con su palabra? ¿El drop cae en el corte hook → animaciones?
 
 **Técnica**
 
 - [ ] ¿Render con `--gl=angle` y sin fantasmas entre cuadros?  
+- [ ] ¿Un cuadro con zoom de cada texto grande, sin letras cortadas (j, g, p, q, y)? (6)  
 - [ ] ¿Alfa verificado a mitad de la pieza?  
 - [ ] ¿Peso dentro del límite de transferencia?  
 - [ ] ¿Se tocó solo el clip corregido?
@@ -454,6 +556,108 @@ Rotar entre videos de una misma serie.
 
 - Sofi aprueba toda pieza antes de publicar. Una pieza aprobada no se edita: se clona.
 - [ ] ¿La pieza nueva quedó en el repo de Aldana con su detalle técnico, y sus imágenes reutilizables en «Kit de video y diseño PXSOL» de Archivos?
+
+---
+
+## Anexo A · Código de SFX y mezcla (22/12/2026)
+
+Necesita Python con `numpy` y `ffmpeg`. Sintetiza los efectos, así que no hay licencias que revisar.
+
+**1. `kit_sfx.py`: los efectos**
+
+```python
+import numpy as np, wave
+SR = 48000
+rng = np.random.default_rng(11)
+T = lambda d: np.arange(int(SR * d)) / SR
+
+def env(n, a, d):
+    t = np.arange(n) / SR
+    return np.minimum(1, t / max(a, 1e-4)) * np.exp(-t / d)
+
+def band(n, f0, f1):
+    X = np.fft.rfft(rng.standard_normal(n)); fr = np.fft.rfftfreq(n, 1 / SR)
+    X[(fr < f0) | (fr > f1)] = 0
+    x = np.fft.irfft(X, n)
+    return x / (np.abs(x).max() + 1e-9)
+
+def sweep(d, f0, f1, shape):
+    n = int(SR * d); out = np.zeros(n); seg = int(SR * 0.02)
+    for i in range(0, n, seg):
+        f = f0 + (f1 - f0) * i / n; m = min(seg, n - i)
+        out[i:i + m] = band(m, max(40, f * 0.6), f * 1.6)[:m]
+    return out * shape(np.linspace(0, 1, n))
+
+def swish(): return sweep(0.30, 2500, 7000, lambda p: np.sin(np.pi * p) ** 2) * 0.45
+def swipe(): return sweep(0.17, 3000, 9000, lambda p: np.sin(np.pi * p) ** 1.5) * 0.35
+def whoosh(): return sweep(0.50, 200, 1800, lambda p: np.sin(np.pi * p ** 0.7) ** 2) * 0.6
+def riser(): return sweep(0.60, 400, 6000, lambda p: p ** 2) * 0.4
+def impact():
+    t = T(0.45)
+    body = np.sin(2 * np.pi * np.cumsum(55 + 90 * np.exp(-t / 0.05)) / SR) * env(len(t), 0.001, 0.14)
+    return (body + band(len(t), 800, 5000) * env(len(t), 0.0005, 0.02) * 0.5) * 0.9
+def pop(f=880):
+    t = T(0.14); fr = f * (1 + 0.6 * np.exp(-t / 0.01))
+    return np.sin(2 * np.pi * np.cumsum(fr) / SR) * env(len(t), 0.001, 0.04) * 0.6
+def tick():
+    n = int(SR * 0.03); return band(n, 2500, 8000) * env(n, 0.0005, 0.006) * 0.3
+def click():
+    n = int(SR * 0.05)
+    return (band(n, 1200, 6000) * env(n, 0.0005, 0.008)
+            + np.sin(2 * np.pi * 1800 * np.arange(n) / SR) * env(n, 0.0005, 0.01) * 0.4) * 0.6
+def ding(f=1320):
+    t = T(1.0)
+    x = sum(a * np.sin(2 * np.pi * f * m * t) for m, a in [(1, 1), (2.01, 0.35), (3.0, 0.12)])
+    return x * env(len(t), 0.002, 0.28) * 0.42
+def chord():
+    t = T(1.8)
+    x = sum(np.sin(2 * np.pi * f * t) + 0.3 * np.sin(4 * np.pi * f * t) for f in [523.25, 659.25, 783.99, 1046.5])
+    return x * env(len(t), 0.01, 0.55) * 0.22
+def glitch():
+    n = int(SR * 0.22); x = band(n, 300, 9000) * 0.5
+    return x * (np.floor(np.arange(n) / (SR * 0.018)) % 2) * env(n, 0.001, 0.12)
+
+KIT = dict(swish=swish, swipe=swipe, whoosh=whoosh, impact=impact, pop=pop, tick=tick,
+           click=click, ding=ding, chord=chord, glitch=glitch)
+
+def render(eventos, dur, path):
+    """eventos = [(segundo, 'nombre', volumen opcional), ...]"""
+    out = np.zeros(int(SR * (dur + 2)))
+    for t, k, *g in eventos:
+        if k == 'riser':
+            s = riser(); t = t - len(s) / SR + 0.1   # termina en el corte
+        else:
+            s = KIT[k]()
+        i = max(0, int(t * SR)); s = s[:len(out) - i]
+        out[i:i + len(s)] += s * (g[0] if g else 1)
+    out = np.tanh(out[:int(SR * dur)] * 1.4) / np.tanh(1.4)
+    out = out / (np.abs(out).max() + 1e-9) * 10 ** (-9 / 20)
+    pcm = (np.stack([out, out], 1) * 32767).astype('<i2')
+    with wave.open(path, 'wb') as w:
+        w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes(pcm.tobytes())
+```
+
+**2. `cues.py`: qué suena y cuándo** (en segundos del video final; ejemplo)
+
+```python
+from kit_sfx import render
+corte = 3.4
+render([(corte - 0.25, 'whoosh'), (corte + 0.02, 'impact'), (5.1, 'pop'), (6.8, 'click'),
+        (9.0, 'swipe', 0.8), (11.9, 'riser'), (12.0, 'chord')], 15.0, 'sfx.wav')
+```
+
+**3. Mezcla: voz + SFX + música**
+
+```bash
+TOT=15.0      # duración total del video
+FINVOZ=12.0   # segundo en que termina la voz (empieza el cierre)
+INICIO=9.03   # desde dónde se corta el tema (ver 7.3)
+
+ffmpeg -y -i voz_cruda.wav -af "highpass=f=80,acompressor=threshold=-20dB:ratio=2.5:attack=8:release=120,loudnorm=I=-17:TP=-1.5:LRA=9,apad=whole_dur=$TOT" -ar 48000 -ac 2 voz.wav
+ffmpeg -y -ss $INICIO -t $TOT -i tema.wav -af "loudnorm=I=-27:TP=-3,afade=t=in:d=0.3,volume='if(gte(t,$FINVOZ),1.9,1)':eval=frame,afade=t=out:st=$(echo "$TOT-1.7" | bc):d=1.7" -ar 48000 -ac 2 musica.wav
+ffmpeg -y -i voz.wav -i sfx.wav -i musica.wav -filter_complex "[1]volume=-5dB[s];[0][s][2]amix=inputs=3:normalize=0:duration=first,atrim=0:$TOT,alimiter=limit=0.89:level=false" -ar 48000 mezcla.wav
+ffmpeg -hide_banner -i mezcla.wav -af ebur128=peak=true -f null -    # medir LUFS y pico
+```
 
 ---
 
